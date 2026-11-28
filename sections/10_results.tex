@@ -67,10 +67,10 @@ NS7r & NS /sph & main & Ledd & NS1 $+$ $\eta_{\rm magn}$ & + free NS efficiency 
 \begin{figure*}
 \centering
 \includegraphics[width=\textwidth]{chi2_overview.pdf}
-\caption{Normalized reduced $\chi^2$ of the best BH fit (black) and the best NS fit (orange) of each source ($\sigma = 0.08$\,dex, 0.3--10\,keV\new{, and for NGC247SS also below 1.7\,keV}, with the transfer correction); the data have no measured errors, only the uniform $\sigma$ assumed in the fits (Sect.~\ref{sec:fitting:data}), so the values compare fits rather than test them absolutely.
-The row colour gives the type of the source in Table~\ref{tab:sources}: grey for a BH candidate, orange for a pulsating ULX or a NS candidate\new{, white where the accretor is unknown}.
+\caption{Normalized reduced $\chi^2$ of the best BH fit (black) and the best NS fit (orange) of each source ($\sigma = 0.08$\,dex, 0.3--10\,keV, and for NGC247SS also below 1.7\,keV, with the transfer correction); the data have no measured errors, only the uniform $\sigma$ assumed in the fits (Sect.~\ref{sec:fitting:data}), so the values compare fits rather than test them absolutely.
+The row colour gives the type of the source in Table~\ref{tab:sources}: grey for a BH candidate, orange for a pulsating ULX or a NS candidate, white where the accretor is unknown.
 On the right: the best fit of the source (Table~\ref{tab:bestfit_params}), with its best-fit mass (BH) or magnetospheric radius (NS) and inclination, and the free parameter that lies farthest from its default value (in brackets: the centre of the starting positions of the chains in the preset, Table~\ref{tab:params}), the distance measured in units of the prior range of the parameter.
-\new{The open square is a fit that fails the Monte Carlo check (NGC247SS NS5ar over 0.3--10\,keV); for that band the right column gives BH4a, the fit of Table~\ref{tab:bestfit_params}.}}
+The open square is a fit that fails the Monte Carlo check (NGC247SS NS5ar over 0.3--10\,keV); for that band the right column gives BH4a, the fit of Table~\ref{tab:bestfit_params}.}
 \label{fig:chi2_overview}
 \end{figure*}
 % figure: this repository, figures/plot_chi2_overview.py (layout: the author's sketch 2026-11-19), data ULXspectra-mc
@@ -87,8 +87,8 @@ The parameters and spectra of all these fits are shown in App.~\ref{app:fitsover
 \begin{figure}
 \centering
 \includegraphics[width=\columnwidth]{chi2_all.pdf}
-\caption{As Fig.~\ref{fig:chi2_overview}, for the best fit of every preset: the five BH presets (black, above the row centre) and the eight NS presets (orange, below), with the transfer correction, 0.3--10\,keV\new{, and for NGC247SS also below 1.7\,keV}.
-The open square is \new{NGC247SS NS5ar (0.3--10\,keV)}, which fails the Monte Carlo check\new{ (Sect.~\ref{sec:fitting:data})}.}
+\caption{As Fig.~\ref{fig:chi2_overview}, for the best fit of every preset: the five BH presets (black, above the row centre) and the eight NS presets (orange, below), with the transfer correction, 0.3--10\,keV, and for NGC247SS also below 1.7\,keV.
+The open square is NGC247SS NS5ar (0.3--10\,keV), which fails the Monte Carlo check (Sect.~\ref{sec:fitting:data}).}
 \label{fig:chi2_all}
 \end{figure}
 % figure: this repository, figures/plot_chi2_all.py (author's request 2026-11-19), data ULXspectra-mc
@@ -100,10 +100,10 @@ The spectra of the best fits of Fig.~\ref{fig:chi2_overview} and Table~\ref{tab:
 \begin{figure*}
 \centering
 \includegraphics[width=0.9\textwidth]{best_fits_mc.png}
-\caption{The best fits against the Monte Carlo transfer\new{, as in Table~\ref{tab:bestfit_params}, NGC247SS twice}.
-Upper panels: the data (points, fitted over 0.3--10\,keV, shaded\new{; for NGC247SS below 1.7\,keV only the fitted band is shaded and the data above it are open grey circles}), the model with the transfer correction at $i_{\rm best}$ (solid), the model averaged over $\cos i_{\rm best} \pm 0.05$ (dotted) and the `MC check' (Monte Carlo spectrum of the packets leaving in that window, for the same parameters, dashed); \new{the rms deviation in dex of the data from the best-fit model and from the model times MC/model, as in Table~\ref{tab:bestfit_params}}.
+\caption{The best fits against the Monte Carlo transfer, as in Table~\ref{tab:bestfit_params}, NGC247SS twice.
+Upper panels: the data (points, fitted over 0.3--10\,keV, shaded; for NGC247SS below 1.7\,keV only the fitted band is shaded and the data above it are open grey circles), the model with the transfer correction at $i_{\rm best}$ (solid), the model averaged over $\cos i_{\rm best} \pm 0.05$ (dotted) and the `MC check' (Monte Carlo spectrum of the packets leaving in that window, for the same parameters, dashed); the rms deviation in dex of the data from the best-fit model and from the model times MC/model, as in Table~\ref{tab:bestfit_params}.
 Lower panels: MC over the window-averaged model, with the Monte Carlo noise (band).
-\new{For the three fits at the funnel edge (marked in Table~\ref{tab:bestfit_params}) the window crosses the edge, so the window-averaged model and the MC lie above the model at $i_{\rm best}$: the check tests the average across the edge.}}
+For the three fits at the funnel edge (marked in Table~\ref{tab:bestfit_params}) the window crosses the edge, so the window-averaged model and the MC lie above the model at $i_{\rm best}$: the check tests the average across the edge.}
 \label{fig:best_fits_mc}
 \end{figure*}
 % figure: ULXspectra-mc docs/scripts/plot_best_fits_mc.py, fit list docs/scripts/mc_table/paper_best_fits.txt (f41efec; Note 18,
@@ -112,25 +112,25 @@ Lower panels: MC over the window-averaged model, with the Monte Carlo noise (ban
 \subsection{Physical parameters of the best fits}
 \label{sec:results:params}
 
-Table~\ref{tab:bestfit_params} lists, for the presets of Table~\ref{tab:fitpresets}, the posterior medians and the 68\% intervals of the parameters of the best fit of each source\new{, and for NGC247SS of two bands}.
+Table~\ref{tab:bestfit_params} lists, for the presets of Table~\ref{tab:fitpresets}, the posterior medians and the 68\% intervals of the parameters of the best fit of each source, and for NGC247SS of two bands.
 % source: ULXspectra-mc docs/data/table6_best_fits.md (b8e8f07; posterior_summary.txt of each run); converted by a script.
 % AUTHOR: medians +- 68% (as here) or the best-fit values? Which columns to keep?
 The masses of the best BH fits are compared with the published estimates in App.~\ref{app:masses} (Fig.~\ref{fig:masses}).
 The medians can differ from the best-fit values when the posterior is broad or skewed.
 % best-fit inclinations: tab:mc_bestfits was commented out (author 2026-11-24); tab:bestfit_params gives medians only.
 The mass of a NS is fixed, so $\dot m_0$ and $\rmag/\rg$ are its main fitted quantities; $\rmag$ is the inner radius of its disc and the outer radius of its central emitter (Sect.~\ref{sec:central}).
-The outer radius is not constrained by the 0.3--10\,keV band: its posterior is close to the prior in all fits\new{; only in the two poorest fits, M101ULS and NGC247SS over 0.3--10\,keV, does it lean towards large radii}.
+The outer radius is not constrained by the 0.3--10\,keV band: its posterior is close to the prior in all fits; only in the two poorest fits, M101ULS and NGC247SS over 0.3--10\,keV, does it lean towards large radii.
 % derived (Claude) from Table 6 (b8e8f07): log r_out medians 6.4-7.4 with about +-2 dex, except M101ULS 9.04 +0.67/-2.78
 %         and NGC247SS BH4a 8.81 +0.80/-2.34. (v0: NGC247SS BH3a 9.69 +0.12/-0.39.)
 
 \begin{table*}
-\caption{Parameters of the best fits (\new{with the transfer correction, 0.3--10\,keV unless stated}): posterior medians and 68\% intervals.
-\new{One row per source and two for NGC247SS, fitted over 0.3--10\,keV and below 1.7\,keV (Sect.~\ref{sec:fitting:data}).}
+\caption{Parameters of the best fits (with the transfer correction, 0.3--10\,keV unless stated): posterior medians and 68\% intervals.
+One row per source and two for NGC247SS, fitted over 0.3--10\,keV and below 1.7\,keV (Sect.~\ref{sec:fitting:data}).
 $\chi^2$ of the saved best fit for $\sigma = 0.08$\,dex and $n$ data points.
-\new{The data points carry no individual errors; we assign each a fixed uncertainty of 0.08\,dex in $\log\nu L_\nu$, so $\chi^2$ measures the rms logarithmic deviation of the model rather than a formal goodness of fit.
-The column ``rms'' gives this deviation for the best fit and for the same model corrected by our Monte Carlo radiative-transfer calculation (App.~\ref{app:mc:bestfits}).}
+The data points carry no individual errors; we assign each a fixed uncertainty of 0.08\,dex in $\log\nu L_\nu$, so $\chi^2$ measures the rms logarithmic deviation of the model rather than a formal goodness of fit.
+The column ``rms'' gives this deviation for the best fit and for the same model corrected by our Monte Carlo radiative-transfer calculation (App.~\ref{app:mc:bestfits}).
 For a NS the mass is fixed at $1.4\,M_\odot$; $\epsilon_{\rm w}$ is fixed at 0.5 in BH4a and the NS presets; $\dot m_{\rm in}/\dot m_0$ is the set inner accretion rate of the presets with a set $\dot m_{\rm in}$.
-\new{The last column gives the second-best preset of the source and its $\chi^2$.}}
+The last column gives the second-best preset of the source and its $\chi^2$.}
 \label{tab:bestfit_params}
 \centering
 \footnotesize
@@ -163,13 +163,13 @@ NGC7793 & NS7r & 0.597/30 & 0.011\,$\to$\,0.020 & $1.4$ & $2.76^{+1.13}_{-0.46}$
 %         (summaries/mc_check_table6.tsv). v0 table: tag v0 (round mc_0p3-10keV, 117-run table).
 \par\smallskip
 \raggedright\footnotesize
-\new{rms: $0.08\sqrt{\chi^2/n}$, for the best fit $\to$ for the same model times the ratio of the Monte Carlo to the model in the window $\cos i \pm 0.05$; $^*$~Monte Carlo with $10^6$ packets, otherwise $10^5$.}
+rms: $0.08\sqrt{\chi^2/n}$, for the best fit $\to$ for the same model times the ratio of the Monte Carlo to the model in the window $\cos i \pm 0.05$; $^*$~Monte Carlo with $10^6$ packets, otherwise $10^5$.
 $^\dagger$ NS: $\log(\rmag/\rg)$, the inner radius of the disc.
-$^\ddagger$ \new{Fails the wind energy test of Sect.~\ref{sec:disc:epsw} at its best-fit point: the fraction of the dissipated energy that the fit assigns to the wind is lower than what the luminosity of the wind and the work of lifting it out of the potential well require.} \new{For NGC300 the fitted fraction is below both requirements also within the errors of its posterior; for NGC5408 the posterior reaches the first requirement within errors, but not the second; for NGC6946 the posterior median satisfies both.}
+$^\ddagger$ Fails the wind energy test of Sect.~\ref{sec:disc:epsw} at its best-fit point: the fraction of the dissipated energy that the fit assigns to the wind is lower than what the luminosity of the wind and the work of lifting it out of the potential well require. For NGC300 the fitted fraction is below both requirements also within the errors of its posterior; for NGC5408 the posterior reaches the first requirement within errors, but not the second; for NGC6946 the posterior median satisfies both.
 We mark a fit only when the flux limit alone exceeds the fitted $\epsilon_{\rm w}$ by more than a factor of 2; the cases where the need comes mostly from the lift (end of Sect.~\ref{sec:disc:epsw}) are not marked.
-$^\S$ \new{The inclination lies just beyond the edge of the funnel, where the observed flux falls steeply with $i$: a fraction of a degree changes it by a factor of about three.
+$^\S$ The inclination lies just beyond the edge of the funnel, where the observed flux falls steeply with $i$: a fraction of a degree changes it by a factor of about three.
 There the inclination acts as a scale of the luminosity and the hardness of the spectrum and is degenerate with the mass and the accretion rate.
-Its formal error is therefore not a measurement, and the luminosity scale of these fits depends on the assumed position and sharpness of the funnel edge.}
+Its formal error is therefore not a measurement, and the luminosity scale of these fits depends on the assumed position and sharpness of the funnel edge.
 % source: ‡ Note 20, item 1 (code 1f4fe3c, docs/scripts/wind_energy_check.py, summaries/wind_energy_check_final_round.tsv):
 %         best-fit eps_w / need flux / need flux+lift / ratio; posterior eps_w:
 %         NGC5408 BH2 (mc32) 0.0104 / 0.218 / 0.995 / 21; 0.19 +0.20/-0.14 (also Note 17).
@@ -187,23 +187,23 @@ Its formal error is therefore not a measurement, and the luminosity scale of the
 % source: ULXspectra-mc docs/transfer_correction_results.md sect. 7, summaries/mc_vs_nomc_BH3a_BH4a.tsv (b551655);
 %         chi2 of the saved best fit, sigma = 0.08 dex (PLAN C24)
 
-\new{To see what the transfer correction (App.~\ref{app:mc}) does to the fits, we fitted all 14 sources with BH3a and BH4a over 0.3--10\,keV with and without it.
-This comparison was made in an earlier round of fits, with the transfer table of 117 runs; for HolmIX BH3a we repeated it in the final round, with the same result.}
+To see what the transfer correction (App.~\ref{app:mc}) does to the fits, we fitted all 14 sources with BH3a and BH4a over 0.3--10\,keV with and without it.
+This comparison was made in an earlier round of fits, with the transfer table of 117 runs; for HolmIX BH3a we repeated it in the final round, with the same result.
 % decided: the author 2026-11-28 (Note 20, item 3): keep the first-round comparison, labelled as such; no final-round no-MC refits.
-\new{With the correction the fit is better in nearly all pairs, and for several BH4a fits much better; in the two pairs where it is worse, the difference is small.}
+With the correction the fit is better in nearly all pairs, and for several BH4a fits much better; in the two pairs where it is worse, the difference is small.
 % source: first round, mc_vs_nomc_BH3a_BH4a.tsv (b551655), chi2 of the saved best fit, sigma = 0.08 dex:
 %         better or equal in 26 of 28 pairs; worse: BH3a M101ULS (153 against 149), NGC55 (1.91 against 1.21).
 %         Largest gains, BH4a: M101ULS 1438 -> 3.95, NGC247SS 1897 -> 734, M51ULS 655 -> 412, NGC1313H 74.8 -> 19.4,
 %         M81ULS 53.1 -> 0.47; BH3a: HolmIX 35.5 -> 10.0, NGC247SS 452 -> 355.
 
-\new{\textbf{Without the correction} the model \textbf{funnel is too faint} (App.~\ref{app:mc:bestfits}), and the fits move in inclination to compensate: the BH3a fits towards face-on, the BH4a fits mostly towards edge-on.}
+\textbf{Without the correction} the model \textbf{funnel is too faint} (App.~\ref{app:mc:bestfits}), and the fits move in inclination to compensate: the BH3a fits towards face-on, the BH4a fits mostly towards edge-on.
 % source: App. app:mc:bestfits, final round: the Monte Carlo is 1.5-3.5 times brighter than the model inside the funnel
 %         (summaries/mc_check_table6.tsv, Liso_off; Note 20, item 3; replaces 1.2-3.5 of the first round).
 %         Inclinations, first round: BH3a M51ULS 49 -> 4 deg, NGC247SS 47 -> 2, NGC6946 47 -> 5, NGC300 56 -> 22;
 %         BH4a NGC1313H 1 -> 68, NGC5408 35 -> 79, NGC1313B 22 -> 68, NGC247SS 62 -> 86 (with -> without).
-\new{The physical parameters change too, in several fits by more than three standard deviations.
+The physical parameters change too, in several fits by more than three standard deviations.
 Without the correction the accretion rate comes out lower, in some fits by an order of magnitude or more, and for M101ULS BH4a the mass is lower and the inner radius of the disc larger.
-For HolmIX, BH3a with the correction is a supercritical wind solution, while without it the fit is subcritical and leaves the wind parameters unconstrained (Fig.~\ref{fig:holmix_mcnomc} in App.~\ref{app:mc:nomc}).}
+For HolmIX, BH3a with the correction is a supercritical wind solution, while without it the fit is subcritical and leaves the wind parameters unconstrained (Fig.~\ref{fig:holmix_mcnomc} in App.~\ref{app:mc:nomc}).
 % values: posterior medians with / without (mc_vs_nomc_BH3a_BH4a.txt; earlier round mc_0p3-10keV / nomc_0p3-10keV),
 %         shifts by 3 sigma or more: M51ULS BH3a mdot0 672 / 30, eps_w 0.02 / 0.92; M101ULS BH4a M 2900 / 106 Msun,
 %         r_in 1.1 / 18 r_g; NGC1313H BH4a mdot0 21 / 0.94; NGC247SS BH4a mdot0 284 / 33.

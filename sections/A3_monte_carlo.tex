@@ -219,7 +219,7 @@ NS best fits (NS1a, NS2, NS3a, NS4a, NS5, NS5a, NS6, NS7) of 9 sources, $\omf = 
 \end{table*}
 
 \paragraph{The revised table.}
-\new{The first fits of this work used} the table described above, built from 117 runs.
+The first fits of this work used the table described above, built from 117 runs.
 We have since rebuilt the table in two steps.
 First, its Monte Carlo runs were redone with the current model (the wind toll restricted to $r < \Rsph$ and the diluted wind spectrum), 28 runs with weak winds were added at all funnel openings, the bins in optical depth were refined to $\taup = 0$, 0.3, 1, 3, 6, 12, 25, 50 and 100, and a fourth ring class was added with a boundary at $\Rsph$ (145 runs).
 This version left thick winds seen beyond the funnel edge at $i > 64^\circ$ too bright, by up to a factor of 1.5.
@@ -228,9 +228,9 @@ Second, each ring class was split into four sub-classes by the ring's place in i
 For 17 held-out runs, the revised table gives MC/model per angle bin of 0.93--1.04 inside the funnel and 0.76--1.14 beyond its edge (117-run table: 0.64--1.22 beyond the edge; without the correction 0.59--2.49 inside and 0.37--18 beyond).
 The typical error per angle bin beyond the edge falls from 12.6\% to 7.5\% for the held-out runs, from 14.4\% to 6.8\% for the best fits, and from 14.2\% to 9.9\% for BH4a fits between the nodes of the funnel angle; the excess of thick winds at $i > 64^\circ$ is gone.
 \fi % heldout
-\new{All the fits of Sect.~\ref{sec:results} were redone with the revised table.
+All the fits of Sect.~\ref{sec:results} were redone with the revised table.
 A last refinement resolves the angles close to edge-on better (200 runs): beyond the funnel edge the angular profiles are interpolated log-linearly, and windless NS runs were added.
-It changes the transfer only beyond the funnel edge, and the fits that it affected were redone with it.}
+It changes the transfer only beyond the funnel edge, and the fits that it affected were redone with it.
 % source: PLAN C32 (ULXspectra-mc a650c54, 200 runs: log-linear v profiles beyond theta_c, first v bin split at 0.1,
 %         10 windless NS runs); Notes 17-18: 10 fits refitted (mc32), the chi2 of the others changes by < max(0.3, 5%).
 % source: calculation session 2026-11-19/20; ULXspectra-mc PLAN C26 (commits 1c7edf0, 4945ea7; 145 runs) and PLAN C28 (commit afaa8b3; 190 runs),
@@ -595,7 +595,7 @@ The energy that reaches observers, $\int_0^1 B\,{\rm d}\mu$, is 0.982--0.993 wit
 \centering
 \includegraphics[width=\textwidth]{corrected_B_of_i.png}
 \caption{$B(i) = L_{\rm iso}(i)/L_{\rm total}$ for the NGC~7793 parameter sets of the text: the model with (solid) and without (dashed) the transfer correction and the Monte Carlo through the wind (dots, $10^5$ packets, scattering); the dotted line marks $\theta_{\rm c}$.
-Made with \code{figures/ahlberg2026/plot\_corrected\_B.py} of the manuscript repository from the runs of \code{run\_all.sh} (code commit 2272e8a\new{; model curves with the final table of the correction, code commit 07db0f3}).}
+Made with \code{figures/ahlberg2026/plot\_corrected\_B.py} of the manuscript repository from the runs of \code{run\_all.sh} (code commit 2272e8a; model curves with the final table of the correction, code commit 07db0f3).}
 \label{fig:corrected_B}
 \end{figure*}
 % figure: figures/corrected_B_of_i.png (author's request 2026-11-20), data figures/ahlberg2026/data/wind_mc.npz, replaced 2026-11-28 by
@@ -667,26 +667,26 @@ Made with \code{docs/scripts/plot\_slim\_disc\_streamlines.py} (code commit b2dc
 %         docs/data/table6_best_fits.md (b8e8f07), for_paper_session Notes 15-19. Final round, C model of the 200-run table.
 %         v0 text (round mc_0p3-10keV, 29 fits, 117- and 145-run tables): archive/archive.tex, block 2026-11-28.
 
-\new{We checked each best fit of Table~\ref{tab:bestfit_params} by a Monte Carlo run with its parameters ($10^5$ or $10^6$ packets); none of these runs is in the table of the correction.
-We compare the packets that leave within $\cos i \pm 0.05$ with the model averaged over the same range of $\mu$, at the energies of the fitted data, and compute the rms deviation of the data from the model multiplied by the ratio of the Monte Carlo to the model, that is, how well the same parameters fit if the spectrum is that of the Monte Carlo (Table~\ref{tab:bestfit_params}, column rms).}
+We checked each best fit of Table~\ref{tab:bestfit_params} by a Monte Carlo run with its parameters ($10^5$ or $10^6$ packets); none of these runs is in the table of the correction.
+We compare the packets that leave within $\cos i \pm 0.05$ with the model averaged over the same range of $\mu$, at the energies of the fitted data, and compute the rms deviation of the data from the model multiplied by the ratio of the Monte Carlo to the model, that is, how well the same parameters fit if the spectrum is that of the Monte Carlo (Table~\ref{tab:bestfit_params}, column rms).
 % source: mc_check_table6.tsv columns n_mc, Liso_off, Liso_on, ratio_min/max, chi2_fit, chi2_mc; Table 6 notes
 
-\new{With the correction, the bolometric $L_{\rm iso}$ of the model agrees with the Monte Carlo to within 10\% for all fits, inside the funnel and beyond its edge, whereas without it the model funnel is too faint, by up to a factor of 3.5.
+With the correction, the bolometric $L_{\rm iso}$ of the model agrees with the Monte Carlo to within 10\% for all fits, inside the funnel and beyond its edge, whereas without it the model funnel is too faint, by up to a factor of 3.5.
 In the band of the data the two spectra differ most at the ends of the band and for the poorest fits.
-With the Monte Carlo spectrum, all fits stay within 0.055\,dex of the data, except the three poorest ones (M101ULS, M51ULS and NGC247SS over 0.3--10\,keV), whose misfit is larger than the transfer correction.}
+With the Monte Carlo spectrum, all fits stay within 0.055\,dex of the data, except the three poorest ones (M101ULS, M51ULS and NGC247SS over 0.3--10\,keV), whose misfit is larger than the transfer correction.
 % source: mc_check_table6.tsv: Liso_on 0.925-1.10 (NGC1313H NS5r 0.925, NGC6946 BH3a 1.10); Liso_off inside the funnel
 %         1.50-3.49 (NGC55, NGC7793, NGC1313B, NGC1313H; HolmIX BH2 0.999); band ratio 0.70-1.35 (M51ULS NS6r 0.70,
 %         M101ULS BH3a 1.35); rms with MC 0.016-0.054 except M101ULS 0.199, M51ULS 0.180, NGC247SS BH4a 0.233 (Note 16).
 
-\new{Two of the fits of the first round that were seen almost edge-on (NGC247S BH4a and M101ULS BH4a) failed this check; neither is a best fit in the final round, and the final-round fit of NGC247S with BH4a passes it.
-Over 0.3--10\,keV the lowest $\chi^2$ of NGC247SS is reached by the NS presets near edge-on, through light of the central emitter reflected towards the plane of the disc; the Monte Carlo gives several times less of this hard light, so these fits are rejected (Sect.~\ref{sec:fitting:data}).}
+Two of the fits of the first round that were seen almost edge-on (NGC247S BH4a and M101ULS BH4a) failed this check; neither is a best fit in the final round, and the final-round fit of NGC247S with BH4a passes it.
+Over 0.3--10\,keV the lowest $\chi^2$ of NGC247SS is reached by the NS presets near edge-on, through light of the central emitter reflected towards the plane of the disc; the Monte Carlo gives several times less of this hard light, so these fits are rejected (Sect.~\ref{sec:fitting:data}).
 % source: Note 18 item 7 (NGC247S BH4a mc28: i = 72, theta_c = 69, MC/C 1.03-1.11, rms 0.012 -> 0.028 dex);
 %         Note 15 (NGC247SS NS5ar/NS5r, i = 86 deg: MC/C = 0.06-0.1 at 2-8 keV).
 
-\new{For the three fits at the funnel edge (Table~\ref{tab:bestfit_params}) the window $\cos i \pm 0.05$ crosses the edge, so the check compares averages across the edge rather than the spectrum at the fitted inclination.}
+For the three fits at the funnel edge (Table~\ref{tab:bestfit_params}) the window $\cos i \pm 0.05$ crosses the edge, so the check compares averages across the edge rather than the spectrum at the fitted inclination.
 % source: Note 19; Note 18 item 1 (NGC5408: MC/model 1.00).
 
-Figure~\ref{fig:best_fits_mc} (Sect.~\ref{sec:results:overview}) shows the spectra of the \new{best fits of Table~\ref{tab:bestfit_params}} against the Monte Carlo for the same parameters.
+Figure~\ref{fig:best_fits_mc} (Sect.~\ref{sec:results:overview}) shows the spectra of the best fits of Table~\ref{tab:bestfit_params} against the Monte Carlo for the same parameters.
 % figure: f41efec (Note 18 item 1).
 
 \subsection{Fits with and without the correction: HolmIX}
@@ -702,6 +702,6 @@ Lower panel: $\log$(model/data), with $\pm0.08$\,dex shaded.
 {Without the correction the wind of the fit is not seen, so that model has no wind component and its disc component lies under its total.}}
 \label{fig:holmix_mcnomc}
 \end{figure}
-% figure: ULXspectra-mc docs/figures/HolmIX_mc_vs_nomc_BH3a.pdf, docs/scripts/plot_mc_vs_nomc.py (one-preset mode), commit e13c491
+% figure: ULXspectra-mc docs/figures/HolmIX_mc_vs_nomc_BH3a.pdf, docs/scripts/plot_mc_vs_nomc.py (one-preset mode), commit d349619 (Note 21: out-of-band SED drawn in two parts; was e13c491)
 %         (Note 18 item 3): mc28_0p3-10keV (chi2 10.0, i = 2 deg) and nomc32_0p3-10keV (a650c54, mc_transfer = 0; chi2 35.5).
 %         v0: e402ace (mc_0p3-10keV, nomc_0p3-10keV).

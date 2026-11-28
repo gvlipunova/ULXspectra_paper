@@ -74,10 +74,10 @@ The production run stops after 5000 steps in any case, and the burn-in after 250
 The best fit is the sample with the highest posterior in the whole production run.
 % code: psrcs/mcmc.py (best = flat[argmax(flat_logp)])
 
-In the 182 fits of 0.3--10~keV \new{of the final round} (Sect.~\ref{sec:results}), the burn-in took 300--\new{1300} steps (median 400) and the production 700--5000 steps (median \new{1650}).
-$\tau_{\rm max}$ was 12--\new{590} steps (median \new{63}), and the acceptance fraction \new{0.009--0.27} (median 0.10).
-\new{127} fits met the convergence rule; the other \new{55} stopped at 5000 production steps, with an effective sample size of \new{1500--3900}.
-\new{Among them are 11 of the 15 fits of Table~\ref{tab:bestfit_params}.}
+In the 182 fits of 0.3--10~keV of the final round (Sect.~\ref{sec:results}), the burn-in took 300--1300 steps (median 400) and the production 700--5000 steps (median 1650).
+$\tau_{\rm max}$ was 12--590 steps (median 63), and the acceptance fraction 0.009--0.27 (median 0.10).
+127 fits met the convergence rule; the other 55 stopped at 5000 production steps, with an effective sample size of 1500--3900.
+Among them are 11 of the 15 fits of Table~\ref{tab:bestfit_params}.
 % source: Note 20, item 2: run_settings.json "adaptive" of the 182 selected fits of summaries/final_round_all_fits.tsv
 %         (run tags 157 mc28, 6 mc28b, 9 mc30, 10 mc32), docs/scripts/final_round_mcmc_stats.py, summaries/final_round_mcmc_stats.txt:
 %         converged 127/182; ess of the unconverged 1530-3890. With NGC247SS 0.3-1.7 keV (195 fits): burn-in 300-2100, median 400;

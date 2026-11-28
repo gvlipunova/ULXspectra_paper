@@ -11,7 +11,7 @@ It can be implemented as a Monte-Carlo radiation transfer calculation.  For fits
 We consider the cylindrical coordinate system with the star at the origin and the disc in the equatorial plane. 
 The emitting surface consists of rings: the wind photosphere
 %\new{, including its outer wall,} 
-the directly seen disc and, for a NS, the magnetosphere \new{(Fig.~\ref{fig:visibility})}.
+the directly seen disc and, for a NS, the magnetosphere (Fig.~\ref{fig:visibility}).
 Wind photosphere is defined as a surface where the optical thickness on scattering, calculated from infinity to disc along a normal to it, \eqref{eq:tau}, is unity.
 
 For the observer at the inclination $i$, each ring $j$ has a projected area $A_{{\rm proj},j}(i)$.
@@ -156,7 +156,7 @@ The shaded area is the share $f_j$ that leaves beyond the funnel edge, $\mu < \c
 \end{figure}
 % figure: ULXspectra-mc docs/figures/visibility_transfer.pdf, script docs/scripts/plot_visibility.py, commit 07db0f3 (Note 18, item 4);
 %         200-run table (C32): h_j beyond theta_c log-linear between the bins; f_j = 0.26, h_j(cos i) = 0.96 unchanged. v0: d186025, 190 runs.
-The share $f_j$ of this light that leaves beyond $\theta_{\rm c}$ and the profiles $g_{\rm in}$ and $g_{\rm out}$ come from a table of \new{200} Monte Carlo runs (Appendix~\ref{app:mc:table}).
+The share $f_j$ of this light that leaves beyond $\theta_{\rm c}$ and the profiles $g_{\rm in}$ and $g_{\rm out}$ come from a table of 200 Monte Carlo runs (Appendix~\ref{app:mc:table}).
 % source: final model, PLAN C32 (ULXspectra-mc a650c54; Notes 17-18). AUTHOR: the class description below is that of the
 %         first (117-run) table; the revised table adds a fourth class and four sub-classes (App. app:mc:table).
 They depend on the class of the ring (wind or disc, and its position $x/\xsp$; for a NS with the dipole surface, the position on the central emitter), on the optical depth $\tau_j$ of the ring towards the angle $\theta_{\rm c} + \min[10^\circ, (90^\circ - \theta_{\rm c})/2]$, and on $\theta_{\rm c}$.
