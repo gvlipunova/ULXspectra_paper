@@ -74,12 +74,14 @@ The production run stops after 5000 steps in any case, and the burn-in after 250
 The best fit is the sample with the highest posterior in the whole production run.
 % code: psrcs/mcmc.py (best = flat[argmax(flat_logp)])
 
-In the 182 fits of 0.3--10~keV with the 117-run table of the transfer correction (Sect.~\ref{sec:results}), the burn-in took 300--1200 steps (median 400) and the production 700--5000 steps (median 1850).
-% AUTHOR: these numbers are for the first round (v0); the calculation session is asked for those of the final round.
-$\tau_{\rm max}$ was 12--570 steps (median 73), and the acceptance fraction 0.007--0.25 (median 0.10).
-125 fits met the convergence rule; the other 57 stopped at 5000 production steps, with an effective sample size of 1600--3900.
-% source: run_settings.json "adaptive" of the 182 fits mcmc_*.mc_0p3-10keV (ULXspectra-refit/results, read 2026-11-23):
-%         converged 125/182; burn 300/400/1200, nsteps 700/1850/5000, tau_max 12.0/73.1/572.8, ess 1641/4061/7677 (unconverged: 1641-3867),
-%         acceptance 0.0074/0.100/0.245 (min/median/max).
-% AUTHOR: these numbers are for the current round (old table); to be updated after the C28 refits. Which of the 57
-%         unconverged fits are best fits of Table bestfit_params (to be checked)?
+In the 182 fits of 0.3--10~keV \new{of the final round} (Sect.~\ref{sec:results}), the burn-in took 300--\new{1300} steps (median 400) and the production 700--5000 steps (median \new{1650}).
+$\tau_{\rm max}$ was 12--\new{590} steps (median \new{63}), and the acceptance fraction \new{0.009--0.27} (median 0.10).
+\new{127} fits met the convergence rule; the other \new{55} stopped at 5000 production steps, with an effective sample size of \new{1500--3900}.
+\new{Among them are 11 of the 15 fits of Table~\ref{tab:bestfit_params}.}
+% source: Note 20, item 2: run_settings.json "adaptive" of the 182 selected fits of summaries/final_round_all_fits.tsv
+%         (run tags 157 mc28, 6 mc28b, 9 mc30, 10 mc32), docs/scripts/final_round_mcmc_stats.py, summaries/final_round_mcmc_stats.txt:
+%         converged 127/182; ess of the unconverged 1530-3890. With NGC247SS 0.3-1.7 keV (195 fits): burn-in 300-2100, median 400;
+%         production median 1700; 136 converged. Table 6: converged NGC1313B NS5r, NGC1313H NS5r, NGC300 BH2, NGC7793 NS7r;
+%         the other 11 stopped at 5000 (ess 1560-3800, tau_max 250-560).
+%         v0 (first round, mc_0p3-10keV): burn 300-1200, production median 1850, tau_max 12-570 (median 73), acceptance
+%         0.007-0.25, 125 converged, ess 1600-3900.
