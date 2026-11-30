@@ -58,6 +58,7 @@ Started 2026-11-30.
 - **C4. mc28b re-runs** (`sections/A1_numerics.tex:62`): did they replace the nine mc28 fits? Drop the last sentence of the paragraph if no later round is used. This may now be outdated by the final round.
 - **C5. NS3a with ε_w = 0.5** (`sections/parameters.tex:17`): the clause about the old mc_0p3-10keV fits may now be outdated by the final round. Please confirm, then adjust it.
 - **C6. GR-matched XSPEC comparison** (PLAN 8.5 X7): it is announced as a later note.
+- **C8. Variant of Fig. 10 (fig:best_fits_mc) with the disc and wind contributions** (asked 2026-11-30): the best fits of Table 6 with the spectrum split into its components.
 
 ## D. References still marked VERIFY
 
