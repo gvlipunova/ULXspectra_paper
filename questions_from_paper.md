@@ -38,6 +38,7 @@ Started 2026-11-30.
 - **A27. Table 6 columns** (`sections/10_results.tex:117`): medians ± 68% (as now) or the best-fit values?
 - **A28. Statement of the NGC5408 funnel** (`sections/A3_monte_carlo.tex:490`): keep "not shown", add an NGC5408 curve to Fig. funnel_wind, or drop the sentence?
 - **A29. Dotted (scaled) curves in the sirf matched figure** (`xspec_comparison/xspec_comparison.tex:184`): keep them, or drop them? Dropping them needs a redraw by the calculation session.
+- **A31. How to refer to the XSPEC comparison document** (`sections/02_model_overview.tex`, after "The model is used to fit 15 observed spectra"): online material, arXiv, or the repository?
 
 ## B. For the author: sources, names, data, authorship
 
