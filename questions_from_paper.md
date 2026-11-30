@@ -38,6 +38,7 @@ Started 2026-11-30.
 - **A27. Table 6 columns** (`sections/10_results.tex:117`): medians ± 68% (as now) or the best-fit values?
 - **A28. Statement of the NGC5408 funnel** (`sections/A3_monte_carlo.tex:490`): keep "not shown", add an NGC5408 curve to Fig. funnel_wind, or drop the sentence?
 - **A29. Dotted (scaled) curves in the sirf matched figure** (`xspec_comparison/xspec_comparison.tex:184`): keep them, or drop them? Dropping them needs a redraw by the calculation session.
+- **A30. Redo Fig. 2 (slimbh)?** (`xspec_comparison/xspec_comparison.tex`, Sect. slimbh; Note 31, item 3): slimbh's luminosity is in units of L_Edd with κ = 0.4, so its curves in Fig. 2 have about 15% too little luminosity. Redo the figure at the same physical L? The text now names this as the main cause of the 14–40% difference.
 
 ## B. For the author: sources, names, data, authorship
 

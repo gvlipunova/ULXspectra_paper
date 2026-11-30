@@ -3,7 +3,7 @@
 %   docs/for_paper_session.md Note 24 (commit 4041087), docs/xspec_model_comparison.md (PLAN 8.5),
 %   figures and all numbers: tools/xspec_models/compare_xspec_models.py paper, commit 10e86a1.
 % Build: cd xspec_comparison; pdflatex xspec_comparison; bibtex xspec_comparison; pdflatex x2.
-% A comparison at matched (Novikov-Thorne) efficiency, PLAN 8.5 X7, will follow in a later note.
+% The comparison at matched (Novikov-Thorne) efficiency, PLAN 8.5 X7: Sect. sec:grmatched (Note 31, 2ddb8f2; figures 2f68cf0).
 \documentclass[10pt]{article}
 
 \usepackage[utf8]{inputenc}
@@ -46,7 +46,7 @@
 We compare the spectra of our model, the supercritical disc with an optically thick wind, with four disc models available in XSPEC: \xs{grad} \citep{Hanawa1989,Ebisawa1991}, \xs{slimbh} \citep{Sadowski2011,Straub2011}, \xs{agnslim} \citep{KubotaDone2019} and \xs{sirf} \citep{Abolmasov2009}, hereafter AKK09.
 Each XSPEC model is given the same physical parameters as our model.
 Nothing is fitted, except in Sect.~\ref{sec:ngc6946}, where two published fits of one source are shown.
-Our model is Newtonian; a comparison at matched efficiency, with the inner radius chosen so that the efficiency equals that of the Novikov--Thorne disc, is also done.
+Our model is Newtonian; a comparison at matched efficiency, with the inner radius chosen so that the efficiency equals that of the Novikov--Thorne disc, \new{is made in Sect.~\ref{sec:grmatched}}.
 
 The four XSPEC models were built from the unmodified source code of HEASoft 6.37.1.
 The common inputs are a black hole of $10\,M_\odot$, the inner disc radius $\rin = 6\,\rg$ and the outer radius $10^5\,\rg$.
@@ -91,10 +91,13 @@ This is the size of the effects of general relativity (efficiency, gravitational
 \xs{slimbh} takes the luminosity in Eddington units as its input; we set it to the luminosity of our disc (Fig.~\ref{fig:slimbh}).
 With colour factor 1 and no limb darkening, \xs{slimbh} agrees with our disc to within about 10\% below about 1\,keV.
 Above about 2\,keV our disc is harder, as with relativistic \xs{grad}: a Newtonian disc with zero torque at $6\,\rg$ is hotter near its inner edge than the relativistic one.
-Our luminosity is somewhat higher, by 14--40\%; part of this may be the Eddington luminosity assumed by \xs{slimbh}, which its table does not state.
+Our luminosity is somewhat higher, by 14--40\%; \new{most of this comes from the Eddington luminosity assumed by \xs{slimbh}, which is that of an opacity of $0.4\,{\rm cm^2\,g^{-1}}$, so that its curves in Fig.~\ref{fig:slimbh} have about 15\% less luminosity than ours (Sect.~\ref{sec:grmatched}).}
 % source: Note 24 "Results", slimbh f_col = 1: within +-10% below ~1 keV, ours harder above 2 keV; L_iso ours/slimbh 1.36-1.41
 %         at i = 30 deg, 1.14 at 60 deg. docs/xspec_model_comparison.md: Sadowski+11 probably 1.25e38 M/Msun against our
 %         1.47e38 M/Msun (not verified). Commit 10e86a1.
+% Note 31 (2ddb8f2), item 3: slimbh lumi is in L_Edd = 4 pi G M c/0.4 = 1.26e38 M/Msun (measured: angle-integrated L = 0.93-0.95 lumi
+%         x 1.26e38 M; the rest captured by the hole), not our 1.47e38 (kappa = 0.34): slimbh in Fig. 2 has 1/1.18 of our L. At the same L,
+%         L_iso ours/slimbh would be about 1.16-1.20 at 30 deg and 0.97 at 60 deg. Fig. 2 not redone (author decides; questions A30).
 
 With TLUSTY atmospheres, the spectrum of \xs{slimbh} peaks at an energy 1.5--1.8 times higher than ours.
 This is the colour correction, which our model does not include.
@@ -275,6 +278,42 @@ Right: our fit (black) and \xs{sirf} with its parameters, seen at our inclinatio
 %         tools/xspec_models/compare_xspec_models.py temps. sirf radii R = r R_sph(AKK); left panel uses the R_sph of the middle one
 %         (M = 10, mdot_w ~ 300, R_sph = 1.1e4 GM/c^2).
 
+\section{\texorpdfstring{\new{Matched efficiency}}{Matched efficiency}}
+\label{sec:grmatched}
+
+\new{To separate the effects of general relativity from those of the accretion physics, we repeated the comparison with the inner radius of our disc set to $8.77\,\rg$ ($\rg = GM/c^2$), where a Newtonian disc has the radiative efficiency of a relativistic disc around a non-rotating black hole (Figs.~\ref{fig:grmatched_subedd} and~\ref{fig:grmatched_agnslim}).
+Below the Eddington rate the remaining differences are those expected from relativity: a slightly harder spectrum, because the relativistic disc radiates down to $6\,\rg$, and an inclination-dependent redshift and beaming, of about 20\% in luminosity.
+Above the Eddington rate, once the inner edge of \xs{agnslim} is fixed at the innermost stable orbit and both discs have the same outer radius, the two models differ in only one respect, the radius at which the disc becomes advective: our trapping radius, $12\mdot_0\,\rg$, is smaller than the radius of local Eddington flux of \xs{agnslim} by a factor of up to 1.4, which makes our disc up to 30\% more luminous at $\mdot_0=100$.
+With the same radius, the two spectra agree as closely as they do below the Eddington rate.
+In this comparison \xs{slimbh} is given the same luminosity as our disc, with its own Eddington luminosity (opacity $0.4\,{\rm cm^2\,g^{-1}}$), and it then agrees with relativistic \xs{grad} to 1--4\% at all inclinations.}
+% source: ULXspectra-mc docs/for_paper_session.md Note 31 (2ddb8f2), suggested text ("per cent" -> %, GM/c^2 -> R_g); last sentence
+%         from item 3. docs/xspec_model_comparison.md "GR-matched check"; script compare_xspec_models.py gr_subedd gr_superedd (2f68cf0).
+%         R_in = 8.77 GM/c^2: eta = 1/(2 R_in) = 0.057 (checked 0.0570). mdot_0 = 0.1, 0.5 (1 left out: R_trap = 12 > R_in).
+%         Sub-Eddington: agnslim (r_in = 6) to 2% in L, 3% below 1 keV, x1.3-1.6 at 3 keV; grad rel. and slimbh agree to 1-4%; against ours
+%         14-19% fainter and softer at 1 and 30 deg, equally bright but harder at 60 deg.
+%         Super-Eddington (agnslim r_in = 6, r_out = 1e5): L/L_Edd ours / ours (R_trap = r_edd) / agnslim: 2.08/2.08/2.09 (3),
+%         4.09/3.88/3.99 (10), 6.04/4.97/5.12 (30), 8.15/6.08/6.29 (100); reference mdot_0 = 0.5: 0.342/-/0.349. With R_trap = r_edd
+%         agnslim/ours = 1.03 in L at mdot_0 = 10-100; double ratio to mdot_0 = 0.5: 0.97-1.02 below 1 keV, 0.87-0.92 at 3 keV,
+%         0.82-0.95 at 10 keV. slimbh in units of L_Edd(kappa = 0.4), 1-4% from relativistic grad.
+
+\begin{figure}[ht]
+\centering
+\includegraphics[width=\textwidth]{xspec_gr_matched_subedd.pdf}
+\caption{\new{Sub-Eddington discs with matched radiative efficiency: our disc with $\rin=8.77\,\rg$ ($\eta=0.057$), the same disc with $\rin=6\,\rg$, relativistic \xs{grad}, \xs{slimbh} ($f_{\rm col}=1$, same luminosity) and \xs{agnslim} ($r_{\rm in}=6\,\rg$) at the same accretion rate, for three inclinations; lower panels show the ratio to our model.}}
+\label{fig:grmatched_subedd}
+\end{figure}
+% figure: ULXspectra-mc docs/figures/xspec_gr_matched_subedd.pdf, commit 2f68cf0 (Note 31, 2ddb8f2), 6.5 x 7.0 in.
+
+\begin{figure}[ht]
+\centering
+\includegraphics[width=\textwidth]{xspec_gr_matched_agnslim.pdf}
+\caption{\new{Super-Eddington discs with matched efficiency, viewed face-on: our disc with $\rin=8.77\,\rg$ and its trapping radius $12\mdot_0\,\rg$ (solid) or set to the $r_{\rm Edd}$ of \xs{agnslim} (dashed), and \xs{agnslim} with $r_{\rm in}=6\,\rg$ and $r_{\rm out}=10^5\,\rg$ (dotted) or with its default radii (thin).
+Lower panels: \xs{agnslim}/ours; the thick grey curve is the same ratio at $\mdot_0=0.5$.}}
+\label{fig:grmatched_agnslim}
+\end{figure}
+% figure: ULXspectra-mc docs/figures/xspec_gr_matched_agnslim.pdf, commit 2f68cf0 (Note 31, 2ddb8f2), 6.5 x 3.9 in.
+% Caption: Note 31 sentence, "grey band" -> "thick grey curve" (as drawn).
+
 \section{\texorpdfstring{Summary}{Summary}}
 \label{sec:summary}
 
@@ -284,10 +323,11 @@ Right: our fit (black) and \xs{sirf} with its parameters, seen at our inclinatio
 \item At super-Eddington rates and without a wind, our disc and \xs{agnslim} trap radiation in regions of similar size and agree between about 0.01 and 0.3\,keV; \xs{agnslim} is harder at the highest rates, because its inner edge moves towards the horizon. With the wind, our luminosity rises only to a few $\LEdd$.
 \item With the inner temperature of AKK09's equation~34, \xs{sirf} is fainter and softer than our model at the same mass and accretion rate; with the inner temperature of our disc it is about as luminous inside the funnel but still softer, and beyond its funnel angle it shows no X-rays.
 \item The published \xs{sirf} fit of NGC~6946 ULX-1 is 4.4 times hotter than AKK09's own equation~34.
+\item \new{With the efficiency matched, the differences below the Eddington rate are those of relativity, about 20\% in luminosity depending on inclination; above it, with the radii of \xs{agnslim} matched, the only difference left is the radius at which the disc becomes advective.}
 \end{itemize}
 
 Our model has neither a colour correction nor the effects of general relativity.
-A comparison at matched efficiency, which separates the Newtonian approximation from the other differences, will follow.
+% "A comparison at matched efficiency ... will follow." removed: it is Sect. sec:grmatched (Note 31).
 
 \bibliographystyle{plainnat}
 \bibliography{xspec_comparison}
