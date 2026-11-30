@@ -156,7 +156,7 @@ In our model each wind ring re-emits the energy released in the disc beneath it.
 %         AKK09 eqs. 23, 31, 34 undefined for mdot < 9.4. Commit 10e86a1.
 
 \new{For Fig.~\ref{fig:sirf}, \xs{sirf} is given the same mass, funnel angle, wind rate and radii as our model.
-Its inner temperature is that of AKK09's equation~34, and its normalization follows from the geometry of \xs{sirf}:}
+Its inner temperature is set equal to the effective temperature of the innermost ring of our disc, at the bottom of our funnel, and its normalization follows from the geometry of \xs{sirf}:}
 \begin{equation}
 \new{E L_{E,\rm iso} = \frac{16\pi^2 \Rsph^2\,(kT_{\rm in})^4}{h^3 c^2}\;\frac{\mathcal{P}\,E^2}{\Delta E},}
 \label{eq:sirf_norm}
@@ -165,21 +165,27 @@ Its inner temperature is that of AKK09's equation~34, and its normalization foll
 %         photar (here P) is the photon array of sirf for an energy bin of width Delta E. Commit 10e86a1.
 \new{where $\mathcal{P}$ is the output of \xs{sirf} in an energy bin of width $\Delta E$ and $\Rsph$ is the spherization radius of AKK09.}
 
-\new{At the same mass and accretion rate, \xs{sirf} is fainter and softer than our model.
-Seen inside the funnel, it is several times fainter above 0.3\,keV; the difference is larger still when our spectrum includes the transfer correction, which beams more light up the funnel.
-The reason is its inner temperature, a few tenths of a keV, whereas our hottest visible disc is at about 2\,keV.
-Seen beyond its funnel angle, \xs{sirf} shows only its outer photosphere, a blackbody at 0.02--0.1\,keV.
-Our model still shows emission at 1--3\,keV at these inclinations, because our hot surface is the top of the wind photosphere near the centre, which is visible from the side.}
-% source: Note 24 "Results", sirf: 3-10 times fainter than ours above 0.3 keV inside the funnel, 20-100 times fainter than ours with
-%         MC transfer; t_in = 0.4-0.5 keV; beyond theta_f outer photosphere at 0.02-0.1 keV. docs/xspec_model_comparison.md. Commit 10e86a1.
+\new{With the inner temperatures made equal, \xs{sirf} reaches a luminosity within a factor of about two of ours when the funnel is seen from inside, but its spectrum remains softer, because its funnel walls radiate at lower temperatures over a larger area.
+Beyond the funnel opening angle \xs{sirf} still shows only its cool outer photosphere, whereas our model remains an X-ray source: our hot surface is the top of the wind photosphere near the centre, which is visible from the side.
+With the inner temperature of AKK09's equation~34, about half as high, \xs{sirf} is several times fainter and softer than our model at the same mass and accretion rate.}
+% source: Note 27 (9618907; figure c270139), suggested text used. Matched t_in = 0.94 keV (T_eff of our innermost disc ring, the same
+%         for mdot_0 = 100 and 1000), 1.8, 2.0, 2.5 times eq. 34 (0.52, 0.47, 0.38 keV) for the three rows. Inside the funnel sirf (absolute)
+%         / ours (with transfer correction): L_iso 0.93 (100, 23 deg, i = 1), 2.2 (100, 46, 1), 2.4 (100, 46, 30), 1.7 (1000, 23, 1);
+%         L(>1 keV) 0.55, 1.5, 1.6, 0.43; shape 0.2 dex rms (mdot_0 = 100), 0.5 dex (1000); nuLnu peak sirf 0.3-0.4 keV, ours 1.3-1.9 keV.
+%         Beyond theta_f: outer photosphere peaking at 0.05-0.2 keV, L(>1 keV) ratio <= 1e-2, bolometric 1.2-17 times ours (EUV).
+%         Dotted (scaled to our L_iso at i = 1 deg): factors 1.07, 0.46, 0.59 per row.
+%         Equation 34 case (Note 24, 10e86a1): 3-10 times fainter above 0.3 keV inside the funnel, 20-100 times with MC transfer;
+%         beyond theta_f outer photosphere at 0.02-0.1 keV. Old text and figure: archive/archive.tex (2026-11-30).
 
 \begin{figure}[ht]
 \centering
-\includegraphics[width=\textwidth]{xspec_vs_ours_sirf.pdf}
-\caption{\new{Our model with the wind of \citet{Poutanen2007}, with (black) and without (grey) the transfer correction, and \xs{sirf} (red dashed) at the same mass, funnel angle $\theta_{\rm f}$, wind rate and radii, with its inner temperature and normalization from AKK09; $M = 10\,M_\odot$, $\mdot_0 = 100$ and 1000, $\theta_{\rm f} = 23^\circ$ or $46^\circ$ (set by our innermost streamline), $i = 1^\circ$, $30^\circ$ and $60^\circ$.}}
+\includegraphics[width=\textwidth]{xspec_vs_ours_sirf_matched.pdf}
+\caption{\new{Our model with the wind of \citet{Poutanen2007}, with (black) and without (grey) the transfer correction, and \xs{sirf} at the same mass, funnel angle $\theta_{\rm f}$, wind rate and radii; $M = 10\,M_\odot$, $\mdot_0 = 100$ and 1000, $\theta_{\rm f} = 23^\circ$ or $46^\circ$ (set by our innermost streamline), $i = 1^\circ$, $30^\circ$ and $60^\circ$.
+For \xs{sirf} the inner temperature is set equal to the effective temperature of the innermost ring of our disc, 0.94\,keV, which is 1.8--2.5 times the value of equation~34 of AKK09; the \xs{sirf} spectra have the absolute normalization that follows from the model geometry (red dashed) and, for comparison of the shapes, are also scaled to our isotropic luminosity at $i = 1^\circ$ (blue dotted).}}
 \label{fig:sirf}
 \end{figure}
-% figure: ULXspectra-mc docs/figures/xspec_vs_ours_sirf.pdf, commit 10e86a1
+% figure: ULXspectra-mc docs/figures/xspec_vs_ours_sirf_matched.pdf, tools/xspec_models/compare_xspec_models.py sirf_matched,
+%         commit c270139 (Note 27). Replaces xspec_vs_ours_sirf.pdf (10e86a1, equation 34).
 
 \section{\texorpdfstring{\new{NGC 6946 ULX-1}}{NGC 6946 ULX-1}}
 \label{sec:ngc6946}
@@ -219,7 +225,7 @@ Right: our fit (black) and \xs{sirf} with its parameters, seen at our inclinatio
 \item \new{Without a wind, our disc agrees with the Newtonian \xs{grad} to about 1\%.}
 \item \new{The relativistic models (\xs{grad} in its relativistic mode, \xs{slimbh}) are softer than our disc above about 2\,keV, as expected for a Newtonian disc with zero torque at $6\,\rg$; at low energies they agree with it.}
 \item \new{At super-Eddington rates and without a wind, our disc and \xs{agnslim} trap radiation in regions of similar size and agree below about 0.3\,keV; \xs{agnslim} is harder at the highest rates, because its inner edge moves towards the horizon. With the wind, our luminosity rises only to a few $\LEdd$.}
-\item \new{\xs{sirf} is fainter and softer than our model at the same mass and accretion rate, and beyond its funnel angle it shows no X-rays.}
+\item \new{With the inner temperature of AKK09's equation~34, \xs{sirf} is fainter and softer than our model at the same mass and accretion rate; with the inner temperature of our disc it is about as luminous inside the funnel but still softer, and beyond its funnel angle it shows no X-rays.}
 \item \new{The published \xs{sirf} fit of NGC~6946 ULX-1 is 4.4 times hotter than AKK09's own equation~34.}
 \end{itemize}
 
