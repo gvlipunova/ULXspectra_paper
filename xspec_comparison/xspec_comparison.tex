@@ -115,7 +115,7 @@ Photon trapping in our disc makes no visible difference at $L \approx \LEdd$, th
 \new{\xs{agnslim} was run as a pure disc, with its Comptonising regions switched off, and our disc without a wind, with constant $\Mdot$ and photon trapping inside $\Rtrap$ (Fig.~\ref{fig:agnslim}).
 Without a wind, our disc and \xs{agnslim} trap radiation inside regions of similar size, and their spectra agree between about 0.01 and 0.3\,keV.
 Our disc, which ends at the innermost stable orbit of the Newtonian potential, is somewhat brighter between 0.3 and a few keV, while \xs{agnslim}, whose inner edge moves towards the horizon as the accretion rate rises, is harder above about 5\,keV at the highest rates.
-The luminosity of both grows only logarithmically with the accretion rate, and ours is somewhat higher, because a Newtonian disc ending at $6\,\rg$ converts more of the accretion energy into radiation.
+The luminosity of both grows only logarithmically with the accretion rate, and ours is somewhat higher, for the reasons given below.
 With the wind of \citet{Poutanen2007}, the luminosity of our model rises only to about 4--5\,$\LEdd$ at $\mdot_0 = 100$.
 \xs{agnslim} was designed for active galactic nuclei, and here it is applied far outside that mass range.}
 % source: Note 26 (figure 4a2729b, text 68ff1c3, merged 3e2c37a; notes e5afc00), suggested text used. Windless disc with eps_w = 0
@@ -140,6 +140,20 @@ At $\mdot_0=3$ \xs{agnslim} keeps the zero-torque inner boundary, whereas our di
 %         (Laor & Netzer 1989, alpha = 0.1): 1.09, 1.87, 3.04, 5.19e5 GM/c^2 against our 1e5; agnslim/ours at 0.003 keV 1.06, 1.59,
 %         2.40, 3.80; with our R_out = r_sg 0.98-1.00 over 0.003-0.03 keV.
 
+\new{The inner edge of \xs{agnslim} is not fixed: following the slim-disc models of \citet{Watarai2000}, it moves from the innermost stable orbit towards the horizon as the accretion rate increases, even for a non-rotating black hole (Fig.~\ref{fig:agnslim_rin6}).
+This inward shift alone is responsible for the harder \xs{agnslim} spectrum at the highest rates; with the inner radius fixed at $6\,\rg$, as in our disc, \xs{agnslim} is softer than our model at all rates and less luminous by a factor 1.2--1.4.
+At the highest rates this is because \xs{agnslim} starts its advective, $T\propto R^{-1/2}$ region at a larger radius than our trapping radius, which makes that region cooler; at the lowest rate it is the difference between the relativistic and Newtonian radiative efficiencies.}
+% source: ULXspectra-mc docs/for_paper_session.md Note 30 (aff030a, corrected de8437a), suggested text (corrected version);
+%         docs/xspec_model_comparison.md "agnslim with its inner radius fixed at 6 GM/c^2" (c8e6ddc). a = 0 in all agnslim runs.
+%         agnslim default r_in (agnslim.f, "fix from Watarai"): r_ms for mdot_agnslim <= 6, r_ms (mdot/6)^q, q = -0.39, up to 100, r_h above;
+%         6, 5.6, 3.6, 2.3 GM/c^2 at mdot_0 = 3, 10, 30, 100. With r_in = 6: kT_max 0.75, 1.08, 1.08, 1.08 keV (ours 1.04-1.16);
+%         L/L_Edd ours / default / r_in = 6: 2.68/2.09/2.09, 4.76/4.06/3.99, 6.72/5.60/5.12, 8.80/7.22/6.31.
+%         Gap with equal r_in: mdot_0 = 3 efficiency (eta 1/12 against 0.057); mdot_0 >= 10 R_trap = 120, 360, 1200 against r_edd = 132, 473,
+%         1730 GM/c^2: our zone hotter by (r_edd/R_trap)^(1/4) = 1.02, 1.07, 1.10, 1.1-1.44 times more per ln R. Test with R_trap = r_edd:
+%         L/L_Edd 4.49, 5.47, 6.53 against agnslim 3.99, 5.12, 6.31, remaining 3-13% relativistic vs Newtonian outside r_edd.
+%         The sentence "ours is somewhat higher, because a Newtonian disc ending at 6 r_g converts more ..." (Note 26) replaced by
+%         "for the reasons given below" after Note 30 (efficiency explains the gap only at mdot_0 = 3).
+
 \begin{figure}[ht]
 \centering
 \includegraphics[width=\textwidth]{xspec_vs_ours_agnslim.pdf}
@@ -158,6 +172,15 @@ Symbols mark the inner radius, the trapping radius (this model) or $r_{\rm Edd}$
 \end{figure}
 % figure: ULXspectra-mc docs/figures/xspec_vs_ours_agnslim_temps.pdf, commit f815ee8 (Note 29, cb260ba); script
 %         tools/xspec_models/compare_xspec_models.py agnslim_temps.
+
+\begin{figure}[ht]
+\centering
+\includegraphics[width=\textwidth]{xspec_vs_ours_agnslim_rin6.pdf}
+\caption{\new{Spectra (top) and effective temperatures (bottom) of our disc without a wind (solid) and of \xs{agnslim} with its default, rate-dependent inner radius (dashed) and with the inner radius fixed at $6\,\rg$ (dotted); a non-rotating black hole, the other parameters as in Fig.~\ref{fig:agnslim}.}}
+\label{fig:agnslim_rin6}
+\end{figure}
+% figure: ULXspectra-mc docs/figures/xspec_vs_ours_agnslim_rin6.pdf, commit c8e6ddc (Note 30, de8437a); script
+%         tools/xspec_models/compare_xspec_models.py agnslim_rin6.
 
 \section{\texorpdfstring{\new{sirf: the funnel of a supercritical wind}}{sirf: the funnel of a supercritical wind}}
 \label{sec:sirf}
