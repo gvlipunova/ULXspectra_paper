@@ -38,7 +38,6 @@ Started 2026-11-30.
 - **A27. Table 6 columns** (`sections/10_results.tex:117`): medians ± 68% (as now) or the best-fit values?
 - **A28. Statement of the NGC5408 funnel** (`sections/A3_monte_carlo.tex:490`): keep "not shown", add an NGC5408 curve to Fig. funnel_wind, or drop the sentence?
 - **A29. Dotted (scaled) curves in the sirf matched figure** (`xspec_comparison/xspec_comparison.tex:184`): keep them, or drop them? Dropping them needs a redraw by the calculation session.
-- **A30. Redo Fig. 2 (slimbh)?** (`xspec_comparison/xspec_comparison.tex`, Sect. slimbh; Note 31, item 3): slimbh's luminosity is in units of L_Edd with κ = 0.4, so its curves in Fig. 2 have about 15% too little luminosity. Redo the figure at the same physical L? The text now names this as the main cause of the 14–40% difference.
 
 ## B. For the author: sources, names, data, authorship
 
@@ -73,3 +72,4 @@ Started 2026-11-30.
 ## Answered
 
 - **C7. Temperature profiles behind Fig. agnslim** (`xspec_comparison/xspec_comparison.tex`, Fig. 3; asked 2026-11-30): T_eff(R) of our windless disc and of agnslim for ṁ₀ = 3, 10, 30 and 100. Also: agnslim's outer radius with log_rout = −1, and whether it explains the excess of agnslim below 0.01 keV. **Answered 2026-11-30 in Note 29 (cb260ba):** the profiles are Fig. agnslim_temps (f815ee8); agnslim's outer radius is the self-gravity radius, 1.1–5.2×10⁵ GM/c², which fully explains the excess below 0.01 keV. Both are now in Sect. agnslim of xspec_comparison.tex.
+- **A30. Redo Fig. 2 (slimbh)?** (`xspec_comparison/xspec_comparison.tex`, Sect. slimbh; Note 31, item 3): slimbh's luminosity is in units of L_Edd with κ = 0.4, so its curves in Fig. 2 have about 15% too little luminosity. Redo the figure at the same physical L? The text now names this as the main cause of the 14–40% difference. **Answered 2026-11-30:** the author asked for it; redone in Note 32 (5129bae, figure 14693ef), Sect. slimbh rewritten.

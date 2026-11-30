@@ -172,3 +172,23 @@ Our model still shows emission at 1--3\,keV at these inclinations, because our h
 \label{fig:sirf}
 \end{figure}
 % figure: ULXspectra-mc docs/figures/xspec_vs_ours_sirf.pdf, commit 10e86a1
+
+%% ======================================================================
+%% 2026-11-30, separate document xspec_comparison/xspec_comparison.tex, Sect. slimbh: text for the first Fig. 2 (10e86a1), in which
+%% slimbh had about 15% too little luminosity (its lumi is in L_Edd with kappa = 0.4; Notes 31-32). Replaced after Fig. 2 was redone
+%% (14693ef, Note 32).
+
+\xs{slimbh} takes the luminosity in Eddington units as its input; we set it to the luminosity of our disc (Fig.~\ref{fig:slimbh}).
+With colour factor 1 and no limb darkening, \xs{slimbh} agrees with our disc to within about 10\% below about 1\,keV.
+Above about 2\,keV our disc is harder, as with relativistic \xs{grad}: a Newtonian disc with zero torque at $6\,\rg$ is hotter near its inner edge than the relativistic one.
+Our luminosity is somewhat higher, by 14--40\%; \new{most of this comes from the Eddington luminosity assumed by \xs{slimbh}, which is that of an opacity of $0.4\,{\rm cm^2\,g^{-1}}$, so that its curves in Fig.~\ref{fig:slimbh} have about 15\% less luminosity than ours (Sect.~\ref{sec:grmatched}).}
+% source: Note 24 "Results", slimbh f_col = 1: within +-10% below ~1 keV, ours harder above 2 keV; L_iso ours/slimbh 1.36-1.41
+%         at i = 30 deg, 1.14 at 60 deg. docs/xspec_model_comparison.md: Sadowski+11 probably 1.25e38 M/Msun against our
+%         1.47e38 M/Msun (not verified). Commit 10e86a1.
+% Note 31 (2ddb8f2), item 3: slimbh lumi is in L_Edd = 4 pi G M c/0.4 = 1.26e38 M/Msun (measured: angle-integrated L = 0.93-0.95 lumi
+%         x 1.26e38 M; the rest captured by the hole), not our 1.47e38 (kappa = 0.34): slimbh in Fig. 2 has 1/1.18 of our L. At the same L,
+%         L_iso ours/slimbh would be about 1.16-1.20 at 30 deg and 0.97 at 60 deg. Fig. 2 not redone (author decides; questions A30).
+
+With TLUSTY atmospheres, the spectrum of \xs{slimbh} peaks at an energy 1.5--1.8 times higher than ours.
+This is the colour correction, which our model does not include.
+Photon trapping in our disc makes no visible difference at $L \approx \LEdd$, the highest luminosity at which \xs{slimbh} is valid.

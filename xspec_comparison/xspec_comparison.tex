@@ -88,29 +88,29 @@ This is the size of the effects of general relativity (efficiency, gravitational
 \section{\texorpdfstring{slimbh: the relativistic slim disc}{slimbh: the relativistic slim disc}}
 \label{sec:slimbh}
 
-\xs{slimbh} takes the luminosity in Eddington units as its input; we set it to the luminosity of our disc (Fig.~\ref{fig:slimbh}).
-With colour factor 1 and no limb darkening, \xs{slimbh} agrees with our disc to within about 10\% below about 1\,keV.
-Above about 2\,keV our disc is harder, as with relativistic \xs{grad}: a Newtonian disc with zero torque at $6\,\rg$ is hotter near its inner edge than the relativistic one.
-Our luminosity is somewhat higher, by 14--40\%; \new{most of this comes from the Eddington luminosity assumed by \xs{slimbh}, which is that of an opacity of $0.4\,{\rm cm^2\,g^{-1}}$, so that its curves in Fig.~\ref{fig:slimbh} have about 15\% less luminosity than ours (Sect.~\ref{sec:grmatched}).}
-% source: Note 24 "Results", slimbh f_col = 1: within +-10% below ~1 keV, ours harder above 2 keV; L_iso ours/slimbh 1.36-1.41
-%         at i = 30 deg, 1.14 at 60 deg. docs/xspec_model_comparison.md: Sadowski+11 probably 1.25e38 M/Msun against our
-%         1.47e38 M/Msun (not verified). Commit 10e86a1.
-% Note 31 (2ddb8f2), item 3: slimbh lumi is in L_Edd = 4 pi G M c/0.4 = 1.26e38 M/Msun (measured: angle-integrated L = 0.93-0.95 lumi
-%         x 1.26e38 M; the rest captured by the hole), not our 1.47e38 (kappa = 0.34): slimbh in Fig. 2 has 1/1.18 of our L. At the same L,
-%         L_iso ours/slimbh would be about 1.16-1.20 at 30 deg and 0.97 at 60 deg. Fig. 2 not redone (author decides; questions A30).
+\new{\xs{slimbh} takes the luminosity in units of $4\pi GMc/\kappa$ with $\kappa = 0.4\,{\rm cm^2\,g^{-1}}$; we set it to the luminosity of our disc (Fig.~\ref{fig:slimbh}; at $\mdot_0 = 1$ \xs{slimbh} is at the top of its grid, 3\% below our luminosity).
+With colour factor 1 and no limb darkening, \xs{slimbh} is brighter than our disc by up to 25\% below 0.1\,keV and softer above about 1\,keV: with zero torque at $6\,\rg$, a Newtonian disc releases more energy close to its inner edge than a relativistic one.
+Viewed at $30^\circ$, our disc is 16--25\% more luminous; at $60^\circ$ the two are equally luminous, the difference coming from the relativistic redshift and beaming included in \xs{slimbh}.}
+% source: ULXspectra-mc docs/for_paper_session.md Note 32 (5129bae), suggested text; docs/xspec_model_comparison.md, slimbh section;
+%         figure 14693ef. slimbh lumi = (0.4/0.34) L/L_Edd(ours) (Note 31, item 3: slimbh L_Edd = 4 pi G M c/0.4 = 1.26e38 M/Msun, measured);
+%         table maximum lumi = 1.25 = 1.063 L_Edd(ours), so at mdot_0 = 1 (L = 1.097 L_Edd) slimbh has 0.97 of our L.
+%         L_iso ours/slimbh (f_col = 1): 1.16 (0.1, 30 deg), 1.25 (1, 30), 0.97 (0.1, 60), 1.01 (1, 60).
+%         slimbh/ours at 0.01, 0.1, 1, 3 keV: 1.13, 1.18, 0.80, 0.29 (0.1, 30); 0.89, 1.23, 0.96, 0.49 (1, 30); 1.14, 1.21, 0.98, 0.78 (0.1, 60);
+%         0.90, 1.25, 1.08, 0.82 (1, 60). Old text (10e86a1, slimbh with 15% too little L) in archive/archive.tex.
 
-With TLUSTY atmospheres, the spectrum of \xs{slimbh} peaks at an energy 1.5--1.8 times higher than ours.
+\new{With TLUSTY atmospheres, the spectrum of \xs{slimbh} peaks at an energy 1.3--1.7 times higher than ours.}
 This is the colour correction, which our model does not include.
 Photon trapping in our disc makes no visible difference at $L \approx \LEdd$, the highest luminosity at which \xs{slimbh} is valid.
+% source: Note 32 (5129bae): peak E ours / f_col = 1 / TLUSTY: 0.99/0.77/1.27, 1.88/1.36/2.60, 0.99/0.86/1.46, 1.88/1.60/3.27 keV (14693ef).
 % source: Note 24 "Results", slimbh TLUSTY; docs/xspec_model_comparison.md (mdot_0 = 1, R_trap = 12 r_g). Commit 10e86a1.
 
 \begin{figure}[ht]
 \centering
 \includegraphics[width=\textwidth]{xspec_vs_ours_slimbh.pdf}
-\caption{Our disc (black) and \xs{slimbh} ($a = 0$, $\alpha = 0.1$) at the same $L/\LEdd$, with colour factor 1 (blue dashed) and with TLUSTY atmospheres (orange dotted); $M = 10\,M_\odot$, our disc at $\mdot_0 = 0.1$ (left, $L = 0.1\,\LEdd$) and 1 (right, $L = 1.1\,\LEdd$), $i = 30^\circ$ (top) and $60^\circ$ (bottom).}
+\caption{Our disc (black) and \xs{slimbh} ($a = 0$, $\alpha = 0.1$) \new{at the same luminosity (for $\mdot_0 = 1$, \xs{slimbh} at the top of its grid, $0.97\,L$)}, with colour factor 1 (blue dashed) and with TLUSTY atmospheres (orange dotted); $M = 10\,M_\odot$, our disc at $\mdot_0 = 0.1$ (left, $L = 0.1\,\LEdd$) and 1 (right, $L = 1.1\,\LEdd$), $i = 30^\circ$ (top) and $60^\circ$ (bottom).}
 \label{fig:slimbh}
 \end{figure}
-% figure: ULXspectra-mc docs/figures/xspec_vs_ours_slimbh.pdf, commit 10e86a1
+% figure: ULXspectra-mc docs/figures/xspec_vs_ours_slimbh.pdf, commit 14693ef (Note 32; was 10e86a1, with slimbh 15% low)
 
 \section{\texorpdfstring{agnslim: the slim disc at super-Eddington rates}{agnslim: the slim disc at super-Eddington rates}}
 \label{sec:agnslim}
@@ -319,7 +319,7 @@ Lower panels: \xs{agnslim}/ours; the thick grey curve is the same ratio at $\mdo
 
 \begin{itemize}
 \item Without a wind, our disc agrees with the Newtonian \xs{grad} to about 1\%.
-\item The relativistic models (\xs{grad} in its relativistic mode, \xs{slimbh}) are softer than our disc above about 2\,keV, as expected for a Newtonian disc with zero torque at $6\,\rg$; at low energies they agree with it.
+\item The relativistic models (\xs{grad} in its relativistic mode, \xs{slimbh}) are softer than our disc above about 2\,keV, as expected for a Newtonian disc with zero torque at $6\,\rg$; at low energies they agree with it \new{to about 20\%}.
 \item At super-Eddington rates and without a wind, our disc and \xs{agnslim} trap radiation in regions of similar size and agree between about 0.01 and 0.3\,keV; \xs{agnslim} is harder at the highest rates, because its inner edge moves towards the horizon. With the wind, our luminosity rises only to a few $\LEdd$.
 \item With the inner temperature of AKK09's equation~34, \xs{sirf} is fainter and softer than our model at the same mass and accretion rate; with the inner temperature of our disc it is about as luminous inside the funnel but still softer, and beyond its funnel angle it shows no X-rays.
 \item The published \xs{sirf} fit of NGC~6946 ULX-1 is 4.4 times hotter than AKK09's own equation~34.
