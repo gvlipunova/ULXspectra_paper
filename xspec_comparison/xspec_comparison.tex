@@ -46,11 +46,11 @@
 We compare the spectra of our model, the supercritical disc with an optically thick wind, with four disc models available in XSPEC: \xs{grad} \citep{Hanawa1989,Ebisawa1991}, \xs{slimbh} \citep{Sadowski2011,Straub2011}, \xs{agnslim} \citep{KubotaDone2019} and \xs{sirf} \citep{Abolmasov2009}, hereafter AKK09.
 Each XSPEC model is given the same physical parameters as our model.
 Nothing is fitted, except in Sect.~\ref{sec:ngc6946}, where two published fits of one source are shown.
-Our model is Newtonian; a comparison at matched efficiency, with the inner radius chosen so that the efficiency equals that of the Novikov--Thorne disc, \new{is made in Sect.~\ref{sec:grmatched}}.
+Our model is Newtonian; a comparison at matched efficiency, with the inner radius chosen so that the efficiency equals that of the Novikov--Thorne disc, is made in Sect.~\ref{sec:grmatched}.
 
 The four XSPEC models were built from the unmodified source code of HEASoft 6.37.1.
-\new{Of the four, only \xs{grad} in its relativistic mode and \xs{slimbh} include relativistic photon transfer; \xs{agnslim} has none, and \xs{sirf} has only a Doppler boost from the outflow.
-Our model has none either: its disc is Newtonian, with blackbody rings and no Doppler or beaming terms, and its Monte Carlo transfer correction describes scattering in the wind, not relativistic transfer.}
+Of the four, only \xs{grad} in its relativistic mode and \xs{slimbh} include relativistic photon transfer; \xs{agnslim} has none, and \xs{sirf} has only a Doppler boost from the outflow.
+Our model has none either: its disc is Newtonian, with blackbody rings and no Doppler or beaming terms, and its Monte Carlo transfer correction describes scattering in the wind, not relativistic transfer.
 % source: ULXspectra-mc docs/for_paper_session.md Note 33 (1678048, table), from the HEASoft 6.37.1 source and our runs;
 %         Note 31 for the numbers; our model: ULXspectra-mc csrcs/, psrcs/.
 The common inputs are a black hole of $10\,M_\odot$, the inner disc radius $\rin = 6\,\rg$ and the outer radius $10^5\,\rg$.
@@ -80,10 +80,10 @@ Below 0.01\,keV the two spectra separate because \xs{grad} ends the disc at a fi
 
 The relativistic mode of \xs{grad}, seen face-on, is fainter than our disc and softer above about 1\,keV.
 This is the size of the effects of general relativity (efficiency, gravitational redshift, light bending) that our Newtonian model leaves out at small inclinations.
-\new{The factor of 1.8 by which the relativistic mode is fainter face-on combines the lower efficiency of the relativistic disc at the same accretion rate, a factor 0.68, with the photon transfer, a factor 0.81 at this inclination (Sect.~\ref{sec:grmatched}).}
+The factor of 1.8 by which the relativistic mode is fainter face-on combines the lower efficiency of the relativistic disc at the same accretion rate, a factor 0.68, with the photon transfer, a factor 0.81 at this inclination (Sect.~\ref{sec:grmatched}).
 % source: Note 33 (1678048), item 3, suggested text: 0.057 against 1/12 = 0.68; face-on transfer 0.81 (Note 31; slimbh 0.82);
 %         0.68 x 0.81 = 0.55 = 1/1.8.
-\new{In this mode \xs{grad} computes the full photon transfer around a non-rotating black hole: it follows photon paths from the image plane of the observer back to the disc and applies the combined gravitational and Doppler shift at each point, counting only the photons that reach the observer directly; in the Newtonian mode the image maps straight onto the disc, without any shift.}
+In this mode \xs{grad} computes the full photon transfer around a non-rotating black hole: it follows photon paths from the image plane of the observer back to the disc and applies the combined gravitational and Doppler shift at each point, counting only the photons that reach the observer directly; in the Newtonian mode the image maps straight onto the disc, without any shift.
 % source: ULXspectra-mc docs/for_paper_session.md Note 33 (1678048, table), from the HEASoft 6.37.1 source and our runs;
 %         Note 31 for the numbers: grad.f, subroutine RAY.
 % source: Note 24: relativistic grad, face-on: our L_iso 1.8 times higher. Commit 10e86a1.
@@ -100,11 +100,11 @@ This is the size of the effects of general relativity (efficiency, gravitational
 \section{\texorpdfstring{slimbh: the relativistic slim disc}{slimbh: the relativistic slim disc}}
 \label{sec:slimbh}
 
-\new{\xs{slimbh} takes the luminosity in units of $4\pi GMc/\kappa$ with $\kappa = 0.4\,{\rm cm^2\,g^{-1}}$; we set it to the luminosity of our disc (Fig.~\ref{fig:slimbh}; at $\mdot_0 = 1$ \xs{slimbh} is at the top of its grid, 3\% below our luminosity).
+\xs{slimbh} takes the luminosity in units of $4\pi GMc/\kappa$ with $\kappa = 0.4\,{\rm cm^2\,g^{-1}}$; we set it to the luminosity of our disc (Fig.~\ref{fig:slimbh}; at $\mdot_0 = 1$ \xs{slimbh} is at the top of its grid, 3\% below our luminosity).
 With colour factor 1 and no limb darkening, \xs{slimbh} is brighter than our disc by up to 25\% below 0.1\,keV and softer above about 1\,keV: with zero torque at $6\,\rg$, a Newtonian disc releases more energy close to its inner edge than a relativistic one.
-Viewed at $30^\circ$, our disc is 16--25\% more luminous; at $60^\circ$ the two are equally luminous, the difference coming from the relativistic redshift and beaming included in \xs{slimbh}.}
-\new{The spectra of \xs{slimbh} were ray-traced for each inclination when its table was built \citep{Sadowski2011,Straub2011}, with the height of the photosphere included when the vertical profile is switched on; the XSPEC code only interpolates the table.
-With the same luminosity, \xs{slimbh} follows relativistic \xs{grad} to 1--4\% at $i = 1^\circ$, $30^\circ$ and $60^\circ$ (Sect.~\ref{sec:grmatched}), which supports this.}
+Viewed at $30^\circ$, our disc is 16--25\% more luminous; at $60^\circ$ the two are equally luminous, the difference coming from the relativistic redshift and beaming included in \xs{slimbh}.
+The spectra of \xs{slimbh} were ray-traced for each inclination when its table was built \citep{Sadowski2011,Straub2011}, with the height of the photosphere included when the vertical profile is switched on; the XSPEC code only interpolates the table.
+With the same luminosity, \xs{slimbh} follows relativistic \xs{grad} to 1--4\% at $i = 1^\circ$, $30^\circ$ and $60^\circ$ (Sect.~\ref{sec:grmatched}), which supports this.
 % source: ULXspectra-mc docs/for_paper_session.md Note 33 (1678048, table), from the HEASoft 6.37.1 source and our runs;
 %         Note 31 for the numbers: ray tracing from the papers (not in the XSPEC code);
 %         agreement with relativistic grad from our runs (Note 31).
@@ -115,7 +115,7 @@ With the same luminosity, \xs{slimbh} follows relativistic \xs{grad} to 1--4\% a
 %         slimbh/ours at 0.01, 0.1, 1, 3 keV: 1.13, 1.18, 0.80, 0.29 (0.1, 30); 0.89, 1.23, 0.96, 0.49 (1, 30); 1.14, 1.21, 0.98, 0.78 (0.1, 60);
 %         0.90, 1.25, 1.08, 0.82 (1, 60). Old text (10e86a1, slimbh with 15% too little L) in archive/archive.tex.
 
-\new{With TLUSTY atmospheres, the spectrum of \xs{slimbh} peaks at an energy 1.3--1.7 times higher than ours.}
+With TLUSTY atmospheres, the spectrum of \xs{slimbh} peaks at an energy 1.3--1.7 times higher than ours.
 This is the colour correction, which our model does not include.
 Photon trapping in our disc makes no visible difference at $L \approx \LEdd$, the highest luminosity at which \xs{slimbh} is valid.
 % source: Note 32 (5129bae): peak E ours / f_col = 1 / TLUSTY: 0.99/0.77/1.27, 1.88/1.36/2.60, 0.99/0.86/1.46, 1.88/1.60/3.27 keV (14693ef).
@@ -124,7 +124,7 @@ Photon trapping in our disc makes no visible difference at $L \approx \LEdd$, th
 \begin{figure}[ht]
 \centering
 \includegraphics[width=\textwidth]{xspec_vs_ours_slimbh.pdf}
-\caption{Our disc (black) and \xs{slimbh} ($a = 0$, $\alpha = 0.1$) \new{at the same luminosity (for $\mdot_0 = 1$, \xs{slimbh} at the top of its grid, $0.97\,L$)}, with colour factor 1 (blue dashed) and with TLUSTY atmospheres (orange dotted)\new{; both \xs{slimbh} spectra are ray-traced and include the relativistic effects, the first emitted from the disc midplane, the second from the photosphere}; $M = 10\,M_\odot$, our disc at $\mdot_0 = 0.1$ (left, $L = 0.1\,\LEdd$) and 1 (right, $L = 1.1\,\LEdd$), $i = 30^\circ$ (top) and $60^\circ$ (bottom).}
+\caption{Our disc (black) and \xs{slimbh} ($a = 0$, $\alpha = 0.1$) at the same luminosity (for $\mdot_0 = 1$, \xs{slimbh} at the top of its grid, $0.97\,L$), with colour factor 1 (blue dashed) and with TLUSTY atmospheres (orange dotted); both \xs{slimbh} spectra are ray-traced and include the relativistic effects, the first emitted from the disc midplane, the second from the photosphere; $M = 10\,M_\odot$, our disc at $\mdot_0 = 0.1$ (left, $L = 0.1\,\LEdd$) and 1 (right, $L = 1.1\,\LEdd$), $i = 30^\circ$ (top) and $60^\circ$ (bottom).}
 \label{fig:slimbh}
 \end{figure}
 % figure: ULXspectra-mc docs/figures/xspec_vs_ours_slimbh.pdf, commit 14693ef (Note 32; was 10e86a1, with slimbh 15% low)
@@ -136,15 +136,15 @@ Photon trapping in our disc makes no visible difference at $L \approx \LEdd$, th
 \label{sec:agnslim}
 
 \xs{agnslim} was run as a pure disc, with its Comptonising regions switched off, and our disc without a wind, with constant $\Mdot$ and photon trapping inside $\Rtrap$ (Fig.~\ref{fig:agnslim}).
-\new{\xs{agnslim} makes its disc advective inside the radius it calls $r_{\rm Edd}$: the outermost radius at which the energy released by the Novikov--Thorne disc per unit $\ln R$, $4\pi R^2\sigma T^4$, exceeds its Eddington luminosity.
-Inside $r_{\rm Edd}$ the temperature follows $T \propto R^{-1/2}$, so $r_{\rm Edd}$ is the counterpart of our trapping radius; at $\mdot_0 = 3$ \xs{agnslim} has no such radius.}
+\xs{agnslim} makes its disc advective inside the radius it calls $r_{\rm Edd}$: the outermost radius at which the energy released by the Novikov--Thorne disc per unit $\ln R$, $4\pi R^2\sigma T^4$, exceeds its Eddington luminosity.
+Inside $r_{\rm Edd}$ the temperature follows $T \propto R^{-1/2}$, so $r_{\rm Edd}$ is the counterpart of our trapping radius; at $\mdot_0 = 3$ \xs{agnslim} has no such radius.
 % source: agnslim.f (HEASoft 6.37.1, ULXspectra-mc tools/xspec_models/src), "calculate Redd@L>Ledd": r_edd is where T^4 R^2 of the
 %         Novikov-Thorne T_eff (amytemp, R in R_g) falls below fcrit = 3.749e23 (1e7/M) * factor, factor = 2.39; 4 pi sigma fcrit R_g^2
 %         = 1.002 x 1.39e38 M erg/s = agnslim's L_Edd (checked 2026-11-30). Inside r_edd T = T_edd (R/r_edd)^-1/2
 %         (docs/xspec_model_comparison.md, Note 29); no r_edd at mdot_0 = 3 (Note 29).
 
-\new{\xs{agnslim} has no relativistic photon transfer: the local temperature follows the Novikov--Thorne disc, but the emergent flux is only scaled by $\cos i/0.5$, and the only redshift is the cosmological one.
-In our runs the ratio of \xs{agnslim} to our disc in isotropic luminosity is 1.019 at every inclination.}
+\xs{agnslim} has no relativistic photon transfer: the local temperature follows the Novikov--Thorne disc, but the emergent flux is only scaled by $\cos i/0.5$, and the only redshift is the cosmological one.
+In our runs the ratio of \xs{agnslim} to our disc in isotropic luminosity is 1.019 at every inclination.
 % source: ULXspectra-mc docs/for_paper_session.md Note 33 (1678048, table), from the HEASoft 6.37.1 source and our runs;
 %         Note 31 for the numbers: agnslim.f multiplies the output
 %         by cosi/0.5, no ray tracing.
@@ -225,8 +225,8 @@ In our model each wind ring re-emits the energy released in the disc beneath it.
 \item Its spherization radius is 2--6 times larger than ours at the same accretion rate, so that radii must be converted through physical units.
 \item In XSPEC, the inner temperature and the normalization of \xs{sirf} are free, so that its link to the mass and the accretion rate is lost; we restore it by hand from the formulas of AKK09.
 \item These formulas hold only for ejection rates above about 9 in Eddington units.
-\item \new{\xs{sirf} has no general relativity: there is no gravitational redshift or light bending, because the funnel lies far from the black hole.
-It includes a special-relativistic Doppler boost from the outflow, a factor $\delta^3$ when the speed exceeds $0.01c$, with its own Doppler factor for the funnel bottom, and the geometric shadowing of the funnel walls.}
+\item \xs{sirf} has no general relativity: there is no gravitational redshift or light bending, because the funnel lies far from the black hole.
+It includes a special-relativistic Doppler boost from the outflow, a factor $\delta^3$ when the speed exceeds $0.01c$, with its own Doppler factor for the funnel bottom, and the geometric shadowing of the funnel walls.
 \end{itemize}
 % source: ULXspectra-mc docs/for_paper_session.md Note 33 (1678048, table), from the HEASoft 6.37.1 source and our runs;
 %         Note 31 for the numbers: sirf.cxx, L_w contains the Doppler factor and
@@ -315,10 +315,10 @@ Right: our fit (black) and \xs{sirf} with its parameters, seen at our inclinatio
 %         tools/xspec_models/compare_xspec_models.py temps. sirf radii R = r R_sph(AKK); left panel uses the R_sph of the middle one
 %         (M = 10, mdot_w ~ 300, R_sph = 1.1e4 GM/c^2).
 
-\section{\texorpdfstring{\new{Matched efficiency}}{Matched efficiency}}
+\section{\texorpdfstring{Matched efficiency}{Matched efficiency}}
 \label{sec:grmatched}
 
-\new{To separate the effects of general relativity from those of the accretion physics, we repeated the comparison with the inner radius of our disc set to $8.77\,\rg$ ($\rg = GM/c^2$), where a Newtonian disc has the radiative efficiency of a relativistic disc around a non-rotating black hole (Figs.~\ref{fig:grmatched_subedd} and~\ref{fig:grmatched_agnslim}).
+To separate the effects of general relativity from those of the accretion physics, we repeated the comparison with the inner radius of our disc set to $8.77\,\rg$ ($\rg = GM/c^2$), where a Newtonian disc has the radiative efficiency of a relativistic disc around a non-rotating black hole (Figs.~\ref{fig:grmatched_subedd} and~\ref{fig:grmatched_agnslim}).
 
 Below the Eddington rate, the remaining differences are those expected from relativity: a slightly harder spectrum, because the relativistic disc radiates down to $6\,\rg$, and an inclination-dependent redshift and beaming, of about 20\% in luminosity.
 Above the Eddington rate, once the inner edge of \xs{agnslim} is fixed at the innermost stable orbit and both discs have the same outer radius, the two models differ in only one respect, the radius at which the disc becomes advective: our trapping radius, $12\mdot_0\,\rg$, is smaller than the radius of local Eddington flux of \xs{agnslim} by a factor of up to 1.4, which makes our disc up to 30\% more luminous at $\mdot_0=100$.
@@ -328,7 +328,7 @@ With the same radius, the two spectra agree as closely as they do below the Eddi
 \xs{agnslim}, \xs{sirf} and our model differ from each other only through their emission: the apparent luminosity of \xs{agnslim} and of our disc depends on inclination only through $\cos i$, and that of \xs{sirf} also through its funnel geometry.}
 % source: ULXspectra-mc docs/for_paper_session.md Note 33 (1678048, table), from the HEASoft 6.37.1 source and our runs;
 %         Note 31 for the numbers.
-In this comparison \xs{slimbh} is given the same luminosity as our disc, with its own Eddington luminosity (opacity $0.4\,{\rm cm^2\,g^{-1}}$), and it then agrees with relativistic \xs{grad} to 1--4\% at all inclinations.}
+In this comparison \xs{slimbh} is given the same luminosity as our disc, with its own Eddington luminosity (opacity $0.4\,{\rm cm^2\,g^{-1}}$), and it then agrees with relativistic \xs{grad} to 1--4\% at all inclinations.
 % source: ULXspectra-mc docs/for_paper_session.md Note 31 (2ddb8f2), suggested text ("per cent" -> %, GM/c^2 -> R_g); last sentence
 %         from item 3. docs/xspec_model_comparison.md "GR-matched check"; script compare_xspec_models.py gr_subedd gr_superedd (2f68cf0).
 %         R_in = 8.77 GM/c^2: eta = 1/(2 R_in) = 0.057 (checked 0.0570). mdot_0 = 0.1, 0.5 (1 left out: R_trap = 12 > R_in).
@@ -342,7 +342,7 @@ In this comparison \xs{slimbh} is given the same luminosity as our disc, with it
 \begin{figure}[ht]
 \centering
 \includegraphics[width=\textwidth]{xspec_gr_matched_subedd.pdf}
-\caption{\new{Sub-Eddington discs with matched radiative efficiency: our disc with $\rin=8.77\,\rg$ ($\eta=0.057$), the same disc with $\rin=6\,\rg$, relativistic \xs{grad}, \xs{slimbh} ($f_{\rm col}=1$, same luminosity) and \xs{agnslim} ($r_{\rm in}=6\,\rg$) at the same accretion rate, for three inclinations; lower panels show the ratio to our model.}}
+\caption{Sub-Eddington discs with matched radiative efficiency: our disc with $\rin=8.77\,\rg$ ($\eta=0.057$), the same disc with $\rin=6\,\rg$, relativistic \xs{grad}, \xs{slimbh} ($f_{\rm col}=1$, same luminosity) and \xs{agnslim} ($r_{\rm in}=6\,\rg$) at the same accretion rate, for three inclinations; lower panels show the ratio to our model.}
 \label{fig:grmatched_subedd}
 \end{figure}
 % figure: ULXspectra-mc docs/figures/xspec_gr_matched_subedd.pdf, commit 2f68cf0 (Note 31, 2ddb8f2), 6.5 x 7.0 in.
@@ -350,8 +350,8 @@ In this comparison \xs{slimbh} is given the same luminosity as our disc, with it
 \begin{figure}[ht]
 \centering
 \includegraphics[width=\textwidth]{xspec_gr_matched_agnslim.pdf}
-\caption{\new{Super-Eddington discs with matched efficiency, viewed face-on: our disc with $\rin=8.77\,\rg$ and its trapping radius $12\mdot_0\,\rg$ (solid) or set to the $r_{\rm Edd}$ of \xs{agnslim} (dashed), and \xs{agnslim} with $r_{\rm in}=6\,\rg$ and $r_{\rm out}=10^5\,\rg$ (dotted) or with its default radii (thin).
-Lower panels: \xs{agnslim}/ours; the thick grey curve is the same ratio at $\mdot_0=0.5$.}}
+\caption{Super-Eddington discs with matched efficiency, viewed face-on: our disc with $\rin=8.77\,\rg$ and its trapping radius $12\mdot_0\,\rg$ (solid) or set to the $r_{\rm Edd}$ of \xs{agnslim} (dashed), and \xs{agnslim} with $r_{\rm in}=6\,\rg$ and $r_{\rm out}=10^5\,\rg$ (dotted) or with its default radii (thin).
+Lower panels: \xs{agnslim}/ours; the thick grey curve is the same ratio at $\mdot_0=0.5$.}
 \label{fig:grmatched_agnslim}
 \end{figure}
 % figure: ULXspectra-mc docs/figures/xspec_gr_matched_agnslim.pdf, commit 2f68cf0 (Note 31, 2ddb8f2), 6.5 x 3.9 in.
@@ -362,11 +362,11 @@ Lower panels: \xs{agnslim}/ours; the thick grey curve is the same ratio at $\mdo
 
 \begin{itemize}
 \item Without a wind, our disc agrees with the Newtonian \xs{grad} to about 1\%.
-\item The relativistic models (\xs{grad} in its relativistic mode, \xs{slimbh}) are softer than our disc above about 2\,keV, as expected for a Newtonian disc with zero torque at $6\,\rg$; at low energies they agree with it \new{to about 20\%}.
+\item The relativistic models (\xs{grad} in its relativistic mode, \xs{slimbh}) are softer than our disc above about 2\,keV, as expected for a Newtonian disc with zero torque at $6\,\rg$; at low energies they agree with it to about 20\%.
 \item At super-Eddington rates and without a wind, our disc and \xs{agnslim} trap radiation in regions of similar size and agree between about 0.01 and 0.3\,keV; \xs{agnslim} is harder at the highest rates, because its inner edge moves towards the horizon. With the wind, our luminosity rises only to a few $\LEdd$.
 \item With the inner temperature of AKK09's equation~34, \xs{sirf} is fainter and softer than our model at the same mass and accretion rate; with the inner temperature of our disc it is about as luminous inside the funnel but still softer, and beyond its funnel angle it shows no X-rays.
 \item The published \xs{sirf} fit of NGC~6946 ULX-1 is 4.4 times hotter than AKK09's own equation~34.
-\item \new{With the efficiency matched, the differences below the Eddington rate are those of relativity, about 20\% in luminosity depending on inclination; above it, with the radii of \xs{agnslim} matched, the only difference left is the radius at which the disc becomes advective.}
+\item With the efficiency matched, the differences below the Eddington rate are those of relativity, about 20\% in luminosity depending on inclination; above it, with the radii of \xs{agnslim} matched, the only difference left is the radius at which the disc becomes advective.
 \end{itemize}
 
 Our model has neither a colour correction nor the effects of general relativity.
