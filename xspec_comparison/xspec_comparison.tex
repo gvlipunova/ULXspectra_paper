@@ -113,21 +113,24 @@ Photon trapping in our disc makes no visible difference at $L \approx \LEdd$, th
 \label{sec:agnslim}
 
 \new{\xs{agnslim} was run as a pure disc, with its Comptonising regions switched off, and our disc with and without the wind of \citet{Poutanen2007} (Fig.~\ref{fig:agnslim}).
-At a sub-Eddington rate the two differ by the Newtonian versus relativistic difference seen with \xs{grad}; once this is divided out, they agree to a few per cent below 0.3\,keV at all accretion rates.
+At a sub-Eddington rate the two differ by the Newtonian versus relativistic difference seen with \xs{grad}.
+To remove it, we divide the ratio of the two spectra at each accretion rate, energy bin by energy bin, by the same ratio at $\mdot_0 = 0.3$; the two models then agree to a few per cent below 0.3\,keV at all accretion rates.
 Above 1\,keV \xs{agnslim} becomes harder than our disc as the accretion rate grows, because it moves the inner edge of the disc towards the horizon, whereas ours stays at $6\,\rg$.
 Without a wind, the luminosity of both models grows roughly as $1 + \ln\mdot_0$; with the wind, ours levels off at about $4\,\LEdd$.
 \xs{agnslim} was designed for active galactic nuclei, and here it is applied far outside that mass range.}
-% source: Note 24 "Results", agnslim: after dividing out the Newtonian/GR difference at mdot_0 = 0.3, agreement to 2-5% below 0.3 keV;
-%         harder by 1.6 at 2 keV and 3-4 at 4 keV for mdot_0 >= 10; agnslim R_in down to 2 r_g with T ~ R^-1/2 (Watarai+00, not cited here);
-%         L/L_Edd ours no wind / P07 wind / agnslim: 2.68/2.66/2.09 (3), 4.76/3.33/4.06 (10), 6.72/3.56/5.60 (30), 8.80/3.97/7.22 (100).
-%         docs/xspec_model_comparison.md, agnslim. Commit 10e86a1.
-% AUTHOR/calc session: how exactly is the Newtonian/GR difference "divided out" in Fig. agnslim (a spectral ratio at mdot_0 = 0.3,
-%         or the luminosity ratio)? The caption below follows Note 24 wording.
+% source: Note 25, item 2 (41fc507): R_0(E) = ours/agnslim at mdot_0 = 0.3 per energy bin; at each mdot_0 ours/agnslim is divided
+%         by R_0(E); the figure shows the raw curves. Note 25: agreement 2-7% below 0.3 keV, agnslim harder x2-3 at 2 keV, x5-11 at 4 keV;
+%         docs/xspec_model_comparison.md at the later local commit 68ff1c3 (windless disc with eps_w = 0, 4a2729b): 0.96-0.98 below
+%         0.3 keV, 0.62-0.68 at 2 keV, 0.23-0.37 at 4 keV. The text gives no numbers until the two are reconciled (question to the
+%         calculation session, 2026-11-30). agnslim R_in down to 2 r_g with T ~ R^-1/2 (Watarai+00, not cited here).
+%         L/L_Edd ours no wind / P07 wind / agnslim: 2.68/2.66/2.09 (3), 4.76/3.33/4.06 (10), 6.72/3.56/5.60 (30), 8.80/3.97/7.22 (100)
+%         (Note 24, 10e86a1; the no-wind values also in 68ff1c3).
 
 \begin{figure}[ht]
 \centering
 \includegraphics[width=\textwidth]{xspec_vs_ours_agnslim.pdf}
-\caption{\new{Our disc without a wind (black: constant $\Mdot$, photon trapping inside $\Rtrap$) and with the wind of \citet{Poutanen2007} (grey), and \xs{agnslim} as a pure disc at the same physical $\Mdot$ (blue dashed); $M = 10\,M_\odot$, face-on, $\mdot_0 = 3$, 10, 30 and 100.}}
+\caption{\new{Our disc without a wind (black: constant $\Mdot$, photon trapping inside $\Rtrap$) and with the wind of \citet{Poutanen2007} (grey), and \xs{agnslim} as a pure disc at the same physical $\Mdot$ (blue dashed); $M = 10\,M_\odot$, face-on, $\mdot_0 = 3$, 10, 30 and 100.
+The curves are shown as computed, without correction; the agreement quoted in the text refers to the ratio of the two spectra at each $\mdot_0$, divided energy bin by energy bin by the same ratio at $\mdot_0 = 0.3$, which removes the difference between the Newtonian and the Novikov--Thorne inner disc.}}
 \label{fig:agnslim}
 \end{figure}
 % figure: ULXspectra-mc docs/figures/xspec_vs_ours_agnslim.pdf, commit 10e86a1
@@ -186,24 +189,25 @@ AKK09 themselves suggest a hardening factor and Doppler boosting as the explanat
 %         theta_f = 19 +- 2 deg, mdot = 1e4 fixed, i = 0, r_in = 6e-4 R_sph -> mdot ~ 300; their eq. 34: 0.41 keV;
 %         L_iso = 9e41 erg/s with the absolute normalization, 300 times L_model = 3e39 erg/s; their sects. 5, 6.2). Commit 10e86a1.
 
-\new{Against our SED of this source, their fit misses by about 0.2\,dex over 0.3--10\,keV, and one of our fits by a few hundredths of a dex (Fig.~\ref{fig:ngc6946}, left); but they fitted a different, absorbed spectrum, so part of the difference comes from the data.
-Our fit has a wind rate below the range of AKK09's formulas, so that in \xs{sirf} it can be compared only in shape (Fig.~\ref{fig:ngc6946}, right): seen at our inclination, which lies beyond the funnel angle, \xs{sirf} shows only its outer photosphere.}
-% source: Note 24: rms 0.21 dex (AKK09 sirf, norm set to the data's 0.3-10 keV luminosity 1.15e40 erg/s) against 0.035 dex (ours);
-%         our fit: BH0 of the round mc_0p3-10keV (first round, 117-run table): M = 16 Msun, mdot_0 = 78, mdot_w = 6, i = 53 deg,
-%         theta_f = 46 deg; mdot_w = 6 < 9.4. Commit 10e86a1.
-% AUTHOR: the fit shown is BH0 of the first round; the final-round best fit of NGC6946 is BH3a (Table 6 of the paper).
-%         Ask the calculation session to redo the figure with BH3a, or keep BH0 and say so?
+\new{Against our SED of this source, their fit misses by about 0.2\,dex over 0.3--10\,keV, and our best fit (BH3a, the main paper) by a few hundredths of a dex (Fig.~\ref{fig:ngc6946}, left); but they fitted a different, absorbed spectrum, so part of the difference comes from the data.
+The wind rate of our fit lies within the range of AKK09's formulas, so that \xs{sirf} can be computed with our parameters in absolute units (Fig.~\ref{fig:ngc6946}, right).
+Seen at our inclination, which lies beyond the funnel angle, \xs{sirf} shows only its outer photosphere and is about ten times fainter than our model; seen face-on, it is flat from about 0.1 to 3\,keV.}
+% source: Note 25, item 1 (41fc507; figure b37a99d): rms 0.207 dex (AKK09 sirf, norm set to the data's 0.3-10 keV luminosity
+%         1.15e40 erg/s) against 0.036 dex (ours, BH3a mc28_0p3-10keV, Table 6 of the paper): M = 22.7 Msun, mdot_0 = 71, f_in = 0.72,
+%         mdot_w = 20 > 9.4, i = 54 deg, theta_f = 46 deg (omega = 0.7). Right panel absolute: sirf t_in = 0.565 keV (AKK09 eq. 34),
+%         normalization from its geometry; at i = 54 deg L_iso = 1.8e39 erg/s (outer photosphere, peak ~0.13 keV) against ours 1.65e40;
+%         face-on 2.6e39 erg/s, flat 0.1-3 keV. First-round BH0 (mdot_w = 6, shape only) no longer used (author 2026-11-30).
 
 \begin{figure}[ht]
 \centering
 \includegraphics[width=\textwidth]{xspec_vs_ours_sirf_ngc6946.pdf}
 \caption{\new{NGC~6946 ULX-1.
-Left: our SED (points), our fit (BH0, black) and the \xs{sirf} fit of AKK09 (red dashed, their table~1), scaled to the 0.3--10\,keV luminosity of the SED.
+Left: our SED (points), our best fit (BH3a, black) and the \xs{sirf} fit of AKK09 (red dashed, their table~1), scaled to the 0.3--10\,keV luminosity of the SED.
 Middle: the parameters of AKK09 ($\theta_{\rm f} = 19^\circ$, wind rate about 300, face-on) in our model (black) and in \xs{sirf}, with the inner temperature of their equation~34 (0.41\,keV, dashed) and their fitted 1.8\,keV (dotted), both with the absolute normalization of Eq.~\eqref{eq:sirf_norm}.
-Right: the parameters of our fit in \xs{sirf}, seen at our inclination ($i = 53^\circ$, dashed) and face-on (dotted), with the inner temperature set to our hottest visible temperature and the face-on luminosity to ours; shape only.}}
+Right: our fit (black) and \xs{sirf} with its parameters, seen at our inclination ($i = 54^\circ$, dashed) and face-on (dotted), with the inner temperature of equation~34 and the absolute normalization.}}
 \label{fig:ngc6946}
 \end{figure}
-% figure: ULXspectra-mc docs/figures/xspec_vs_ours_sirf_ngc6946.pdf, commit 10e86a1
+% figure: ULXspectra-mc docs/figures/xspec_vs_ours_sirf_ngc6946.pdf, commit b37a99d (Note 25, item 1; was 10e86a1 with BH0)
 
 \section{\texorpdfstring{\new{Summary}}{Summary}}
 \label{sec:summary}
