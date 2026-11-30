@@ -207,6 +207,13 @@ Seen at our inclination, which lies beyond the funnel angle, \xs{sirf} shows onl
 %         normalization from its geometry; at i = 54 deg L_iso = 1.8e39 erg/s (outer photosphere, peak ~0.13 keV) against ours 1.65e40;
 %         face-on 2.6e39 erg/s, flat 0.1-3 keV. First-round BH0 (mdot_w = 6, shape only) no longer used (author 2026-11-30).
 
+\new{With the same funnel geometry, the wall temperatures of \xs{sirf} and our photosphere differ by less than a factor of two over most of the funnel (Fig.~\ref{fig:ngc6946_temps}); the spectra differ mainly because \xs{sirf}'s inner temperature, set by equation~34 of AKK09, is lower than that of our inner disc, while the fitted \xs{sirf} temperature exceeds equation~34 by a factor of four.}
+% source: ULXspectra-mc docs/for_paper_session.md Note 28 (6afd4d2), suggested text; docs/xspec_model_comparison.md "Temperatures behind Fig. 5"
+%         (7fc183a, 0deba87). Middle: our photosphere 1.5-1.9 times hotter than sirf's wall at 10-300 GM/c^2, equal at 3e3-1e4 (~R_sph),
+%         x0.5 at 1e5; inner edge 0.94 keV (our disc), 0.53 keV (our photosphere), 0.41 keV (sirf, eq. 34). Left: T_in = 1.8 keV is 4.4 times
+%         eq. 34, wall 2-4 times hotter than our photosphere. Right (BH3a): sirf wall cooler than our disc by 3.3 at 3 GM/c^2, 1.7 at 1e3;
+%         both 0.03-0.04 keV at the outer edge of the photosphere (1.9e3 GM/c^2).
+
 \begin{figure}[ht]
 \centering
 \includegraphics[width=\textwidth]{xspec_vs_ours_sirf_ngc6946.pdf}
@@ -217,6 +224,16 @@ Right: our fit (black) and \xs{sirf} with its parameters, seen at our inclinatio
 \label{fig:ngc6946}
 \end{figure}
 % figure: ULXspectra-mc docs/figures/xspec_vs_ours_sirf_ngc6946.pdf, commit 99288a2 (common y range 1e37-5e41 erg/s, middle legend below the panels; curves as in b37a99d, Note 25, item 1; was 10e86a1 with BH0)
+
+\begin{figure}[ht]
+\centering
+\includegraphics[width=\textwidth]{xspec_vs_ours_sirf_ngc6946_temps.pdf}
+\caption{\new{Temperature distributions behind the spectra of Fig.~\ref{fig:ngc6946}: this model's disc and wind photosphere, and the funnel wall, bottom and outer photosphere of \xs{sirf}, against the cylindrical radius; \xs{sirf}'s radii are converted with the same mapping as its spectra.}}
+\label{fig:ngc6946_temps}
+\end{figure}
+% figure: ULXspectra-mc docs/figures/xspec_vs_ours_sirf_ngc6946_temps.pdf, commit 7fc183a (Note 28, 6afd4d2); script
+%         tools/xspec_models/compare_xspec_models.py temps. sirf radii R = r R_sph(AKK); left panel uses the R_sph of the middle one
+%         (M = 10, mdot_w ~ 300, R_sph = 1.1e4 GM/c^2).
 
 \section{\texorpdfstring{\new{Summary}}{Summary}}
 \label{sec:summary}
