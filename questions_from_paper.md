@@ -57,6 +57,7 @@ Started 2026-11-30.
 - **C4. mc28b re-runs** (`sections/A1_numerics.tex:62`): did they replace the nine mc28 fits? Drop the last sentence of the paragraph if no later round is used. This may now be outdated by the final round.
 - **C5. NS3a with ε_w = 0.5** (`sections/parameters.tex:17`): the clause about the old mc_0p3-10keV fits may now be outdated by the final round. Please confirm, then adjust it.
 - **C6. GR-matched XSPEC comparison** (PLAN 8.5 X7): it is announced as a later note.
+- **C7. Temperature profiles behind Fig. agnslim** (`xspec_comparison/xspec_comparison.tex`, Fig. 3; asked 2026-11-30): T_eff(R) of our windless disc and of agnslim for ṁ₀ = 3, 10, 30 and 100. Also: agnslim's outer radius with log_rout = −1, and whether it explains the excess of agnslim below 0.01 keV.
 
 ## D. References still marked VERIFY
 
