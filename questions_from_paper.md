@@ -1,0 +1,74 @@
+# Questions from the paper session
+
+Open questions that the paper session has found but nobody has answered yet.
+New questions are added at the end of their section.
+When a question is answered, it is moved to "Answered" with the date and the answer, or the place where the answer went.
+The `file:line` references point to the comment in the text that carries the question.
+
+Started 2026-11-30.
+
+## A. For the author: physics and choices
+
+- **A1. "17km-emitting-source"** (code repo Note 23, d3ac742): NGC247SS NS6r plus a central blackbody with R = 17 km. Should it go into the paper, and where? It is held until you decide.
+- **A2. Launching cost without a wind** (PLAN 8.5 X8): the model takes the wind-launching cost from a disc even when no wind is launched. Should this be fixed or mentioned? No paper fit is affected; the windless XSPEC comparison uses ε_w = 0.
+- **A3. Main R_sph rule(s)** (`sections/03_critical_radii.tex:66`): the fits use three rules (mdot0, Ledd, P07fit). ULX.conf still says "TODO decide use_simple_rsp". Which rules belong to the main model?
+- **A4. F_in = 0 in R_sph also for a NS** (`sections/03_critical_radii.tex:62`): the R_sph equation uses F_in = 0, but the disc torque uses F_in = β Ṁ_in h_in. Is this intended, and should the text say so?
+- **A5. z/r = 0.5** (`sections/03_critical_radii.tex:92`): this is the code default. Is it fixed for the paper?
+- **A6. Why 1/12** (`sections/02_model_overview.tex:52`): add one sentence of motivation (efficiency of a Newtonian disc with r_in = 6 r_g)?
+- **A7. Linear f profile with f_in free** (`sections/02_model_overview.tex:110`): what is the motivation, compared with P07 eq. 23?
+- **A8. Citations of P07 eq. 23 and SS73** (`sections/02_model_overview.tex:138`): are they cited as you want?
+- **A9. β_t = 1** (`sections/04_disc.tex:33`): what is the physical justification (PLAN C10)?
+- **A10. Old manuscript note "somehow wrong: see the figure"** (`sections/04_disc.tex:51`): is the statement now in the text unaffected?
+- **A11. P07 profile clipped at 0** (`sections/04_disc.tex:56`, minor): with r_in,f < 6 the profile can be clipped at 0. Mention it or not?
+- **A12. σT⁴ ∝ R⁻² inside R_trap** (`sections/04_disc.tex:88`): what is the physical argument, and is there a reference?
+- **A13. Justification of the omission** (`sections/04_disc.tex:159`): is it worded as you want?
+- **A14. x^(-1/2) law for dip = 0** (`sections/05_central_emitter.tex:38`): what is the physical motivation?
+- **A15. "Energy constraints make ξ > 1.5–2 unlikely"** (`sections/06_wind.tex:60`): give the argument or a reference.
+- **A16. Range of wind angles for the final fits** (`sections/06_wind.tex:157`): please confirm it.
+- **A17. History of the streamline-angle change** (`sections/07_wind_temperature.tex:56–59`): keep it in the paper or drop it? If you keep it, which commit should be cited?
+- **A18. Flagged models** (`sections/07_wind_temperature.tex:130`): is a flagged model rejected in the fits or kept?
+- **A19. Lower bound on ε_w** (`sections/07_wind_temperature.tex:139`): should the bound from the energy the wind carries out be compared in the Discussion?
+- **A20. One-sided observer and 4π** (`sections/08_spectrum.tex:44`): please check the wording of "isotropic-equivalent".
+- **A21. No colour correction or Comptonisation** (`sections/08_spectrum.tex:75`, `sections/11_discussion.tex:204`): say so explicitly in Sect. 8? Discuss the disc rings (f_col ≈ 1.6–2) in the Discussion as well?
+- **A22. Class description of the transfer table** (`sections/08_spectrum.tex:160`): the text describes the first table (117 runs). The revised table has a fourth class and four sub-classes. Should the text be updated?
+- **A23. mc_transfer = 1 in all paper fits?** (`sections/08_spectrum.tex:171`).
+- **A24. Origin of the hard component** (`sections/09_fitting.tex:84`): name the possible origins (accretion column, hot inner flow)?
+- **A25. Interpretation in Results** (`sections/10_results.tex:26`): this text is still to be written by you.
+- **A26. Distance from the starting value** (`sections/10_results.tex:80`): keep it, or replace it with the position within the prior or the posterior width relative to the prior?
+- **A27. Table 6 columns** (`sections/10_results.tex:117`): medians ± 68% (as now) or the best-fit values?
+- **A28. Statement of the NGC5408 funnel** (`sections/A3_monte_carlo.tex:490`): keep "not shown", add an NGC5408 curve to Fig. funnel_wind, or drop the sentence?
+- **A29. Dotted (scaled) curves in the sirf matched figure** (`xspec_comparison/xspec_comparison.tex:184`): keep them, or drop them? Dropping them needs a redraw by the calculation session.
+
+## B. For the author: sources, names, data, authorship
+
+- **B1. Identification of the sources** (`sections/09_fitting.tex:16`): the SED script labels some sources as spectral states ("NGC1313 BD/HUL", "NGC5408 SUL", "NGC247 SUL/SSUL"). Are NGC1313B and NGC1313H the same source, and are NGC247S and NGC247SS? Is "ULS" in M51ULS, M81ULS and M101ULS a source class? The identifications are marked "?" in the table.
+- **B2. Full names of the sources** (`main.tex:53` NGC1313B; `sections/A3_monte_carlo.tex:252`, the other code names).
+- **B3. Who made the SEDs, and from which observations** (`sections/09_fitting.tex:87`): instrument, ObsID. Should SPEX be cited?
+- **B4. UV/optical and hard X-ray data** (outline, `sections/09_fitting.tex:91`): ask the coauthors whether such data exist, and why mbb rather than a disc component.
+- **B5. Affiliations 3 and 4, and the author order** (`main.tex:68`).
+- **B6. Code reviewers** (`sections/13_availability.tex:6`): their names.
+- **B7. Release and data sentence** (`sections/13_availability.tex:20`): keep the placeholder until the release? Are the fitted spectra public, and may the reviewers see them now?
+
+## C. For the calculation session (or the author to check)
+
+- **C1. Inclinations in App. D** (`sections/A3_monte_carlo.tex:640`): "Of the 182 best fits of the previous round, 13 have i > 63.4°" is a count from the first round. What is the count for the final round?
+- **C2. Wind-geometry figure** (`sections/06_wind.tex:30`): the PDF still has the legend "r_0". It should be redrawn with "R_0" from the mc28 NGC7793 NS5r fit (Note 7).
+- **C3. Schematic of the model** (`sections/02_model_overview.tex:19`): it has to be made by a script in the code repository.
+- **C4. mc28b re-runs** (`sections/A1_numerics.tex:62`): did they replace the nine mc28 fits? Drop the last sentence of the paragraph if no later round is used. This may now be outdated by the final round.
+- **C5. NS3a with ε_w = 0.5** (`sections/parameters.tex:17`): the clause about the old mc_0p3-10keV fits may now be outdated by the final round. Please confirm, then adjust it.
+- **C6. GR-matched XSPEC comparison** (PLAN 8.5 X7): it is announced as a later note.
+
+## D. References still marked VERIFY
+
+- **D1. In `refs.bib`:**
+  - Poutanen2007, Shakura1973, Lipunova1999 (title), Middleton2026 (incomplete), LipunovaAbolmasov2027;
+  - Ahlberg2026 (journal), KaastraBarr1989 and ZeldovichShakura1969 (titles missing), Gill2021 (journal publication);
+  - Earnshaw2017, DiStefano2021, LiuDiStefano2008 and Liu2015 (titles and author lists), Sathyaprakash2026;
+  - entries you supplied, marked "VERIFY LATER": ForemanMackey2013, Goodman2010, terBraak2006, terBraak2008, Chandrasekhar1960 and RybickiLightman1979.
+- **D2. Huang 2019 (NGC 1313 X-1)** (`sections/A5_masses.tex:50`): it is cited only through Majumder2023. Send the PDF to make it an entry of its own.
+- **D3. P07 limit of the wind-temperature equation** (`sections/07_wind_temperature.tex:24`): which P07 equation it reduces to, and in which limit.
+- **D4. xspec_comparison.bib:** all six entries were checked through Crossref, but the ADS bibcodes were not seen on ADS.
+
+## Answered
+
+(none yet)
