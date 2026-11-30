@@ -14,3 +14,6 @@ main.pdf
 
 # Old manuscript (author's archive, not for the repository)
 SEA_spectrum.zip
+
+# Separate note on XSPEC models: built PDF
+xspec_comparison/xspec_comparison.pdf

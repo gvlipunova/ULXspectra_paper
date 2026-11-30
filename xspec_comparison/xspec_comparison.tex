@@ -1,0 +1,225 @@
+% Separate document (not part of the main paper): our model against four XSPEC disc models.
+% Requested by the author 2026-11-30. Sources: ULXspectra-mc, branch mc-transfer-corrections:
+%   docs/for_paper_session.md Note 24 (commit 4041087), docs/xspec_model_comparison.md (PLAN 8.5),
+%   figures and all numbers: tools/xspec_models/compare_xspec_models.py paper, commit 10e86a1.
+% Build: cd xspec_comparison; pdflatex xspec_comparison; bibtex xspec_comparison; pdflatex x2.
+% A comparison at matched (Novikov-Thorne) efficiency, PLAN 8.5 X7, will follow in a later note.
+\documentclass[10pt]{article}
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb}
+\usepackage{graphicx}
+\usepackage[authoryear,round]{natbib}
+\usepackage{xcolor}
+\usepackage[section]{placeins}  % figures stay in their section
+\usepackage[colorlinks=true,citecolor=blue,linkcolor=blue,urlcolor=blue]{hyperref}
+% figures are 6.5 in wide with 9 pt labels: text width 6.5 in
+\usepackage[a4paper,textwidth=6.5in,vmargin=2.5cm]{geometry}
+
+\newcommand{\new}[1]{{\color{blue}#1}}  % new text (author); \renewcommand{\new}[1]{#1} prints it black
+\providecommand{\aap}{A\&A}\providecommand{\mnras}{MNRAS}\providecommand{\apj}{ApJ}
+\newcommand{\mdot}{\dot m}
+\newcommand{\Mdot}{\dot M}
+\newcommand{\Rsph}{R_{\rm sph}}
+\newcommand{\Rtrap}{R_{\rm trap}}
+\newcommand{\rin}{R_{\rm in}}
+\newcommand{\rout}{R_{\rm out}}
+\newcommand{\rg}{R_{\rm g}}
+\newcommand{\LEdd}{L_{\rm Edd}}
+\newcommand{\MEdd}{\dot M_{\rm Edd}}
+\newcommand{\code}[1]{\texttt{#1}}
+\newcommand{\xs}[1]{\textsc{#1}}  % XSPEC model names
+
+\graphicspath{{figures/}}
+
+\title{\new{Our disc--wind model and four XSPEC disc models: grad, slimbh, agnslim and sirf}}
+\author{\new{Supplementary note to the ULX spectra paper}}
+\date{\new{Draft, \today}}
+
+\begin{document}
+\maketitle
+
+\section{\texorpdfstring{\new{Purpose and method}}{Purpose and method}}
+\label{sec:method}
+
+\new{We compare the spectra of our model, the supercritical disc with an optically thick wind of the main paper, with four disc models available in XSPEC: \xs{grad} \citep{Hanawa1989,Ebisawa1991}, \xs{slimbh} \citep{Sadowski2011,Straub2011}, \xs{agnslim} \citep{KubotaDone2019} and \xs{sirf} \citep{Abolmasov2009}, hereafter AKK09.
+Each XSPEC model is given the same physical parameters as our model.
+Nothing is fitted, except in Sect.~\ref{sec:ngc6946}, where two published fits of one source are shown.
+Our model is Newtonian; a comparison at matched efficiency, with the inner radius chosen so that the efficiency equals that of the Novikov--Thorne disc, will follow in a later note.}
+
+\new{The four XSPEC models were built from the unmodified source code of HEASoft 6.37.1 and called without XSPEC itself.
+The common inputs are a black hole of $10\,M_\odot$, the inner disc radius $\rin = 6\,\rg$ and the outer radius $10^5\,\rg$.
+All spectra are isotropic-equivalent $\nu L_\nu$.
+The models use different Eddington units, and we compare them at the same physical accretion rate $\Mdot$.
+Ours is}
+\begin{equation}
+\new{\MEdd = \frac{12\,\LEdd}{c^2}, \qquad \LEdd = \frac{4\pi G M c}{\kappa_{\rm T}}, \qquad \kappa_{\rm T} = 0.34\,{\rm cm^2\,g^{-1}},}
+\label{eq:mdot_edd}
+\end{equation}
+% source: docs/xspec_model_comparison.md "Unit conventions" (10e86a1); main paper, Sect. model overview (Mdot_Edd = 12 L_Edd/c^2)
+\new{so that a Newtonian disc without a wind, with zero torque at $\rin = 6\,\rg$, radiates $L = \Mdot c^2/12$.
+\xs{agnslim} uses $1.39\times10^{38}\,(M/M_\odot)\,{\rm erg\,s^{-1}}$ and the Novikov--Thorne efficiency, so that its dimensionless rate is about 0.73 of ours at the same $\Mdot$.
+The critical rate of AKK09 is the same as our $\MEdd$.}
+% source: docs/xspec_model_comparison.md "Unit conventions": agnslim Mdot_Edd = 1.39e38 (M/Msun)/(0.057 c^2) at a = 0,
+%         mdot_agnslim = 0.726 mdot_ours; AKK09 Mdot_cr = 48 pi G M/(c kappa) = our Mdot_Edd. Note 24, Caveats.
+
+\section{\texorpdfstring{\new{grad: the Newtonian disc}}{grad: the Newtonian disc}}
+\label{sec:grad}
+
+\new{Without a wind, our disc agrees with the Newtonian mode of \xs{grad} to about 1\% from 0.03 to 5\,keV (Fig.~\ref{fig:grad}).
+The difference is a constant offset, the same at both accretion rates; it does not change when the radial grid of \xs{grad} is refined, and comes from the rounded constants of \xs{grad}.
+Below 0.01\,keV the two spectra separate because \xs{grad} ends the disc at a finite outer radius; its manual gives 0.01\,keV as the lowest reliable energy.}
+% source: Note 24 "Results", grad Newtonian: 1-1.4% from 0.03 to 5 keV; our L_teor = Mdot c^2/12 to 1.5e-4, grad's L 1.3% low;
+%         offset unchanged with an 8 times finer grid (docs/xspec_model_comparison.md, grad). Commit 10e86a1.
+
+\new{The relativistic mode of \xs{grad}, seen face-on, is fainter than our disc and softer above about 1\,keV.
+This is the size of the effects of general relativity (efficiency, gravitational redshift, light bending) that our Newtonian model leaves out at small inclinations.}
+% source: Note 24: relativistic grad, face-on: our L_iso 1.8 times higher. Commit 10e86a1.
+
+\begin{figure}[ht]
+\centering
+\includegraphics[width=\textwidth]{xspec_vs_ours_grad.pdf}
+\caption{\new{Our disc without a wind (black) and \xs{grad} at the same $\Mdot$ with hardening factor 1, in its Newtonian (blue dashed) and relativistic (orange dotted) mode; $M = 10\,M_\odot$, $\rin = 6\,\rg$, face-on ($i = 1^\circ$), $\mdot_0 = 0.1$ (left) and 0.5 (right).}}
+\label{fig:grad}
+\end{figure}
+% figure: ULXspectra-mc docs/figures/xspec_vs_ours_grad.pdf, tools/xspec_models/compare_xspec_models.py paper, commit 10e86a1
+
+\section{\texorpdfstring{\new{slimbh: the relativistic slim disc}}{slimbh: the relativistic slim disc}}
+\label{sec:slimbh}
+
+\new{\xs{slimbh} takes the luminosity in Eddington units as its input; we set it to the luminosity of our disc (Fig.~\ref{fig:slimbh}).
+With colour factor 1 and no limb darkening, \xs{slimbh} agrees with our disc to within about 10\% below about 1\,keV.
+Above about 2\,keV our disc is harder, as with relativistic \xs{grad}: a Newtonian disc with zero torque at $6\,\rg$ is hotter near its inner edge than the relativistic one.
+Our luminosity is somewhat higher, by 14--40\%; part of this may be the Eddington luminosity assumed by \xs{slimbh}, which its table does not state.}
+% source: Note 24 "Results", slimbh f_col = 1: within +-10% below ~1 keV, ours harder above 2 keV; L_iso ours/slimbh 1.36-1.41
+%         at i = 30 deg, 1.14 at 60 deg. docs/xspec_model_comparison.md: Sadowski+11 probably 1.25e38 M/Msun against our
+%         1.47e38 M/Msun (not verified). Commit 10e86a1.
+
+\new{With TLUSTY atmospheres, the spectrum of \xs{slimbh} peaks at an energy 1.5--1.8 times higher than ours.
+This is the colour correction, which our model does not include.
+Photon trapping in our disc makes no visible difference at $L \approx \LEdd$, the highest luminosity at which \xs{slimbh} is valid.}
+% source: Note 24 "Results", slimbh TLUSTY; docs/xspec_model_comparison.md (mdot_0 = 1, R_trap = 12 r_g). Commit 10e86a1.
+
+\begin{figure}[ht]
+\centering
+\includegraphics[width=\textwidth]{xspec_vs_ours_slimbh.pdf}
+\caption{\new{Our disc (black) and \xs{slimbh} ($a = 0$, $\alpha = 0.1$) at the same $L/\LEdd$, with colour factor 1 (blue dashed) and with TLUSTY atmospheres (orange dotted); $M = 10\,M_\odot$, our disc at $\mdot_0 = 0.1$ (left, $L = 0.1\,\LEdd$) and 1 (right, $L = 1.1\,\LEdd$), $i = 30^\circ$ (top) and $60^\circ$ (bottom).}}
+\label{fig:slimbh}
+\end{figure}
+% figure: ULXspectra-mc docs/figures/xspec_vs_ours_slimbh.pdf, commit 10e86a1
+
+\section{\texorpdfstring{\new{agnslim: the slim disc at super-Eddington rates}}{agnslim: the slim disc at super-Eddington rates}}
+\label{sec:agnslim}
+
+\new{\xs{agnslim} was run as a pure disc, with its Comptonising regions switched off, and our disc with and without the wind of \citet{Poutanen2007} (Fig.~\ref{fig:agnslim}).
+At a sub-Eddington rate the two differ by the Newtonian versus relativistic difference seen with \xs{grad}; once this is divided out, they agree to a few per cent below 0.3\,keV at all accretion rates.
+Above 1\,keV \xs{agnslim} becomes harder than our disc as the accretion rate grows, because it moves the inner edge of the disc towards the horizon, whereas ours stays at $6\,\rg$.
+Without a wind, the luminosity of both models grows roughly as $1 + \ln\mdot_0$; with the wind, ours levels off at about $4\,\LEdd$.
+\xs{agnslim} was designed for active galactic nuclei, and here it is applied far outside that mass range.}
+% source: Note 24 "Results", agnslim: after dividing out the Newtonian/GR difference at mdot_0 = 0.3, agreement to 2-5% below 0.3 keV;
+%         harder by 1.6 at 2 keV and 3-4 at 4 keV for mdot_0 >= 10; agnslim R_in down to 2 r_g with T ~ R^-1/2 (Watarai+00, not cited here);
+%         L/L_Edd ours no wind / P07 wind / agnslim: 2.68/2.66/2.09 (3), 4.76/3.33/4.06 (10), 6.72/3.56/5.60 (30), 8.80/3.97/7.22 (100).
+%         docs/xspec_model_comparison.md, agnslim. Commit 10e86a1.
+% AUTHOR/calc session: how exactly is the Newtonian/GR difference "divided out" in Fig. agnslim (a spectral ratio at mdot_0 = 0.3,
+%         or the luminosity ratio)? The caption below follows Note 24 wording.
+
+\begin{figure}[ht]
+\centering
+\includegraphics[width=\textwidth]{xspec_vs_ours_agnslim.pdf}
+\caption{\new{Our disc without a wind (black: constant $\Mdot$, photon trapping inside $\Rtrap$) and with the wind of \citet{Poutanen2007} (grey), and \xs{agnslim} as a pure disc at the same physical $\Mdot$ (blue dashed); $M = 10\,M_\odot$, face-on, $\mdot_0 = 3$, 10, 30 and 100.}}
+\label{fig:agnslim}
+\end{figure}
+% figure: ULXspectra-mc docs/figures/xspec_vs_ours_agnslim.pdf, commit 10e86a1
+
+\section{\texorpdfstring{\new{sirf: the funnel of a supercritical wind}}{sirf: the funnel of a supercritical wind}}
+\label{sec:sirf}
+
+\new{\xs{sirf} describes the same kind of object as our model, but it is built differently, and the comparison needs care:}
+\begin{itemize}
+\item \new{\xs{sirf} has no disc.
+Its only surfaces are the inner wall of a cone with a fixed opening angle $\theta_{\rm f}$, a point-like bottom and an outer photosphere.}
+\item \new{All its energy enters at the bottom and diffuses out through the wind; nothing is released locally along the funnel.
+In our model each wind ring re-emits the energy released in the disc beneath it.}
+\item \new{Its spherization radius is 2--6 times larger than ours at the same accretion rate, so that radii must be converted through physical units.}
+\item \new{In XSPEC, the inner temperature and the normalization of \xs{sirf} are free, so that its link to the mass and the accretion rate is lost; we restore it by hand from the formulas of AKK09.}
+\item \new{These formulas hold only for ejection rates above about 9 in Eddington units.}
+\end{itemize}
+% source: Note 24 "Why sirf is hard to compare"; docs/xspec_model_comparison.md "Why sirf is hard to compare" items 1-5:
+%         AKK09 R_sph = 36 mdot r_g / cos theta_f (their eq. 2); ours P07fit ~ 6-8 mdot_0 r_g, M26 18 mdot_0 r_g;
+%         AKK09 eqs. 23, 31, 34 undefined for mdot < 9.4. Commit 10e86a1.
+
+\new{For Fig.~\ref{fig:sirf}, \xs{sirf} is given the same mass, funnel angle, wind rate and radii as our model.
+Its inner temperature is that of AKK09's equation~34, and its normalization follows from the geometry of \xs{sirf}:}
+\begin{equation}
+\new{E L_{E,\rm iso} = \frac{16\pi^2 \Rsph^2\,(kT_{\rm in})^4}{h^3 c^2}\;\frac{\mathcal{P}\,E^2}{\Delta E},}
+\label{eq:sirf_norm}
+\end{equation}
+% source: docs/xspec_model_comparison.md, sirf "sirf is not fitted": the sirf code gives projected areas / 2 pi in units of R_sph^2;
+%         photar (here P) is the photon array of sirf for an energy bin of width Delta E. Commit 10e86a1.
+\new{where $\mathcal{P}$ is the output of \xs{sirf} in an energy bin of width $\Delta E$ and $\Rsph$ is the spherization radius of AKK09.}
+
+\new{At the same mass and accretion rate, \xs{sirf} is fainter and softer than our model.
+Seen inside the funnel, it is several times fainter above 0.3\,keV; the difference is larger still when our spectrum includes the transfer correction, which beams more light up the funnel.
+The reason is its inner temperature, a few tenths of a keV, whereas our hottest visible disc is at about 2\,keV.
+Seen beyond its funnel angle, \xs{sirf} shows only its outer photosphere, a blackbody at 0.02--0.1\,keV.
+Our model still shows emission at 1--3\,keV at these inclinations, because our hot surface is the top of the wind photosphere near the centre, which is visible from the side.}
+% source: Note 24 "Results", sirf: 3-10 times fainter than ours above 0.3 keV inside the funnel, 20-100 times fainter than ours with
+%         MC transfer; t_in = 0.4-0.5 keV; beyond theta_f outer photosphere at 0.02-0.1 keV. docs/xspec_model_comparison.md. Commit 10e86a1.
+
+\begin{figure}[ht]
+\centering
+\includegraphics[width=\textwidth]{xspec_vs_ours_sirf.pdf}
+\caption{\new{Our model with the wind of \citet{Poutanen2007}, with (black) and without (grey) the transfer correction, and \xs{sirf} (red dashed) at the same mass, funnel angle $\theta_{\rm f}$, wind rate and radii, with its inner temperature and normalization from AKK09; $M = 10\,M_\odot$, $\mdot_0 = 100$ and 1000, $\theta_{\rm f} = 23^\circ$ or $46^\circ$ (set by our innermost streamline), $i = 1^\circ$, $30^\circ$ and $60^\circ$.}}
+\label{fig:sirf}
+\end{figure}
+% figure: ULXspectra-mc docs/figures/xspec_vs_ours_sirf.pdf, commit 10e86a1
+
+\section{\texorpdfstring{\new{NGC 6946 ULX-1}}{NGC 6946 ULX-1}}
+\label{sec:ngc6946}
+
+\new{AKK09 fitted the XMM-Newton spectrum of NGC~6946 ULX-1 with \xs{sirf}.
+Their fitted inner temperature, 1.8\,keV, is 4.4 times higher than their own equation~34 gives for the same parameters (Fig.~\ref{fig:ngc6946}, middle).
+In absolute units the luminosity of their fit would then be about 300 times the value they quote; the free normalization in XSPEC hides this.
+AKK09 themselves suggest a hardening factor and Doppler boosting as the explanation of a high temperature.}
+% source: Note 24 "Results", NGC 6946 ULX-1; docs/xspec_model_comparison.md (AKK09 table 1: t_in = 1.8 +0.3/-0.2 keV,
+%         theta_f = 19 +- 2 deg, mdot = 1e4 fixed, i = 0, r_in = 6e-4 R_sph -> mdot ~ 300; their eq. 34: 0.41 keV;
+%         L_iso = 9e41 erg/s with the absolute normalization, 300 times L_model = 3e39 erg/s; their sects. 5, 6.2). Commit 10e86a1.
+
+\new{Against our SED of this source, their fit misses by about 0.2\,dex over 0.3--10\,keV, and one of our fits by a few hundredths of a dex (Fig.~\ref{fig:ngc6946}, left); but they fitted a different, absorbed spectrum, so part of the difference comes from the data.
+Our fit has a wind rate below the range of AKK09's formulas, so that in \xs{sirf} it can be compared only in shape (Fig.~\ref{fig:ngc6946}, right): seen at our inclination, which lies beyond the funnel angle, \xs{sirf} shows only its outer photosphere.}
+% source: Note 24: rms 0.21 dex (AKK09 sirf, norm set to the data's 0.3-10 keV luminosity 1.15e40 erg/s) against 0.035 dex (ours);
+%         our fit: BH0 of the round mc_0p3-10keV (first round, 117-run table): M = 16 Msun, mdot_0 = 78, mdot_w = 6, i = 53 deg,
+%         theta_f = 46 deg; mdot_w = 6 < 9.4. Commit 10e86a1.
+% AUTHOR: the fit shown is BH0 of the first round; the final-round best fit of NGC6946 is BH3a (Table 6 of the paper).
+%         Ask the calculation session to redo the figure with BH3a, or keep BH0 and say so?
+
+\begin{figure}[ht]
+\centering
+\includegraphics[width=\textwidth]{xspec_vs_ours_sirf_ngc6946.pdf}
+\caption{\new{NGC~6946 ULX-1.
+Left: our SED (points), our fit (BH0, black) and the \xs{sirf} fit of AKK09 (red dashed, their table~1), scaled to the 0.3--10\,keV luminosity of the SED.
+Middle: the parameters of AKK09 ($\theta_{\rm f} = 19^\circ$, wind rate about 300, face-on) in our model (black) and in \xs{sirf}, with the inner temperature of their equation~34 (0.41\,keV, dashed) and their fitted 1.8\,keV (dotted), both with the absolute normalization of Eq.~\eqref{eq:sirf_norm}.
+Right: the parameters of our fit in \xs{sirf}, seen at our inclination ($i = 53^\circ$, dashed) and face-on (dotted), with the inner temperature set to our hottest visible temperature and the face-on luminosity to ours; shape only.}}
+\label{fig:ngc6946}
+\end{figure}
+% figure: ULXspectra-mc docs/figures/xspec_vs_ours_sirf_ngc6946.pdf, commit 10e86a1
+
+\section{\texorpdfstring{\new{Summary}}{Summary}}
+\label{sec:summary}
+
+\begin{itemize}
+\item \new{Without a wind, our disc agrees with the Newtonian \xs{grad} to about 1\%.}
+\item \new{The relativistic models (\xs{grad} in its relativistic mode, \xs{slimbh}, \xs{agnslim}) are softer than our disc above about 2\,keV, as expected for a Newtonian disc with zero torque at $6\,\rg$; at low energies they agree with it.}
+\item \new{At super-Eddington rates and without a wind, our disc and \xs{agnslim} have similar luminosities; the wind limits ours to a few $\LEdd$.}
+\item \new{\xs{sirf} is fainter and softer than our model at the same mass and accretion rate, and beyond its funnel angle it shows no X-rays.}
+\item \new{The published \xs{sirf} fit of NGC~6946 ULX-1 is 4.4 times hotter than AKK09's own equation~34.}
+\end{itemize}
+
+\new{Our model has neither a colour correction nor the effects of general relativity.
+A comparison at matched efficiency, which separates the Newtonian approximation from the other differences, will follow.}
+
+\bibliographystyle{plainnat}
+\bibliography{xspec_comparison}
+
+\end{document}
