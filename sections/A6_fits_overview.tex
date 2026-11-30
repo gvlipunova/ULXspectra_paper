@@ -73,3 +73,25 @@ Points: posterior median and 68\% interval of each preset, BH black, NS orange, 
 Made with \code{docs/scripts/plot\_fits\_by\_source.py} (code commit 9fc8e3c).}
 \label{fig:fits_epsw}
 \end{figure*}
+
+\new{Figure~\ref{fig:best_fits_components} splits each best fit of Table~\ref{tab:bestfit_params} (Fig.~\ref{fig:best_fits_mc}) into the light emitted by the wind photosphere, by the disc outside it and, for the NS fits, by the central emitter inside the magnetospheric radius; the transfer correction is applied to each emitting ring, so the parts add up to the total.}
+% source: ULXspectra-mc docs/for_paper_session.md Note 34 (figure and script 5648cfd), first sentence of the suggested text.
+
+\begin{figure*}[p]
+\centering
+\includegraphics[width=\textwidth]{best_fits_components.pdf}
+\caption{\new{Best fits of Table~\ref{tab:bestfit_params} at their own inclination, with the transfer correction, split into components: total (solid), wind photosphere (dashed), disc outside the wind photosphere (dotted) and, for NS fits, the central emitter inside $r_{\rm m}$ (dash-dotted).
+Each component includes its own scattered light, and the components add up to the total.
+Points: SED in the fitted band (grey); open points: not fitted.
+In 8 of the 11 BH panels the wind photosphere gives most of the 0.3--10\,keV light; the disc dominates only in HolmII (the wind is optically thin and forms no photosphere), HolmIX (no wind) and NGC6946.
+The hard end of the BH fits comes from the disc outside the wind where the wind is cool (M101ULS, NGC247S, NGC247SS over 0.3--10\,keV, NGC6946), and from the wind itself where it is hot (NGC300, NGC5408, NGC55).
+In all four NS fits the central emitter dominates; three have no wind, and in NGC7793 the wind adds the soft part below about 1\,keV.}}
+\label{fig:best_fits_components}
+\end{figure*}
+% figure: ULXspectra-mc docs/figures/best_fits_components.pdf, docs/scripts/plot_best_fits_components.py, commit 5648cfd (Note 34);
+%         components summaries/table6_spectra/<fit>/components.txt, fractions summaries/table6_components.tsv. Caption: Note 34 caption
+%         plus the findings (author 2026-11-30). 0.3-10 keV fractions wind/disc/central: HolmII BH0 0/1, HolmIX BH2 0/1, M101ULS BH3a
+%         0.99/0.01, M81ULS BH0 1.00/0.00, NGC247S BH3a 0.62/0.38, NGC247SS BH4a 0.97/0.03, NGC247SS BH2 1.00/0.00, NGC300 BH2 0.67/0.33,
+%         NGC5408 BH2 0.99/0.01, NGC55 BH0 0.98/0.02, NGC6946 BH3a 0.27/0.73; M51ULS, NGC1313B, NGC1313H central 1; NGC7793 NS7r
+%         0.19/0.04/0.77 (wind 0.71 of 0.3-2 keV). Components sum to the total to 3e-16; totals within 1% of Fig. best_fits_mc.
+%         The split output (compute_nuLnu_model_split) does not change the model: 13 reference spectra bit-identical.

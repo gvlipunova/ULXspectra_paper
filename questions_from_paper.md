@@ -58,7 +58,6 @@ Started 2026-11-30.
 - **C4. mc28b re-runs** (`sections/A1_numerics.tex:62`): did they replace the nine mc28 fits? Drop the last sentence of the paragraph if no later round is used. This may now be outdated by the final round.
 - **C5. NS3a with ε_w = 0.5** (`sections/parameters.tex:17`): the clause about the old mc_0p3-10keV fits may now be outdated by the final round. Please confirm, then adjust it.
 - **C6. GR-matched XSPEC comparison** (PLAN 8.5 X7): it is announced as a later note.
-- **C8. Variant of Fig. 10 (fig:best_fits_mc) with the disc and wind contributions** (asked 2026-11-30): the best fits of Table 6 with the spectrum split into its components.
 
 ## D. References still marked VERIFY
 
@@ -75,3 +74,4 @@ Started 2026-11-30.
 
 - **C7. Temperature profiles behind Fig. agnslim** (`xspec_comparison/xspec_comparison.tex`, Fig. 3; asked 2026-11-30): T_eff(R) of our windless disc and of agnslim for ṁ₀ = 3, 10, 30 and 100. Also: agnslim's outer radius with log_rout = −1, and whether it explains the excess of agnslim below 0.01 keV. **Answered 2026-11-30 in Note 29 (cb260ba):** the profiles are Fig. agnslim_temps (f815ee8); agnslim's outer radius is the self-gravity radius, 1.1–5.2×10⁵ GM/c², which fully explains the excess below 0.01 keV. Both are now in Sect. agnslim of xspec_comparison.tex.
 - **A30. Redo Fig. 2 (slimbh)?** (`xspec_comparison/xspec_comparison.tex`, Sect. slimbh; Note 31, item 3): slimbh's luminosity is in units of L_Edd with κ = 0.4, so its curves in Fig. 2 have about 15% too little luminosity. Redo the figure at the same physical L? The text now names this as the main cause of the 14–40% difference. **Answered 2026-11-30:** the author asked for it; redone in Note 32 (5129bae, figure 14693ef), Sect. slimbh rewritten.
+- **C8. Variant of Fig. 10 (fig:best_fits_mc) with the disc and wind contributions** (asked 2026-11-30): the best fits of Table 6 with the spectrum split into its components. **Answered 2026-11-30 in Note 34 (5648cfd):** Fig. best_fits_components in App. fitsoverview, cited from the caption of Fig. best_fits_mc.
