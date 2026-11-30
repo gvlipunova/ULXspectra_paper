@@ -112,28 +112,31 @@ Photon trapping in our disc makes no visible difference at $L \approx \LEdd$, th
 \section{\texorpdfstring{\new{agnslim: the slim disc at super-Eddington rates}}{agnslim: the slim disc at super-Eddington rates}}
 \label{sec:agnslim}
 
-\new{\xs{agnslim} was run as a pure disc, with its Comptonising regions switched off, and our disc with and without the wind of \citet{Poutanen2007} (Fig.~\ref{fig:agnslim}).
-At a sub-Eddington rate the two differ by the Newtonian versus relativistic difference seen with \xs{grad}.
-To remove it, we divide the ratio of the two spectra at each accretion rate, energy bin by energy bin, by the same ratio at $\mdot_0 = 0.3$; the two models then agree to a few per cent below 0.3\,keV at all accretion rates.
-Above 1\,keV \xs{agnslim} becomes harder than our disc as the accretion rate grows, because it moves the inner edge of the disc towards the horizon, whereas ours stays at $6\,\rg$.
-Without a wind, the luminosity of both models grows roughly as $1 + \ln\mdot_0$; with the wind, ours levels off at about $4\,\LEdd$.
+\new{\xs{agnslim} was run as a pure disc, with its Comptonising regions switched off, and our disc without a wind, with constant $\Mdot$ and photon trapping inside $\Rtrap$ (Fig.~\ref{fig:agnslim}).
+Without a wind, our disc and \xs{agnslim} trap radiation inside regions of similar size, and their spectra agree below about 0.3\,keV.
+Our disc, which ends at the innermost stable orbit of the Newtonian potential, is somewhat brighter between 0.3 and a few keV, while \xs{agnslim}, whose inner edge moves towards the horizon as the accretion rate rises, is harder above about 5\,keV at the highest rates.
+The luminosity of both grows only logarithmically with the accretion rate, and ours is somewhat higher, because a Newtonian disc ending at $6\,\rg$ converts more of the accretion energy into radiation.
+With the wind of \citet{Poutanen2007}, the luminosity of our model rises only to about 4--5\,$\LEdd$ at $\mdot_0 = 100$.
 \xs{agnslim} was designed for active galactic nuclei, and here it is applied far outside that mass range.}
-% source: Note 25, item 2 (41fc507): R_0(E) = ours/agnslim at mdot_0 = 0.3 per energy bin; at each mdot_0 ours/agnslim is divided
-%         by R_0(E); the figure shows the raw curves. Note 25: agreement 2-7% below 0.3 keV, agnslim harder x2-3 at 2 keV, x5-11 at 4 keV;
-%         docs/xspec_model_comparison.md at the later local commit 68ff1c3 (windless disc with eps_w = 0, 4a2729b): 0.96-0.98 below
-%         0.3 keV, 0.62-0.68 at 2 keV, 0.23-0.37 at 4 keV. The text gives no numbers until the two are reconciled (question to the
-%         calculation session, 2026-11-30). agnslim R_in down to 2 r_g with T ~ R^-1/2 (Watarai+00, not cited here).
-%         L/L_Edd ours no wind / P07 wind / agnslim: 2.68/2.66/2.09 (3), 4.76/3.33/4.06 (10), 6.72/3.56/5.60 (30), 8.80/3.97/7.22 (100)
-%         (Note 24, 10e86a1; the no-wind values also in 68ff1c3).
+% source: Note 26 (figure 4a2729b, text 68ff1c3, merged 3e2c37a; notes e5afc00), suggested text used. Windless disc with eps_w = 0
+%         (no launching cost without a wind; PLAN 8.5 X8). L/L_Edd (face-on, L = L_iso/2) ours / agnslim: 2.68/2.09 (mdot_0 = 3),
+%         4.76/4.06 (10), 6.72/5.60 (30), 8.80/7.22 (100): ours 17-28% higher (eta 1/12 against 0.057). agnslim local-Eddington radius
+%         1.1-1.4 times our R_trap = 12 mdot_0 r_g; agnslim R_in 6.0, 5.6, 3.6, 2.3 r_g. Ours up to 1.5 times brighter at 0.3 keV to a few keV;
+%         agnslim 3.7 times brighter at 10 keV for mdot_0 = 100. Within a few per cent below 0.3 keV (raw ratio 1.03-1.11 at 0.1-0.3 keV
+%         for mdot_0 <= 30, 1.25 at 0.3 keV for 100; docs/xspec_model_comparison.md).
+%         Wind (P07), angle-averaged L/L_Edd, with transfer correction / opaque photosphere: 2.3/2.3 (3), 3.2/3.2 (10), 4.0/3.7 (30),
+%         4.8/3.8 (100) (Note 26).
+%         Notes 25 numbers (2.2-5.6 L_Edd etc.) were wrong (launching cost applied without a wind) and are not used.
+%         The superseded figure xspec_vs_ours_superedd_nowind.pdf (comparison with Newtonian grad) is not included.
 
 \begin{figure}[ht]
 \centering
 \includegraphics[width=\textwidth]{xspec_vs_ours_agnslim.pdf}
-\caption{\new{Our disc without a wind (black: constant $\Mdot$, photon trapping inside $\Rtrap$) and with the wind of \citet{Poutanen2007} (grey), and \xs{agnslim} as a pure disc at the same physical $\Mdot$ (blue dashed); $M = 10\,M_\odot$, face-on, $\mdot_0 = 3$, 10, 30 and 100.
-The curves are shown as computed, without correction; the agreement quoted in the text refers to the ratio of the two spectra at each $\mdot_0$, divided energy bin by energy bin by the same ratio at $\mdot_0 = 0.3$, which removes the difference between the Newtonian and the Novikov--Thorne inner disc.}}
+\caption{\new{Our disc without a wind (black: constant $\Mdot$, photon trapping inside $\Rtrap$) and \xs{agnslim} as a pure disc (blue dashed); $M = 10\,M_\odot$, face-on, $\mdot_0 = 3$, 10, 30 and 100.
+Both spectra are shown as computed, without any correction; the accretion rate is the same in both models, and our disc has no wind.}}
 \label{fig:agnslim}
 \end{figure}
-% figure: ULXspectra-mc docs/figures/xspec_vs_ours_agnslim.pdf, commit 10e86a1
+% figure: ULXspectra-mc docs/figures/xspec_vs_ours_agnslim.pdf, commit 4a2729b (Note 26; was 10e86a1 with the wind curve)
 
 \section{\texorpdfstring{\new{sirf: the funnel of a supercritical wind}}{sirf: the funnel of a supercritical wind}}
 \label{sec:sirf}
@@ -214,8 +217,8 @@ Right: our fit (black) and \xs{sirf} with its parameters, seen at our inclinatio
 
 \begin{itemize}
 \item \new{Without a wind, our disc agrees with the Newtonian \xs{grad} to about 1\%.}
-\item \new{The relativistic models (\xs{grad} in its relativistic mode, \xs{slimbh}, \xs{agnslim}) are softer than our disc above about 2\,keV, as expected for a Newtonian disc with zero torque at $6\,\rg$; at low energies they agree with it.}
-\item \new{At super-Eddington rates and without a wind, our disc and \xs{agnslim} have similar luminosities; the wind limits ours to a few $\LEdd$.}
+\item \new{The relativistic models (\xs{grad} in its relativistic mode, \xs{slimbh}) are softer than our disc above about 2\,keV, as expected for a Newtonian disc with zero torque at $6\,\rg$; at low energies they agree with it.}
+\item \new{At super-Eddington rates and without a wind, our disc and \xs{agnslim} trap radiation in regions of similar size and agree below about 0.3\,keV; \xs{agnslim} is harder at the highest rates, because its inner edge moves towards the horizon. With the wind, our luminosity rises only to a few $\LEdd$.}
 \item \new{\xs{sirf} is fainter and softer than our model at the same mass and accretion rate, and beyond its funnel angle it shows no X-rays.}
 \item \new{The published \xs{sirf} fit of NGC~6946 ULX-1 is 4.4 times hotter than AKK09's own equation~34.}
 \end{itemize}
