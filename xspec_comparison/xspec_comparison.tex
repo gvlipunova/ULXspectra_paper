@@ -142,6 +142,7 @@ Inside $r_{\rm Edd}$ the temperature follows $T \propto R^{-1/2}$, so $r_{\rm Ed
 %         Novikov-Thorne T_eff (amytemp, R in R_g) falls below fcrit = 3.749e23 (1e7/M) * factor, factor = 2.39; 4 pi sigma fcrit R_g^2
 %         = 1.002 x 1.39e38 M erg/s = agnslim's L_Edd (checked 2026-11-30). Inside r_edd T = T_edd (R/r_edd)^-1/2
 %         (docs/xspec_model_comparison.md, Note 29); no r_edd at mdot_0 = 3 (Note 29).
+
 \new{\xs{agnslim} has no relativistic photon transfer: the local temperature follows the Novikov--Thorne disc, but the emergent flux is only scaled by $\cos i/0.5$, and the only redshift is the cosmological one.
 In our runs the ratio of \xs{agnslim} to our disc in isotropic luminosity is 1.019 at every inclination.}
 % source: ULXspectra-mc docs/for_paper_session.md Note 33 (1678048, table), from the HEASoft 6.37.1 source and our runs;
@@ -318,9 +319,11 @@ Right: our fit (black) and \xs{sirf} with its parameters, seen at our inclinatio
 \label{sec:grmatched}
 
 \new{To separate the effects of general relativity from those of the accretion physics, we repeated the comparison with the inner radius of our disc set to $8.77\,\rg$ ($\rg = GM/c^2$), where a Newtonian disc has the radiative efficiency of a relativistic disc around a non-rotating black hole (Figs.~\ref{fig:grmatched_subedd} and~\ref{fig:grmatched_agnslim}).
-Below the Eddington rate the remaining differences are those expected from relativity: a slightly harder spectrum, because the relativistic disc radiates down to $6\,\rg$, and an inclination-dependent redshift and beaming, of about 20\% in luminosity.
+
+Below the Eddington rate, the remaining differences are those expected from relativity: a slightly harder spectrum, because the relativistic disc radiates down to $6\,\rg$, and an inclination-dependent redshift and beaming, of about 20\% in luminosity.
 Above the Eddington rate, once the inner edge of \xs{agnslim} is fixed at the innermost stable orbit and both discs have the same outer radius, the two models differ in only one respect, the radius at which the disc becomes advective: our trapping radius, $12\mdot_0\,\rg$, is smaller than the radius of local Eddington flux of \xs{agnslim} by a factor of up to 1.4, which makes our disc up to 30\% more luminous at $\mdot_0=100$.
 With the same radius, the two spectra agree as closely as they do below the Eddington rate.
+
 \new{The inclination-dependent differences below the Eddington rate (14--19\% fainter face-on and at $30^\circ$, about equal at $60^\circ$) appear only against \xs{grad} and \xs{slimbh}, because only these two include relativistic photon transfer.
 \xs{agnslim}, \xs{sirf} and our model differ from each other only through their emission: the apparent luminosity of \xs{agnslim} and of our disc depends on inclination only through $\cos i$, and that of \xs{sirf} also through its funnel geometry.}
 % source: ULXspectra-mc docs/for_paper_session.md Note 33 (1678048, table), from the HEASoft 6.37.1 source and our runs;
