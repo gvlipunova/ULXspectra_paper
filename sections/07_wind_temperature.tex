@@ -133,6 +133,11 @@ The model does not determine the wind toll $\epsilon_{\rm w}$.
 Energy conservation allows any value between 0 and 1; at $\epsilon_{\rm w} = 1$ the whole release inside $\Rsph$ is paid as the toll, and no photons are left from there.
 % source: the author 2026-11-09
 $\epsilon_{\rm w}$ is therefore a free parameter, and in the fits it acts mainly on the brightness of the wind: where $\epsilon_{\rm w}$ is much larger than the advection ratio $\taup v_{\rm w}/c$, it works as a free dimmer of the wind.
+\new{The toll is a fixed share of the release in the launching zone and does not scale with the mass the wind carries: in the presets with a set inner accretion rate it stays the same as the fraction reaching the inner disc approaches unity, and vanishes only when no wind is launched at all.}
+\new{Near that limit the energy spent per launched gram is therefore overestimated; a toll proportional to the launched mass is left for future work.}
+% source: ULXspectra-mc docs/for_paper_session.md Note 37 (c039e83), PLAN 8.5 X8 decision (a292fe4, author 2026-12-02, option 1):
+%         eps_w is a fixed share of the launching-zone release (inner launch radius to R_sph); no toll at f_in = 1 (b4635d4).
+%         11 of 120 selected fits of the free-f_in presets have f_in > 0.9; none at f_in = 1; fits unchanged.
 A lower bound on the toll from the energy the wind needs is discussed in Sect.~\ref{sec:disc:epsw}.
 % source: ULXspectra-mc PLAN.md C21 (check of eps_w against tau_perp v_w/c, 2026-11-04: 8 of 25 fits with eps_w free,
 %         f_cor <~ 0.05 there; "eps_w is treated as phenomenological"); fits from before the step at R_sph
