@@ -38,6 +38,7 @@ Started 2026-11-30.
 - **A28. Statement of the NGC5408 funnel** (`sections/A3_monte_carlo.tex:490`): keep "not shown", add an NGC5408 curve to Fig. funnel_wind, or drop the sentence?
 - **A29. Dotted (scaled) curves in the sirf matched figure** (`xspec_comparison/xspec_comparison.tex:184`): keep them, or drop them? Dropping them needs a redraw by the calculation session.
 - **A31. How to refer to the XSPEC comparison document** (`sections/02_model_overview.tex`, after "The model is used to fit 15 observed spectra"): online material, arXiv, or the repository?
+- **A32. Switch the paper to the scaled wind toll ε_w(1 − f_in)?** (code branch `toll-scaling`; status 2026-12-02 21:15, Note 39 to follow): 79 of 135 affected fits change; provisionally the best preset changes in 5 of 15 source sets (HolmII, NGC5408, M51ULS, NGC247S, M101ULS). Until the whole set is redone under one rule, the paper stays on tag `manuscript-v1` and the Sect. 7 text of Note 37.
 
 ## B. For the author: sources, names, data, authorship
 
