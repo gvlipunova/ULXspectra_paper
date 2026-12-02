@@ -49,6 +49,7 @@ Started 2026-11-30.
 - **B5. Affiliations 3 and 4, and the author order** (`main.tex:68`).
 - **B6. Code reviewers** (`sections/13_availability.tex:6`): their names.
 - **B7. Release and data sentence** (`sections/13_availability.tex:20`): keep the placeholder until the release? Are the fitted spectra public, and may the reviewers see them now?
+- **B8. Identity of M51ULS — ON HOLD until the coauthors reply (author 2026-12-02)** (code repo Note 36, a7e75ed; `sections/09_fitting.tex:39`, `sections/A5_masses.tex:26`): the SED is almost entirely one modified blackbody at kT ≈ 0.17 keV, like the eclipsing supersoft source M51-ULS-1, not the hard pulsar M51 ULX-7 named in tab:sources and tab:masses. Nothing from Note 36 goes into the paper until the coauthors answer. If it is M51-ULS-1: change both table rows (type, P_spin, P_orb, companion mass, RodriguezCastillo2020), redraw Fig. 24 with M51ULS grey, add the Note 36 text and the M51-ULS-1 references (Urquhart & Soria 2016 VERIFY, Wang et al. 2018). M81ULS ("M81 X-6?") has the same question (single cold modified blackbody, kT ≈ 0.09 keV).
 
 ## C. For the calculation session (or the author to check)
 
