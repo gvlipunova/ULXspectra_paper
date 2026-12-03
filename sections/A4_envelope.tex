@@ -27,7 +27,10 @@ R_*^2 = \frac{\sqrt{3k_{\rm ff}}\,R_{\rm T}^{3/2}}{\sigma_{\rm T}} .
 \end{equation}
 % source: thermalization_in_wind.md sect. 4; checked (Claude): (R_T/r) sqrt(3 k_ff R_T/(sigma_T^2 r^2)) = 1
 
-For the parameters of SS~433 in \citet{Lipunova1999}, $m = 10$, $\mdot = 1000$, $A_1A_2A_3 = 0.5\cdot0.87\cdot3$, $\lambda = 5500$~\AA{} and $T = 3.5\times10^4$~K, we find $k_{\rm ff} = 6.4\times10^{-39}$~cm$^5$, $R_{\rm T} = 6.4\times10^{11}$~cm (their eq.~29) and $R_{\rm s} = A_2\mdot R_{\rm o} = 7.7\times10^{10}$~cm, with $R_{\rm o} = 3R_{\rm g}$ and $R_{\rm g} = 2GM/c^2$.
+For the parameters of SS~433 in \citet{Lipunova1999}, $m = 10$, $\mdot = 1000$, $A_1A_2A_3 = 0.5\cdot0.87\cdot3$, $\lambda = 5500$~\AA{} and $T = 3.5\times10^4$~K, we find $k_{\rm ff} = 6.4\times10^{-39}$~cm$^5$, $R_{\rm T} = 6.4\times10^{11}$~cm (their eq.~29) and $R_{\rm s} = A_2\mdot R_{\rm o} = \new{7.7\times10^{9}}$~cm, with $R_{\rm o} = 3R_{\rm g}$ and $R_{\rm g} = 2GM/c^2$.
 Equation~\eqref{eq:env_rstar} gives $R_* = 3.3\times10^{11}$~cm $\approx 0.5R_{\rm T}$, above $R_{\rm s}$, that is $\tau_* = R_{\rm T}/R_* \approx 2$, and Eq.~\eqref{eq:env_Fnu} gives $F_\nu/\pi B_\nu = 0.27$.
 % source: thermalization_in_wind.md sect. 4 table; checked (Claude): r_* = 3.27e11 cm, (k_ff/(4 sigma_T^2 R_T))^(1/4) = 0.274
+% R_s corrected 2026-12-03 (author; thermalization_in_wind.md sect. 4 table has 7.7e10): L99 eq. 26 A_2 = R_s/(mdot R_o),
+%   mdot = Mdot_o/Mdot_cr with Mdot_cr = 12 L_Edd/c^2 (L99 eq. 11, 16 with R_o = 3 R_g), R_g = 2GM/c^2 (consistent with L99
+%   v_inf(R_s) = 0.62 c mdot^-1/2); 0.87 * 1000 * 3 * 2.95e6 cm = 7.7e9 cm. Checked on arXiv astro-ph/9906324.
 In the regime of that paper, the envelope thus thermalises optical photons at $\tau \approx 2$ inside it, and scattering above that layer modifies the spectrum: the modified blackbody there is correct.
