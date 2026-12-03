@@ -39,6 +39,7 @@ Started 2026-11-30.
 - **A29. Dotted (scaled) curves in the sirf matched figure** (`xspec_comparison/xspec_comparison.tex:184`): keep them, or drop them? Dropping them needs a redraw by the calculation session.
 - **A31. How to refer to the XSPEC comparison document** (`sections/02_model_overview.tex`, after "The model is used to fit 15 observed spectra"): online material, arXiv, or the repository?
 - **A32. Switch the paper to the scaled wind toll ε_w(1 − f_in)?** (code branch `toll-scaling`; status 2026-12-02 21:15, Note 39 to follow): 79 of 135 affected fits change; provisionally the best preset changes in 5 of 15 source sets (HolmII, NGC5408, M51ULS, NGC247S, M101ULS). Until the whole set is redone under one rule, the paper stays on tag `manuscript-v1` and the Sect. 7 text of Note 37.
+- **A33. R_T in App. envelope** (`sections/A4_envelope.tex:30`; found 2026-12-03): L99 eq. 29 is R_T = 1.77e6 A_1 sqrt(A_2 A_3) m mdot^(3/2) cm = 4.5e11 cm (also from eqs. 26–28 directly), not 6.4e11 (that is sqrt(A_1 A_2 A_3)). Then R_* = 2.5e11 cm ≈ 0.56 R_T, tau_* ≈ 1.8, F_nu/(pi B_nu) = 0.30 instead of 3.3e11, 0.5 R_T, 2, 0.27. Conclusion unchanged. Correct the paper, and ask the calculation session to correct thermalization_in_wind.md sect. 4?
 
 ## B. For the author: sources, names, data, authorship
 
