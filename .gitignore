@@ -17,3 +17,6 @@ SEA_spectrum.zip
 
 # Separate note on XSPEC models: built PDF
 xspec_comparison/xspec_comparison.pdf
+
+# Separate document with the corner plots of the v1 best fits: built PDF
+corners_v1/corners_v1.pdf

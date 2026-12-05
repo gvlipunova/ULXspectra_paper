@@ -1,0 +1,484 @@
+\documentclass[a4paper,10pt]{article}
+\usepackage[margin=1.5cm]{geometry}
+\usepackage{graphicx,booktabs}
+\usepackage[hidelinks]{hyperref}
+\usepackage[T1]{fontenc}
+\title{Corner plots of the best fits\\\large companion to the paper, version v1}
+\date{fits and Table~6 of ULXspectra tag \texttt{manuscript-v1} (c039e83); plots by ULXspectra-mc 88dedfc}
+\begin{document}
+\maketitle
+\noindent
+One best fit per source, as in Table~6 of version v1 of the paper (two for
+NGC247SS: 0.3--10 and 0.3--1.7~keV). For each fit, the corner plots of the
+fitter (\texttt{psrcs/corners\_tools.py}) are redrawn from the stored posterior
+(\texttt{docs/scripts/replot\_corners\_v1.py}): the sampled free parameters,
+the same parameters in physical units, and two sets of derived quantities,
+geometry and emission.
+
+\begin{itemize}
+\item Samples: the production part of the adaptive DE chain (200 walkers,
+burn-in removed, thinned by the autocorrelation time), all of them plotted.
+\item Dashed lines in the histograms: the 16th, 50th and 84th percentiles;
+the titles give the median with these offsets (as in Table~6).
+\item Blue lines: the sample with the highest posterior among the plotted
+ones, which is close to but not exactly the best fit of Table~6.
+\item The priors are flat over the box of each sampled parameter (flat in $i$).
+Parameters fixed in a preset are not shown.
+\item $\chi^2$ uses one $\sigma = 0.08$~dex for every SED point, so it
+measures the rms log deviation and is not by itself a goodness of fit.
+\item NGC1313B NS5r, NGC1313H NS5r and M51ULS NS6r launch no wind over their
+posterior: the wind quantities are undefined and left out, and there is no
+emission corner.
+\end{itemize}
+
+\begin{table}[h!]\centering\small
+\begin{tabular}{llllll}
+\toprule
+Fit & run & $\chi^2/n$ & rms, fit $\to$ with MC (dex) & $i$ (deg) & page\\
+\midrule
+HolmII BH0 & mc28\_0p3-10keV & 0.168/30 & 0.006 $\to$ 0.036 & 50 +12/$-$26 & \pageref{fig:HolmII.BH0.mc28_0p3-10keV:1} \\
+HolmIX BH2 & mc28\_0p3-10keV & 1.86/30 & 0.020 $\to$ 0.019 & 17 +17/$-$12 & \pageref{fig:HolmIX.BH2.mc28_0p3-10keV:1} \\
+M101ULS BH3a & mc28\_0p3-10keV & 99.2/20 & 0.178 $\to$ 0.199$^*$ & 49 +0/$-$0 \S & \pageref{fig:M101ULS.BH3a.mc28_0p3-10keV:1} \\
+M51ULS NS6r & mc28\_0p3-10keV & 175/30 & 0.193 $\to$ 0.180$^*$ & 66 +1/$-$1 & \pageref{fig:M51ULS.NS6r.mc28_0p3-10keV:1} \\
+M81ULS BH0 & mc28\_0p3-10keV & 0.208/15 & 0.009 $\to$ 0.028$^*$ & 61 +16/$-$10 & \pageref{fig:M81ULS.BH0.mc28_0p3-10keV:1} \\
+NGC1313B NS5r & mc28\_0p3-10keV & 2.11/30 & 0.021 $\to$ 0.022 & 36 +2/$-$2 & \pageref{fig:NGC1313B.NS5r.mc28_0p3-10keV:1} \\
+NGC1313H NS5r & mc32\_0p3-10keV & 2.21/30 & 0.022 $\to$ 0.044$^*$ & 25 +1/$-$2 & \pageref{fig:NGC1313H.NS5r.mc32_0p3-10keV:1} \\
+NGC247S BH3a & mc28\_0p3-10keV & 0.102/27 & 0.005 $\to$ 0.031 & 56 +20/$-$36 & \pageref{fig:NGC247S.BH3a.mc28_0p3-10keV:1} \\
+NGC247SS BH4a & mc28\_0p3-10keV & 264/29 & 0.242 $\to$ 0.233 & 74 +0/$-$0 \S & \pageref{fig:NGC247SS.BH4a.mc28_0p3-10keV:1} \\
+NGC247SS BH2 (0.3--1.7 keV) & mc30\_0p3-1p7keV & 1.09/15 & 0.022 $\to$ 0.022$^*$ & 57 +13/$-$7 & \pageref{fig:NGC247SS.BH2.mc30_0p3-1p7keV:1} \\
+NGC300 BH2 & mc28\_0p3-10keV & 0.143/30 & 0.006 $\to$ 0.017 & 62 +5/$-$4 & \pageref{fig:NGC300.BH2.mc28_0p3-10keV:1} \\
+NGC5408 BH2 & mc32\_0p3-10keV & 2.49/30 & 0.023 $\to$ 0.024$^*$ & 46 +2/$-$1 \S & \pageref{fig:NGC5408.BH2.mc32_0p3-10keV:1} \\
+NGC55 BH0 & mc30\_0p3-10keV & 1.19/28 & 0.017 $\to$ 0.016$^*$ & 54 +25/$-$37 & \pageref{fig:NGC55.BH0.mc30_0p3-10keV:1} \\
+NGC6946 BH3a & mc28\_0p3-10keV & 6.22/30 & 0.036 $\to$ 0.054 & 26 +20/$-$19 & \pageref{fig:NGC6946.BH3a.mc28_0p3-10keV:1} \\
+NGC7793 NS7r & mc28\_0p3-10keV & 0.597/30 & 0.011 $\to$ 0.020 & 18 +13/$-$12 & \pageref{fig:NGC7793.NS7r.mc28_0p3-10keV:1} \\
+\bottomrule
+\end{tabular}
+\caption{The fits in this document (Table~6, v1). \S: $i$ at the funnel edge;
+$^*$: MC with $10^6$ packets.}
+\end{table}
+
+\tableofcontents
+\clearpage
+\section*{HolmII BH0}
+\addcontentsline{toc}{section}{HolmII BH0}
+\noindent Run \texttt{mc28\_0p3-10keV}, fitted 0.3--10 keV; Table~6: $\chi^2/n$ = 0.168/30, rms 0.006 $\to$ 0.036 dex, $i$ = 50 +12/$-$26$^\circ$.
+
+\begin{figure}[h!]\centering
+\includegraphics[width=\textwidth,height=0.8\textheight,keepaspectratio]{figures/HolmII.BH0.mc28_0p3-10keV.sampled_free_params.pdf}
+\caption{HolmII BH0. Sampled free parameters, as sampled (logarithms where the prior is flat in the logarithm).}
+\label{fig:HolmII.BH0.mc28_0p3-10keV:1}
+\end{figure}
+\clearpage
+\begin{figure}[h!]\centering
+\includegraphics[width=\textwidth,height=0.8\textheight,keepaspectratio]{figures/HolmII.BH0.mc28_0p3-10keV.physical_params.pdf}
+\caption{HolmII BH0. The same posterior in physical (linear) units.}
+\label{fig:HolmII.BH0.mc28_0p3-10keV:2}
+\end{figure}
+\clearpage
+\begin{figure}[h!]\centering
+\includegraphics[width=\textwidth,height=0.8\textheight,keepaspectratio]{figures/HolmII.BH0.mc28_0p3-10keV.requested_2a.pdf}
+\caption{HolmII BH0. Derived geometry: mass, accretion rate, the fraction of it lost to the wind, disc radii, launch and spherization radii, inner and outer wind photosphere, wind opening, magnetospheric parameter and inclination (only quantities that vary are shown).}
+\label{fig:HolmII.BH0.mc28_0p3-10keV:3}
+\end{figure}
+\clearpage
+\begin{figure}[h!]\centering
+\includegraphics[width=\textwidth,height=0.8\textheight,keepaspectratio]{figures/HolmII.BH0.mc28_0p3-10keV.requested_2b.pdf}
+\caption{HolmII BH0. Derived emission: the wind temperature correction factor, the isotropic wind-to-disc luminosity ratio and the maximum disc, wind and funnel-wall temperatures.}
+\label{fig:HolmII.BH0.mc28_0p3-10keV:4}
+\end{figure}
+
+\clearpage
+\section*{HolmIX BH2}
+\addcontentsline{toc}{section}{HolmIX BH2}
+\noindent Run \texttt{mc28\_0p3-10keV}, fitted 0.3--10 keV; Table~6: $\chi^2/n$ = 1.86/30, rms 0.020 $\to$ 0.019 dex, $i$ = 17 +17/$-$12$^\circ$.
+
+\begin{figure}[h!]\centering
+\includegraphics[width=\textwidth,height=0.8\textheight,keepaspectratio]{figures/HolmIX.BH2.mc28_0p3-10keV.sampled_free_params.pdf}
+\caption{HolmIX BH2. Sampled free parameters, as sampled (logarithms where the prior is flat in the logarithm).}
+\label{fig:HolmIX.BH2.mc28_0p3-10keV:1}
+\end{figure}
+\clearpage
+\begin{figure}[h!]\centering
+\includegraphics[width=\textwidth,height=0.8\textheight,keepaspectratio]{figures/HolmIX.BH2.mc28_0p3-10keV.physical_params.pdf}
+\caption{HolmIX BH2. The same posterior in physical (linear) units.}
+\label{fig:HolmIX.BH2.mc28_0p3-10keV:2}
+\end{figure}
+\clearpage
+\begin{figure}[h!]\centering
+\includegraphics[width=\textwidth,height=0.8\textheight,keepaspectratio]{figures/HolmIX.BH2.mc28_0p3-10keV.requested_2a.pdf}
+\caption{HolmIX BH2. Derived geometry: mass, accretion rate, the fraction of it lost to the wind, disc radii, launch and spherization radii, inner and outer wind photosphere, wind opening, magnetospheric parameter and inclination (only quantities that vary are shown).}
+\label{fig:HolmIX.BH2.mc28_0p3-10keV:3}
+\end{figure}
+\clearpage
+\begin{figure}[h!]\centering
+\includegraphics[width=\textwidth,height=0.8\textheight,keepaspectratio]{figures/HolmIX.BH2.mc28_0p3-10keV.requested_2b.pdf}
+\caption{HolmIX BH2. Derived emission: the wind temperature correction factor, the isotropic wind-to-disc luminosity ratio and the maximum disc, wind and funnel-wall temperatures.}
+\label{fig:HolmIX.BH2.mc28_0p3-10keV:4}
+\end{figure}
+
+\clearpage
+\section*{M101ULS BH3a}
+\addcontentsline{toc}{section}{M101ULS BH3a}
+\noindent Run \texttt{mc28\_0p3-10keV}, fitted 0.3--10 keV; Table~6: $\chi^2/n$ = 99.2/20, rms 0.178 $\to$ 0.199$^*$ dex, $i$ = 49 +0/$-$0 \S$^\circ$.
+
+\begin{figure}[h!]\centering
+\includegraphics[width=\textwidth,height=0.8\textheight,keepaspectratio]{figures/M101ULS.BH3a.mc28_0p3-10keV.sampled_free_params.pdf}
+\caption{M101ULS BH3a. Sampled free parameters, as sampled (logarithms where the prior is flat in the logarithm).}
+\label{fig:M101ULS.BH3a.mc28_0p3-10keV:1}
+\end{figure}
+\clearpage
+\begin{figure}[h!]\centering
+\includegraphics[width=\textwidth,height=0.8\textheight,keepaspectratio]{figures/M101ULS.BH3a.mc28_0p3-10keV.physical_params.pdf}
+\caption{M101ULS BH3a. The same posterior in physical (linear) units.}
+\label{fig:M101ULS.BH3a.mc28_0p3-10keV:2}
+\end{figure}
+\clearpage
+\begin{figure}[h!]\centering
+\includegraphics[width=\textwidth,height=0.8\textheight,keepaspectratio]{figures/M101ULS.BH3a.mc28_0p3-10keV.requested_2a.pdf}
+\caption{M101ULS BH3a. Derived geometry: mass, accretion rate, the fraction of it lost to the wind, disc radii, launch and spherization radii, inner and outer wind photosphere, wind opening, magnetospheric parameter and inclination (only quantities that vary are shown).}
+\label{fig:M101ULS.BH3a.mc28_0p3-10keV:3}
+\end{figure}
+\clearpage
+\begin{figure}[h!]\centering
+\includegraphics[width=\textwidth,height=0.8\textheight,keepaspectratio]{figures/M101ULS.BH3a.mc28_0p3-10keV.requested_2b.pdf}
+\caption{M101ULS BH3a. Derived emission: the wind temperature correction factor, the isotropic wind-to-disc luminosity ratio and the maximum disc, wind and funnel-wall temperatures.}
+\label{fig:M101ULS.BH3a.mc28_0p3-10keV:4}
+\end{figure}
+
+\clearpage
+\section*{M51ULS NS6r}
+\addcontentsline{toc}{section}{M51ULS NS6r}
+\noindent Run \texttt{mc28\_0p3-10keV}, fitted 0.3--10 keV; Table~6: $\chi^2/n$ = 175/30, rms 0.193 $\to$ 0.180$^*$ dex, $i$ = 66 +1/$-$1$^\circ$.
+
+\begin{figure}[h!]\centering
+\includegraphics[width=\textwidth,height=0.8\textheight,keepaspectratio]{figures/M51ULS.NS6r.mc28_0p3-10keV.sampled_free_params.pdf}
+\caption{M51ULS NS6r. Sampled free parameters, as sampled (logarithms where the prior is flat in the logarithm).}
+\label{fig:M51ULS.NS6r.mc28_0p3-10keV:1}
+\end{figure}
+\clearpage
+\begin{figure}[h!]\centering
+\includegraphics[width=\textwidth,height=0.8\textheight,keepaspectratio]{figures/M51ULS.NS6r.mc28_0p3-10keV.physical_params.pdf}
+\caption{M51ULS NS6r. The same posterior in physical (linear) units.}
+\label{fig:M51ULS.NS6r.mc28_0p3-10keV:2}
+\end{figure}
+\clearpage
+\begin{figure}[h!]\centering
+\includegraphics[width=\textwidth,height=0.8\textheight,keepaspectratio]{figures/M51ULS.NS6r.mc28_0p3-10keV.requested_2a.pdf}
+\caption{M51ULS NS6r. Derived geometry: mass, accretion rate, the fraction of it lost to the wind, disc radii, launch and spherization radii, inner and outer wind photosphere, wind opening, magnetospheric parameter and inclination (only quantities that vary are shown).}
+\label{fig:M51ULS.NS6r.mc28_0p3-10keV:3}
+\end{figure}
+
+\noindent\emph{No emission corner: without a launched wind the wind quantities are undefined, and fewer than two emission quantities vary.}
+
+\clearpage
+\section*{M81ULS BH0}
+\addcontentsline{toc}{section}{M81ULS BH0}
+\noindent Run \texttt{mc28\_0p3-10keV}, fitted 0.3--10 keV; Table~6: $\chi^2/n$ = 0.208/15, rms 0.009 $\to$ 0.028$^*$ dex, $i$ = 61 +16/$-$10$^\circ$.
+
+\begin{figure}[h!]\centering
+\includegraphics[width=\textwidth,height=0.8\textheight,keepaspectratio]{figures/M81ULS.BH0.mc28_0p3-10keV.sampled_free_params.pdf}
+\caption{M81ULS BH0. Sampled free parameters, as sampled (logarithms where the prior is flat in the logarithm).}
+\label{fig:M81ULS.BH0.mc28_0p3-10keV:1}
+\end{figure}
+\clearpage
+\begin{figure}[h!]\centering
+\includegraphics[width=\textwidth,height=0.8\textheight,keepaspectratio]{figures/M81ULS.BH0.mc28_0p3-10keV.physical_params.pdf}
+\caption{M81ULS BH0. The same posterior in physical (linear) units.}
+\label{fig:M81ULS.BH0.mc28_0p3-10keV:2}
+\end{figure}
+\clearpage
+\begin{figure}[h!]\centering
+\includegraphics[width=\textwidth,height=0.8\textheight,keepaspectratio]{figures/M81ULS.BH0.mc28_0p3-10keV.requested_2a.pdf}
+\caption{M81ULS BH0. Derived geometry: mass, accretion rate, the fraction of it lost to the wind, disc radii, launch and spherization radii, inner and outer wind photosphere, wind opening, magnetospheric parameter and inclination (only quantities that vary are shown).}
+\label{fig:M81ULS.BH0.mc28_0p3-10keV:3}
+\end{figure}
+\clearpage
+\begin{figure}[h!]\centering
+\includegraphics[width=\textwidth,height=0.8\textheight,keepaspectratio]{figures/M81ULS.BH0.mc28_0p3-10keV.requested_2b.pdf}
+\caption{M81ULS BH0. Derived emission: the wind temperature correction factor, the isotropic wind-to-disc luminosity ratio and the maximum disc, wind and funnel-wall temperatures.}
+\label{fig:M81ULS.BH0.mc28_0p3-10keV:4}
+\end{figure}
+
+\clearpage
+\section*{NGC1313B NS5r}
+\addcontentsline{toc}{section}{NGC1313B NS5r}
+\noindent Run \texttt{mc28\_0p3-10keV}, fitted 0.3--10 keV; Table~6: $\chi^2/n$ = 2.11/30, rms 0.021 $\to$ 0.022 dex, $i$ = 36 +2/$-$2$^\circ$.
+
+\begin{figure}[h!]\centering
+\includegraphics[width=\textwidth,height=0.8\textheight,keepaspectratio]{figures/NGC1313B.NS5r.mc28_0p3-10keV.sampled_free_params.pdf}
+\caption{NGC1313B NS5r. Sampled free parameters, as sampled (logarithms where the prior is flat in the logarithm).}
+\label{fig:NGC1313B.NS5r.mc28_0p3-10keV:1}
+\end{figure}
+\clearpage
+\begin{figure}[h!]\centering
+\includegraphics[width=\textwidth,height=0.8\textheight,keepaspectratio]{figures/NGC1313B.NS5r.mc28_0p3-10keV.physical_params.pdf}
+\caption{NGC1313B NS5r. The same posterior in physical (linear) units.}
+\label{fig:NGC1313B.NS5r.mc28_0p3-10keV:2}
+\end{figure}
+\clearpage
+\begin{figure}[h!]\centering
+\includegraphics[width=\textwidth,height=0.8\textheight,keepaspectratio]{figures/NGC1313B.NS5r.mc28_0p3-10keV.requested_2a.pdf}
+\caption{NGC1313B NS5r. Derived geometry: mass, accretion rate, the fraction of it lost to the wind, disc radii, launch and spherization radii, inner and outer wind photosphere, wind opening, magnetospheric parameter and inclination (only quantities that vary are shown).}
+\label{fig:NGC1313B.NS5r.mc28_0p3-10keV:3}
+\end{figure}
+
+\noindent\emph{No emission corner: without a launched wind the wind quantities are undefined, and fewer than two emission quantities vary.}
+
+\clearpage
+\section*{NGC1313H NS5r}
+\addcontentsline{toc}{section}{NGC1313H NS5r}
+\noindent Run \texttt{mc32\_0p3-10keV}, fitted 0.3--10 keV; Table~6: $\chi^2/n$ = 2.21/30, rms 0.022 $\to$ 0.044$^*$ dex, $i$ = 25 +1/$-$2$^\circ$.
+
+\begin{figure}[h!]\centering
+\includegraphics[width=\textwidth,height=0.8\textheight,keepaspectratio]{figures/NGC1313H.NS5r.mc32_0p3-10keV.sampled_free_params.pdf}
+\caption{NGC1313H NS5r. Sampled free parameters, as sampled (logarithms where the prior is flat in the logarithm).}
+\label{fig:NGC1313H.NS5r.mc32_0p3-10keV:1}
+\end{figure}
+\clearpage
+\begin{figure}[h!]\centering
+\includegraphics[width=\textwidth,height=0.8\textheight,keepaspectratio]{figures/NGC1313H.NS5r.mc32_0p3-10keV.physical_params.pdf}
+\caption{NGC1313H NS5r. The same posterior in physical (linear) units.}
+\label{fig:NGC1313H.NS5r.mc32_0p3-10keV:2}
+\end{figure}
+\clearpage
+\begin{figure}[h!]\centering
+\includegraphics[width=\textwidth,height=0.8\textheight,keepaspectratio]{figures/NGC1313H.NS5r.mc32_0p3-10keV.requested_2a.pdf}
+\caption{NGC1313H NS5r. Derived geometry: mass, accretion rate, the fraction of it lost to the wind, disc radii, launch and spherization radii, inner and outer wind photosphere, wind opening, magnetospheric parameter and inclination (only quantities that vary are shown).}
+\label{fig:NGC1313H.NS5r.mc32_0p3-10keV:3}
+\end{figure}
+
+\noindent\emph{No emission corner: without a launched wind the wind quantities are undefined, and fewer than two emission quantities vary.}
+
+\clearpage
+\section*{NGC247S BH3a}
+\addcontentsline{toc}{section}{NGC247S BH3a}
+\noindent Run \texttt{mc28\_0p3-10keV}, fitted 0.3--10 keV; Table~6: $\chi^2/n$ = 0.102/27, rms 0.005 $\to$ 0.031 dex, $i$ = 56 +20/$-$36$^\circ$.
+
+\begin{figure}[h!]\centering
+\includegraphics[width=\textwidth,height=0.8\textheight,keepaspectratio]{figures/NGC247S.BH3a.mc28_0p3-10keV.sampled_free_params.pdf}
+\caption{NGC247S BH3a. Sampled free parameters, as sampled (logarithms where the prior is flat in the logarithm).}
+\label{fig:NGC247S.BH3a.mc28_0p3-10keV:1}
+\end{figure}
+\clearpage
+\begin{figure}[h!]\centering
+\includegraphics[width=\textwidth,height=0.8\textheight,keepaspectratio]{figures/NGC247S.BH3a.mc28_0p3-10keV.physical_params.pdf}
+\caption{NGC247S BH3a. The same posterior in physical (linear) units.}
+\label{fig:NGC247S.BH3a.mc28_0p3-10keV:2}
+\end{figure}
+\clearpage
+\begin{figure}[h!]\centering
+\includegraphics[width=\textwidth,height=0.8\textheight,keepaspectratio]{figures/NGC247S.BH3a.mc28_0p3-10keV.requested_2a.pdf}
+\caption{NGC247S BH3a. Derived geometry: mass, accretion rate, the fraction of it lost to the wind, disc radii, launch and spherization radii, inner and outer wind photosphere, wind opening, magnetospheric parameter and inclination (only quantities that vary are shown).}
+\label{fig:NGC247S.BH3a.mc28_0p3-10keV:3}
+\end{figure}
+\clearpage
+\begin{figure}[h!]\centering
+\includegraphics[width=\textwidth,height=0.8\textheight,keepaspectratio]{figures/NGC247S.BH3a.mc28_0p3-10keV.requested_2b.pdf}
+\caption{NGC247S BH3a. Derived emission: the wind temperature correction factor, the isotropic wind-to-disc luminosity ratio and the maximum disc, wind and funnel-wall temperatures.}
+\label{fig:NGC247S.BH3a.mc28_0p3-10keV:4}
+\end{figure}
+
+\clearpage
+\section*{NGC247SS BH4a}
+\addcontentsline{toc}{section}{NGC247SS BH4a}
+\noindent Run \texttt{mc28\_0p3-10keV}, fitted 0.3--10 keV; Table~6: $\chi^2/n$ = 264/29, rms 0.242 $\to$ 0.233 dex, $i$ = 74 +0/$-$0 \S$^\circ$.
+
+\begin{figure}[h!]\centering
+\includegraphics[width=\textwidth,height=0.8\textheight,keepaspectratio]{figures/NGC247SS.BH4a.mc28_0p3-10keV.sampled_free_params.pdf}
+\caption{NGC247SS BH4a. Sampled free parameters, as sampled (logarithms where the prior is flat in the logarithm).}
+\label{fig:NGC247SS.BH4a.mc28_0p3-10keV:1}
+\end{figure}
+\clearpage
+\begin{figure}[h!]\centering
+\includegraphics[width=\textwidth,height=0.8\textheight,keepaspectratio]{figures/NGC247SS.BH4a.mc28_0p3-10keV.physical_params.pdf}
+\caption{NGC247SS BH4a. The same posterior in physical (linear) units.}
+\label{fig:NGC247SS.BH4a.mc28_0p3-10keV:2}
+\end{figure}
+\clearpage
+\begin{figure}[h!]\centering
+\includegraphics[width=\textwidth,height=0.8\textheight,keepaspectratio]{figures/NGC247SS.BH4a.mc28_0p3-10keV.requested_2a.pdf}
+\caption{NGC247SS BH4a. Derived geometry: mass, accretion rate, the fraction of it lost to the wind, disc radii, launch and spherization radii, inner and outer wind photosphere, wind opening, magnetospheric parameter and inclination (only quantities that vary are shown).}
+\label{fig:NGC247SS.BH4a.mc28_0p3-10keV:3}
+\end{figure}
+\clearpage
+\begin{figure}[h!]\centering
+\includegraphics[width=\textwidth,height=0.8\textheight,keepaspectratio]{figures/NGC247SS.BH4a.mc28_0p3-10keV.requested_2b.pdf}
+\caption{NGC247SS BH4a. Derived emission: the wind temperature correction factor, the isotropic wind-to-disc luminosity ratio and the maximum disc, wind and funnel-wall temperatures.}
+\label{fig:NGC247SS.BH4a.mc28_0p3-10keV:4}
+\end{figure}
+
+\clearpage
+\section*{NGC247SS BH2 (0.3--1.7 keV)}
+\addcontentsline{toc}{section}{NGC247SS BH2 (0.3--1.7 keV)}
+\noindent Run \texttt{mc30\_0p3-1p7keV}, fitted 0.3--1.7 keV; Table~6: $\chi^2/n$ = 1.09/15, rms 0.022 $\to$ 0.022$^*$ dex, $i$ = 57 +13/$-$7$^\circ$.
+
+\begin{figure}[h!]\centering
+\includegraphics[width=\textwidth,height=0.8\textheight,keepaspectratio]{figures/NGC247SS.BH2.mc30_0p3-1p7keV.sampled_free_params.pdf}
+\caption{NGC247SS BH2 (0.3--1.7 keV). Sampled free parameters, as sampled (logarithms where the prior is flat in the logarithm).}
+\label{fig:NGC247SS.BH2.mc30_0p3-1p7keV:1}
+\end{figure}
+\clearpage
+\begin{figure}[h!]\centering
+\includegraphics[width=\textwidth,height=0.8\textheight,keepaspectratio]{figures/NGC247SS.BH2.mc30_0p3-1p7keV.physical_params.pdf}
+\caption{NGC247SS BH2 (0.3--1.7 keV). The same posterior in physical (linear) units.}
+\label{fig:NGC247SS.BH2.mc30_0p3-1p7keV:2}
+\end{figure}
+\clearpage
+\begin{figure}[h!]\centering
+\includegraphics[width=\textwidth,height=0.8\textheight,keepaspectratio]{figures/NGC247SS.BH2.mc30_0p3-1p7keV.requested_2a.pdf}
+\caption{NGC247SS BH2 (0.3--1.7 keV). Derived geometry: mass, accretion rate, the fraction of it lost to the wind, disc radii, launch and spherization radii, inner and outer wind photosphere, wind opening, magnetospheric parameter and inclination (only quantities that vary are shown).}
+\label{fig:NGC247SS.BH2.mc30_0p3-1p7keV:3}
+\end{figure}
+\clearpage
+\begin{figure}[h!]\centering
+\includegraphics[width=\textwidth,height=0.8\textheight,keepaspectratio]{figures/NGC247SS.BH2.mc30_0p3-1p7keV.requested_2b.pdf}
+\caption{NGC247SS BH2 (0.3--1.7 keV). Derived emission: the wind temperature correction factor, the isotropic wind-to-disc luminosity ratio and the maximum disc, wind and funnel-wall temperatures.}
+\label{fig:NGC247SS.BH2.mc30_0p3-1p7keV:4}
+\end{figure}
+
+\clearpage
+\section*{NGC300 BH2}
+\addcontentsline{toc}{section}{NGC300 BH2}
+\noindent Run \texttt{mc28\_0p3-10keV}, fitted 0.3--10 keV; Table~6: $\chi^2/n$ = 0.143/30, rms 0.006 $\to$ 0.017 dex, $i$ = 62 +5/$-$4$^\circ$.
+
+\begin{figure}[h!]\centering
+\includegraphics[width=\textwidth,height=0.8\textheight,keepaspectratio]{figures/NGC300.BH2.mc28_0p3-10keV.sampled_free_params.pdf}
+\caption{NGC300 BH2. Sampled free parameters, as sampled (logarithms where the prior is flat in the logarithm).}
+\label{fig:NGC300.BH2.mc28_0p3-10keV:1}
+\end{figure}
+\clearpage
+\begin{figure}[h!]\centering
+\includegraphics[width=\textwidth,height=0.8\textheight,keepaspectratio]{figures/NGC300.BH2.mc28_0p3-10keV.physical_params.pdf}
+\caption{NGC300 BH2. The same posterior in physical (linear) units.}
+\label{fig:NGC300.BH2.mc28_0p3-10keV:2}
+\end{figure}
+\clearpage
+\begin{figure}[h!]\centering
+\includegraphics[width=\textwidth,height=0.8\textheight,keepaspectratio]{figures/NGC300.BH2.mc28_0p3-10keV.requested_2a.pdf}
+\caption{NGC300 BH2. Derived geometry: mass, accretion rate, the fraction of it lost to the wind, disc radii, launch and spherization radii, inner and outer wind photosphere, wind opening, magnetospheric parameter and inclination (only quantities that vary are shown).}
+\label{fig:NGC300.BH2.mc28_0p3-10keV:3}
+\end{figure}
+\clearpage
+\begin{figure}[h!]\centering
+\includegraphics[width=\textwidth,height=0.8\textheight,keepaspectratio]{figures/NGC300.BH2.mc28_0p3-10keV.requested_2b.pdf}
+\caption{NGC300 BH2. Derived emission: the wind temperature correction factor, the isotropic wind-to-disc luminosity ratio and the maximum disc, wind and funnel-wall temperatures.}
+\label{fig:NGC300.BH2.mc28_0p3-10keV:4}
+\end{figure}
+
+\clearpage
+\section*{NGC5408 BH2}
+\addcontentsline{toc}{section}{NGC5408 BH2}
+\noindent Run \texttt{mc32\_0p3-10keV}, fitted 0.3--10 keV; Table~6: $\chi^2/n$ = 2.49/30, rms 0.023 $\to$ 0.024$^*$ dex, $i$ = 46 +2/$-$1 \S$^\circ$.
+
+\begin{figure}[h!]\centering
+\includegraphics[width=\textwidth,height=0.8\textheight,keepaspectratio]{figures/NGC5408.BH2.mc32_0p3-10keV.sampled_free_params.pdf}
+\caption{NGC5408 BH2. Sampled free parameters, as sampled (logarithms where the prior is flat in the logarithm).}
+\label{fig:NGC5408.BH2.mc32_0p3-10keV:1}
+\end{figure}
+\clearpage
+\begin{figure}[h!]\centering
+\includegraphics[width=\textwidth,height=0.8\textheight,keepaspectratio]{figures/NGC5408.BH2.mc32_0p3-10keV.physical_params.pdf}
+\caption{NGC5408 BH2. The same posterior in physical (linear) units.}
+\label{fig:NGC5408.BH2.mc32_0p3-10keV:2}
+\end{figure}
+\clearpage
+\begin{figure}[h!]\centering
+\includegraphics[width=\textwidth,height=0.8\textheight,keepaspectratio]{figures/NGC5408.BH2.mc32_0p3-10keV.requested_2a.pdf}
+\caption{NGC5408 BH2. Derived geometry: mass, accretion rate, the fraction of it lost to the wind, disc radii, launch and spherization radii, inner and outer wind photosphere, wind opening, magnetospheric parameter and inclination (only quantities that vary are shown).}
+\label{fig:NGC5408.BH2.mc32_0p3-10keV:3}
+\end{figure}
+\clearpage
+\begin{figure}[h!]\centering
+\includegraphics[width=\textwidth,height=0.8\textheight,keepaspectratio]{figures/NGC5408.BH2.mc32_0p3-10keV.requested_2b.pdf}
+\caption{NGC5408 BH2. Derived emission: the wind temperature correction factor, the isotropic wind-to-disc luminosity ratio and the maximum disc, wind and funnel-wall temperatures.}
+\label{fig:NGC5408.BH2.mc32_0p3-10keV:4}
+\end{figure}
+
+\clearpage
+\section*{NGC55 BH0}
+\addcontentsline{toc}{section}{NGC55 BH0}
+\noindent Run \texttt{mc30\_0p3-10keV}, fitted 0.3--10 keV; Table~6: $\chi^2/n$ = 1.19/28, rms 0.017 $\to$ 0.016$^*$ dex, $i$ = 54 +25/$-$37$^\circ$.
+
+\begin{figure}[h!]\centering
+\includegraphics[width=\textwidth,height=0.8\textheight,keepaspectratio]{figures/NGC55.BH0.mc30_0p3-10keV.sampled_free_params.pdf}
+\caption{NGC55 BH0. Sampled free parameters, as sampled (logarithms where the prior is flat in the logarithm).}
+\label{fig:NGC55.BH0.mc30_0p3-10keV:1}
+\end{figure}
+\clearpage
+\begin{figure}[h!]\centering
+\includegraphics[width=\textwidth,height=0.8\textheight,keepaspectratio]{figures/NGC55.BH0.mc30_0p3-10keV.physical_params.pdf}
+\caption{NGC55 BH0. The same posterior in physical (linear) units.}
+\label{fig:NGC55.BH0.mc30_0p3-10keV:2}
+\end{figure}
+\clearpage
+\begin{figure}[h!]\centering
+\includegraphics[width=\textwidth,height=0.8\textheight,keepaspectratio]{figures/NGC55.BH0.mc30_0p3-10keV.requested_2a.pdf}
+\caption{NGC55 BH0. Derived geometry: mass, accretion rate, the fraction of it lost to the wind, disc radii, launch and spherization radii, inner and outer wind photosphere, wind opening, magnetospheric parameter and inclination (only quantities that vary are shown).}
+\label{fig:NGC55.BH0.mc30_0p3-10keV:3}
+\end{figure}
+\clearpage
+\begin{figure}[h!]\centering
+\includegraphics[width=\textwidth,height=0.8\textheight,keepaspectratio]{figures/NGC55.BH0.mc30_0p3-10keV.requested_2b.pdf}
+\caption{NGC55 BH0. Derived emission: the wind temperature correction factor, the isotropic wind-to-disc luminosity ratio and the maximum disc, wind and funnel-wall temperatures.}
+\label{fig:NGC55.BH0.mc30_0p3-10keV:4}
+\end{figure}
+
+\clearpage
+\section*{NGC6946 BH3a}
+\addcontentsline{toc}{section}{NGC6946 BH3a}
+\noindent Run \texttt{mc28\_0p3-10keV}, fitted 0.3--10 keV; Table~6: $\chi^2/n$ = 6.22/30, rms 0.036 $\to$ 0.054 dex, $i$ = 26 +20/$-$19$^\circ$.
+
+\begin{figure}[h!]\centering
+\includegraphics[width=\textwidth,height=0.8\textheight,keepaspectratio]{figures/NGC6946.BH3a.mc28_0p3-10keV.sampled_free_params.pdf}
+\caption{NGC6946 BH3a. Sampled free parameters, as sampled (logarithms where the prior is flat in the logarithm).}
+\label{fig:NGC6946.BH3a.mc28_0p3-10keV:1}
+\end{figure}
+\clearpage
+\begin{figure}[h!]\centering
+\includegraphics[width=\textwidth,height=0.8\textheight,keepaspectratio]{figures/NGC6946.BH3a.mc28_0p3-10keV.physical_params.pdf}
+\caption{NGC6946 BH3a. The same posterior in physical (linear) units.}
+\label{fig:NGC6946.BH3a.mc28_0p3-10keV:2}
+\end{figure}
+\clearpage
+\begin{figure}[h!]\centering
+\includegraphics[width=\textwidth,height=0.8\textheight,keepaspectratio]{figures/NGC6946.BH3a.mc28_0p3-10keV.requested_2a.pdf}
+\caption{NGC6946 BH3a. Derived geometry: mass, accretion rate, the fraction of it lost to the wind, disc radii, launch and spherization radii, inner and outer wind photosphere, wind opening, magnetospheric parameter and inclination (only quantities that vary are shown).}
+\label{fig:NGC6946.BH3a.mc28_0p3-10keV:3}
+\end{figure}
+\clearpage
+\begin{figure}[h!]\centering
+\includegraphics[width=\textwidth,height=0.8\textheight,keepaspectratio]{figures/NGC6946.BH3a.mc28_0p3-10keV.requested_2b.pdf}
+\caption{NGC6946 BH3a. Derived emission: the wind temperature correction factor, the isotropic wind-to-disc luminosity ratio and the maximum disc, wind and funnel-wall temperatures.}
+\label{fig:NGC6946.BH3a.mc28_0p3-10keV:4}
+\end{figure}
+
+\clearpage
+\section*{NGC7793 NS7r}
+\addcontentsline{toc}{section}{NGC7793 NS7r}
+\noindent Run \texttt{mc28\_0p3-10keV}, fitted 0.3--10 keV; Table~6: $\chi^2/n$ = 0.597/30, rms 0.011 $\to$ 0.020 dex, $i$ = 18 +13/$-$12$^\circ$.
+
+\begin{figure}[h!]\centering
+\includegraphics[width=\textwidth,height=0.8\textheight,keepaspectratio]{figures/NGC7793.NS7r.mc28_0p3-10keV.sampled_free_params.pdf}
+\caption{NGC7793 NS7r. Sampled free parameters, as sampled (logarithms where the prior is flat in the logarithm).}
+\label{fig:NGC7793.NS7r.mc28_0p3-10keV:1}
+\end{figure}
+\clearpage
+\begin{figure}[h!]\centering
+\includegraphics[width=\textwidth,height=0.8\textheight,keepaspectratio]{figures/NGC7793.NS7r.mc28_0p3-10keV.physical_params.pdf}
+\caption{NGC7793 NS7r. The same posterior in physical (linear) units.}
+\label{fig:NGC7793.NS7r.mc28_0p3-10keV:2}
+\end{figure}
+\clearpage
+\begin{figure}[h!]\centering
+\includegraphics[width=\textwidth,height=0.8\textheight,keepaspectratio]{figures/NGC7793.NS7r.mc28_0p3-10keV.requested_2a.pdf}
+\caption{NGC7793 NS7r. Derived geometry: mass, accretion rate, the fraction of it lost to the wind, disc radii, launch and spherization radii, inner and outer wind photosphere, wind opening, magnetospheric parameter and inclination (only quantities that vary are shown).}
+\label{fig:NGC7793.NS7r.mc28_0p3-10keV:3}
+\end{figure}
+\clearpage
+\begin{figure}[h!]\centering
+\includegraphics[width=\textwidth,height=0.8\textheight,keepaspectratio]{figures/NGC7793.NS7r.mc28_0p3-10keV.requested_2b.pdf}
+\caption{NGC7793 NS7r. Derived emission: the wind temperature correction factor, the isotropic wind-to-disc luminosity ratio and the maximum disc, wind and funnel-wall temperatures.}
+\label{fig:NGC7793.NS7r.mc28_0p3-10keV:4}
+\end{figure}
+
+\end{document}
