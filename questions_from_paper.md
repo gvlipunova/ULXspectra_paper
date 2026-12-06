@@ -39,6 +39,7 @@ Started 2026-11-30.
 - **A29. Dotted (scaled) curves in the sirf matched figure** (`xspec_comparison/xspec_comparison.tex:184`): keep them, or drop them? Dropping them needs a redraw by the calculation session.
 - **A31. How to refer to the XSPEC comparison document** (`sections/02_model_overview.tex`, after "The model is used to fit 15 observed spectra"): online material, arXiv, or the repository?
 - **A32. Switch the paper to the scaled wind toll ε_w(1 − f_in)?** (code branch `toll-scaling`; status 2026-12-02 21:15, Note 39 to follow): 79 of 135 affected fits change; provisionally the best preset changes in 5 of 15 source sets (HolmII, NGC5408, M51ULS, NGC247S, M101ULS). Until the whole set is redone under one rule, the paper stays on tag `manuscript-v1` and the Sect. 7 text of Note 37.
+- **A33. Adopt the C36 transfer table for the paper?** (code repo Notes 56 and 59, 15554ce … a51bc92): the C36 table (307 MC runs, τ bins split above 100) is installed in the code. Of the 15 Table 6 best fits, 13 are unchanged (≤ 0.001 dex); NGC5408 BH2, refitted, stays within 0.4σ; NGC247SS BH4a (0.3–10 keV), refitted, moves well beyond its errors (ω_frac 0.30 → 0.21, i 74° → 78°, β_w 0.65 → 0.07, f_in 0.27 → 0.50), because the old table was about 2× too faint at 1–4 keV at its inclination. At the stored parameters (not refits) χ² changes for 46 of 195 fits. Table 6 and the text are unchanged until you decide. Figures: code repo `docs/figures/c36_refits/spectra.png`, `params.png`.
 
 ## B. For the author: sources, names, data, authorship
 
