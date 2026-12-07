@@ -514,3 +514,16 @@ Run by ULX-MUcalc-fix_emission, forwarded by the strategy session. Code-repo Not
 - Evaluation script: a bug is fixed. The model was loaded once and reused across runs with different presets; each run is now evaluated in its own process. The fits themselves and the NS6s numbers are unaffected.
 - HolmII BH1a extension: n/τ_max = 11.9 at 6800 steps since the resume. τ_max keeps growing (89 → 340 → 545), so the run will probably reach the cap of 15 000 steps unconverged around 01:00–03:00. Whether to give it more steps is the author's decision 32.
 - 18 step-2 runs remain. Commits ULXspectra-c43 2bd841f and ce58603 are local; their push is the author's decision 31.
+
+## Note 36 (2026-12-07 21:20): P07* step 2: NGC247SS NS6s converged without a wind; two runs heading for the step cap (preliminary; P07* session, relayed by the strategy session)
+
+- NGC247SS NS6s (0.3–10 keV): converged at best χ² 205 (stored best BH4a 264; step 1 209).
+  - No wind: ṁ₀* = 0.08, below the onset at 2.5; r_m ≈ 2.7·10⁴ r_g; f_in* = 1; ṁ₀ = 350.
+  - Two parameters at physical limits: i = 87.9° (edge-on) and η_magn near 1. ε_w is unconstrained (0.49 ± 0.33), as expected without a wind.
+- Two runs heading for the 5000-step cap, unconverged, with the random-start walkers not yet at the step-1 minimum:
+  - HolmII BH1s: χ² 0.56, against 0.27 in step 1;
+  - M101ULS BH4s: χ² 79, against 42.4 in step 1.
+  - What to do with them is the author's decision 33.
+- So far NS6s takes two extreme forms: M51ULS, a strong wind launched from the NS surface (Note 34); NGC247SS, no wind, with the disc truncated far out and seen edge-on.
+- HolmII BH1a extension: n/τ_max = 12.8 at 8500 steps; τ_max = 639 and still growing.
+- Commit d3ca676 is local and joins decision 31.
