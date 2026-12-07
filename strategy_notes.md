@@ -180,3 +180,14 @@ Run by the calculation session (ULX-MUcalc-fix_emission), forwarded by the strat
   - The step in νLν at the onset is ≤ 0.05 dex at ε_w = 0.99 and ≤ 0.016 dex at ε_w ≤ 0.9: a grid effect, smaller than the data errors.
   - The earlier 2-dex jump (Note 9) belongs to the set_mdot_in presets (NS4a/NS6): a fixed f_in applies at once when R_sph passes the launch radius, so L_central drops from 3.3·10³⁹ to 9.8·10³⁸ erg/s. P07* has no such jump, because f_in follows eq. 23 (the B.1 fix).
 - Prior draws: the 5000 pre-scan draws are independent and uniform, with fresh OS entropy in each run. The seed is not recorded; recording it is proposed and awaits the author.
+
+## Note 13 (2026-12-07, midday): section C and the HolmII BH1a extension start (author decisions, recorded by the strategy session)
+
+- Decisions:
+  - Push the NS onset scan (7d2002a, Note 12) and test D (854895e, Note 10): yes.
+  - Save each fit's random seed (run_settings.json, prescan.npz; optional --seed): yes, before the section C runs.
+  - Start section C and the mc42 extension of HolmII BH1a side by side, all within the cpu_governor cap.
+- Section C plan:
+  - Step 1: a first look with Nelder–Mead on 14 sources × BH1s/BH4s/NS6s/NS7s. Starts: the stored bests of the sibling presets, ε_w 0.1/0.5/0.9, and random pre-scan points.
+  - Step 2: MCMC from random starts (the best 200 of 5000 prior draws) where step 1 is within a factor of 2 of the source's best. The run list and the CPU hours go to the author first.
+  - Step 3: the pattern of the residuals of the hard sources.
