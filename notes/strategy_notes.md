@@ -404,3 +404,8 @@ Started by ULX-MUcalc-fix_emission at the author's request (Note 25).
   - (e) write-up.
 - The 18 production runs (5·10⁵ packets, about 2–3 CPU-h each) follow after the validation, once the author confirms.
 - Stated limit for the NS fit: the MC launches only the disc light under the wind, not the light of the central emitter (sphere or dipole surface; the NS presets have no accretion column).
+
+## Note 28 (2026-12-07, afternoon): author decisions (recorded by the strategy session)
+
+- Push d43e71f (the section C step-2 launcher, run list and report; Note 26): approved.
+- Own-geometry moving-wind MC (Notes 25, 27): the 18 production runs (5·10⁵ packets, about 2–3 CPU-h each, at nice 19 below the section C fits) are approved. They start as soon as the validation of the MC's wind against each fit's stored rings passes. Fits that fail the validation are fixed or dropped, and reported.
