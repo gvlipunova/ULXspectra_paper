@@ -110,3 +110,17 @@ Sources:
   - mean photon energy ×0.23 / ×0.87.
   - These replace "colour ×1.3–1.8 at fixed power" and "power ×1.14", which missed both the drop in power and the lower colour inside R_sph.
 - Test D: the 15 Table 6 fits plus the BH0/BH3a fits of the soft sources, re-evaluated only (no MCMC). Results to follow.
+
+## Note 9 (2026-12-07): inner edge of the photosphere done (P07* session report, forwarded)
+
+- Code: p07-star 893f120 (local, push not yet approved); adba534 and 7add430 are pushed.
+- `ph_edge_fraction` now takes bits: 1 outer edge, 2 inner edge, 4 wind onset. The P07* presets use 3.
+  - Off: 13 of 13 reference models unchanged.
+  - Value 3: the references change by ≤ 0.009 dex against value 1; run time ×0.99–1.20.
+- The step at the inner edge disappears: at 5 keV 0.027 → 0 dex; the jump in L_disc goes from ×0.916 to ×0.992, which is the smooth trend.
+- Wind onset (value 7):
+  - with the transfer off, it closes the step (J 1.6·10⁻³ → 1.7·10⁻⁶);
+  - with the transfer on, the C28 transfer pass itself steps at the onset (0.015 dex at 1 keV), so 7 stays out of the presets until that pass is made continuous.
+- Found, older than the grid smoothing: in the NS4a/NS6 ṁ₀ scans the NS wind onset jumps by up to 2 dex.
+  - The wind appears at once over x = 596–66 000, and the central emitter drops from 3.3·10³⁹ to 9.8·10³⁸ erg/s.
+- Run recipe for new fits: without --init-from or --prior-walkers, all 200 walkers start from the best 200 of 5000 draws from the prior (pre-scan); no ball.
