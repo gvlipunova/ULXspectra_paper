@@ -594,3 +594,12 @@ Run by ULX-MUcalc-fix_emission, forwarded by the strategy session. Code-repo Not
   - a start rule whose walker pool also includes the step-1 endpoints.
 - Run status: 7 of 20 runs finished. HolmII BH1a extension: n/τ_max = 13.5.
 - Commit 709a0b1 joins decision 31.
+
+## Note 42 (2026-12-08 00:13): P07* step 2: NGC247SS BH4s (0.3–10 keV) converged at χ² 240 (preliminary; P07* session, relayed by the strategy session)
+
+- Best χ² 240, against 264 for the stored BH4a and 362 in step 1.
+- Moderate wind: ε_w 0.36; i = 77.6°, log m = 2.33, r_in at 1 r_g (a physical edge).
+- The windless NS6s fit (χ² 205, Note 36) stays the best fit for this source.
+- Strategy caution: the posterior is very narrow (σ_i 0.1°, σ_ω 0.002). The stored BH4a was just as narrow when it sat at the funnel edge θ_c in C36. Before these errors are quoted, check that no table or grid edge shapes the likelihood.
+- Status: 8 of 20 runs finished. HolmII BH1a extension: n/τ_max = 14.1.
+- Commit d1ece73 joins decision 31.
