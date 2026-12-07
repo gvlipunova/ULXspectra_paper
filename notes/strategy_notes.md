@@ -380,3 +380,14 @@ By ULX-MUcalc-fix_emission, forwarded by the strategy session. Nothing is starte
   - the moving-wind MC launches only the disc light under the wind, not the light of the central emitter (the sphere or dipole surface of the NS presets; corrected 2026-12-07 by the author: the NS presets have no accretion column, as the first version of this note said).
 - Recommendation: all 18 at 5·10⁵ packets after the validation; optionally a first pass of 7 (the 5 residual fits, NGC5408 BH2, NGC7793 NS7r).
 - The author set the code work to start at 15:05 on 2026-12-07.
+
+## Note 26 (2026-12-07 12:39): section C step 2 started, 20 MCMC runs (P07* session report, forwarded)
+
+- 2bfd0d0 and a7da2ee (the step-1 script and results) are pushed. The launcher commit d43e71f is local; its push awaits the author.
+- Code 31f1f1e, frozen worktree ULXspectra-c43, ULX.conf copy md5 f58841ab….
+- Tags: c43_0p3-10keV (19 runs) and c43_0p3-1p7keV (NGC247SS BH4s).
+- Data: the same files as the stored sibling fits (md5 checked); σ_log = 0.08, 20 points per decade.
+- Settings: DE moves, 200 walkers from the best 200 of 5000 prior draws, seed recorded; step cap 5000, with non-converged runs flagged.
+- Order: the 14 (HolmII BH1s … NGC7793 NS7s), then the 6 borderline ones.
+- Governor: 4 by day, 8 at night; the HolmII BH1a extension keeps priority.
+- First run: HolmII BH1s; best pre-scan χ² = 24.1.
