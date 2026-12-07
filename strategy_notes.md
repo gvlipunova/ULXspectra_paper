@@ -77,3 +77,13 @@ Sources:
 - New fits start from random walkers over the prior, not from balls around the stored bests, because new solutions keep turning up.
 - Extend HolmII BH1a until it converges.
 - Section C and the HolmII BH1a run wait until the author has asked another session something.
+
+## Note 7 (2026-12-07, about 08:50): model development map updated to 7 December
+
+- Map: https://claude.ai/artifact/LyChLFquogGLDP1vxBjRnj (version 1796633545-f229).
+- Done: C36 (307 runs, 8 refits), C42 (continuous lookup), the table disc test (no rebuild), C40/A5, v1 against the moving-wind MC (code-repo Note 60).
+- New line "P07*: the physical baseline":
+  - done: C41, the edge fix, the presets, the toll ring, the outer edge of the photosphere;
+  - under way: the inner edge;
+  - planned: section C, then the NS preset with ω free.
+- Rule (author 2026-12-07): new fits start from random walkers over the prior.
