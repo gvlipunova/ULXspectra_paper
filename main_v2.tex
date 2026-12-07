@@ -1,0 +1,118 @@
+% Version 2 of the manuscript (started 2026-12-07, author's request): a copy of main.tex.
+% main.tex stays the working file of v1; v2 changes go into sections_v2/ (copies of the changed sections) and are marked \vtwo{} (blue).
+% Unchanged sections are read from sections/, so later edits there also appear in v2.
+% Journal class not chosen yet: two-column article + natbib for now.
+\documentclass[10pt,twocolumn]{article}
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{xspace}
+\usepackage[authoryear,round]{natbib}
+\newcommand{\idq}{\textcolor{red}{?}}  % unconfirmed identification
+\newcommand{\new}[1]{#1}  % v2: text marked new before v1 (since 2026-11-24) is printed black; {\color{blue}#1} to show it again
+\newcommand{\vtwo}[1]{{\color{blue}#1}}  % v2: changes since version v1 (manuscript-v1, paper 8eecf56) in blue; \renewcommand{\vtwo}[1]{#1} to print them black
+\providecommand{\pasp}{PASP}\providecommand{\nat}{Nature}\providecommand{\aap}{A\&A}\providecommand{\mnras}{MNRAS}\providecommand{\apj}{ApJ}\providecommand{\apjl}{ApJL}  % journal macros used in refs.bib
+\usepackage{xcolor}
+\usepackage[colorlinks=true,citecolor=blue,linkcolor=blue,urlcolor=blue]{hyperref}
+\usepackage[margin=2cm,columnsep=0.7cm]{geometry}
+
+\graphicspath{{figures/}}
+
+% Symbols used throughout (as in the ULXspectra README)
+\newcommand{\mdot}{\dot m}
+\newcommand{\Mdot}{\dot M}
+\newcommand{\Rsph}{R_{\rm sph}}
+\newcommand{\Rtrap}{R_{\rm trap}}
+% Radii in capitals (author 2026-11-13): R_in, R_out, R_g, R_m
+\newcommand{\rin}{R_{\rm in}}
+\newcommand{\rout}{R_{\rm out}}
+\newcommand{\rg}{R_{\rm g}}
+\newcommand{\Rg}{\rg}
+\newcommand{\rmag}{R_{\rm m}}
+\newcommand{\RNS}{R_{\rm NS}}
+\newcommand{\Rref}{R_{\rm ref}}
+\newcommand{\Teff}{T_{\rm eff}}
+\newcommand{\Tvis}{T_{\rm out}}
+\newcommand{\Tw}{T_{\rm w}}
+\newcommand{\LEdd}{L_{\rm Edd}}
+\newcommand{\MEdd}{\dot M_{\rm Edd}}
+\newcommand{\etaEdd}{\eta_{\rm Edd}}
+\newcommand{\kT}{\kappa_{\rm T}}
+\newcommand{\Fvis}{F_{\rm vis}}
+\newcommand{\Qvis}{Q_{\rm vis}}
+\newcommand{\xsp}{x_{\rm sph}}
+\newcommand{\xeff}{x_{\rm eff}}
+\newcommand{\taup}{\tau_\perp}
+\newcommand{\hd}{h_{\rm disc}}
+\newcommand{\omf}{\omega_{\rm frac}}
+\newcommand{\vK}{v_{\rm K}}
+\newcommand{\code}[1]{\texttt{#1}}
+
+% Source names (the code calls them HolmIX, NGC1313B, NGC5408)
+\newcommand{\srcHoIX}{Holmberg~IX X-1\xspace}
+\newcommand{\srcNGCthirteen}{NGC1313B\xspace}
+% AUTHOR: full name of NGC1313B (decide later)
+% Held-out checks of the transfer correction (App. D.6 and the sentences that cite it): \heldoutfalse drops them all
+\newif\ifheldout
+\heldoutfalse
+\newcommand{\srcNGCfiftyfour}{NGC~5408 X-1\xspace}
+
+\title{Spectra of ultraluminous X-ray sources from a supercritical disc with an optically thick wind}
+% Working title
+\author{G.~Lipunova$^{1,2}$ \and C.~Pinto$^{3}$ \and V.~Ahlberg$^{4}$  \and P.~Abolmasov$^{4}$ \\[1ex]
+\parbox{0.9\textwidth}{\centering\small
+$^1$Dr.~Karl Remeis-Observatory and Erlangen Centre for Astroparticle Physics, Friedrich-Alexander-Universit\"at Erlangen-N\"urnberg, Sternwartstr.~7, 96049 Bamberg \\
+$^2$Max-Planck-Institut f\"ur Radioastronomie, Auf dem H\"ugel 69, 53121 Bonn \\
+$^3$AFFILIATION MISSING \\
+$^4$AFFILIATION MISSING}}
+% Authors and affiliations from the old manuscript (SEA_spectrum.zip, main.tex); there
+% institutes 3 and 4 are referenced but not listed. VERIFY: affiliations 3 and 4, author order.
+\date{Draft, version 2 (changes since version 1 in blue), \today}
+
+\renewcommand{\abstractname}{Summary}
+
+\begin{document}
+
+\twocolumn[
+\begin{@twocolumnfalse}
+\maketitle
+\begin{abstract}
+\input{sections/00_summary}
+\end{abstract}
+\vspace{1em}
+\end{@twocolumnfalse}
+]
+
+\input{sections/01_introduction}
+\input{sections_v2/02_model_overview}
+\input{sections/03_critical_radii}
+\input{sections/04_disc}
+\input{sections/05_central_emitter}
+\input{sections/06_wind}
+\input{sections/07_wind_temperature}
+\input{sections/08_spectrum}
+\input{sections/09_fitting}
+\input{sections_v2/parameters}
+\input{sections_v2/10_results}
+\input{sections_v2/11_discussion}
+\input{sections/12_conclusions}
+\input{sections/13_availability}
+
+\appendix
+\section*{Appendices}
+\addcontentsline{toc}{section}{Appendices}
+\input{sections/A0_profiles}
+\input{sections/A1_numerics}
+\input{sections/A2_ballistic}
+\input{sections/A3_monte_carlo}
+\input{sections_v2/A4_envelope}
+\input{sections/A5_masses}
+\input{sections/A6_fits_overview}
+
+\bibliographystyle{plainnat}
+\bibliography{refs}
+
+\end{document}

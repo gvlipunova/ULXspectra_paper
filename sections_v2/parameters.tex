@@ -1,0 +1,57 @@
+% Sources: README "Viscous torque and disc temperature", "Luminosity budget"
+% Code: ULXspectra, branch fix-results-integrity, commit 5f00569
+\subsection{Parameters}
+\label{sec:model:params}
+
+Table~\ref{tab:params} lists the parameters of the model.
+The fits use the presets of \code{ULX.conf} in Table~\ref{tab:fitpresets}, which relates each of them to the flow rules of Table~\ref{tab:presets} and to the rules for the  spherization radius $\Rsph$, see Sect.~\ref{sec:radii:sph}.
+Parameters that a preset does not free keep the defaults of Table~\ref{tab:params} or the values the preset sets; for a free parameter the default is only the centre of the starting positions of the chains and does not enter the prior; for a NS, $M = 1.4\,M_\odot$, and $\log(\rmag/\rg)$ has a flat prior over (0.65, 4.65).
+% source: ULX.conf.example (ULXspectra-mc commit 7ba8568; the working ULX.conf, git-ignored, has the same presets;
+%         only [DEFAULT] KEV_max differs, 100 vs 1, overridden by --Emax in the fits); log_m_bh = 0.14612803;
+%         README "Model Presets" (NS table and the note below it); PLAN C23
+Except for BH0, BH2 and NS2, all presets use the $\Mdot(r)$ profile of the main model (Eq.~\ref{eq:mdot_setin}).
+
+No NS preset leaves the wind toll $\epsilon_{\rm w}$ free: all NS fits use the default 0.5, except NS3a, which has no wind and $\epsilon_{\rm w} = 0$.
+% source: calculation session 2026-11-23 (Note 8 and its reply; ULX.conf: no NS preset, current or old NS1-NS7r, has eps_w free);
+%         NS3a eps_w = 0: ULXspectra-mc ccf2bb8 (PLAN 8.3), for the mc28_0p3-10keV round; the earlier NS3a fits (mc_0p3-10keV) had 0.5.
+% AUTHOR: until the mc28 NS refits replace the mc_0p3-10keV ones in the paper, NS3a fits shown have eps_w = 0.5; adjust the clause then.
+Except in the P07 scenario (BH0), where it sets $\mdot_{\rm in}$ and $\Rsph$ (Eqs.~\ref{eq:mdot_in_P07} and~\ref{eq:rsph_P07}), $\epsilon_{\rm w}$ changes neither the mass loss nor the geometry of the wind.
+It only sets how much of the energy released inside $\Rsph$ the disc radiates, through $T_{\rm disc}$ (Eq.~\ref{eq:Tdisc}), and with it the energy budget of the wind (Sect.~\ref{sec:wtemp:budget}).
+All NS presets except NS2 use the main profile, in which $f_{\rm in}$ sets the mass loss, so for them a free $\epsilon_{\rm w}$ would be one more parameter of the brightness.
+The BH3a fits, in which $\epsilon_{\rm w}$ is free, show what happens then.
+Six of the 14 sources reach the lower edge, $\epsilon_{\rm w} = 0.0007$--0.006, and six others the upper edge, 0.87--0.999; only HolmII (0.36) and NGC6946 (0.44) lie in between.
+The value also flips between runs: for HolmIX it is 0.002 with the transfer correction and 0.68 without it.
+% numbers: best-fit eps_w (sample of max logP) from results/mcmc_<src>.BH3a.mc_0p3-10keV/best_params.txt (ULXspectra-mc
+%   mc-transfer-corrections, 117-run table; summaries e597ba3), checked 2026-11-23: HolmIX 0.0017, M51ULS 0.0060, NGC1313B 0.0061,
+%   NGC1313H 0.0007, NGC300 0.0011, NGC7793 0.0021; M101ULS 0.9990, M81ULS 0.9946, NGC247S 0.8945, NGC247SS 0.9820,
+%   NGC5408 0.8688, NGC55 0.8688; HolmII 0.3614, NGC6946 0.4432; HolmIX nomc_0p3-10keV 0.6750.
+The fits thus use $\epsilon_{\rm w}$ to adjust the brightness and do not measure it, and free in the NS fits it would most likely behave in the same way.
+For a NS, however, $\epsilon_{\rm w}$ also shifts the balance between the soft emission from inside $\Rsph$ and the hard emission of the central emitter (Eq.~\ref{eq:Lcentral}).
+$f_{\rm in}$ and, in NS6r and NS7r, $\eta_{\rm magn}$ control most of this balance, but the NS results hold for $\epsilon_{\rm w} = 0.5$.
+% source: calculation session 2026-11-23 (the author's request: discussion of eps_w in Sect. 2.6)
+
+% v2 (author 2026-12-06): limit the presets to the physical family P07*
+\vtwo{\paragraph{Fewer presets, tied by the energy.}
+In P07, $\epsilon_{\rm w}$ is the toll itself: the fraction of the radiated flux spent on launching the wind, and the mass loss, that is $f_{\rm in}$, follows from it.
+A preset with free $f_{\rm in}$, and with $\epsilon_{\rm w}$ free or fixed, treats as independent two quantities that the energy equation of the disc ties together.
+The fits then use them as two dials of the brightness.
+Where both are free (BH3a), the soft sources take $\epsilon_{\rm w} = 0.90$--$0.997$, and the hard sources $\epsilon_{\rm w} \le 0.04$, a wind launched at no energy cost; where $\epsilon_{\rm w}$ is fixed at 0.5, 24 of the 135 fits with free $f_{\rm in}$ put $f_{\rm in}$ above 0.8, at the jump of the launch toll.
+The P07 link costs the soft sources little: the $\chi^2$ of their BH0 fits is lower than with free $f_{\rm in}$ (BH3a) for M81ULS and NGC55, about 10\% higher for M101ULS and NGC247SS, and 0.33 against 0.10 for NGC247S, with $\epsilon_{\rm w} = 0.92$--$0.998$ and $f_{\rm in} \approx 0.45$--$0.55$.
+The hard sources fit much better with SS73 (BH2) or with free $f_{\rm in}$ and $\epsilon_{\rm w} \approx 0$, which points to a missing hard component rather than to a free mass loss (Sect.~\ref{sec:fitting:data}).
+We therefore take the P07* rule (Sect.~\ref{sec:model:mdot}) as the physical family of the model and limit the fitting presets to four: BH1s and BH4s for a BH, NS6s and NS7s for a NS (Table~\ref{tab:fitpresets}).
+They fix $\rout = 10^9\,\rg$, keep $\rin \ge 1\,\rg$ for a BH, and charge the launch toll.
+The presets with free $f_{\rm in}$ remain only as an unconstrained reference: their fits, those of version 1 shown in Sect.~\ref{sec:results}, show how far the data pull beyond the physical link.}
+% source: strategy_2026-12-06_P07star.md section 0 ("Evidence behind the decisions": final round summaries/final_round_all_fits.tsv,
+%   0.3-10 keV; BH3a soft eps_w 0.90-0.997, f_in 0.23-0.73; hard eps_w <= 0.04; 24 of 135 free-f_in fits with f_in > 0.8 at eps_w = 0.5:
+%   NS6r/NS7r 16, BH1a/BH4a 6, NS4ar, NS5ar; chi2 BH0/BH3a/BH2: HolmII 0.168/0.304/11.4, M81ULS 0.208/0.219/0.413, NGC55 1.19/1.86/3.90,
+%   NGC247S 0.326/0.102/0.247; hard: HolmIX 35.4/10.0/1.86, NGC300 24.7/4.34/0.143, NGC7793 120/35.6/11.2), section B (presets,
+%   R_out = 10^9 r_g, r_in >= 1 r_g, author 2026-12-06), B.1 (the mass-scaled toll eps_w(1 - f_in) withdrawn: P07's eps_w is itself
+%   the toll, eps_w Q_rad = (G M/8 pi R^2) dMdot/dR); presets: ULXspectra p07-star docs/p07star/presets_for_ULX_conf.txt (e9fa1a9);
+%   paper strategy_notes.md Notes 1, 11, 13
+% AUTHOR: the eps_w numbers of the paragraph above (six sources at each edge) are from the earlier round mc_0p3-10keV; those of this
+%   paragraph from the final round. Unify? Is the SS73 (BH2) family kept as a second reference (strategy E.2: a linked "SS73*")?
+
+%{\footnotesize{The presets with the suffix ``a'' differ from their parents only in the $\Rsph$ rule, which is Ledd instead of mdot0 or P07fit.The NS fits use NS1a, NS2, NS3a, NS4ar, NS5r, NS5ar, NS6r and NS7r.
+% source: PLAN C23 (NS refits, run tag mc_0p3-10keV, start_refits_ns.sh; after the BH refits, from about 2026-11-15)
+% Earlier fits used the presets NS4, NS4a, NS5, NS5a, NS6 and NS7, which leave both \code{r\_in\_factor} and \code{wind\_inner\_launch\_x} free. Only their product $\rmag/\rg$ enters the model, so one direction of the parameter space is flat, and the implied prior on $\log(\rmag/\rg)$ rises over 0--1.3 (cut at $\RNS$, 0.68), is flat over 1.3--4.0 and falls over 4.0--5.3. It biases $\rmag$ only where the posterior reaches $\rmag \lesssim 20\,\rg$ or $\gtrsim 10^4\,\rg$. The presets with the suffix ``r'' fix \code{r\_in\_factor} = 4.5, as NS1--NS3 do: the model is the same, and the prior on $\log(\rmag/\rg)$ is flat.}}
+

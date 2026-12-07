@@ -1,0 +1,279 @@
+% Sources: README "Model Physics" (intro), "Units and radii", "Wind scenarios and the accretion-rate profile"
+% Code: ULXspectra, branch fix-results-integrity, commit 5f00569
+
+\section{Model overview}
+\label{sec:model}
+
+The model is based on the model of a super-Eddington accretion disc and outflow by \citet{Poutanen2007}, with geometry being extended to a NS as the central emitter (whose shape is spherical or dipolar). The super-Eddington wind blocks and re-radiates part of the disc's emission, and the central `empty' funnel beams the central emission of a source for some inclinations. In X-rays, the wind photosphere emits diluted photons from the multicolor blackbody disc underneath. The angular distribution of outgoing radiation is calculated using the results of MC method for photon scattering. Comparison is done with the results of  \cite{Ahlberg2026}. 
+
+{{The spectra calculated by the code are compared with four XSPEC models}: \textsc{grad}, \textsc{slimbh} and \textsc{agnslim} (accretion disc without a wind, for which agreement is shown within the limits of applicability) and  the supercritical-funnel model \textsc{sirf}, see a separate supplementary document.\footnote{\new{In the Overleaf project: \texttt{xspec\_comparison/xspec\_comparison.tex}.}}}
+
+The model is used to fit 15 observed spectra in X-rays. 
+
+% TEMPORARY footnote for the coauthors (author 2026-11-30): remove before submission.
+% source: xspec_comparison/xspec_comparison.tex (this repository; ULXspectra-mc Notes 24-33, PLAN 8.5); author 2026-11-30.
+%         AUTHOR: how to refer to the supplementary document (online material, arXiv, repository)?
+\subsection{Geometry and order of the calculation}
+\label{sec:model:geometry}
+
+The accretor is a black hole (BH) or a neutron star (NS) with a magnetosphere.
+Matter arrives at the outer disc radius at a constant rate $\Mdot_0$.
+Inside the spherization radius $\Rsph$ part of it leaves the disc in a wind, so that the accretion rate $\Mdot(r)$ falls towards the inner disc radius $\rin$.
+The wind fills the cone between the funnel, the innermost streamline at angle $\theta_{\rm c}$ to the axis, and the disc surface.
+For a NS, the matter inside $\rin = \rmag$ radiates from the magnetosphere, which we call the central emitter.
+% OUTLINE: sketch figure of the geometry (disc, wind cone, funnel, photosphere,
+%          outer wall, central emitter, observer at inclination i). AUTHOR: make or
+%          provide; it must come from a script in the code repository.
+
+The calculation goes through these steps in order:
+\begin{enumerate}
+\item radii and units (this section);
+\item $\Mdot(r)$, $\Rsph$ and the trapping radius $\Rtrap$ (Sects.~\ref{sec:model:mdot}--\ref{sec:radii:trap});
+\item viscous torque and disc effective temperature (Sects.~\ref{sec:disc:torque} and~\ref{sec:disc:teff});
+\item luminosity budget of the disc and the central emitter (Sect.~\ref{sec:disc:budget});
+\item the NS magnetosphere (Sect.~\ref{sec:central});
+\item wind streamlines, density and photosphere (Sect.~\ref{sec:wind});
+\item wind temperature and its energy budget (Sects.~\ref{sec:wind:photosphere} and~\ref{sec:wtemp:budget});
+\item visibility and spectrum (Sect.~\ref{sec:spectrum}).
+\end{enumerate}
+% Source: README "Model Physics", steps 1-8.
+
+\subsection{Units and radii}
+\label{sec:model:units}
+
+The Eddington luminosity is
+\begin{equation}
+\LEdd = \frac{4\pi G M c}{\kT}, \qquad \kT = 0.34~{\rm cm^2\,g^{-1}},
+\label{eq:LEdd}
+\end{equation}
+% code: README "Units and radii"; KAPPA_T_CGS in csrcs
+and the Eddington accretion rate is
+\begin{equation}
+\MEdd = \frac{\LEdd}{\etaEdd\, c^2}, \qquad \mdot = \frac{\Mdot}{\MEdd}.
+\label{eq:MEdd}
+\end{equation}
+% code: README "Units and radii"; eta_edd_of() (csrcs/disc_struct.c)
+We take $\etaEdd = 1/12$, that is $\MEdd = 12\,\LEdd/c^2$, as in \citet{Poutanen2007} and \citet{Lipunova1999}; \citet{Middleton2026} use $\etaEdd = 1/10$.
+The outer accretion rate is $\mdot_0$.
+% AUTHOR: one sentence on why 1/12 (e.g. efficiency of a Newtonian disc with
+%         r_in = 6 r_g)? The sources only say "as in P07 and L99".
+
+Radii are cylindrical, $r$, measured from the axis of the disc; where a spherical radius is needed, it is denoted by $R$.
+They are given in $\rg = GM/c^2$, and in the code in units of the inner disc radius, $x = r/\rin$.
+% source: calculation session 2026-11-19 (r_m = r_in_disc, the photosphere radii, R_sp and r_out are cylindrical, x = R/r_in_disc)
+
+The inner disc radius is $\rin = r_{\rm in,f}\,\rg$.
+For a NS it is the magnetospheric radius, $\rin = \rmag$, and the fitted quantity is $\log(\rmag/\rg)$.
+% code: apply_physical_radii() (csrcs/disc_struct.c): for a NS only r_m/r_g = wind_inner_launch_x * r_in_factor enters
+%       the model (then x_launch = 1); README "Units and radii"; ULXspectra-mc PLAN C23 (author 2026-11-13: r_in,f = r_in/r_g
+%       for BH and NS, quote log(r_m/r_g), no x_m in the text). After the refits the code gets one parameter log_r_m.
+The radius of the NS is fixed at $\RNS = 10$~km in all fits, and the prior rejects $\rmag \le \RNS$.
+Since $\rmag$ is fitted, the same $x$ means a different $r$ in different NS fits.
+% source: calculation session 2026-11-19
+The disc, the launch of the wind, %$\Mdot(r)$, $\Rsph$ 
+and the wind photosphere all start at $x = 1$.
+For a BH the radial grid starts there too, and nothing emits photons inside.
+For a NS the grid continues inwards to $x_{\rm min} = (\RNS/\rmag)^{3/2}$, and the part $x < 1$ is the central emitter, e.g., the surface of the magnetosphere (Sect.~\ref{sec:central}).
+% code: apply_physical_radii() (csrcs/disc_struct.c:659; x = R/r_m after it, r_in_factor holds r_m/r_g,
+%       wind_inner_launch_x = 1); radial_grid_edges() (csrcs/wind_surface.c:84); code session 2026-11-13
+% NOTE for reading numbers: for a NS the radii in model_energy_report.txt and the diagnostics (x_ph_in, x_ph_out,
+%       x_wind_in, x_wind_out, x_rsp) are converted back by r_unit_ratio (csrcs/wind_model_api.c:420), so they are in
+%       units of r_in_factor*r_g = 4.5 r_g (NS1-NS3 and the r presets), neither R/r_m nor R/r_g.
+%       R/r_g = 4.5 x; R/r_m = x / wind_inner_launch_x. (BH: units of r_in, unchanged.)
+
+The outer disc radius $\rout$ is free.
+Models with $\rout \le \rin$ or $\rout < 0.1\,R_\odot$, smaller than the binary allows, are rejected.
+% code: apply_physical_radii() (csrcs/disc_struct.c: x_out_disc > 1, else -3; r_out >= r_out_min_rsun R_sun, else -4);
+%       r_out_min_rsun = 0.1 fixed (README "Model Presets": common to all presets); author's question 2026-11-13
+Only the disc inside $\rout$ emits and counts in the disc luminosity.
+If $\rout$ lies inside the {outer edge of the wind photosphere} (Sect.~\ref{sec:wind:photosphere}), the disc there is hidden but still sets the wind temperature (Eq.~\ref{eq:Twraw}); beyond it the outer disc is seen directly.
+The radial grid extends to $\max(10^4\mdot_0\,\rin, \rout)$; the rings beyond $\rout$ do not emit but can occult. (\textbf{check})
+% code: README "Units and radii"; radial_grid_edges() (csrcs/wind_surface.c)
+
+\subsection{Accretion rate and mass loss}
+\label{sec:model:mdot}
+
+Beyond spherization radius $\Rsph$ the accretion rate is constant, $\mdot = \mdot_0$.
+For $\mdot_0 \le 1$ there is no wind and $\Rsph = \rin$ (Sect.~\ref{sec:radii:sph}).
+Inside $\Rsph$ the main model of this paper prescribes the fraction $f_{\rm in} = \mdot(\rin)/\mdot_0$ (\code{user\_mdot\_in\_fraction}) that reaches the inner disc radius, and takes $\Mdot$ linear in $r$ between $\rin$ and $\Rsph$:
+\begin{equation}
+\mdot(x) = \mdot_0 \left[ f_{\rm in} + (1 - f_{\rm in})\,\frac{x - 1}{\xsp - 1} \right]
+\label{eq:mdot_setin}
+\end{equation}
+% code: mdot_acc_profile_scalar(), branch "set_mdot_in" (csrcs/disc_struct.c); README "Wind scenarios"
+for $1 \le x < \xsp$, with $\xsp = \Rsph/\rin$ (see Fig.~\ref{fig:mdot_profiles} and details on the spherization radius in  Sect.~\ref{sec:radii:sph}).
+\begin{figure}
+\centering
+\includegraphics[width=\columnwidth]{mdot_profiles.pdf}
+\caption{Accretion rate of a BH disc against $x = r/\rin$: the main model, Eq.~\eqref{eq:mdot_setin}, falls linearly in $r$ from $\mdot_0$ at $\Rsph$ to $f_{\rm in}\mdot_0$ at $\rin$ (solid); the SS73 profile, Eq.~\eqref{eq:mdot_SS73}, falls to $\mdot(\rin) = \mdot_0\rin/\Rsph$, that is $\mdot/\mdot_0 = 1/\mdot_0$ for $\rin = 6\,\rg$ (dashed).
+Outside $\Rsph$ the rate is $\mdot_0$.
+Drawn for $\mdot_0 = 50$, $f_{\rm in} = 0.3$ and $r_{\rm in,f} = 6$.}
+\label{fig:mdot_profiles}
+\end{figure}
+% figure: this repository, figures/plot_mdot_profiles.py (layout: the author's sketch 2026-11-21)
+
+%$f_{\rm in}$ is free in the fits.
+% AUTHOR: motivation for the linear profile and for leaving f_in free (vs P07 eq. 23,
+%         which fixes it through eps_w)?
+
+We compare this model with three flow rules from the literature, selected in the code by \code{wind\_scenario} (Table~\ref{tab:presets}).
+In the profile of \citet[][hereafter P07]{Poutanen2007}, $\Mdot$ is linear in $u = r/\Rref$, with $\Rref = 6\,\rg$,
+\begin{equation}
+\mdot = \mdot_{\rm in} + (\mdot_0 - \mdot_{\rm in})\,\frac{u - 1}{u_{\rm sph} - 1}, \qquad u < u_{\rm sph},
+\label{eq:mdot_P07}
+\end{equation}
+% code: mdot_acc_profile_scalar(), branch "P07" (csrcs/disc_struct.c); README "Wind scenarios"
+with the inner rate set by the wind energy fraction $\epsilon_{\rm w}$ (P07, eq.~23),
+\begin{equation}
+\frac{\mdot_{\rm in}}{\mdot_0} = \frac{1 - a}{1 - a/\sqrt{2\mdot_0/5}},
+\label{eq:mdot_in_P07}
+\end{equation}
+% code: mdot_in_over_mdot0(), a_ew() (csrcs/disc_struct.c); README "Wind scenarios"
+where $a = \epsilon_{\rm w}(0.83 - 0.25\,\epsilon_{\rm w})$.
+$\Rref$ stays at $6\,\rg$ also when $r_{\rm in,f}$ is free (preset BH0); $\mdot_{\rm in}$ is then the rate at $\Rref$, not at $\rin$.
+% code: mdot_acc_profile_scalar(), branch "P07" (csrcs/disc_struct.c: u_per_x = r_in_factor/R_IN_REF_FACTOR, R_IN_REF_FACTOR = 6 in disc_struct.h), ULXspectra-mc 40e29fa; author 2026-11-23
+The profile is evaluated at $\max(r, \rin)$ and is not allowed to become negative.
+The L99 preset is the P07 profile with $\epsilon_{\rm w} = 1$ \citep{Lipunova1999}.
+In the profile of \citet[][SS73]{Shakura1973},
+\begin{equation}
+\mdot = \mdot_0\,\frac{r}{\Rsph}, \qquad r < \Rsph ,
+\label{eq:mdot_SS73}
+\end{equation}
+which corresponds to $f_{in}=1/\dot m_0$ in terms of Eq.~\eqref{eq:mdot_setin} for spherization radius SS73 (see Table \ref{tab:rsph} below).
+% code: mdot_acc_profile_scalar(), branch "SS73"; mdot_in_over_mdot0() gives x_launch/x_sp
+% AUTHOR: check that the P07 eq. 23 and the attribution of eq. (mdot_SS73) to SS73
+%         are as you want them cited.
+
+\begin{table*}
+\centering
+\caption{Flow rules (\code{wind\_scenario}). The presets of the literature fix the $\Mdot(r)$ profile, the $\Rsph$ rule and $\etaEdd$; $\Rtrap$ can be set in any of them.}
+\label{tab:presets}
+\small
+\begin{tabular}{@{}llp{0.22\textwidth}ll@{}}
+\toprule
+Flow rule & $\Mdot(r)$ & $\Rsph$  & $\etaEdd$ & $\Rtrap$ \\
+\midrule
+main (\code{set\_mdot\_in}) & Eq.~\eqref{eq:mdot_setin} & any rule of Table~\ref{tab:rsph} & 1/12 & Eq.~\eqref{eq:rtrap} \\
+P07 & Eq.~\eqref{eq:mdot_P07} & Eq.~\eqref{eq:rsph_P07} & 1/12 & Eq.~\eqref{eq:rtrap} \\
+% L99 & Eq.~\eqref{eq:mdot_P07} & Eq.~\eqref{eq:rsph_P07}, $\epsilon_{\rm w}=1$ & 1/12 & Eq.~\eqref{eq:rtrap} \\
+SS73 & Eq.~\eqref{eq:mdot_SS73} & $\Rref\,\mdot_0$ or $(9/4)\,\Rref\,\mdot_0$ & 1/12 & $\Rsph$ \\
+\vtwo{P07*} & \vtwo{Eq.~\eqref{eq:mdot_setin}, $f_{\rm in}$ from Eq.~\eqref{eq:mdot_in_P07} with $\mdot_0^*$} & \vtwo{$\rin\times$Eq.~\eqref{eq:rsph_P07} with $\mdot_0^*$} & \vtwo{1/12} & \vtwo{Eq.~\eqref{eq:rtrap}} \\
+% v2: P07star row from README table "Wind scenarios" (p07-star cc49f14): mdot_profile = rsp_rule = P07star (only this pair), eta_Edd 1/12, R_trap M26
+\bottomrule
+\end{tabular}
+% code: psrcs/flow_rules.py PAPER_PRESETS, resolve_flow_rules(); README table "Wind scenarios"
+% R_sph and R_trap columns as equations (author 2026-11-23); rule names: P07fit = eq. rsph_P07, SS73 = R_ref mdot0,
+%   SS73_eq71 = (9/4) R_ref mdot0, M26 = eq. rtrap, rsp = R_sph, Ledd = eq. rsph_Ledd, mdot0 = mdot0 r_in (tab:rsph).
+%   Main-model fits: rsp_rule mdot0, Ledd or P07fit (legacy use_simple_rsp; Table fitpresets).
+\end{table*}
+%The flow rules of \citet{Poutanen2007} and \citet{Shakura1973} (Table.~\ref{tab:presets}) are fixed in units of $\rg$ through the reference radius $\Rref = 6\,\rg$, the innermost stable circular orbit of a non-rotating BH and the inner radius $3R_{\rm S}$ of \citet{Poutanen2007}. The disc starts at $\rin$ for a BH and for a NS alike.
+
+Where $\rin > \Rref$, which is always the case for a NS and for a BH with $r_{\rm in,f} > 6$, the actual inner disc radius truncates these profiles.
+For a BH with $r_{\rm in,f} < 6$ the P07 profile continues linearly inwards of $\Rref$ and is clipped at zero, and the SS73 profile, $\mdot_0 r/\Rsph$, continues down to $\rin$.
+% code: mdot_acc_profile_scalar() (csrcs/disc_struct.c: u = max(x, x_launch) r_in_factor/R_IN_REF_FACTOR, fmax(..., 0)
+%       for P07; mdot0 x/x_sp for SS73), the same for BH and NS; author's question 2026-11-13
+% code: R_IN_REF_FACTOR (csrcs); README "Units and radii"
+
+% v2 (author 2026-12-06): P07* as the physical family
+\vtwo{\paragraph{P07 at the actual inner radius (P07*).}
+P07 write their equations in units of the inner disc radius, with the accretion rate normalised to the efficiency $\rg/(2\rin) = 1/12$ of $\rin = 6\,\rg$.
+With Newtonian gravity and zero torque at $\rin$ there is no other length scale, so their eqs.~21 and~23 hold at any inner radius if the rate is rescaled to
+\begin{equation}
+\mdot_0^* = \mdot_0\,\frac{6\,\rg}{\rin} .
+\label{eq:mdot0star}
+\end{equation}
+In the flow rule P07* we take $f_{\rm in}$ from Eq.~\eqref{eq:mdot_in_P07} and $\Rsph/\rin$ from Eq.~\eqref{eq:rsph_P07}, both with $\mdot_0^*$ in place of $\mdot_0$, and the linear profile of Eq.~\eqref{eq:mdot_setin}.
+The mass loss is then no longer a free parameter: the wind energy fraction $\epsilon_{\rm w}$ and the ratio $\Rsph/\rin$ fix it.
+At $\rin = 6\,\rg$ and $\mdot_0 \ge 5$ P07* is the P07 profile, and there is no extrapolation inside $\Rref$.
+For $\mdot_0^* \le 5/2$ Eq.~\eqref{eq:mdot_in_P07} gives $f_{\rm in} = 1$, and no wind is launched.
+Eq.~\eqref{eq:rsph_P07} is calibrated only for $\mdot_0 \ge 5$; between $5/2$ and $5$ we take $\Rsph$ from the mass loss, $\xsp - 1 \propto (1 - f_{\rm in})\,\mdot_0^*$, normalised to Eq.~\eqref{eq:rsph_P07} at $\mdot_0^* = 5$, so that the wind zone closes continuously at $\mdot_0^* = 5/2$.
+For a NS, $\rin = \rmag$, and $\mdot_0^*$ is small for a large magnetosphere; P07 assume zero torque at $\rin$, while at $\rmag$ the torque is $\beta\Mdot h$.}
+% code: ULXspectra branch p07-star, cc49f14 (C and Python), e9fa1a9 (edge fix 5/2 < mdot0* < 5); README "Wind scenarios" (P07star),
+%       "Spherization radius" (P07star); PLAN C41; rsp_over_rin(), mdot_in_over_mdot0(), mdot_acc_profile_scalar() (csrcs/disc_struct.c)
+% source: strategy_2026-12-06_P07star.md sections A, B, B.1 (author's decisions 2026-12-06); paper strategy_notes.md Note 1
+% derived (README): x_sp = 1 + [x21(5) - 1](1 - f_in(mdot0*)) mdot0* / [(1 - f_in(5)) 5]; at eps_w = 0.5 x_sp = 1.01, 1.70, 3.11, 4.54 at mdot0* = 2.51, 3, 4, 5
+% AUTHOR: check the statement that P07 eqs. 21 and 23 hold at any R_in with mdot0* (no other length scale); NS torque caveat: keep?
+
+% \subsection{Mass loss}
+% \label{sec:model:massloss}
+
+The wind carries away
+\begin{equation}
+\Mdot_{\rm w}(r) = \Mdot(r) - \Mdot(\rin),
+\label{eq:Mdotw}
+\end{equation}
+% code: mdot_wind_cumulative_scalar() (csrcs/wind_struct.c); README "Wind scenarios"
+the mass launched between $\rin$ and $r$.
+The rate of mass loss per unit area of each side of the disc at the launch radius $R_0$ is
+\begin{equation}
+\dot\Sigma_{\rm w}(R_0) = \frac{1}{4\pi R_0}\,\frac{{\rm d}\Mdot_{\rm w}}{{\rm d}R_0} .
+\label{eq:Sigmadotw}
+\end{equation}
+% code: make_dotSigma_table() (csrcs/wind_struct.c); README "Wind scenarios"
+For the main model, $\dot\Sigma_{\rm w} \propto 1/R_0$ between $\rin$ and $\Rsph$.
+
+
+% source: PLAN C23; README "Model Presets" (note below the NS table); author 2026-11-13
+% code: psrcs/flow_rules.py resolve_flow_rules(): P07 -> P07fit, SS73 -> SS73 (first allowed rule); set_mdot_in with
+%       empty rsp_rule -> LEGACY_RSP_RULES[use_simple_rsp] {0: P07fit, 1: mdot0, 2: Ledd}, [DEFAULT] use_simple_rsp = 0
+% OUTLINE: say which BH presets the paper's fits use, once the set of BH refits is fixed.
+\begin{table}
+\centering
+\caption{Rules for the spherization radius (\code{rsp\_rule}), with $\Rref = 6\,\rg$.}
+\label{tab:rsph}
+\small
+\begin{tabular}{@{}ll@{}}
+\toprule
+Rule & $\Rsph$ \\
+\midrule
+P07fit & Eq.~\eqref{eq:rsph_P07} \\
+SS73 & $\Rref\,\mdot_0$
+% = 6\,\mdot_0\,\rg$ 
+\\
+SS73\_eq71 & $(9/4)\,\Rref\,\mdot_0$ \\
+M26 & $1.5\,(\mdot_0/\etaEdd)\,\rg$ \\
+Ledd & Eq.~\eqref{eq:rsph_Ledd} \\
+mdot0 & $\mdot_0\,\rin$ \\
+\bottomrule
+\end{tabular}
+% code: rsp_over_rin() (csrcs/disc_struct.c); README table "Spherization radius"
+\end{table}
+\begin{table*}
+\centering
+\caption{Physical parameters. Default values and prior ranges are those of \code{ULX.conf}; free parameters have flat priors in the range given.}
+\label{tab:params}
+\small
+\begin{tabular}{@{}lllll@{}}
+\toprule
+Symbol & Code name & Meaning & Default & Prior \\
+\midrule
+$\log M/M_\odot$ & \code{log\_m\_bh} & mass of the accretor & 1.0 & (0, 4) \\
+$\log \mdot_0$ & \code{log\_mdot0} & outer accretion rate, units of $\MEdd$ & 1.0 & ($-2$, 5) \\
+$f_{\rm in}$ & \code{user\_mdot\_in\_fraction} & $\mdot(\rin)/\mdot_0$, main model & 0.5 & (0, 1) \\
+$r_{\rm in,f}$ & \code{r\_in\_factor} & BH: $\rin/\rg$ & 6 & (1, 20) \\
+$\log(\rmag/\rg)$ & \code{log\_wind\_inner\_launch\_x} & NS: $\rmag/\rg = \code{wind\_inner\_launch\_x}\cdot4.5$ & 1.65 & (0.65, 4.65) \\
+$\log \rout/\rg$ & \code{log\_r\_out\_factor} & outer disc radius & 5.0 & (2, 10) \\
+$i$ & \code{incl\_deg} & inclination, degrees & 20 & (0, 88) \\
+$\epsilon_{\rm w}$ & \code{eps\_w} & fraction of the energy spent on launching the wind & 0.5 & ($10^{-4}$, 0.999) \\
+$\beta_{\rm w}$ & \code{beta\_w} & wind speed at infinity, units of $\vK(R_0)$ & 1.0 & (0.05, 3) \\
+$\omf$ & \code{omega\_frac} & $\cos\theta_{\rm c} - \cos\theta_{\rm d}$, solid-angle fraction of the wind & 0.7 & (0.1, 0.85) \\
+$\hd$ & \code{h\_disc} & disc surface $z/r$ & 0 & (0, 0.3) \\
+$\log\eta_{\rm magn}$ & \code{log\_magn\_eta} & NS: efficiency of the central emitter & 0 & ($-5$, 0) \\
+$\beta_{\rm t}$ & \code{beta\_torque\_in} & NS: torque at $\rmag$ & 1 & fixed \\
+$z/r$ & \code{z\_over\_r\_trap} & disc thickness in Eq.~\eqref{eq:rtrap}, sets $\Rtrap$ & 0.5 & fixed \\
+\bottomrule
+\end{tabular}
+% code: ULX.conf [DEFAULT] at commit 5f00569; README "Physical Parameters"; ULX.conf.example 454490d (ULXspectra-mc):
+%   log_mdot0 = 1 in all presets, prior (-2, 5) as in psrcs/config_loader.py (the "(0, 5)" comment was stale).
+%   The refits of 2026-11-09 to 11-17 started from log_mdot0 = -1 (BH0), 1 (NS1/NS1a), 2 (others), f_in = 0.001 (NS5-NS7 family);
+%   a converged posterior does not depend on the start (calculation session 2026-11-19).
+%   The author's ULX.conf uses the same starting values (a40ceec, README "Model Presets"); frozen values unchanged:
+%   f_in = 1 in NS3/NS3a, i = 0 in NS4/NS4a/NS4ar.
+% z_over_r_trap: rtrap_over_rin(), rule M26 (csrcs/disc_struct.c). beta_torque_in = 1 (model_params.py default) is set by no
+%   preset, so it is 1 in all NS fits.
+% NS radius row: r_m/r_g = wind_inner_launch_x * r_in_factor, r_in_factor = 4.5 in all NS presets used (PLAN C23);
+%   default 1.65 = the NS presets' log_wind_inner_launch_x = 1 plus log 4.5; prior = log 4.5 + (0, 4).
+% Discrete switches (not in the table): wind_scenario, rsp_rule, rtrap_rule,
+% disc_luminosity_mode (1+log for BH, NS), dip, wind_velocity_law (ballistic).
+\end{table*}
+
