@@ -391,3 +391,16 @@ By ULX-MUcalc-fix_emission, forwarded by the strategy session. Nothing is starte
 - Order: the 14 (HolmII BH1s … NGC7793 NS7s), then the 6 borderline ones.
 - Governor: 4 by day, 8 at night; the HolmII BH1a extension keeps priority.
 - First run: HolmII BH1s; best pre-scan χ² = 24.1.
+
+## Note 27 (2026-12-07 15:05): code work for the own-geometry moving-wind MC started (strategy session)
+
+Started by ULX-MUcalc-fix_emission at the author's request (Note 25).
+
+- Steps:
+  - (a) a generic per-fit tally script;
+  - (b) validation of the MC's Python wind field against each fit's stored rings, plus the share above the 0.3c cap;
+  - (c) the NGC7793 NS7r hole;
+  - (d) per-fit profiles fed into the test D hook (Note 10);
+  - (e) write-up.
+- The 18 production runs (5·10⁵ packets, about 2–3 CPU-h each) follow after the validation, once the author confirms.
+- Stated limit for the NS fit: the MC launches only the disc light under the wind, not the light of the central emitter (sphere or dipole surface; the NS presets have no accretion column).
