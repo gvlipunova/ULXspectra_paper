@@ -124,3 +124,34 @@ Sources:
 - Found, older than the grid smoothing: in the NS4a/NS6 ṁ₀ scans the NS wind onset jumps by up to 2 dex.
   - The wind appears at once over x = 596–66 000, and the central emitter drops from 3.3·10³⁹ to 9.8·10³⁸ erg/s.
 - Run recipe for new fits: without --init-from or --prior-walkers, all 200 walkers start from the best 200 of 5000 draws from the prior (pre-scan); no ball.
+
+## Note 10 (2026-12-07 10:12): result of test D, bracketing the stage-1 (moving-wind) correction
+
+Run by the calculation session (ULX-MUcalc-fix_emission), forwarded by the strategy session. Re-evaluation only, no MCMC.
+
+- Where: branch `d-bracket`, worktree `ULXspectra-dbracket`, commit 854895e (local); `docs/d_bracket/README.md`, `d_bracket_table.txt`, `figures/d_bracket_all.pdf`.
+- Set-up:
+  - v1 code (c039e83) with a scratch hook: the factors act on each ring's emission before its stage-2 area (exact for a grey area);
+  - 23 fits: Table 6 plus 8 soft-source BH0/BH3a fits;
+  - check: the weak-drift profile at NGC5408 BH3a gives power ×0.947 and mean photon energy ×0.874 (Note 60: 0.908, 0.870).
+- Results:
+  - 5 fits have no emitting wind and are unchanged.
+  - In the 18 with a wind, the largest change of log νLν:
+
+    | item | max \|Δ log νLν\| (dex) | above σ = 0.08 | change of log H/S |
+    |---|---|---|---|
+    | P1, strong-drift profile | 0.14–1.32 | 18 of 18 | −1.15 … +0.16 |
+    | P1, weak-drift profile | 0.03–0.94 | 17 of 18 | — |
+    | power ×0.62 | 0.15–0.21 | — | — |
+    | power ×0.91 or ×1.14 | ≤ 0.06 | — | — |
+    | beaming ×3 | ≤ 0.48 | 3 fits | — |
+    | full thermalization (wind_spectrum 0) | 0.04–1.02 | 14 of 18 | — |
+
+  - The largest step is P1 in 15 fits, P2 in 2 and P8 in 1.
+  - Direction: 70–99% of the 0.3–1 keV light of the soft sources comes from wind rings beyond R_sph. P1 makes them hotter and brighter, so the model softens: towards the data at 0.3–1 keV, and away from them at 2–10 keV, where the residual is positive.
+  - The χ² of the shape alone improves only for NGC247SS BH4a (−167 strong / −38 weak) and BH3a (−37 / −5).
+  - Caveat: the profiles are transplanted from two other geometries, so they bound the amplitude from above.
+- D.3 readout:
+  - the envelope exceeds the residuals, so stage 1 is to be built;
+  - full thermalization alone reaches the residuals in 4 of 5, so the non-grey step (S-c, then S-d) comes first.
+- Strategy reading: stage 1 is a real effect (above σ), but on the soft side. It does not supply the missing 2–10 keV light, which points to C35 (Comptonization). Decision pending with the author.
