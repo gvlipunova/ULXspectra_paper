@@ -223,7 +223,7 @@ Run by ULX-think-fix_emission, forwarded by the strategy session.
 
 Run by ULX-MUcalc-fix_emission, forwarded by the strategy session.
 
-- Where: branch `sc-opacity` (from 20c6378), commit 1b67def (push approved 2026-12-07; Note 18); `docs/sc_opacity/README.md`, `sc_opacity_table.txt`, `figures/sc_opacity_all.pdf`.
+- Where: branch `sc-opacity` (from 20c6378), commit 1b67def (pushed 2026-12-07, origin/sc-opacity; report entry in ULXspectra-mc `docs/reports.md`, f5ad040 on mc-transfer-corrections); `docs/sc_opacity/README.md`, `sc_opacity_table.txt`, `figures/sc_opacity_all.pdf`.
 - Set-up: SC_KABS multiplies κ_abs (hydrogen free–free) in τ_* and ε. K = 1 reproduces 20c6378 exactly.
 - Results (18 fits with a wind, S-c alone):
 
@@ -268,7 +268,7 @@ Run by ULX-MUcalc-fix_emission, forwarded by the strategy session.
 
 ## Note 18 (2026-12-07): pushes; the fitting cost of the stage-1 correction; an XSTAR side task (strategy session)
 
-- Pushes: 31f1f1e (seed recording, --resume-from) is on origin/p07-star. The push of 1b67def (sc-opacity, Note 16) is approved; the ref will follow. Section C step 1 and the HolmII BH1a extension keep running.
+- Pushes: 31f1f1e (seed recording, --resume-from) is on origin/p07-star. 1b67def (sc-opacity, Note 16) is pushed too (origin/sc-opacity; reports.md f5ad040). Section C step 1 and the HolmII BH1a extension keep running.
 - Author's question: does the full stage-1 correction cost more fitting time? The strategy session's answer:
   - choice (a), full (C_T and C_L per ring) or colour only (C_L = C_T⁴): two table interpolations per ring instead of one, negligible next to the ring spectra; the C42 lookup changed the run time by ×0.99–1.02;
   - choice (b), ⟨a⟩′ from the model or from the MC: one global number;
