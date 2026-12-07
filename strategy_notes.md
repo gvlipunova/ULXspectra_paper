@@ -196,7 +196,7 @@ Run by the calculation session (ULX-MUcalc-fix_emission), forwarded by the strat
 
 Run by ULX-think-fix_emission, forwarded by the strategy session.
 
-- Where: branch `sc-thermal`, commit 20c6378 (local); `docs/sc_thermal/README.md`, `sc_table.txt`, `figures/sc_all.pdf`.
+- Where: branch `sc-thermal`, commit 20c6378 (pushed 2026-12-07 11:00, origin/sc-thermal; the κ_abs sensitivity run starts from it); `docs/sc_thermal/README.md`, `sc_table.txt`, `figures/sc_all.pdf`.
 - Set-up:
   - per wind ring: the column of rho_wind_streamtube below z_ph; hydrogen free–free, Gaunt factor 1, κ_es = 0.4 (Q-c1);
   - ν_th where τ_*,ν = 1. Below ν_th: B(T_w)·2√ε/(1+√ε), with T_w = f_cor^¼ T_w,raw (Q-c2). Above ν_th: the diluted blackbody;
