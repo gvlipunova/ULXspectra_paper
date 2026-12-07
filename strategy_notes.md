@@ -218,3 +218,33 @@ Run by ULX-think-fix_emission, forwarded by the strategy session.
 - Section C: the P07* session may add the four P07* preset sections (BH1s, BH4s, NS6s, NS7s) to the ULX.conf copy in its own run worktree; the main ULX.conf stays untouched. Section C proceeds: seed recording, then step 1 (Nelder–Mead), alongside the HolmII BH1a extension.
 - Push S-c (sc-thermal 20c6378, Note 14): yes.
 - The opacity sensitivity test of S-c (κ_abs × 10/100/1000, standing in for metal bound-free opacity) is given to ULX-MUcalc-fix_emission. It tells at what absorption level a grey stage-1 table stops being safe.
+
+## Note 16 (2026-12-07 11:04): opacity sensitivity of S-c
+
+Run by ULX-MUcalc-fix_emission, forwarded by the strategy session.
+
+- Where: branch `sc-opacity` (from 20c6378), commit 1b67def (local); `docs/sc_opacity/README.md`, `sc_opacity_table.txt`, `figures/sc_opacity_all.pdf`.
+- Set-up: SC_KABS multiplies κ_abs (hydrogen free–free) in τ_* and ε. K = 1 reproduces 20c6378 exactly.
+- Results (18 fits with a wind, S-c alone):
+
+  | κ_abs × | fits above σ | median ν_th (weighted by 0.3–1 keV light) | residual fits reached (of 5) |
+  |---|---|---|---|
+  | 1 | 1 | 0.008 keV | 0 |
+  | 10 | 1 | 0.023 keV | 0 |
+  | 100 | 3 | 0.065 keV | 1 (M101ULS BH0) |
+  | 1000 | 7 | 0.16 keV (single rings 1–1.6 keV) | 2 (M101ULS BH0, NGC247SS BH0) |
+
+  - At ×1000, 30–50% of the 0.3–1 keV wind light is thermalized in 5 fits.
+  - 11 of 18 stay ≤ 0.08 dex at every factor.
+  - Direction: a Wien-like bump at the cooler gas temperature, a dip below about 0.35 keV and a rise at 0.4–1 keV.
+    - χ² of the shape in the residual fits reached: −9 / −20 at ×100, +86 / +92 at ×1000.
+    - NGC5408 BH2 moves away from the data.
+  - Combined with the P1 weak-drift profile, thermalization adds more than σ in 1 / 1 / 2 / 6 fits at ×1 / 10 / 100 / 1000.
+- Metal bound-free opacity, LTE order-of-magnitude estimate (C/N/O K shells, Asplund 2009 abundances, hydrogenic cross-sections, Saha):
+  - κ_bf/κ_ff ~ 10⁴–10⁶ at 5·10⁵ K, ~ 26–120 at 10⁶ K, ~ 1 at 2·10⁶ K;
+  - the rings that emit 0.3–1 keV have T_w = 0.6–1.5·10⁶ K, so the factor is ×10–10⁴;
+  - photoionization by the radiation field, not included, lowers it, possibly by orders of magnitude. A real value needs Cloudy or XSTAR.
+- Readout:
+  - a grey stage-1 table is safe up to κ_abs × 10; thick winds change from ×100, typical soft fits from ×1000;
+  - thermalization does not move the fits systematically towards the data. It reshapes 0.3–1 keV and is not the soft/hard fix.
+- Strategy reading: build stage 1 grey; state the non-grey part as a systematic and check it for thick winds. Decision pending with the author.
