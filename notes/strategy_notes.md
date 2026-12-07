@@ -355,3 +355,14 @@ Run by the P07* session, forwarded by the strategy session.
   - no P07* preset within ×2 of the best for HolmIX, M81ULS, NGC247S, NGC300 or NGC247SS 0.3–1.7 keV. Several BH Nelder–Mead runs stopped at prior edges, so this is not conclusive.
 - Step-2 MCMC list (χ² ≤ 2× the best): 14 runs, about 110 CPU-h, plus 6 borderline runs (about 50 CPU-h). Awaiting the author.
 - HolmII BH1a extension: n/τ = 10.1 after 1200 steps; expected to converge around 14:00.
+
+## Note 24 (2026-12-07, about 12:45): author decisions (recorded by the strategy session)
+
+- Section C step 2: all 20 MCMC runs.
+  - The 14 within ×2 of each source's best, plus 6 borderline ones (HolmII BH4s, M51ULS BH4s, NGC247SS NS7s, NGC247SS 0.3–1.7 keV BH4s, NGC55 BH4s, NGC300 NS6s).
+  - Random starts (the best 200 of 5000 prior draws), seed recorded; about 160 CPU-h under the governor.
+  - Priority: the HolmII BH1a extension, then the 14, then the 6.
+- Push of the step-1 script and results (2bfd0d0, a7da2ee): approved.
+- Note for paper v2: the test D numbers (all 18 wind fits above 0.08 dex, 0.14–1.32 dex for the strong drift; Note 10) are upper bounds from two other geometries.
+  - The stage-1 grid (plan D.3) will give each fit its own correction.
+  - Sooner: a moving-wind MC at the own geometry of each of the 18 fits has been proposed. ULX-MUcalc-fix_emission is preparing a cost estimate; nothing starts without the author.
