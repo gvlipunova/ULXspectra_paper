@@ -212,3 +212,9 @@ Run by ULX-think-fix_emission, forwarded by the strategy session.
   - a grey stage-1 table would have the right colour except in the thickest winds;
   - the full-thermalization limit of test D (Note 10) is an upper bound, not the real size.
 - Caveat: the opacity decides this. Metal bound-free opacity (C/N/O K shells, Fe L) at 10⁵–10⁶ K can exceed hydrogen free–free by orders of magnitude. A sensitivity run with κ_abs × 10/100/1000 is offered and awaits the author.
+
+## Note 15 (2026-12-07): author decisions (recorded by the strategy session)
+
+- Section C: the P07* session may add the four P07* preset sections (BH1s, BH4s, NS6s, NS7s) to the ULX.conf copy in its own run worktree; the main ULX.conf stays untouched. Section C proceeds: seed recording, then step 1 (Nelder–Mead), alongside the HolmII BH1a extension.
+- Push S-c (sc-thermal 20c6378, Note 14): yes.
+- The opacity sensitivity test of S-c (κ_abs × 10/100/1000, standing in for metal bound-free opacity) is given to ULX-MUcalc-fix_emission. It tells at what absorption level a grey stage-1 table stops being safe.
