@@ -326,7 +326,7 @@ Run by the laptop session "ULX_spectra XSTAR calculations", forwarded by the str
 ## Note 21 (2026-12-07, afternoon): author decisions on the stage-1 table; XSTAR figures requested (strategy session)
 
 - Decision 4, the stage-1 table: the default is the full correction (colour C_T and power C_L per ring) with ⟨a⟩′ from the MC (the MC's ratio of the power at the surface to the disc power). Options stay in the code for the model's ⟨a⟩ and for the colour only (C_L = C_T⁴), for a few comparative illustrations in the paper.
-- Decision 5, where the energy loss is booked: explained to the author. Proposal: with stage 1 on, wind_adiabatic = 0, because the MC's power already includes the work done on the flow; the analytic loss a = (x_eff/x)^(2/3) of the wind-adiabatic branch stays as an option for comparison. Awaiting the author's confirmation.
+- Decision 5, where the energy loss is booked: explained to the author. Proposal: with stage 1 on, wind_adiabatic = 0, because the MC's power already includes the work done on the flow; the analytic loss a = (x_eff/x)^(2/3) of the wind-adiabatic branch stays as an option for comparison. Confirmed by the author (2026-12-07; Note 22).
 - XSTAR figures requested from the laptop session:
   - F1: κ_abs/κ_ff(E) at the median point, with the ×10/100/1000 and Thomson levels;
   - F2: ion fractions;
@@ -334,3 +334,12 @@ Run by the laptop session "ULX_spectra XSTAR calculations", forwarded by the str
   - F4: the distribution of K over the rings;
   - F5: K per fit;
   - F6 (optional): ν_th with the XSTAR opacity.
+
+## Note 22 (2026-12-07): decision 5, where the energy loss is booked (author decision, recorded by the strategy session)
+
+- When the stage-1 correction is on, wind_adiabatic is forced to 0, because the MC's surface power already includes the work done on the flow.
+- The analytic loss a = (x_eff/x)^(2/3) of the wind-adiabatic branch stays as an option for comparison (e.g. "analytic a against MC" in the paper).
+- With decision 4 (Note 21), the design of stage 1 is:
+  - full correction (C_T and C_L) with ⟨a⟩′ from the MC as the default;
+  - options for the model's ⟨a⟩ and for the colour only;
+  - grey, unless XSTAR says otherwise (Note 20).
