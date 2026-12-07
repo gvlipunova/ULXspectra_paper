@@ -223,7 +223,7 @@ Run by ULX-think-fix_emission, forwarded by the strategy session.
 
 Run by ULX-MUcalc-fix_emission, forwarded by the strategy session.
 
-- Where: branch `sc-opacity` (from 20c6378), commit 1b67def (local); `docs/sc_opacity/README.md`, `sc_opacity_table.txt`, `figures/sc_opacity_all.pdf`.
+- Where: branch `sc-opacity` (from 20c6378), commit 1b67def (push approved 2026-12-07; Note 18); `docs/sc_opacity/README.md`, `sc_opacity_table.txt`, `figures/sc_opacity_all.pdf`.
 - Set-up: SC_KABS multiplies κ_abs (hydrogen free–free) in τ_* and ε. K = 1 reproduces 20c6378 exactly.
 - Results (18 fits with a wind, S-c alone):
 
@@ -252,7 +252,7 @@ Run by ULX-MUcalc-fix_emission, forwarded by the strategy session.
 ## Note 17 (2026-12-07 11:05): section C started; HolmII BH1a extension running (P07* session report, forwarded)
 
 - Pushed: 7d2002a (Note 12).
-- Seed recording and a new --resume-from option: local commit 31f1f1e, push awaiting the author.
+- Seed recording and a new --resume-from option: commit 31f1f1e (pushed to origin/p07-star, 2026-12-07; Note 18).
   - Each fit stores its seed in run_settings.json and prescan.npz.
   - --seed N repeats a run exactly. Checks: the references are unchanged; two runs with --seed 12345 are identical.
 - HolmII BH1a extension:
@@ -265,3 +265,14 @@ Run by ULX-MUcalc-fix_emission, forwarded by the strategy session.
   - starts: the stored best of the sibling preset with ε_w 0.1/0.5/0.9, plus the best 3 of 2000 random prior draws; then a restart from the best;
   - first test: HolmII BH1s χ² 0.27 (ε_w 0.13, f_in* 0.91, r_in 1.03, ṁ₀ 19.9, i 59°), against 2.56 for the stored BH1a.
 - Step 2 (MCMC) waits for the author's approval of the run list and the CPU hours.
+
+## Note 18 (2026-12-07): pushes; the fitting cost of the stage-1 correction; an XSTAR side task (strategy session)
+
+- Pushes: 31f1f1e (seed recording, --resume-from) is on origin/p07-star. The push of 1b67def (sc-opacity, Note 16) is approved; the ref will follow. Section C step 1 and the HolmII BH1a extension keep running.
+- Author's question: does the full stage-1 correction cost more fitting time? The strategy session's answer:
+  - choice (a), full (C_T and C_L per ring) or colour only (C_L = C_T⁴): two table interpolations per ring instead of one, negligible next to the ring spectra; the C42 lookup changed the run time by ×0.99–1.02;
+  - choice (b), ⟨a⟩′ from the model or from the MC: one global number;
+  - no new fit parameters, and the same MC runs give both C_T and C_L, so the table costs the same to build;
+  - the real cost is indirect: the full correction moves power between rings, so a coarse table could put steps into the likelihood. It should be built with the continuous lookup from the start;
+  - spectral broadening with the table's widths (P6) would cost about ×2–3 on the wind part (an estimate), but it is not part of either choice.
+- XSTAR: the author has XSTAR on a laptop. Proposed side task: an XSTAR grid at the local ring conditions of the 23 fits, to pin down the real metal opacity factor for the S-c systematic (Note 16). It blocks nothing and awaits the author's go.
