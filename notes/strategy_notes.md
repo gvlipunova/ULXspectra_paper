@@ -540,3 +540,14 @@ Run by ULX-MUcalc-fix_emission, forwarded by the strategy session. Code-repo Not
 - Still standing from Note 36: M101ULS BH4s, best 78.2 against 42.4 in step 1.
 - HolmII BH1a extension: n/τ_max = 12.9 at 8700 steps.
 - Commit b5936fd joins the author's decision 31.
+
+## Note 38 (2026-12-07 21:58): P07* step 2: NGC1313B NS6s at the step cap, nearly converged (preliminary; P07* session, relayed by the strategy session)
+
+- NGC1313B NS6s:
+  - reached the 5000-step cap at n/τ 17.1 (target 20); it is left stopped;
+  - best χ² 2.27 (step 1: 2.23; stored NS6r: 2.24); step 1 found the same mode;
+  - no wind at the best fit: ṁ₀* = 0.09, below the onset at 2.5; r_m ≈ 1.1·10³ r_g, i = 35°;
+  - η_magn near 1, a physical edge.
+- NS6s results so far: only M51ULS has a wind (Note 34). NGC247SS (Note 36) and NGC1313B prefer no wind (ṁ₀* < 0.1), both with η_magn near 1.
+- HolmII BH1a extension: n/τ_max = 13.2 at 9000 steps.
+- Commit 19eda5d joins the author's decision 31.
