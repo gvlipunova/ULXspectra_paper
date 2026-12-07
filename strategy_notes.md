@@ -191,3 +191,24 @@ Run by the calculation session (ULX-MUcalc-fix_emission), forwarded by the strat
   - Step 1: a first look with Nelder–Mead on 14 sources × BH1s/BH4s/NS6s/NS7s. Starts: the stored bests of the sibling presets, ε_w 0.1/0.5/0.9, and random pre-scan points.
   - Step 2: MCMC from random starts (the best 200 of 5000 prior draws) where step 1 is within a factor of 2 of the source's best. The run list and the CPU hours go to the author first.
   - Step 3: the pattern of the residuals of the hard sources.
+
+## Note 14 (2026-12-07 10:52): S-c, the analytic non-grey (free–free) thermalization estimate on the 23 fits of test D
+
+Run by ULX-think-fix_emission, forwarded by the strategy session.
+
+- Where: branch `sc-thermal`, commit 20c6378 (local); `docs/sc_thermal/README.md`, `sc_table.txt`, `figures/sc_all.pdf`.
+- Set-up:
+  - per wind ring: the column of rho_wind_streamtube below z_ph; hydrogen free–free, Gaunt factor 1, κ_es = 0.4 (Q-c1);
+  - ν_th where τ_*,ν = 1. Below ν_th: B(T_w)·2√ε/(1+√ε), with T_w = f_cor^¼ T_w,raw (Q-c2). Above ν_th: the diluted blackbody;
+  - each ring renormalized to its energy;
+  - checks: both limits reproduce wind_spectrum 1 and 0 (with ε = 1) to ≤ 6·10⁻⁵ dex; the column's τ_es = τ⊥,tot − 1.
+- Results (18 fits with a wind):
+  - 17 of 18 change by ≤ 0.004 dex. ν_th ≤ 0.14 keV in every ring (0.6–35 eV weighted by the 0.3–1 keV light). The columns below z_ph have τ_es = 0.8–18, too thin for free–free to thermalize keV photons.
+  - NGC5408 BH2 (τ_es up to 113): ν_th up to 0.54 keV, and 14% of the 0.3–1 keV wind light is thermalized. The spectrum changes by −0.6 … −0.8 dex at 0.2–0.3 keV and +0.3 dex at 0.45–0.5 keV; Δχ² = +91, away from the data (that fit has χ² = 2.5).
+  - S-c combined with the P1 weak-drift profile equals P1 weak alone within 0.002 dex in 17 of 18.
+  - The 5 fits with residuals: ≤ 0.002 dex.
+- Readout:
+  - with hydrogen free–free, thermalization reaches none of the residuals;
+  - a grey stage-1 table would have the right colour except in the thickest winds;
+  - the full-thermalization limit of test D (Note 10) is an upper bound, not the real size.
+- Caveat: the opacity decides this. Metal bound-free opacity (C/N/O K shells, Fe L) at 10⁵–10⁶ K can exceed hydrogen free–free by orders of magnitude. A sensitivity run with κ_abs × 10/100/1000 is offered and awaits the author.
