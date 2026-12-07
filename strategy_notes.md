@@ -248,3 +248,20 @@ Run by ULX-MUcalc-fix_emission, forwarded by the strategy session.
   - a grey stage-1 table is safe up to κ_abs × 10; thick winds change from ×100, typical soft fits from ×1000;
   - thermalization does not move the fits systematically towards the data. It reshapes 0.3–1 keV and is not the soft/hard fix.
 - Strategy reading: build stage 1 grey; state the non-grey part as a systematic and check it for thick winds. Decision pending with the author.
+
+## Note 17 (2026-12-07 11:05): section C started; HolmII BH1a extension running (P07* session report, forwarded)
+
+- Pushed: 7d2002a (Note 12).
+- Seed recording and a new --resume-from option: local commit 31f1f1e, push awaiting the author.
+  - Each fit stores its seed in run_settings.json and prescan.npz.
+  - --seed N repeats a run exactly. Checks: the references are unchanged; two runs with --seed 12345 are identical.
+- HolmII BH1a extension:
+  - since 10:57, resumed from the last walker positions of the mc42 run as a new run (tag mc42ext_0p3-10keV);
+  - code 2ba53a3 plus the fitter files; same settings, at most 15 000 steps;
+  - about 11 h expected (τ_max ≈ 408).
+- Section C, step 1:
+  - since 11:03 in the frozen worktree ULXspectra-c43 (31f1f1e); its ULX.conf is the author's plus the four P07* sections, with the md5 recorded;
+  - 60 Nelder–Mead tasks (15 source/band sets × BH1s/BH4s/NS6s/NS7s) on 3 workers (governor cap 4), about 1.6 h;
+  - starts: the stored best of the sibling preset with ε_w 0.1/0.5/0.9, plus the best 3 of 2000 random prior draws; then a restart from the best;
+  - first test: HolmII BH1s χ² 0.27 (ε_w 0.13, f_in* 0.91, r_in 1.03, ṁ₀ 19.9, i 59°), against 2.56 for the stored BH1a.
+- Step 2 (MCMC) waits for the author's approval of the run list and the CPU hours.
