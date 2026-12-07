@@ -276,3 +276,24 @@ Run by ULX-MUcalc-fix_emission, forwarded by the strategy session.
   - the real cost is indirect: the full correction moves power between rings, so a coarse table could put steps into the likelihood. It should be built with the continuous lookup from the start;
   - spectral broadening with the table's widths (P6) would cost about ×2–3 on the wind part (an estimate), but it is not part of either choice.
 - XSTAR: the author has XSTAR on a laptop. Proposed side task: an XSTAR grid at the local ring conditions of the 23 fits, to pin down the real metal opacity factor for the S-c systematic (Note 16). It blocks nothing and awaits the author's go.
+
+## Note 19 (2026-12-07 11:31): ring-condition table for XSTAR; XSTAR job sent (strategy session)
+
+- The table: branch `xstar-input` from 1b67def, commit a507128 (local; push awaits the author); `docs/xstar_input/ring_conditions.tsv`: 775 wind rings of the 18 fits with a wind, 25 columns. 245 rings are flagged as carrying 90% of each fit's 0.3–1 keV wind light.
+- Ranges in the flagged rings (5th–95th percentile):
+
+  | quantity | range |
+  |---|---|
+  | n_e (mid-column) | 1.3·10¹⁵–3.3·10¹⁷ cm⁻³ |
+  | T_w,raw | 6.7·10⁵–9.2·10⁶ K |
+  | T_w | 5.2·10⁵–5.8·10⁶ K |
+  | w | 0.07–1.28 |
+  | N_H below z_ph | 4·10²³–10²⁶ cm⁻² |
+  | τ_es | 0.24–54 |
+  | ξ at z_ph | 1.4·10⁴–5.4·10⁶ erg cm s⁻¹ (lower bounds deeper down) |
+
+- The XSTAR job, sent to the laptop session "ULX_spectra XSTAR calculations":
+  - thin runs on 512 grid points in (n_e, T_w,raw, w), ionized by the local diluted blackbody;
+  - output: κ_abs(E)/κ_ff,H(E) at 0.1–2 keV and the C/N/O/Fe ion fractions;
+  - then K_eff per ring and per fit, to replace the tested factors ×10–1000 in S-c (Note 16);
+  - a test run at the median conditions first.
