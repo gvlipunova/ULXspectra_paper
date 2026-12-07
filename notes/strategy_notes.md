@@ -430,3 +430,18 @@ ULX-MUcalc-fix_emission report, forwarded by the strategy session.
   - the rest ≤ 4%.
 - NGC7793 NS7r: r_m = 25.3 GM/c², capture at R_NS; 10⁻⁴ of the packets are captured. Limit: the MC launches only disc light, not the light of the central emitter (sphere or dipole surface).
 - Next: the per-fit profiles into the test D hook, then the results in the format of test D.
+
+## Note 30 (2026-12-07 15:23): moving-wind MC at each wind fit's own geometry: results
+
+Run by ULX-MUcalc-fix_emission, forwarded by the strategy session. Code-repo Note 61 (ULXspectra-mc docs/for_paper_session.md, e0cee33, local); data and figures in the low-wind repo `results/drift_mc/surface_tally/own_fit/` (0eb38b6, 1069200, local). Push awaits the author.
+
+- Runs: 18 × 5·10⁵ packets, re-emitting disc, midpoint opacity, cap 0.3c, launch toll; about 0.4 CPU-h. Energy check 1.00000. The weak profile of test D is reproduced exactly through the new driver.
+- Results (stored bests, parameters fixed):
+  - max |Δ log νLν| at the data: 0.02–1.03 dex, median 0.39; above σ = 0.08 in 16 of 18;
+  - against test D (Note 10): own ≤ strong profile in 13 fits, ≤ weak profile in 10;
+  - own > strong in 5 fits: NGC247SS BH2 (0.3–1.7 keV), NGC247SS BH0 (0.3–10 keV), NGC247S BH0, NGC55 BH3a, NGC300 BH2 (whole wind capped). So the v2 wording "upper bounds" (Sect. 8.4) does not hold and needs revising;
+  - ΔH/S: softer in 12 fits (down to −0.98 dex), within ±0.01 in 3, harder in 3 (≤ +0.09);
+  - residual fits (own Δ, Δχ² of the shape alone): M101ULS BH3a 0.10, +19; M101ULS BH0 0.61, +122; NGC247SS BH0 0.73, −248; NGC247SS BH3a 0.10, −11; NGC247SS BH4a 0.14, −52;
+  - L_wind at i, own/original: 0.68–1.43.
+- Limits: grey MC, cold electrons, cap 0.3c (NGC300 BH2 wholly capped); the light of the central emitter (BH inner flow; NS sphere or dipole surface) is not launched; no refits.
+- Strategy reading: the stage-1 effect is real and depends strongly on the geometry (0.02–1 dex), so no universal profile will do; the stage-1 grid of section C plus refits is needed for the v2 numbers. It mainly softens the models in the soft band and is not the 2–10 keV fix.
