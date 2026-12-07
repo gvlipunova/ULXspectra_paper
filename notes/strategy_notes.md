@@ -343,3 +343,15 @@ Run by the laptop session "ULX_spectra XSTAR calculations", forwarded by the str
   - full correction (C_T and C_L) with ⟨a⟩′ from the MC as the default;
   - options for the model's ⟨a⟩ and for the colour only;
   - grey, unless XSTAR says otherwise (Note 20).
+
+## Note 23 (2026-12-07 12:32): section C step 1, the P07* Nelder–Mead first look
+
+Run by the P07* session, forwarded by the strategy session.
+
+- The session's note: "P07* step 1 (Nelder–Mead only, not MCMC): the P07* presets fit below all stored presets in M101ULS (BH4s), NGC5408 (BH4s), NGC247SS 0.3–10 (NS6s) and M51ULS (NS7s), and match them in NGC1313B/H and NGC7793 (NS). These are preliminary until the step-2 MCMC runs."
+- Details:
+  - 60 tasks (14 source/band pairs × BH1s/BH4s/NS6s/NS7s), code 31f1f1e, ULX.conf copy md5 f58841ab…;
+  - χ² against the stored best: M101ULS BH4s 42 (BH3a 99); NGC5408 BH4s 1.2 (BH2 2.5); NGC247SS 0.3–10 keV NS6s 209 (BH4a 264); M51ULS NS7s 155 (NS6r 175);
+  - no P07* preset within ×2 of the best for HolmIX, M81ULS, NGC247S, NGC300 or NGC247SS 0.3–1.7 keV. Several BH Nelder–Mead runs stopped at prior edges, so this is not conclusive.
+- Step-2 MCMC list (χ² ≤ 2× the best): 14 runs, about 110 CPU-h, plus 6 borderline runs (about 50 CPU-h). Awaiting the author.
+- HolmII BH1a extension: n/τ = 10.1 after 1200 steps; expected to converge around 14:00.
