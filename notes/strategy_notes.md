@@ -489,3 +489,18 @@ Run by ULX-MUcalc-fix_emission, forwarded by the strategy session. Code-repo Not
    - 28: push xstar-results d43a90d;
    - 29: test the inner thin rings with the MC wall factors on the stored bests;
    - 30: rerun S-c with XSTAR's per-ring R(E).
+
+## Note 34 (2026-12-07 15:56): P07* step 2, first MCMC result (preliminary; P07* session, relayed by the strategy session)
+
+- M51ULS NS6s converged (n/τ_max 20.9, 1400 steps). Best χ² 72.4, against 175 for the stored NS6r and 184 in step 1 (Nelder–Mead).
+- Posterior (median, −σ, +σ):
+  - log ṁ₀ = 2.08 −0.041 +0.015;
+  - log x_launch = 0.060 −0.0075 +0.014;
+  - i = 3.7° −2.7 +4.1;
+  - log η_magn = −1.39 −0.18 +0.15;
+  - ε_w = 0.993 ± 0.0013.
+  - At the best: f_in* = 0.458, ṁ₀* = 143.
+- The best fit is a strong wind (ε_w ≈ 0.99) launched just above the NS surface (r_m = 5.1 r_g, R_NS ≈ 4.8 r_g), seen at low inclination. All three of these parameters sit at their physical prior limits.
+- Step 1 had stopped in a mode without a wind (ε_w 0.49, r_m 4.5·10⁴ r_g); the MCMC from random prior walkers found the wind mode.
+- HolmII BH1a extension: n/τ_max = 10.9 after 4000 steps since the resume (τ_max 340), roughly 9 h more.
+- 19 step-2 runs remain. The results commit, ULXspectra-c43 2bd841f, is local; its push is the author's decision 31.
