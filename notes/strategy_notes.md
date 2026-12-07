@@ -521,9 +521,22 @@ Run by ULX-MUcalc-fix_emission, forwarded by the strategy session. Code-repo Not
   - No wind: ṁ₀* = 0.08, below the onset at 2.5; r_m ≈ 2.7·10⁴ r_g; f_in* = 1; ṁ₀ = 350.
   - Two parameters at physical limits: i = 87.9° (edge-on) and η_magn near 1. ε_w is unconstrained (0.49 ± 0.33), as expected without a wind.
 - Two runs heading for the 5000-step cap, unconverged, with the random-start walkers not yet at the step-1 minimum:
-  - HolmII BH1s: χ² 0.56, against 0.27 in step 1;
+  - HolmII BH1s: best χ² 0.257, against 0.273 in step 1 (corrected 21:39; the 0.56 first reported was the chain's current χ², not its best; see Note 37);
   - M101ULS BH4s: χ² 79, against 42.4 in step 1.
   - What to do with them is the author's decision 33.
 - So far NS6s takes two extreme forms: M51ULS, a strong wind launched from the NS surface (Note 34); NGC247SS, no wind, with the disc truncated far out and seen edge-on.
 - HolmII BH1a extension: n/τ_max = 12.8 at 8500 steps; τ_max = 639 and still growing.
 - Commit d3ca676 is local and joins decision 31.
+
+## Note 37 (2026-12-07 21:39): HolmII BH1s stopped at the step cap; correction to Note 36 (preliminary; P07* session, relayed by the strategy session)
+
+- HolmII BH1s:
+  - stopped at the 5000-step cap without converging (n/τ_max 9.3);
+  - the chain is degenerate in log m, log ṁ₀, i and r_in (τ 460–496 for these four);
+  - best χ² 0.257, slightly below step 1 (0.273); the stored best is BH0 at 0.168;
+  - the step-1 minimum lies within 0.4–0.65σ of the chain medians in every parameter, so the MCMC and the Nelder–Mead fit are in the same region;
+  - best fit: ε_w 0.14, f_in* 0.90, r_in 1.37 r_g (near the physical limit of 1), ṁ₀* 194, i 49°.
+- Correction to Note 36: "HolmII BH1s 0.56 vs 0.27" is replaced by "best 0.257 vs 0.273"; the 0.56 was the chain's current χ², not its best.
+- Still standing from Note 36: M101ULS BH4s, best 78.2 against 42.4 in step 1.
+- HolmII BH1a extension: n/τ_max = 12.9 at 8700 steps.
+- Commit b5936fd joins the author's decision 31.
