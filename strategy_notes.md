@@ -322,3 +322,15 @@ Run by the laptop session "ULX_spectra XSTAR calculations", forwarded by the str
 - Ions: C, N and O are fully stripped (H-like fractions 10⁻⁶–3·10⁻⁵); Fe XXIII 0.51, Fe XXII 0.33, Fe XXIV 0.10. So the LTE estimate for C/N/O (×10–10⁴, Note 16) does not apply; the excess comes from Fe L and the highly ionized continuum.
 - Reading: the continuum factor lies between the tested ×1 and ×100 (from "grey safe" to "thick winds change", Note 16), with narrow Fe L line bands near 1 keV.
 - Next: the 640-point thin grid (about 4 h), giving K_lin, K_cont and K_geo per ring and per fit, and tables per energy for S-c.
+
+## Note 21 (2026-12-07, afternoon): author decisions on the stage-1 table; XSTAR figures requested (strategy session)
+
+- Decision 4, the stage-1 table: the default is the full correction (colour C_T and power C_L per ring) with ⟨a⟩′ from the MC (the MC's ratio of the power at the surface to the disc power). Options stay in the code for the model's ⟨a⟩ and for the colour only (C_L = C_T⁴), for a few comparative illustrations in the paper.
+- Decision 5, where the energy loss is booked: explained to the author. Proposal: with stage 1 on, wind_adiabatic = 0, because the MC's power already includes the work done on the flow; the analytic loss a = (x_eff/x)^(2/3) of the wind-adiabatic branch stays as an option for comparison. Awaiting the author's confirmation.
+- XSTAR figures requested from the laptop session:
+  - F1: κ_abs/κ_ff(E) at the median point, with the ×10/100/1000 and Thomson levels;
+  - F2: ion fractions;
+  - F3: maps of K_cont over (n_e, T_w,raw) for each w, with the flagged rings;
+  - F4: the distribution of K over the rings;
+  - F5: K per fit;
+  - F6 (optional): ν_th with the XSTAR opacity.
