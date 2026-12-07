@@ -409,3 +409,24 @@ Started by ULX-MUcalc-fix_emission at the author's request (Note 25).
 
 - Push d43e71f (the section C step-2 launcher, run list and report; Note 26): approved; pushed 15:10 (origin/p07-star a7da2ee..d43e71f). Step 2 and the HolmII BH1a extension continue under the governor.
 - Own-geometry moving-wind MC (Notes 25, 27): the 18 production runs (5·10⁵ packets, about 2–3 CPU-h each, at nice 19 below the section C fits) are approved. They start as soon as the validation of the MC's wind against each fit's stored rings passes. Fits that fail the validation are fixed or dropped, and reported.
+
+## Note 29 (2026-12-07 15:12): own-geometry moving-wind MC validated for all 18 fits; production started
+
+ULX-MUcalc-fix_emission report, forwarded by the strategy session.
+
+- Production started 15:11: 5·10⁵ packets, re-emitting disc, midpoint opacity, speed cap 0.3c, nice 19. Low-wind repo commit 0eb38b6 (local); `results/drift_mc/surface_tally/own_fit/`.
+- Validation:
+  - the MC set-up reproduces the rings of test D exactly (ring x, wind flags, τ⊥, z_ph, surface T_disc: difference 0);
+  - disc T within 0.6%;
+  - two fixes in the new script: (1) toll_scaled = 0, the launch toll of the stored fits (the MC's worktree defaults to the mass-scaled toll); (2) the disc T is interpolated separately on each side of its step (×3–4.5) at R_sph.
+- Caveat for code-repo Note 60 and the paper:
+  - the earlier MC case "NGC5408 BH3a" (Note 60's weak-drift geometry, used for the weak profile of test D) ran with the mass-scaled toll; its disc inside R_sph was up to 8.5% hotter than in the stored fit (ε_w 0.39, f_in 0.61);
+  - its MC/v1 ratios compare the MC and the model in the same set-up, so they are internally consistent, but that case is not exactly the stored best fit;
+  - the SS 433-like cases set toll_scaled = 0 explicitly;
+  - the own-geometry runs supersede this case.
+- Speed cap 0.3c:
+  - NGC300 BH2 has its whole wind above the cap (β up to 1.32), so its result is a capped-wind limit;
+  - five BH3a/BH0 fits with high β_w have 10–26% of the wind volume above it (3–11% of the scattering depth);
+  - the rest ≤ 4%.
+- NGC7793 NS7r: r_m = 25.3 GM/c², capture at R_NS; 10⁻⁴ of the packets are captured. Limit: the MC launches only disc light, not the light of the central emitter (sphere or dipole surface).
+- Next: the per-fit profiles into the test D hook, then the results in the format of test D.
