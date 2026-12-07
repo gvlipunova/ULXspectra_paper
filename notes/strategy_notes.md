@@ -504,3 +504,13 @@ Run by ULX-MUcalc-fix_emission, forwarded by the strategy session. Code-repo Not
 - Step 1 had stopped in a mode without a wind (ε_w 0.49, r_m 4.5·10⁴ r_g); the MCMC from random prior walkers found the wind mode.
 - HolmII BH1a extension: n/τ_max = 10.9 after 4000 steps since the resume (τ_max 340), roughly 9 h more.
 - 19 step-2 runs remain. The results commit, ULXspectra-c43 2bd841f, is local; its push is the author's decision 31.
+
+## Note 35 (2026-12-07 19:15): P07* step 2: M51ULS NS7s converged; HolmII BH1a extension likely unconverged (preliminary; P07* session, relayed by the strategy session)
+
+- M51ULS NS7s: converged (n/τ_max 20.0, 2800 steps). Best χ² 150 (step 1: 155; stored NS6r: 175).
+  - Weak-wind mode, the one step 1 found: ε_w 0.06, f_in* 0.99, r_m 1.2·10³ r_g, ṁ₀ 923, ṁ₀* 4.7, i 6.6°. No parameter at a prior edge.
+  - Posterior (median, −σ, +σ): log ṁ₀ = 3.06 −0.22 +0.81; log x_launch = 2.42 −0.040 +0.038; i = 13° −9 +16; log η_magn = −3.5 −0.8 +0.3; ε_w = 0.059 −0.046 +0.077.
+  - M51ULS NS6s (χ² 72, Note 34) is still the best M51ULS fit.
+- Evaluation script: a bug is fixed. The model was loaded once and reused across runs with different presets; each run is now evaluated in its own process. The fits themselves and the NS6s numbers are unaffected.
+- HolmII BH1a extension: n/τ_max = 11.9 at 6800 steps since the resume. τ_max keeps growing (89 → 340 → 545), so the run will probably reach the cap of 15 000 steps unconverged around 01:00–03:00. Whether to give it more steps is the author's decision 32.
+- 18 step-2 runs remain. Commits ULXspectra-c43 2bd841f and ce58603 are local; their push is the author's decision 31.
