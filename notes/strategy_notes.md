@@ -377,6 +377,6 @@ By ULX-MUcalc-fix_emission, forwarded by the strategy session. Nothing is starte
 - Code work: about 3–4 h. A generic per-fit tally script, plus a validation of the MC's Python wind field against each fit's stored rings: the Python mirror has not been maintained since 2026-12-04, and BH0/NS7r have not been through this MC yet.
 - Limits:
   - the 0.3c speed cap binds more widely in the BH3a fits with high β_w (NGC6946 β_w = 2.68, and four others with 1.2–1.4);
-  - in NGC7793 NS7r the light of the accretion column is not launched.
+  - the moving-wind MC launches only the disc light under the wind, not the light of the central emitter (the sphere or dipole surface of the NS presets; corrected 2026-12-07 by the author: the NS presets have no accretion column, as the first version of this note said).
 - Recommendation: all 18 at 5·10⁵ packets after the validation; optionally a first pass of 7 (the 5 residual fits, NGC5408 BH2, NGC7793 NS7r).
-- Awaiting the author's decision.
+- The author set the code work to start at 15:05 on 2026-12-07.
