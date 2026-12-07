@@ -32,7 +32,7 @@ Sources:
 - C36 extended the MC transfer table to τ_j > 100. τ_j is measured along θ_tau from each τ⊥ = 1 ring, not τ⊥.
   - New bins at 300, 1000 and 3000; 307 runs; the cap applies only above max(deepest cell, 3000).
 - Refits: of 195 stored bests, only 8 moved by more than 0.05 dex.
-- See also code-repo Notes 56 and 59 and question A33 in `questions_from_paper.md`.
+- See also code-repo Notes 56 and 59 and question A34 in `questions_from_paper.md`.
 
 ## Note 3 (2026-12-06): C42, table discontinuities (2ba53a3, pushed)
 
