@@ -433,7 +433,7 @@ ULX-MUcalc-fix_emission report, forwarded by the strategy session.
 
 ## Note 30 (2026-12-07 15:23): moving-wind MC at each wind fit's own geometry: results
 
-Run by ULX-MUcalc-fix_emission, forwarded by the strategy session. Code-repo Note 61 (ULXspectra-mc docs/for_paper_session.md, e0cee33, local); data and figures in the low-wind repo `results/drift_mc/surface_tally/own_fit/` (0eb38b6, 1069200, and the wording fix 22acfdb, local). Push awaits the author. The central-emitter limit is fixed the same way in code-repo Note 61 (e05ccb4) and in 22acfdb.
+Run by ULX-MUcalc-fix_emission, forwarded by the strategy session. Code-repo Note 61 (ULXspectra-mc docs/for_paper_session.md, e0cee33, local); data and figures in the low-wind repo `results/drift_mc/surface_tally/own_fit/` (0eb38b6, 1069200, and the wording fix 22acfdb). Push approved by the author 2026-12-07 (decision 26, Note 31). The central-emitter limit is fixed the same way in code-repo Note 61 (e05ccb4) and in 22acfdb.
 
 - Runs: 18 × 5·10⁵ packets, re-emitting disc, midpoint opacity, cap 0.3c, launch toll; about 0.4 CPU-h. Energy check 1.00000. The weak profile of test D is reproduced exactly through the new driver.
 - Results (stored bests, parameters fixed):
@@ -445,3 +445,12 @@ Run by ULX-MUcalc-fix_emission, forwarded by the strategy session. Code-repo Not
   - L_wind at i, own/original: 0.68–1.43.
 - Limits: grey MC, cold electrons, cap 0.3c (NGC300 BH2 wholly capped); no refits. Corrected 2026-12-07 (strategy session): BH presets have no central emitter; only in NS mode is everything inside r_m a central emitter (sphere, dip 0, or the last closed dipole field line, dip 1). So the limit applies only to NGC7793 NS7r (dip 1): the MC starts photons only on the disc plane under the wind at r ≥ r_m, and the light of the dipole surface, which partly passes through the base of the wind, is not followed through the moving wind.
 - Strategy reading: the stage-1 effect is real and depends strongly on the geometry (0.02–1 dex), so no universal profile will do; the stage-1 grid of section C plus refits is needed for the v2 numbers. It mainly softens the models in the soft band and is not the 2–10 keV fix.
+
+## Note 31 (2026-12-07, about 15:45): push of the own-geometry results; the directly seen central disc (strategy session)
+
+- Decision 26: the author approved the push of the own-geometry MC results (Note 30), including the BH wording fix. Low-wind repo main: 0eb38b6, 1069200, 22acfdb (fast-forward); ULXspectra-mc: e0cee33, e05ccb4 (Note 61). ULX-MUcalc-fix_emission pushes.
+- Author's question: BH presets have no central emitter, but the central disc is seen directly through the transparent flow. Is it taken into account?
+  - In the fitted model: yes, as directly seen disc rings, with the static stage-2 redistribution.
+  - In the moving-wind MC: no. Packets are launched only from 1.5 x_launch out to the edge of the wind block. The light of the central disc that reaches the funnel wall, and would be scattered by the moving wind, is not tallied. Its moving-wind effect (P8, funnel beaming) was bounded in test D by ×3 for i < θ_c, but it is not in the own-geometry numbers.
+  - The share of the luminosity in that zone has been requested.
+  - Proposal for the stage-1 grid: launch from r_in and tally the funnel wall too.
