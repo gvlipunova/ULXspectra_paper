@@ -366,3 +366,17 @@ Run by the P07* session, forwarded by the strategy session.
 - Note for paper v2: the test D numbers (all 18 wind fits above 0.08 dex, 0.14–1.32 dex for the strong drift; Note 10) are upper bounds from two other geometries.
   - The stage-1 grid (plan D.3) will give each fit its own correction.
   - Sooner: a moving-wind MC at the own geometry of each of the 18 fits has been proposed. ULX-MUcalc-fix_emission is preparing a cost estimate; nothing starts without the author.
+
+## Note 25 (2026-12-07 12:46): cost estimate for a moving-wind MC at each wind fit's own geometry
+
+By ULX-MUcalc-fix_emission, forwarded by the strategy session. Nothing is started.
+
+- Purpose: replace the "upper bounds from two other geometries" of test D (paper v2, Sect. 8.4; Note 10) with each fit's own surface tally, before the stage-1 grid exists. The runs serve later as held-out checks of that grid.
+- Runs: the 18 wind fits of test D. θ_c is 45.6° in 17 of them and 72.5° in NGC247SS BH4a, so no thin funnel. τ_max ranges from 0.8 to 113 (NGC5408 BH2).
+- Cost: about 1 CPU-h per fit at 2·10⁵ packets, 2–3 CPU-h at 5·10⁵ (proposed, for per-ring factors good to about 10%). That is 1–2% of section C step 2.
+- Code work: about 3–4 h. A generic per-fit tally script, plus a validation of the MC's Python wind field against each fit's stored rings: the Python mirror has not been maintained since 2026-12-04, and BH0/NS7r have not been through this MC yet.
+- Limits:
+  - the 0.3c speed cap binds more widely in the BH3a fits with high β_w (NGC6946 β_w = 2.68, and four others with 1.2–1.4);
+  - in NGC7793 NS7r the light of the accretion column is not launched.
+- Recommendation: all 18 at 5·10⁵ packets after the validation; optionally a first pass of 7 (the 5 residual fits, NGC5408 BH2, NGC7793 NS7r).
+- Awaiting the author's decision.
