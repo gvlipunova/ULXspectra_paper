@@ -87,3 +87,26 @@ Sources:
   - under way: the inner edge;
   - planned: section C, then the NS preset with ω free.
 - Rule (author 2026-12-07): new fits start from random walkers over the prior.
+
+## Note 8 (2026-12-07): test D, bracketing the stage-1 (moving-wind) correction
+
+- Full text: `ULX_spectra/mcmcfit/strategy_2026-12-06_P07star.md`, section D (D.0–D.3). Test D has been sent to the calculation session (ULX-MUcalc-fix_emission).
+- Timing (strategy view, given to the author):
+  - stage 1 enters the code only after section C (the P07* fits), and only if test D shows that it matters;
+  - if it does: the table choices and the book-keeping of the energy loss first, then the grid over the section C ranges, then C code behind a switch that is off by default, then one refit round ("v2").
+- Principal steps from v1 to stage 1, with their status:
+  - P1, static drift → moving wind: measured (code-repo Note 60).
+  - P2, grey → non-grey (free–free thermalization): open; bracketed by the wind_spectrum = 0 limit.
+  - P3, Compton (recoil, thermal electrons): open, not bracketed.
+  - P4, the adiabatic loss counted once (MC against wind_adiabatic): decision open.
+  - P5, re-emitting disc: measured, small (±10%).
+  - P6, one colour per ring → full energy redistribution: measured in the MC only.
+  - P7, local ψ → non-local drift: only 2 geometries so far.
+  - P8, moving-wind beaming ×3: only at θ_c = 8°.
+  - P9, the MC speed cap 0.3c: open.
+- New bounds, MC/v1 (code-repo Note 60):
+  - power 0.62 (strong drift) / 0.91 (weak drift);
+  - colour ×0.72–0.90 inside R_sph and ×1.07–1.89 outside;
+  - mean photon energy ×0.23 / ×0.87.
+  - These replace "colour ×1.3–1.8 at fixed power" and "power ×1.14", which missed both the drop in power and the lower colour inside R_sph.
+- Test D: the 15 Table 6 fits plus the BH0/BH3a fits of the soft sources, re-evaluated only (no MCMC). Results to follow.
