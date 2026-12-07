@@ -383,7 +383,7 @@ By ULX-MUcalc-fix_emission, forwarded by the strategy session. Nothing is starte
 
 ## Note 26 (2026-12-07 12:39): section C step 2 started, 20 MCMC runs (P07* session report, forwarded)
 
-- 2bfd0d0 and a7da2ee (the step-1 script and results) are pushed. The launcher commit d43e71f is local; its push awaits the author.
+- 2bfd0d0 and a7da2ee (the step-1 script and results) are pushed. The launcher commit d43e71f was pushed at 15:10 (Note 28).
 - Code 31f1f1e, frozen worktree ULXspectra-c43, ULX.conf copy md5 f58841ab….
 - Tags: c43_0p3-10keV (19 runs) and c43_0p3-1p7keV (NGC247SS BH4s).
 - Data: the same files as the stored sibling fits (md5 checked); σ_log = 0.08, 20 points per decade.
@@ -407,5 +407,5 @@ Started by ULX-MUcalc-fix_emission at the author's request (Note 25).
 
 ## Note 28 (2026-12-07, afternoon): author decisions (recorded by the strategy session)
 
-- Push d43e71f (the section C step-2 launcher, run list and report; Note 26): approved.
+- Push d43e71f (the section C step-2 launcher, run list and report; Note 26): approved; pushed 15:10 (origin/p07-star a7da2ee..d43e71f). Step 2 and the HolmII BH1a extension continue under the governor.
 - Own-geometry moving-wind MC (Notes 25, 27): the 18 production runs (5·10⁵ packets, about 2–3 CPU-h each, at nice 19 below the section C fits) are approved. They start as soon as the validation of the MC's wind against each fit's stored rings passes. Fits that fail the validation are fixed or dropped, and reported.
