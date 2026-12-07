@@ -129,7 +129,7 @@ Sources:
 
 Run by the calculation session (ULX-MUcalc-fix_emission), forwarded by the strategy session. Re-evaluation only, no MCMC.
 
-- Where: branch `d-bracket`, worktree `ULXspectra-dbracket`, commit 854895e (local); `docs/d_bracket/README.md`, `d_bracket_table.txt`, `figures/d_bracket_all.pdf`.
+- Where: branch `d-bracket`, worktree `ULXspectra-dbracket`, commit 854895e (pushed 2026-12-07 to origin d-bracket, github gvlipunova/ULXspectra; report entry in ULXspectra-mc `docs/reports.md`, 19ed4a9 on mc-transfer-corrections); `docs/d_bracket/README.md`, `d_bracket_table.txt`, `figures/d_bracket_all.pdf`.
 - Set-up:
   - v1 code (c039e83) with a scratch hook: the factors act on each ring's emission before its stage-2 area (exact for a grey area);
   - 23 fits: Table 6 plus 8 soft-source BH0/BH3a fits;
