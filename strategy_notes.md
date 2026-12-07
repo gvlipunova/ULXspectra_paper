@@ -155,3 +155,17 @@ Run by the calculation session (ULX-MUcalc-fix_emission), forwarded by the strat
   - the envelope exceeds the residuals, so stage 1 is to be built;
   - full thermalization alone reaches the residuals in 4 of 5, so the non-grey step (S-c, then S-d) comes first.
 - Strategy reading: stage 1 is a real effect (above σ), but on the soft side. It does not supply the missing 2–10 keV light, which points to C35 (Comptonization). Decision pending with the author.
+
+## Note 11 (2026-12-07, late morning): author decisions (recorded by the strategy session)
+
+- Push 893f120 (the inner edge of the photosphere): yes.
+- Before section C: a scan of NS6s/NS7s across the wind onset, to check the older NS jump of up to 2 dex (Note 9). Sent to the P07* session (muses01-ULX-PO07*).
+- The step of the C28 transfer correction at the wind onset is not smoothed. The P07* presets stay at ph_edge_fraction = 3.
+- Fit starts: the best 200 of 5000 truly random draws from the prior (pre-scan). The seeding is being checked.
+- Next for stage 1: the non-grey analytic estimate (S-c: free–free thermalization, hydrogen, Gaunt factor 1) on the 23 fits of test D (Note 10), alone and combined with the weak-drift profile. Sent to ULX-think-fix_emission.
+- The development map now has a decision board and tags for the plan sections: https://claude.ai/artifact/LyChLFquogGLDP1vxBjRnj
+- Still waiting for the author:
+  - section C;
+  - the extension of HolmII BH1a;
+  - the push of the test D results (854895e);
+  - later, after S-c: the table choices for stage 1 and where the energy loss is counted.
