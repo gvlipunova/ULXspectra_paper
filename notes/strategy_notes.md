@@ -454,3 +454,15 @@ Run by ULX-MUcalc-fix_emission, forwarded by the strategy session. Code-repo Not
   - In the moving-wind MC: no. Packets are launched only from 1.5 x_launch out to the edge of the wind block. The light of the central disc that reaches the funnel wall, and would be scattered by the moving wind, is not tallied. Its moving-wind effect (P8, funnel beaming) was bounded in test D by ×3 for i < θ_c, but it is not in the own-geometry numbers.
   - The share of the luminosity in that zone has been requested.
   - Proposal for the stage-1 grid: launch from r_in and tally the funnel wall too.
+
+## Note 32 (2026-12-07 15:51): own-geometry results pushed; the unlaunched inner annulus (ULX-MUcalc-fix_emission, forwarded)
+
+- Pushed (decision 26): low-wind repo origin/main = 22acfdb; ULXspectra-mc origin/mc-transfer-corrections = e05ccb4 (code-repo Note 61).
+- The author's question on the central disc (Note 31), answered from the set-up files (low-wind repo `own_fit/inner_disc_share.txt`, a5f6519 local):
+  - x_launch = 1 = r_in in all 18 wind fits, so there is no disc light inside the launch radius;
+  - the MC launches from 1.5 x_launch. That is inherited from mc_moving_wind.py with no recorded physical reason; it also keeps the packet starts inside the tally surface, whose wall height goes to 0 at x_launch;
+  - the unlaunched annulus 1–1.5 r_in holds 0.04–10% of the disc's bolometric emission, but 12–77% of its 2–10 keV emission (intrinsic blackbody rings, no transfer);
+  - it matters where the disc itself gives a real share of 2–10 keV (≥ 0.1): NGC300 BH2 (T_in 27 MK, share 0.58), NGC6946 BH3a (0.30), NGC5408 BH2 (0.21), NGC247SS BH4a (0.13), NGC7793 NS7r (0.11);
+  - in the soft fits the disc's 2–10 keV is 10⁻⁴–10⁻² of its emission.
+- Strategy reading: for the hard band the stage-1 MC must launch from r_in, which needs a change of the start rule.
+- Open: whether the directly seen inner rings that are optically thin (τ⊥ < 1) entered the own-geometry test (i).
