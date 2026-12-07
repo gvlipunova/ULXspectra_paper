@@ -433,7 +433,7 @@ ULX-MUcalc-fix_emission report, forwarded by the strategy session.
 
 ## Note 30 (2026-12-07 15:23): moving-wind MC at each wind fit's own geometry: results
 
-Run by ULX-MUcalc-fix_emission, forwarded by the strategy session. Code-repo Note 61 (ULXspectra-mc docs/for_paper_session.md, e0cee33, local); data and figures in the low-wind repo `results/drift_mc/surface_tally/own_fit/` (0eb38b6, 1069200, local). Push awaits the author.
+Run by ULX-MUcalc-fix_emission, forwarded by the strategy session. Code-repo Note 61 (ULXspectra-mc docs/for_paper_session.md, e0cee33, local); data and figures in the low-wind repo `results/drift_mc/surface_tally/own_fit/` (0eb38b6, 1069200, and the wording fix 22acfdb, local). Push awaits the author. The central-emitter limit is fixed the same way in code-repo Note 61 (e05ccb4) and in 22acfdb.
 
 - Runs: 18 × 5·10⁵ packets, re-emitting disc, midpoint opacity, cap 0.3c, launch toll; about 0.4 CPU-h. Energy check 1.00000. The weak profile of test D is reproduced exactly through the new driver.
 - Results (stored bests, parameters fixed):
