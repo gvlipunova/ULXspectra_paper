@@ -466,3 +466,26 @@ Run by ULX-MUcalc-fix_emission, forwarded by the strategy session. Code-repo Not
   - in the soft fits the disc's 2–10 keV is 10⁻⁴–10⁻² of its emission.
 - Strategy reading: for the hard band the stage-1 MC must launch from r_in, which needs a change of the start rule.
 - Open: whether the directly seen inner rings that are optically thin (τ⊥ < 1) entered the own-geometry test (i).
+
+## Note 33 (2026-12-07, about 16:15): the directly seen inner disc in the own-geometry test; XSTAR grid results (strategy session)
+
+1. Inner rings that are optically thin (ULX-MUcalc-fix_emission, 15:53). Files: low-wind repo `results/drift_mc/surface_tally/own_fit/inner_thin.py`, `inner_thin.txt` (c6a97bd, local, on a5f6519).
+   - The own-geometry test (i) changed only the wind rings with a photosphere. The inner rings with τ⊥ < 1 (the disc seen directly through the transparent wind) kept their v1 emission.
+   - That disc gives 0.98–1.00 of the model's 2–10 keV light in 7 BH3a/BH4a fits: M101ULS BH3a, M81ULS BH3a, NGC247S BH3a, NGC247SS BH3a (both bands), NGC247SS BH4a, NGC6946 BH3a. It also gives 0.47 of the 0.3–1 keV light in NGC6946 BH3a and 0.13 in NGC247S BH3a.
+   - In the MC tally, 0.43–0.99 of the power launched under these rings leaves through the funnel wall, with a colour 1.1–1.4× that of the local disc.
+   - Caveat: these are factors at the wall, not the model's direct view of the rings.
+   - So the own-geometry numbers (0.02–1.03 dex, Note 30) cover the wind rings only. "Stage 1 is not the 2–10 keV fix" stays open for the hard band until the inner thin rings are included, and until stage 1 launches from r_in (the annulus 1–1.5 r_in holds 12–77% of the disc's 2–10 keV emission, Note 32).
+2. XSTAR grid (laptop session "ULX_spectra XSTAR calculations", 16:10). Branch xstar-results d43a90d, local, not pushed.
+   - Status: 251 of 640 thin points done, covering all 245 flagged rings; the rest of the grid is still running.
+   - κ_abs/κ_ff,H over 0.3–1 keV: K_cont median 3.4·10³ (5–95%: 1.1 to 1.7·10⁵); K_geo median 56; K_cont below 0.85 keV median 39.
+   - Why so large: the trace fractions of O VIII and C VI dominate the weak hydrogen free–free. The O VIII K edge at 0.871 keV gives about 10³, and the Fe L forest dominates above 0.9 keV.
+   - R(E) rises steeply: about 1.6 at 0.3 keV, 5 at 0.5 keV, 70 at 0.8 keV, 10³–10⁵ at 0.87–1 keV. The per-ring R(E) should be used, not one number.
+   - Thermalized share of the 0.3–1 keV wind light (τ_* ≥ 1): ≤ 0.06 in 16 of 18 fits; exceptions NGC5408 BH2 (0.75) and M101ULS BH0 (0.23). Reason: even 10³ κ_ff,H is only about 10⁻³ κ_es.
+   - Reading: a grey stage-1 table is fine for most fits; NGC5408 BH2 and M101ULS BH0 need the non-grey step.
+   - Caveats: no density suppression of dielectronic recombination; w·B is a lower bound deep in the column; XSTAR's heating − cooling is −18%; 5 rings are clamped at T > 10^7.2 K.
+   - Figures F1–F6 are done (`docs/xstar_results/figures`).
+3. Open author decisions:
+   - 27: push a5f6519, c6a97bd and 53b1bd6;
+   - 28: push xstar-results d43a90d;
+   - 29: test the inner thin rings with the MC wall factors on the stored bests;
+   - 30: rerun S-c with XSTAR's per-ring R(E).
