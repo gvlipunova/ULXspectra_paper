@@ -551,3 +551,17 @@ Run by ULX-MUcalc-fix_emission, forwarded by the strategy session. Code-repo Not
 - NS6s results so far: only M51ULS has a wind (Note 34). NGC247SS (Note 36) and NGC1313B prefer no wind (ṁ₀* < 0.1), both with η_magn near 1.
 - HolmII BH1a extension: n/τ_max = 13.2 at 9000 steps.
 - Commit 19eda5d joins the author's decision 31.
+
+## Note 39 (2026-12-07 22:10): P07* step 2: NGC1313H NS6s bimodal, at the step cap unconverged (preliminary; P07* session, relayed by the strategy session)
+
+- The two modes:
+  - no wind: χ² ≈ 2.4, ṁ₀* < 2.5, 80% of the samples; the step-1 mode (stored NS6r: χ² 2.33);
+  - strong wind: ε_w ≈ 1, ṁ₀ ~ 10⁴–10⁵, best χ² 0.60, 20% of the samples.
+  - Between them almost no samples fall at log ṁ₀ 2–3 (0.1%). The mode weights are not converged.
+- Best fit (wind mode): ε_w 0.998 (a physical edge), ṁ₀* 444, f_in* 0.44, r_m 770 r_g, i 16.6°.
+- Strategy reading:
+  - the wind onset at ṁ₀* = 2.5 splits the NS6s likelihood into two islands, and the walkers rarely cross the gap;
+  - the windless NS6s results (NGC247SS, Note 36; NGC1313B, Note 38) may have a wind island the walkers never visited;
+  - the mode weights partly reflect the prior volume, so the modes should be compared by their best χ²;
+  - proposed check (the author's decision 34): a Nelder–Mead fit restricted to ṁ₀* > 2.5 for the windless NS6s fits.
+- Commit 824f1a5 joins decision 31.
