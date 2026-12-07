@@ -603,3 +603,12 @@ Run by ULX-MUcalc-fix_emission, forwarded by the strategy session. Code-repo Not
 - Strategy caution: the posterior is very narrow (σ_i 0.1°, σ_ω 0.002). The stored BH4a was just as narrow when it sat at the funnel edge θ_c in C36. Before these errors are quoted, check that no table or grid edge shapes the likelihood.
 - Status: 8 of 20 runs finished. HolmII BH1a extension: n/τ_max = 14.1.
 - Commit d1ece73 joins decision 31.
+
+## Note 43 (2026-12-08 00:15): the narrow posterior of NGC247SS BH4s is pinned by model edges (P07* session, model evaluations only; relayed by the strategy session)
+
+- Where the best fit sits: θ_c = 76.80°, best-fit i = 77.61°, i.e. 0.8° beyond θ_c and outside the C42 funnel-edge zone (±0.10°); not near the wind onset.
+- χ² against i is a corner, not a parabola: 240 at the best, 321 at +0.2°, 1657 at +1°. The 5 keV flux is flat below i = 77.609° and falls above it: part of the hard emission starts to be occulted there; the occulting surface is not yet identified. That corner sets σ_i ≈ 0.1°.
+- A second problem: χ² steps by −3986 at the outer boundary of the C42 funnel-edge zone, so that smoothing is not continuous at its own edge.
+- Strategy reading: a hard-rimmed occulter and the step at the zone boundary can pin other high-inclination fits too. Diagnostics only, no fits, are proposed as the author's decision 36.
+- The errors of this fit (Note 42) are not to be quoted before this is settled.
+- Commit 32440fe joins decision 31.
