@@ -298,3 +298,27 @@ Run by ULX-MUcalc-fix_emission, forwarded by the strategy session.
   - then K_eff per ring and per fit, to replace the tested factors ×10–1000 in S-c (Note 16);
   - a test run at the median conditions first.
 - The laptop session has been told to start (2026-12-07): the median test run, then the 512-point thin grid, then K_eff per ring and per fit.
+
+## Note 20 (2026-12-07 11:50): XSTAR median test
+
+Run by the laptop session "ULX_spectra XSTAR calculations", forwarded by the strategy session.
+
+- Set-up:
+  - XSTAR 2.59g (HEASoft 6.36), thin slab, blackbody at kT_w,raw, temperature fixed at T_w (niter = 0), Asplund 2009 abundances, n_H = 0.738 ρ/m_p;
+  - continuum opacity without Thomson; κ_ff,H as in S-c (Rybicki & Lightman 5.18b, Gaunt factor 1);
+  - ξ convention: for the isotropic field w·B(T), ξ = 4π·4wσT⁴/n_H (4πJ = c·u_rad). The ξ = 4πF/n_e of the export README was 4× too low.
+- Median point of the flagged rings (Note 19): ρ/m_p = 2.6·10¹⁶, T_w,raw = 1.5·10⁶ K, w = 0.48, T = 1.2·10⁶ K, log ξ = 5.56.
+- κ_abs/κ_ff,H (in brackets: with the README's ξ, 4× too low):
+
+  | E | κ_abs/κ_ff,H |
+  |---|---|
+  | 0.3 keV | 1.7 [3.2] |
+  | 0.5 keV | continuum 4.6 [12] |
+  | 0.8 keV | 69–76 [~300] |
+  | 1.0 keV | 3.8·10⁴ continuum, 3.6·10⁶ in a line bin (Fe L forest) |
+
+  - Over 0.3–1 keV: median 21 [76]; the linear mean, 1.2·10⁵, is dominated by Fe L lines at 0.85–1 keV.
+  - Against Thomson: at 0.3–0.85 keV the continuum κ_abs ≈ 0.5–2·10⁻⁴ κ_es; the Fe L lines at 1–1.5 keV reach about 0.4–1.3 κ_es.
+- Ions: C, N and O are fully stripped (H-like fractions 10⁻⁶–3·10⁻⁵); Fe XXIII 0.51, Fe XXII 0.33, Fe XXIV 0.10. So the LTE estimate for C/N/O (×10–10⁴, Note 16) does not apply; the excess comes from Fe L and the highly ionized continuum.
+- Reading: the continuum factor lies between the tested ×1 and ×100 (from "grey safe" to "thick winds change", Note 16), with narrow Fe L line bands near 1 keV.
+- Next: the 640-point thin grid (about 4 h), giving K_lin, K_cont and K_geo per ring and per fit, and tables per energy for S-c.
