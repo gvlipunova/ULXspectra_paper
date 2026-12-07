@@ -546,9 +546,9 @@ Run by ULX-MUcalc-fix_emission, forwarded by the strategy session. Code-repo Not
 - NGC1313B NS6s:
   - reached the 5000-step cap at n/τ 17.1 (target 20); it is left stopped;
   - best χ² 2.27 (step 1: 2.23; stored NS6r: 2.24); step 1 found the same mode;
-  - no wind at the best fit: ṁ₀* = 0.09, below the onset at 2.5; r_m ≈ 1.1·10³ r_g, i = 35°;
+  - bimodal (corrected 22:11, Note 40); the best fit is windless: ṁ₀* = 0.09, below the onset at 2.5; r_m ≈ 1.1·10³ r_g, i = 35°; the wind mode has χ² 2.95;
   - η_magn near 1, a physical edge.
-- NS6s results so far: only M51ULS has a wind (Note 34). NGC247SS (Note 36) and NGC1313B prefer no wind (ṁ₀* < 0.1), both with η_magn near 1.
+- NS6s results so far (as first reported; corrected in Note 40): only M51ULS has a wind (Note 34). NGC247SS (Note 36) and NGC1313B prefer no wind (ṁ₀* < 0.1), both with η_magn near 1.
 - HolmII BH1a extension: n/τ_max = 13.2 at 9000 steps.
 - Commit 19eda5d joins the author's decision 31.
 
@@ -565,3 +565,16 @@ Run by ULX-MUcalc-fix_emission, forwarded by the strategy session. Code-repo Not
   - the mode weights partly reflect the prior volume, so the modes should be compared by their best χ²;
   - proposed check (the author's decision 34): a Nelder–Mead fit restricted to ṁ₀* > 2.5 for the windless NS6s fits.
 - Commit 824f1a5 joins decision 31.
+
+## Note 40 (2026-12-07 22:11): correction: NGC1313B NS6s is bimodal; chains split at the wind onset (preliminary; P07* session, relayed by the strategy session)
+
+- The evaluation now splits every chain at the wind onset, ṁ₀* = 2.5 (wind side above, no-wind side below) and reports, for each side, the share of samples and the best χ².
+- The six finished runs:
+  - wind side only: HolmII BH1s, M51ULS NS6s, M51ULS NS7s;
+  - no-wind side only: NGC247SS NS6s;
+  - both sides:
+    - NGC1313B NS6s: wind side 21% of the samples, χ² 2.95; no-wind side 79%, χ² 2.30. The best fit (2.27) is on the no-wind side;
+    - NGC1313H NS6s: wind side 20%, χ² 0.64; no-wind side 80%, χ² 2.39.
+- Correction to Note 38: "no wind" is replaced by "bimodal; the best fit is windless, the wind mode has χ² 2.95".
+- The author's decision 34 (Nelder–Mead restricted to ṁ₀* > 2.5) now concerns only NGC247SS NS6s.
+- Commit a59d796 joins decision 31.
