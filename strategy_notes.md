@@ -169,3 +169,14 @@ Run by the calculation session (ULX-MUcalc-fix_emission), forwarded by the strat
   - the extension of HolmII BH1a;
   - the push of the test D results (854895e);
   - later, after S-c: the table choices for stage 1 and where the energy loss is counted.
+
+## Note 12 (2026-12-07): NS6s/NS7s scan across the wind onset: no large jump (P07* session report, forwarded)
+
+- Code: local commit 7d2002a on p07-star; 893f120 is pushed.
+- Grid: 36 cases (NS6s with ω 0.7 and 0.45, NS7s; ε_w 0.1 / 0.5 / 0.9 / 0.99; r_m 6 / 15 / 45 r_g; log ṁ₀* 0–1.5), presets as for section C.
+- Results:
+  - No jump. Where the wind photosphere appears, L_central changes by Δln ≤ 0.003, and x_sp has no step.
+  - The wind launched at ṁ₀* = 2.5 is thin at first. The photosphere appears at ṁ₀* = 2.7–3.4 for ε_w ≥ 0.9, 3–5.5 for ε_w = 0.5, and 10–23 for ε_w = 0.1.
+  - The step in νLν at the onset is ≤ 0.05 dex at ε_w = 0.99 and ≤ 0.016 dex at ε_w ≤ 0.9: a grid effect, smaller than the data errors.
+  - The earlier 2-dex jump (Note 9) belongs to the set_mdot_in presets (NS4a/NS6): a fixed f_in applies at once when R_sph passes the launch radius, so L_central drops from 3.3·10³⁹ to 9.8·10³⁸ erg/s. P07* has no such jump, because f_in follows eq. 23 (the B.1 fix).
+- Prior draws: the 5000 pre-scan draws are independent and uniform, with fresh OS entropy in each run. The seed is not recorded; recording it is proposed and awaits the author.
