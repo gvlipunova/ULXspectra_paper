@@ -578,3 +578,19 @@ Run by ULX-MUcalc-fix_emission, forwarded by the strategy session. Code-repo Not
 - Correction to Note 38: "no wind" is replaced by "bimodal; the best fit is windless, the wind mode has χ² 2.95".
 - The author's decision 34 (Nelder–Mead restricted to ṁ₀* > 2.5) now concerns only NGC247SS NS6s.
 - Commit a59d796 joins decision 31.
+
+## Note 41 (2026-12-07 22:30): P07* step 2: M101ULS BH4s stopped at the step cap without reaching the step-1 mode (preliminary; P07* session, relayed by the strategy session)
+
+- M101ULS BH4s:
+  - stopped at the 5000-step cap, n/τ 12.3, not converged;
+  - all 200 walkers stayed in one mode: best χ² 78; strong wind (ε_w ≈ 0.99), β_w 3.0 at its upper bound, ω 0.47, log m 2.3, i 67°;
+  - step 1 (Nelder–Mead) found a better mode at χ² 42.4: weak wind (ε_w 0.14), β_w 0.61, ω 0.10 at its lower bound, log m 3.9, i 87°;
+  - the stored best (BH3a) is at χ² 99;
+  - in 6 of 7 parameters the step-1 point lies more than 3σ from the chain (ε_w alone 275σ), so resuming the chain will not reach the better mode.
+- Strategy reading: choosing the best 200 of 5000 prior draws put every walker into the mode that is easiest to hit from the prior.
+- What to do about the step-1 mode is the author's decision 35. Options:
+  - a second MCMC around the step-1 point, as an exception to the random-start rule;
+  - keep the step-1 point as a point estimate only;
+  - a start rule whose walker pool also includes the step-1 endpoints.
+- Run status: 7 of 20 runs finished. HolmII BH1a extension: n/τ_max = 13.5.
+- Commit 709a0b1 joins decision 31.
