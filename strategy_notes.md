@@ -279,7 +279,7 @@ Run by ULX-MUcalc-fix_emission, forwarded by the strategy session.
 
 ## Note 19 (2026-12-07 11:31): ring-condition table for XSTAR; XSTAR job sent (strategy session)
 
-- The table: branch `xstar-input` from 1b67def, commit a507128 (local; push awaits the author); `docs/xstar_input/ring_conditions.tsv`: 775 wind rings of the 18 fits with a wind, 25 columns. 245 rings are flagged as carrying 90% of each fit's 0.3–1 keV wind light.
+- The table: branch `xstar-input` from 1b67def, commit a507128 (pushed 2026-12-07, origin/xstar-input; report entry 9932220 on mc-transfer-corrections); `docs/xstar_input/ring_conditions.tsv`: 775 wind rings of the 18 fits with a wind, 25 columns. 245 rings are flagged as carrying 90% of each fit's 0.3–1 keV wind light.
 - Ranges in the flagged rings (5th–95th percentile):
 
   | quantity | range |
@@ -297,3 +297,4 @@ Run by ULX-MUcalc-fix_emission, forwarded by the strategy session.
   - output: κ_abs(E)/κ_ff,H(E) at 0.1–2 keV and the C/N/O/Fe ion fractions;
   - then K_eff per ring and per fit, to replace the tested factors ×10–1000 in S-c (Note 16);
   - a test run at the median conditions first.
+- The laptop session has been told to start (2026-12-07): the median test run, then the 512-point thin grid, then K_eff per ring and per fit.
