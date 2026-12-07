@@ -11,9 +11,12 @@ NS with a magnetosphere). The model and the fitting code are in the
 |---|---|
 | `main.tex` | document, packages, title, includes the sections |
 | `sections/` | one file per section, in the order of the paper |
+| `main_v2.tex`, `sections_v2/` | version 2: reads the changed sections from `sections_v2/`, the others from `sections/`; changes since v1 in blue |
+| `versions/` | frozen PDFs of the fixed versions (v0, v1) |
+| `notes/` | open questions (`questions_from_paper.md`), the strategy session's notes, Cyg X-3 notes |
 | `refs.bib` | bibliography (natbib, author-year) |
 | `figures/` | figure files; `figures/README.md` lists the script and code commit for each |
-| `CLAUDE.md` | conventions for writing with Claude Code |
+| `.claude/CLAUDE.md` | conventions for writing with Claude Code |
 
 ## Build
 
