@@ -768,3 +768,13 @@ Results: xstar-results 64d6ed2 (local; the push is blocked by that session's per
    - T_rad is an input: the field is the diluted blackbody w·B(T_w,raw); the wind's own transfer is not computed.
    - In thermal balance at the median ring, T_e = 0.80 T_w; the absorption factors change by less than ×2 (K_cont 3.0e3 against 1.7e3), so fixing T does not change the conclusions.
 3. A machine-readable interpolation table in (n, T_w,raw, w, E) with a helper script is ready; it feeds the routine absorption check drafted by the think-fix_emission session.
+
+## Note 58 (2026-12-08 13:27): step-2 plots for HolmII BH1s and M101ULS BH4s; double counting in the own-geometry factors; cost of the inner-only launch test (calc session, relayed by the strategy session)
+
+1. Decision 27 pushed: the band-share table is on main of ULX-low-wind-temperature-paper as 2647827 (after a rebase onto an Overleaf merge). The relay said "paper repo"; the commit is in the low-wind repo, not ULXspectra_paper.
+2. Section C step-2 plots (spectra with components; corners of fitted and derived parameters, coloured by χ²): ULXspectra-toll `docs/figures/c43_step2/` (commit 876bb08, local).
+   - HolmII BH1s: the MCMC best (χ² 0.257) and the step-1 point (0.273) fit equally well with different physics: at the MCMC best the disc outside the photosphere dominates above 1 keV; at the step-1 point the whole spectrum is wind photosphere.
+   - M101ULS BH4s: both points leave the same residual pattern (excess at 0.3 keV, dip near 1 keV, rise above 2 keV), suggesting a missing hard component (C35).
+   - The M101ULS BH4s posterior falls into discrete stripes in ṁ₀* and r_in/R_sph; suspected grid discreteness, diagnosed under decision 36.
+3. Double counting in the own-geometry factors: the wind-ring factors do include light launched under the inner-thin rings, but at most 1% in total (NGC6946 BH3a 0.011, others less); the power factor changes by ≤ 0.010. Per ring it shapes the profile near the wind's inner edge (+0.30 to −0.44).
+4. Inner-only launch test (wind velocity on vs zero, launched from r_in, 18 fits): about 50 CPU-min plus 2–3 h of code. Whether to run it is decision 41.
