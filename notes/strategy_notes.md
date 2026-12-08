@@ -646,3 +646,12 @@ Run by ULX-MUcalc-fix_emission, forwarded by the strategy session. Code-repo Not
 - The best fit lies at high i, so it is added to the edge list of decision 36 (Note 43).
 - Status: 12 of 20 runs finished; HolmII BH1a extension: n/τ_max = 15.3.
 - Commit 67b581b joins decision 31; resuming the run joins decision 33.
+
+## Note 48 (2026-12-08 03:45): P07* step 2: NGC5408 BH4s stopped at the step cap, unconverged but in the step-1 mode (preliminary; P07* session, relayed by the strategy session)
+
+- Stopped at the 5000-step cap at n/τ 13.5; not converged, but in the same mode as step 1.
+- Best χ² 1.49 (step 1: 1.22; stored BH2: 2.49; mc42 BH4a: 1.99).
+- Best fit: weak wind (ε_w 0.05), ṁ₀* 295, i = 65°, r_in near 1 r_g.
+- At the best fit β_w sits at its arbitrary lower bound of 0.05, but its posterior is broad (1.97 −1.16 +0.75), so this is a single point, not a pinned parameter.
+- Status: 13 of 20 runs finished; all 20 started. HolmII BH1a extension: n/τ_max = 15.4.
+- Commit aed34b1 joins decision 31; resuming the run joins decision 33.
