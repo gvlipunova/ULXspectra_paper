@@ -673,3 +673,12 @@ Run by ULX-MUcalc-fix_emission, forwarded by the strategy session. Code-repo Not
 - The pattern: both converged BH4s fits sit about 1° beyond θ_c, with σ_i 0.1–0.15° and σ_ω 0.002. In NGC247SS BH4s this comes from the onset of occultation of part of the hard emission (Note 43), and M51ULS BH4s is most likely the same. Decision 36 (diagnostics only) now covers both fits, plus NGC6946 BH4s (best fit at i = 82°, Note 47).
 - The posterior errors of these fits are not to be quoted until decision 36 is settled.
 - Status: 15 of 20 runs finished. Commit 8e7b30d joins decision 31.
+
+## Note 51 (2026-12-08 04:44): P07* step 2: NGC55 BH1s stopped at the step cap without reaching the step-1 low-inclination mode (preliminary; P07* session, relayed by the strategy session)
+
+- Stopped at the 5000-step cap, unconverged (n/τ 15.4). Best χ² 2.76, at i = 30°.
+- Step 1 found χ² 1.22 at i = 12.4°, close to the stored best BH0 (1.19). No MCMC sample lies below i = 20°.
+- At the start 26% of the walkers were at i < 40°; later 0–2%, and 155 of the 200 ended at i ≥ 60° (best χ² 3.29 there).
+- The second missed mode, after M101ULS BH4s (Note 41). The author's decision 35 now covers both fits; options: a second MCMC around the step-1 point, or a start rule whose walker pool includes the step-1 endpoints.
+- Status: 16 of 20 runs finished. HolmII BH1a extension: n/τ_max = 15.8.
+- Commit a8e849a joins decision 31.
