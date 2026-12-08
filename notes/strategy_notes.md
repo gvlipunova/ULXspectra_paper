@@ -735,3 +735,22 @@ Files: ULXspectra-c43 `docs/c43/step2/results.md` and `table.md` (commit e45aa1d
 6. Strategy reading: r_in at 1 r_g in 8 of 11 BH fits means the fits want the hottest, most compact inner disc allowed — the same missing-hard-light signal as C35.
 7. Next: step 3, residual pattern of the hard sources (no runs). Which best fits to use is decision 38; recommendation: the better of step 1 and step 2 per source and preset.
 - M51ULS rows stay subject to the identity hold (Note 36 / B8).
+
+## Note 56 (2026-12-08): author's decisions 27–37 and new items (relayed by the strategy session; author's words quoted)
+
+- Standing rule: "whenever you can, send tasks to other sessions."
+- 27: "yes, push the band-share table" (a5f6519 pushed; c6a97bd inner_thin and two reports entries stay local, awaiting a decision).
+- 28: "Push the XSTAR results and figures." Author asks: "Does Xstar calculate electron temperature and radiation temperature in the wind?" Strategy reading: these runs fixed T at T_w; the radiation field (diluted blackbody) was an input. The XSTAR session will confirm and try one thermal-balance run at the median point.
+- New goal: "We should elaborate on some formal limits of fitted parameters that will routinely assess and tell the user the fit is meaningful in the sense of absorption not too much important." Criterion drafted by the think-fix_emission session; XSTAR to supply a machine-readable R(E) table.
+- 30: "Rerun the free-free estimate (S-c) with XSTAR's energy-dependent factor per ring." Done by the think session.
+- 31: push all 22 section C step-2 commits.
+- 32: yes; HolmII BH1a stopped and reported as bimodal in mass.
+- 34: "yes for NGC247SS"; a Nelder–Mead fit restricted to the wind side for NGC247SS NS6s.
+- 36: yes; diagnostics of the occultation edge and of the C42 zone-boundary step.
+- 37: no; prior bounds stay as they are.
+- Plots: "show possible fits for spectra for HolmII BH1s, M101ULS BH4s with spectral components shown; also show corners for them of fitted and physical parameters". Made by the calculation session, with χ² shown.
+- Idea under review (decision 40): "split each of presets NS6s and NS7s into NS6sn and NS7sn and NS6sw and NS7sw - wind+no wind."
+- Author's physics question (decision 39, stage-1 scope): inner-thin rings are photons from radii with no τ⊥ = 1 surface above them, plus the NS central emitter. Are they covered by the stage-2 table? Should the moving-wind correction apply only to light under the last-scattering surface?
+  - Strategy view: stage 2 already carries that light through the τ < 1 gas (including scattering off and through the funnel wall), without motion. Recommendation: stage 1 only under the last-scattering surface; the motion effect on inner-thin light becomes a bounded systematic, measured once by an MC with wind velocity on and off (cost estimate requested). A double-counting check of the own-geometry factors is requested.
+- Still open: 33, 35, 38, 39, 40.
+- Paper consequence: v2 Sect. 8.4 ("upper bounds" sentence) should wait for decision 39.
