@@ -637,3 +637,12 @@ Run by ULX-MUcalc-fix_emission, forwarded by the strategy session. Code-repo Not
 - Arbitrary bounds hit so far in step 2: M101ULS BH4s, β_w 3.0 and ω 0.1 at the step-1 point (Note 41); NGC247SS NS7s, η_magn 10⁻⁵. Whether to widen them for any rerun is the author's decision 37, to be settled once step 2 is complete.
 - Status: 11 of 20 runs finished. HolmII BH1a extension: n/τ_max = 15.2.
 - Commit b912430 joins decision 31.
+
+## Note 47 (2026-12-08 03:26): P07* step 2: NGC6946 BH4s stopped at the step cap, walkers still drifting to high inclination (preliminary; P07* session, relayed by the strategy session)
+
+- Stopped at the 5000-step cap, n/τ 10.0, not converged; no posterior can be quoted.
+- Best χ² 8.36, at i = 82°. Step 1 reached 7.78 (i 44°); the stored BH3a, 6.22, is the source's best.
+- The chain is not stationary in i: at the last step 77 of the 200 walkers were at i ≥ 70°, against 89 at i < 40°.
+- The best fit lies at high i, so it is added to the edge list of decision 36 (Note 43).
+- Status: 12 of 20 runs finished; HolmII BH1a extension: n/τ_max = 15.3.
+- Commit 67b581b joins decision 31; resuming the run joins decision 33.
