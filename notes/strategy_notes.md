@@ -801,3 +801,14 @@ Source: P07* session's Note 59 in `docs/for_paper_session.md`, branch p07-star, 
    - 40: the NS split, recommended after C44;
    - 43: push 8cc827c.
 - Paper consequence (for later): inclinations and ω quoted for fits on a node (incl. NGC247SS and M51ULS BH4s) are not data constraints until C44.
+- Addition (2026-12-08 13:34, P07* session's wording): "In M101ULS BH4s the posterior of ṁ₀* (and of r_in/R_sph) is split into 0.075-dex bands by kinks of the C42 toll ring share, at the points where R_sph crosses a ring edge. Errors on ṁ₀* and R_sph from that chain reflect this grid effect, not the data. The broader BH posteriors average over the bands."
+
+## Note 60 (2026-12-08 13:34): C44 design, smooth model where interpolation kinks pin the fits (written only, nothing coded; P07* session, relayed by the strategy session)
+
+- Goal: make the model C1-smooth where interpolation kinks pin the fits.
+- Transfer-table profile h(μ): PCHIP through the bin centres, on ln g, renormalised.
+- C42 funnel-edge zone edges: a smoothstep that keeps the zone's integral exactly.
+- Optional: also the τ bins, the θ_c nodes and the class ramps.
+- A C1 toll ring share (removes the M101ULS BH4s banding, Note 59 addition).
+- Cost: about 2 working days for the full scope; under 1 CPU-h of compute.
+- Decision 42; strategy recommendation: the full scope before any new refit round.
