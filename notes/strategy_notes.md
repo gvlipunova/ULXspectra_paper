@@ -664,3 +664,12 @@ Run by ULX-MUcalc-fix_emission, forwarded by the strategy session. Code-repo Not
 - NS6s, the side of the wind onset that gives the best fit: wind for M51ULS, NGC1313H, NGC7793; no wind for NGC247SS, NGC1313B, NGC300.
 - Status: 14 of 20 runs finished. The HolmII BH1a extension is about 1000 steps from its cap.
 - Commit 672d7ca joins decision 31.
+
+## Note 50 (2026-12-08 04:11): P07* step 2: M51ULS BH4s converged at χ² 328, pinned near the funnel edge (preliminary; P07* session, relayed by the strategy session)
+
+- Best χ² 328 (step 1: 334; stored BH4a: 405). NS6s (χ² 72, Note 34) stays the best fit for this source.
+- One mode, with a wind. Best fit: ε_w 0.04, ṁ₀* 1.2·10⁴, log m 0.55, r_in at 1 r_g.
+- Narrow posterior: i = 57.62° (−0.16 +0.12), ω = 0.552 ± 0.002; θ_c = 56.65°, so i lies about 1° beyond it.
+- The pattern: both converged BH4s fits sit about 1° beyond θ_c, with σ_i 0.1–0.15° and σ_ω 0.002. In NGC247SS BH4s this comes from the onset of occultation of part of the hard emission (Note 43), and M51ULS BH4s is most likely the same. Decision 36 (diagnostics only) now covers both fits, plus NGC6946 BH4s (best fit at i = 82°, Note 47).
+- The posterior errors of these fits are not to be quoted until decision 36 is settled.
+- Status: 15 of 20 runs finished. Commit 8e7b30d joins decision 31.
