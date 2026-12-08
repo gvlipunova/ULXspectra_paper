@@ -703,3 +703,12 @@ Run by ULX-MUcalc-fix_emission, forwarded by the strategy session. Code-repo Not
 - Best fit: ε_w 0.10, ṁ₀* 274, i = 64°, log m 1.47, r_in at 1 r_g. Posterior: i = 56° (−7 +10), log m = 1.29 (−0.23 +0.18).
 - Status: 18 of 20 runs finished. The last two, NGC247SS BH4s (0.3–1.7 keV) and NGC55 BH4s, will likely stop at the step cap unconverged.
 - Commit 666fad8 joins decision 31.
+
+## Note 54 (2026-12-08 09:06): P07* step 2: NGC55 BH4s stopped at the step cap along a degenerate ridge in inclination (preliminary; P07* session, relayed by the strategy session)
+
+- Stopped at the 5000-step cap with n/τ 11.4; no separate modes.
+- Best χ² 1.37, better than step 1 (3.66); the stored BH0 (1.19) stays the source's best.
+- Good fits run from i ≈ 0 to 70°, all with a strong wind. The chain is stationary in i: 42% of the samples at i < 40°, best χ² 1.41.
+- Best fit: ε_w 0.93, r_in 8.2 r_g, i = 29°, log m 0.49, no prior edge; close to the NGC55 BH1s best fit.
+- Contrast with NGC55 BH1s (Note 51): there the walkers drained away from low i and missed the step-1 mode; in BH4s they sample low i freely, so the BH1s miss is a sampler problem of that one run, not an effect of the prior.
+- 19 of 20 runs finished. Commit afe48ab joins decision 31.
