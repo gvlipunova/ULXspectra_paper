@@ -695,3 +695,11 @@ Run by ULX-MUcalc-fix_emission, forwarded by the strategy session. Code-repo Not
    - recommendation to the author (decision 32): stop here and report the fit as bimodal.
 2. HolmII BH4s, step 2: converged at χ² 0.88 (step 1: 0.66); the stored BH0 (0.17) remains the source's best. One mode, with a wind: ε_w 0.55, ṁ₀* 187, i = 17°.
 - 17 of 20 step-2 runs finished. Commit 5593564 joins decision 31.
+
+## Note 53 (2026-12-08 07:34): P07* step 2: NGC6946 BH1s converged at χ² 7.03 (preliminary; P07* session, relayed by the strategy session)
+
+- Best χ² 7.03 (step 1: 6.86). Stored fits: BH3a 6.22 (still the source's best), BH0 6.98.
+- One mode, with a wind; the same as step 1, within 1σ.
+- Best fit: ε_w 0.10, ṁ₀* 274, i = 64°, log m 1.47, r_in at 1 r_g. Posterior: i = 56° (−7 +10), log m = 1.29 (−0.23 +0.18).
+- Status: 18 of 20 runs finished. The last two, NGC247SS BH4s (0.3–1.7 keV) and NGC55 BH4s, will likely stop at the step cap unconverged.
+- Commit 666fad8 joins decision 31.
