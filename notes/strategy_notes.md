@@ -812,3 +812,11 @@ Source: P07* session's Note 59 in `docs/for_paper_session.md`, branch p07-star, 
 - A C1 toll ring share (removes the M101ULS BH4s banding, Note 59 addition).
 - Cost: about 2 working days for the full scope; under 1 CPU-h of compute.
 - Decision 42; strategy recommendation: the full scope before any new refit round.
+
+## Note 61 (2026-12-08 16:57): S-c free-free hook takes XSTAR's energy-dependent factors (think session status, relayed by the strategy session)
+
+- Decision 30 code: per ring, the S-c hook reads κ_abs/κ_ff,H(E) from a table (SC_KTAB) and interpolates in log-log.
+- Outside 0.1–2 keV it uses the end values; with SC_KTAB_OUT=1 the factor is 1 there instead. Rings missing from the table get factor 1.
+- Check: a constant table equal to 10 reproduces SC_KABS=10 to 2e-16 dex (NGC5408 BH2).
+- Local and uncommitted, branch sc-xstar.
+- Not started: the S-c rerun and the absorption criterion. Both wait for the push of origin/xstar-results 64d6ed2, which needs the author's approval on the laptop.
