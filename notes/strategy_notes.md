@@ -655,3 +655,12 @@ Run by ULX-MUcalc-fix_emission, forwarded by the strategy session. Code-repo Not
 - At the best fit β_w sits at its arbitrary lower bound of 0.05, but its posterior is broad (1.97 −1.16 +0.75), so this is a single point, not a pinned parameter.
 - Status: 13 of 20 runs finished; all 20 started. HolmII BH1a extension: n/τ_max = 15.4.
 - Commit aed34b1 joins decision 31; resuming the run joins decision 33.
+
+## Note 49 (2026-12-08 04:03): P07* step 2: NGC300 NS6s converged at χ² 0.51, no wind at the best fit (preliminary; P07* session, relayed by the strategy session)
+
+- Best χ² 0.51, the same point as step 1. Stored NS6r 0.46, NS7r 0.35, BH2 0.14 (the source's best).
+- 97% of the samples lie below the wind onset (best χ² 0.52), 3% above it (best χ² 4.5).
+- Best fit: ṁ₀* 0.21, r_m 500 r_g, face-on (i = 0.2°, a physical edge). ε_w is unconstrained, as expected without a wind.
+- NS6s, the side of the wind onset that gives the best fit: wind for M51ULS, NGC1313H, NGC7793; no wind for NGC247SS, NGC1313B, NGC300.
+- Status: 14 of 20 runs finished. The HolmII BH1a extension is about 1000 steps from its cap.
+- Commit 672d7ca joins decision 31.
