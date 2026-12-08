@@ -820,3 +820,16 @@ Source: P07* session's Note 59 in `docs/for_paper_session.md`, branch p07-star, 
 - Check: a constant table equal to 10 reproduces SC_KABS=10 to 2e-16 dex (NGC5408 BH2).
 - Local and uncommitted, branch sc-xstar.
 - Not started: the S-c rerun and the absorption criterion. Both wait for the push of origin/xstar-results 64d6ed2, which needs the author's approval on the laptop.
+
+## Note 62 (2026-12-08 ~17:00): absorption criterion drafted (think session, relayed by the strategy session)
+
+Draft: ULXspectra-sc `docs/absorption_criterion/README.md`, branch sc-xstar (local, uncommitted). Thresholds are placeholders until the xstar-results push lands and S-c with XSTAR's factors has run on the 23 fits.
+
+1. Purpose: tell the user whether the grey-wind assumption holds at the fitted parameters, i.e. whether absorption below τ⊥ = 1 changes the fitted spectrum by more than the data can resolve. It does not judge the model by fit quality; σ only sets the scale.
+2. Per-ring inputs: τ_col, n, T_w,raw, w, T_w, and the visible band light. K_j(E) from XSTAR's table (R_cont by default; flagged when the ring is outside the table). τ_*(E) integrated over S-c's column; fast form Λ = τ_col √(3ε).
+3. A_B: light-weighted share of the band's wind light with τ_* ≥ 1 (no data used). A_B^tot = A_B × the wind's share of the band light.
+4. S: max |Δlog νL_ν| at the data energies (S-c with K against the stored model) divided by σ_log; also reported: shape Δχ² and direction of the change. Cost +0.04 s.
+5. Classes: negligible, matters, dominates. Proposed S_LOW = 1/3, S_HIGH = 1; A thresholds set where S crosses those values in the 23 fits.
+6. Optional chain check: 200 posterior samples (~20 s), giving class shares and a POSTERIOR_SPREAD flag; likelihood unchanged.
+7. Parameter limit: a curve τ_col ≲ τ_crit(T_w,raw; n, E) = 1/√(3ε). Example: at 0.5 keV, K ~ 3e3 gives ε ~ 1e-2 and τ_crit ~ 6. No single fitted parameter does the job: NGC6946 BH3a and NGC55 BH0 have the same log ṁ₀ 1.85 but τ_col 0.3 and 4.4. A per-preset log ṁ₀ cut will be tested.
+8. Decision 44: thresholds; A or S when they disagree; R_cont or R_mean; chain check by default; warn-only or mark runs.
