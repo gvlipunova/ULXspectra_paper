@@ -778,3 +778,26 @@ Results: xstar-results 64d6ed2 (local; the push is blocked by that session's per
    - The M101ULS BH4s posterior falls into discrete stripes in ṁ₀* and r_in/R_sph; suspected grid discreteness, diagnosed under decision 36.
 3. Double counting in the own-geometry factors: the wind-ring factors do include light launched under the inner-thin rings, but at most 1% in total (NGC6946 BH3a 0.011, others less); the power factor changes by ≤ 0.010. Per ring it shapes the profile near the wind's inner edge (+0.30 to −0.44).
 4. Inner-only launch test (wind velocity on vs zero, launched from r_in, 18 fits): about 50 CPU-min plus 2–3 h of code. Whether to run it is decision 41.
+
+## Note 59 (2026-12-08 13:28): decisions 36, 34, 32 results; NS-split review (P07* session, relayed by the strategy session)
+
+Source: P07* session's Note 59 in `docs/for_paper_session.md`, branch p07-star, commit 8cc827c (local).
+
+1. Decision 36: the kink is an interpolation node, not an occulting surface.
+   - Beyond the funnel edge θ_c, the transfer-table profile h(μ) is interpolated log-linearly between bin centres, so its slope changes at every bin centre.
+   - NGC247SS BH4s sits on the node v = μ/cos θ_c = 0.940; M51ULS BH4s on the next node, v = 0.9725.
+   - 15 of the 192 best fits (step 2 and stored) lie within 0.015° of a node; about 1.6 expected by chance.
+   - For those fits the quoted errors on i and ω are the width of the χ² cusp, not a constraint from the data.
+   - Geometric occultation of the inner disc in NGC247SS BH4s starts only at i ≈ 82°.
+   - The "−3986 step" in χ² is continuous: the slope change at the edge of the C42 funnel-edge zone; both zone edges are kinks by construction.
+2. Decision 34: NGC247SS NS6s restricted to the wind side has best χ² 365, against 205 without wind; this source's NS6s solution really has no wind.
+3. Decision 32: HolmII BH1a has two mass modes: high-m best χ² 1.75 (log m 1.155), low-m best χ² 9.9 (log m 0.59); the low-m mode's larger sample share comes from prior volume.
+4. NS-split review (decision 40):
+   - implementation: a prior cut on the derived ṁ₀*, with ε_w fixed in the no-wind branches (where it has exactly no effect);
+   - runs: of 24 branches, 7 reuse step-2 chains, 17 need new runs, about 55 CPU-h;
+   - BH presets need no split.
+5. New decisions:
+   - 42: C44, smooth interpolation of h(μ) between bins and at the C42 zone edges, before any new refit round;
+   - 40: the NS split, recommended after C44;
+   - 43: push 8cc827c.
+- Paper consequence (for later): inclinations and ω quoted for fits on a node (incl. NGC247SS and M51ULS BH4s) are not data constraints until C44.
