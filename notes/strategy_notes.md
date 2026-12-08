@@ -712,3 +712,26 @@ Run by ULX-MUcalc-fix_emission, forwarded by the strategy session. Code-repo Not
 - Best fit: ε_w 0.93, r_in 8.2 r_g, i = 29°, log m 0.49, no prior edge; close to the NGC55 BH1s best fit.
 - Contrast with NGC55 BH1s (Note 51): there the walkers drained away from low i and missed the step-1 mode; in BH4s they sample low i freely, so the BH1s miss is a sampler problem of that one run, not an effect of the prior.
 - 19 of 20 runs finished. Commit afe48ab joins decision 31.
+
+## Note 55 (2026-12-08 10:05): P07* section C step 2, final summary (preliminary; P07* session, relayed by the strategy session)
+
+Files: ULXspectra-c43 `docs/c43/step2/results.md` and `table.md` (commit e45aa1d, local).
+
+1. Outcome: 20 MCMC runs from random prior walkers; 11 converged, 9 stopped at the 5000-step cap.
+2. P07* better than every stored preset (P07* χ² vs stored best):
+   - M51ULS NS6s: 72 vs 175;
+   - NGC1313H NS6s: 0.60 vs 2.33 (wind mode of a bimodal, unconverged chain);
+   - NGC247SS 0.3–10 keV NS6s: 205 vs 264 (no wind at the best fit);
+   - M101ULS BH4s: 78 vs 99 (step 1 found 42);
+   - NGC5408 BH4s: 1.49 vs 2.49 (step 1 found 1.22).
+3. About equal to the stored best: NGC1313B NS6s 2.27 vs 2.24; NGC55 BH4s 1.37 vs 1.19.
+4. To settle before quoting:
+   - step-1 modes missed by the MCMC: M101ULS BH4s, NGC55 BH1s (decision 35);
+   - bimodal across the wind onset: NGC1313B and NGC1313H NS6s;
+   - inclination pinned by model edges: NGC247SS BH4s, M51ULS BH4s (decision 36).
+5. Prior edges at the best fits:
+   - physical: r_in = 1 r_g in 8 of 11 BH fits; ε_w → 1 in 3; face-on in 3, edge-on in 2; r_m at the NS surface in M51ULS NS6s; η_magn = 1 in 2;
+   - arbitrary: β_w = 3 (M101ULS BH4s); η_magn = 10⁻⁵ (NGC247SS NS7s); β_w = 0.05 at the NGC5408 BH4s best point only.
+6. Strategy reading: r_in at 1 r_g in 8 of 11 BH fits means the fits want the hottest, most compact inner disc allowed — the same missing-hard-light signal as C35.
+7. Next: step 3, residual pattern of the hard sources (no runs). Which best fits to use is decision 38; recommendation: the better of step 1 and step 2 per source and preset.
+- M51ULS rows stay subject to the identity hold (Note 36 / B8).
