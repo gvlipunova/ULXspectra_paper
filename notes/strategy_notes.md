@@ -612,3 +612,11 @@ Run by ULX-MUcalc-fix_emission, forwarded by the strategy session. Code-repo Not
 - Strategy reading: a hard-rimmed occulter and the step at the zone boundary can pin other high-inclination fits too. Diagnostics only, no fits, are proposed as the author's decision 36.
 - The errors of this fit (Note 42) are not to be quoted before this is settled.
 - Commit 32440fe joins decision 31.
+
+## Note 44 (2026-12-08 01:01): P07* step 2: NGC7793 NS6s converged at χ² 0.93, a clean fit (preliminary; P07* session, relayed by the strategy session)
+
+- Best χ² 0.93; stored NS6r 0.70, NS7r 0.60; the step-1 NS7s point (0.55) is still the best for this source.
+- One mode, with a wind; no parameter at a prior edge; the step-1 point lies within 0.32σ.
+- Best fit: ε_w 0.52, r_m 38 r_g, ṁ₀* 66, f_in* 0.68. Inclination poorly constrained: i = 30° (−17 +12).
+- Status: 9 of 20 runs finished. HolmII BH1a extension: n/τ_max = 14.4.
+- Commit c78c36d joins decision 31.
