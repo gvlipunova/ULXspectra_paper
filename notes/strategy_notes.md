@@ -682,3 +682,16 @@ Run by ULX-MUcalc-fix_emission, forwarded by the strategy session. Code-repo Not
 - The second missed mode, after M101ULS BH4s (Note 41). The author's decision 35 now covers both fits; options: a second MCMC around the step-1 point, or a start rule whose walker pool includes the step-1 endpoints.
 - Status: 16 of 20 runs finished. HolmII BH1a extension: n/τ_max = 15.8.
 - Commit a8e849a joins decision 31.
+
+## Note 52 (2026-12-08 05:25): HolmII BH1a extension ended unconverged, bimodal in mass; HolmII BH4s converged (preliminary; P07* session, relayed by the strategy session)
+
+1. HolmII BH1a extension (mc42 extended to 15 000 steps):
+   - not converged: n/τ 15.9, short of 20;
+   - the posterior is bimodal in the BH mass: log m ≈ 0.7 (57% of the samples, best χ² 9.2) and log m ≈ 1.2 (43%, best χ² 1.76);
+   - the walkers cross between the modes all along (median 25 crossings each); the median of log m stays flat over all 15 000 steps, so the long autocorrelation time (922) comes from mode-hopping, not drift;
+   - the low-mass mode holds more samples despite Δχ² ≈ 7.4; that comes from the prior volume, so per-mode best fits should be quoted;
+   - best χ² 1.76 (mc42: 1.96; stored mc28: 2.62), at m ≈ 14 M_⊙, i ≈ 47°, r_in ≈ 1 r_g;
+   - trace plot: ULXspectra-p07s `docs/c43/bh1a_ext/trace_log_m_bh.png`;
+   - recommendation to the author (decision 32): stop here and report the fit as bimodal.
+2. HolmII BH4s, step 2: converged at χ² 0.88 (step 1: 0.66); the stored BH0 (0.17) remains the source's best. One mode, with a wind: ε_w 0.55, ṁ₀* 187, i = 17°.
+- 17 of 20 step-2 runs finished. Commit 5593564 joins decision 31.
