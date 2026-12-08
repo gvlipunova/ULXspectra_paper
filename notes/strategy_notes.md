@@ -628,3 +628,12 @@ Run by ULX-MUcalc-fix_emission, forwarded by the strategy session. Code-repo Not
 - NS6s (Note 44) and NS7s give the same solution for NGC7793: ε_w ≈ 0.5–0.6, r_m ≈ 30–40 r_g, ṁ₀* ≈ 70–80, i poorly constrained.
 - Status: 10 of 20 runs finished. The HolmII BH1a extension reaches its cap at n/τ 15–16 around 05:00–06:00.
 - Commit 6f9d27e joins decision 31.
+
+## Note 46 (2026-12-08 03:02): P07* step 2: NGC247SS NS7s (0.3–10 keV) converged at χ² 492 (preliminary; P07* session, relayed by the strategy session)
+
+- Same mode as step 1 (χ² 494). Better than the stored NS7r (750), but far worse than the source's best, NS6s (205, Note 36).
+- One mode, on the wind side. Best fit: ε_w 0.11, r_m 870 r_g, ṁ₀* 19.6, i = 0.7°.
+- Two parameters at prior edges: i ≈ 0 (physical) and η_magn at its arbitrary lower bound of 10⁻⁵.
+- Arbitrary bounds hit so far in step 2: M101ULS BH4s, β_w 3.0 and ω 0.1 at the step-1 point (Note 41); NGC247SS NS7s, η_magn 10⁻⁵. Whether to widen them for any rerun is the author's decision 37, to be settled once step 2 is complete.
+- Status: 11 of 20 runs finished. HolmII BH1a extension: n/τ_max = 15.2.
+- Commit b912430 joins decision 31.
