@@ -754,3 +754,17 @@ Files: ULXspectra-c43 `docs/c43/step2/results.md` and `table.md` (commit e45aa1d
   - Strategy view: stage 2 already carries that light through the τ < 1 gas (including scattering off and through the funnel wall), without motion. Recommendation: stage 1 only under the last-scattering surface; the motion effect on inner-thin light becomes a bounded systematic, measured once by an MC with wind velocity on and off (cost estimate requested). A double-counting check of the own-geometry factors is requested.
 - Still open: 33, 35, 38, 39, 40.
 - Paper consequence: v2 Sect. 8.4 ("upper bounds" sentence) should wait for decision 39.
+
+## Note 57 (2026-12-08 13:40): XSTAR grid complete; answer to the author's T_e / T_rad question (XSTAR session, relayed by the strategy session)
+
+Results: xstar-results 64d6ed2 (local; the push is blocked by that session's permission settings and it is asking the author directly).
+
+1. Grid: 640 of 640 points; all 775 rings mapped.
+   - K_cont median over rings 1.45e4; K_geo median 133.
+   - K_cont is set mainly by the gas temperature: > 10³ below ~10^6.25 K; 10–100 at 10^6.3–6.8 K; < 10 above ~10^6.85 K.
+   - Flagged-ring results unchanged: thermalized share ≤ 0.06 in 16 of 18 fits.
+2. Answer to "Does Xstar calculate electron temperature and radiation temperature in the wind?":
+   - T was fixed at T_w, so XSTAR did not solve for T_e.
+   - T_rad is an input: the field is the diluted blackbody w·B(T_w,raw); the wind's own transfer is not computed.
+   - In thermal balance at the median ring, T_e = 0.80 T_w; the absorption factors change by less than ×2 (K_cont 3.0e3 against 1.7e3), so fixing T does not change the conclusions.
+3. A machine-readable interpolation table in (n, T_w,raw, w, E) with a helper script is ready; it feeds the routine absorption check drafted by the think-fix_emission session.
