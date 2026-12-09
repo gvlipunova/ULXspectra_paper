@@ -833,3 +833,12 @@ Draft: ULXspectra-sc `docs/absorption_criterion/README.md`, branch sc-xstar (loc
 6. Optional chain check: 200 posterior samples (~20 s), giving class shares and a POSTERIOR_SPREAD flag; likelihood unchanged.
 7. Parameter limit: a curve τ_col ≲ τ_crit(T_w,raw; n, E) = 1/√(3ε). Example: at 0.5 keV, K ~ 3e3 gives ε ~ 1e-2 and τ_crit ~ 6. No single fitted parameter does the job: NGC6946 BH3a and NGC55 BH0 have the same log ṁ₀ 1.85 but τ_col 0.3 and 4.4. A per-preset log ṁ₀ cut will be tested.
 8. Decision 44: thresholds; A or S when they disagree; R_cont or R_mean; chain check by default; warn-only or mark runs.
+
+## Note 63 (2026-12-09 12:10): XSTAR results pushed (relayed by the strategy session)
+
+- The author approved the push in the XSTAR session itself.
+- Where: gvlipunova/ULXspectra, branch xstar-results.
+  - d43a90d: the flagged rings and figures F1–F6.
+  - 64d6ed2: the full grid (640/640), the thermal-balance check (Note 57), and the interpolation table `xstar_absorption_table.npz`, read with `absorption_table.py`.
+- Documentation: `docs/xstar_results/README.md`; scripts: `docs/scripts/xstar_results/`.
+- Next: the think session reruns S-c with XSTAR's per-ring factors on the 23 fits (Note 61), then fills the thresholds of the absorption-criterion draft (Note 62, decision 44).
