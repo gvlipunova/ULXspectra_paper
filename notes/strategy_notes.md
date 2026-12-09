@@ -894,3 +894,18 @@ Source: sc-xstar 78ea71d (local), `docs/sc_xstar/caveats_plan.md`. Table lookups
 7. Side finding for the XSTAR session (not checked by a run): `map_rings.py` understates the README-F variant's K ×4 (missing 1/4 factor); affects only the _F columns, not the default numbers.
 8. Decisions: 46 reworded (C0/C1/C2); 47 new (code the continuum edges and Doppler smoothing in the hook, ~1 day, no MCMC); 45 now includes 78ea71d.
 - Paper consequence: the Note 64 "12 of 18" count is an upper bracket; the edges-only number (decision 47) gives the lower one. Sect. 8.4 still waits.
+
+## Note 66 (2026-12-09): preparation for decision 47, continuum edges and Doppler smoothing (documentation only; think session, relayed by the strategy session)
+
+Source: sc-xstar 03f5f19 (local), `docs/sc_xstar/prep_a3_doppler.md`. Values from memory are marked "verify" there; estimates are marked ESTIMATE.
+
+1. Cross-sections: Verner et al. 1996 analytic fits (VERIFY reference before any paper use). Thresholds (keV): O VII 0.739, O VIII 0.871, Ne IX/X 1.196/1.362, Mg XI/XII 1.762/1.963, Fe XVII–XXIV L edges 1.26–2.05.
+2. Expected effect (ESTIMATE):
+   - rings near log T_w,raw 6.2: edges-only factor ×10–300 below R_cont at 1–1.7 keV, so the dip goes;
+   - rings below ~1e6 K: Fe XVII–XIX L edges give R_edge comparable to R_cont, so the dip stays;
+   - the rings that make the dip sit at 6.6e5–1.1e6 K, so edges-only may remove less than the 0.85 keV cut did (12 → 4). Only a run decides.
+3. Ne, Mg, Si ion fractions: collisional equilibrium does not apply (photoionized gas). Options:
+   - best: the XSTAR session extracts them from its 640 outputs, no new runs;
+   - a local three-stage balance calibrated on C/N/O (~×2);
+   - a check by extrapolation in threshold energy: Ne X 2e-3, Mg XII 0.4 at the median-like point.
+4. Doppler kernel: the velocity at each ring's photosphere point along its streamline; poloidal only (the model has no v_φ); weighted by the model's per-φ visible area; shape only, energy-preserving, no D³ boost. The same kernel is applied to both the S-c and the stored spectra.
