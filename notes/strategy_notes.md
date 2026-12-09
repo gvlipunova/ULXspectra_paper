@@ -1104,7 +1104,7 @@ Source: ULXspectra-sc 8bcaec4 (local).
 1. Cause: the smoothstep weighting between θ_c nodes (C44 part 8) alone. Part 8 alone: χ² 367.8; all other parts: 203.8; C42: 205.3.
 2. Mechanism:
    - the NS θ_c is 45.573° (ω 0.7), just below the 45.6° node;
-   - C42's linear weight mixed in 0.22% of the 31.8° node, where the dipole central classes are an uncalibrated generic fill;
+   - C42's linear weight mixed in 0.22% of the 31.8° node, where the dipole central classes are an uncalibrated generic fill [Corrected 22:48, Note 83: the fills are MC profiles borrowed from a neighbouring τ bin, class or node (here BH-disc profiles), not generic shapes];
    - the calibrated 45.6° throat is ×1000 fainter edge-on, so that 0.22% made about 60% of the edge-on hard light;
    - C44's smoothstep weight on that node is 1.5e-5.
 3. The MC supports it: the same part improves agreement with the 11 windless dipole NS MC runs below μ = 0.14 (χ² at 8.6 keV 92 → 63) and in the 0.14–0.3 control range.
@@ -1113,3 +1113,20 @@ Source: ULXspectra-sc 8bcaec4 (local).
    - applies to NGC247SS NS6s (all its edge-on minima) and to the M101ULS NS6s step-1 minimum;
    - the HolmII and NGC6946 NS7s step-1 minima (dip 0) do not change, but the dipole MC check does not cover dip 0.
 - Paper consequence: the decision-34 notice (Note 67: NGC247SS NS6s windless, 205.3 vs 365.1) used a C42 χ² that partly came from this leakage; under C44 the no-wind best is 270 vs 365 with wind (Note 80). Hold the wording until decision 52.
+
+## Note 83 (2026-12-09 22:48): stage-2 table fill-cell check, paper-level flag (developer status, author not decided; P07* session reports 8fba768, relayed by the strategy session)
+
+1. What fills are: empty table cells borrow the MC profile of a neighbouring τ bin or class; where a node has no MC at all, they copy the next lower node. (Corrects Note 82 item 2: borrowed MC profiles, not generic shapes.)
+2. Old paper NS fits (lookup 0): at the 31.8° node the dipole central-emitter classes borrow BH-disc profiles. Through the 0.22% node weight these fills carry up to ~46% of the 3–10 keV light in 11 old NS fits — PENDING CHECK:
+   - M101ULS NS5ar/NS5r/NS6r: 0.46;
+   - M81ULS NS5ar: 0.46;
+   - NGC247S NS5ar/NS5r: 0.44;
+   - NGC247SS NS5ar/NS5r: 0.47 (0.13 in the 0.3–1.7 keV fits);
+   - NGC247SS NS6r 0.3–1.7 keV: 0.13;
+   - NGC55 NS5ar/NS5r: 0.09.
+   C44 (≤ 0.011) or a single-node rule removes it. P07* is re-evaluating those 11 bests under the fix (Δχ², and whether preset rankings change). Requested: mark these NS entries "pending check"; no text change yet.
+3. 84.3° node: its g_out rows are copied from 78.5° (391 of 420 cells); no lookup fixes this.
+   - The M101ULS BH4s "keep both" χ² 42 mode (θ_c 84.0°, i 87°) takes 95–99% of its light from these copies, so it needs that caveat.
+   - Also affected: NGC247SS BH4s 0.3–1.7 keV step 1 (0.08) and the old NGC247SS BH4a 0.3–1.7 keV (0.22–0.24).
+4. Same-type fills above 1% are common (73–76 of the 195 old fits): the normal fallback, not a flag.
+- Paper consequence: v1/v2 rows with these NS fits (tab:bestfit_params, figs. chi2_overview/chi2_all; NGC247SS NS5ar is the open square there) are PENDING CHECK; no text change until P07* reports Δχ² and the author decides. M51ULS-type identity hold is separate.
