@@ -1036,3 +1036,10 @@ Source: ULXspectra-sc 1f83aef (local), `docs/sc_xstar/a3/README.md`. The 23 test
    - about 101 runs (17 own geometries, a 72-run BH grid, a 12-run NS grid), 5–8 CPU-h, ~1 day of code. Decision 54.
 3. Toll fits: ending them is approved (decision 48), but the calc session's kill was refused by its own permission check. The 8 paused fits and the queue (54 unstarted, not 45) wait for the author.
 - Correction to Note 74 item 1: the toll fits are not yet stopped; the queue holds 54 unstarted fits, not 45.
+
+## Note 77 (2026-12-09 14:32): C44 refit round, milestone 1 (preliminary; relayed by the strategy session)
+
+- NGC1313B NS6sn converged: χ² 2.58 (ṁ₀ 19.6, i 35°, x_launch 249, η_magn 0.84).
+- NGC1313H NS6sn converged: χ² 2.55 (ṁ₀ 8.1, i 26°, x_launch 281, η_magn 0.82).
+- Both slightly above the step-2 (C42) below-onset modes, 2.30 and 2.39; the P07* session is re-evaluating those points under C44 to tell a model change from sampling.
+- NGC55 BH1s running with the 7 step-1 endpoints added to the walker pool (decision 35).
