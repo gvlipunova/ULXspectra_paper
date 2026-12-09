@@ -1098,3 +1098,18 @@ Source: ULXspectra-sc 8bcaec4 (local).
 5. NGC55 BH1s rerun: best χ² 1.251 at i = 24.4°, not converged (cap). Step 1: 1.22; step 2: 2.76.
 - Not results until decision 52.
 - Paper consequence: the decision-34 notice for NGC247SS NS6s (edge-on, i = 88°, with a central emitter) would need this caveat; hold until decision 52.
+
+## Note 82 (2026-12-09 22:40): cause of the C44 change at NGC247SS NS6s found (developer status until decision 52; P07* session reports e3c59bf, relayed by the strategy session)
+
+1. Cause: the smoothstep weighting between θ_c nodes (C44 part 8) alone. Part 8 alone: χ² 367.8; all other parts: 203.8; C42: 205.3.
+2. Mechanism:
+   - the NS θ_c is 45.573° (ω 0.7), just below the 45.6° node;
+   - C42's linear weight mixed in 0.22% of the 31.8° node, where the dipole central classes are an uncalibrated generic fill;
+   - the calibrated 45.6° throat is ×1000 fainter edge-on, so that 0.22% made about 60% of the edge-on hard light;
+   - C44's smoothstep weight on that node is 1.5e-5.
+3. The MC supports it: the same part improves agreement with the 11 windless dipole NS MC runs below μ = 0.14 (χ² at 8.6 keV 92 → 63) and in the 0.14–0.3 control range.
+4. Possible paper line: the C42 edge-on NGC247SS NS6s fit (χ² 205) relied partly on leakage from an uncalibrated table node.
+5. Edge-on caveat (dipole central emitter at μ < 0.14 has ~0.7 dex too much 3 keV light with any lookup):
+   - applies to NGC247SS NS6s (all its edge-on minima) and to the M101ULS NS6s step-1 minimum;
+   - the HolmII and NGC6946 NS7s step-1 minima (dip 0) do not change, but the dipole MC check does not cover dip 0.
+- Paper consequence: the decision-34 notice (Note 67: NGC247SS NS6s windless, 205.3 vs 365.1) used a C42 χ² that partly came from this leakage; under C44 the no-wind best is 270 vs 365 with wind (Note 80). Hold the wording until decision 52.
