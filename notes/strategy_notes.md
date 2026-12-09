@@ -1130,3 +1130,19 @@ Source: ULXspectra-sc 8bcaec4 (local).
    - Also affected: NGC247SS BH4s 0.3–1.7 keV step 1 (0.08) and the old NGC247SS BH4a 0.3–1.7 keV (0.22–0.24).
 4. Same-type fills above 1% are common (73–76 of the 195 old fits): the normal fallback, not a flag.
 - Paper consequence: v1/v2 rows with these NS fits (tab:bestfit_params, figs. chi2_overview/chi2_all; NGC247SS NS5ar is the open square there) are PENDING CHECK; no text change until P07* reports Δχ² and the author decides. M51ULS-type identity hold is separate.
+
+## Note 84 (2026-12-09 22:52): old paper NS fits under the fill fix; rankings stand; code drift found (P07* session reports dd1c6dd, 37d0892, relayed by the strategy session; evaluations at stored bests, no refits)
+
+1. Scope: 78 fits, the 6 source/band rows × 13 presets.
+2. Rankings stand: under the single-node rule nothing changes in any row (best, second, best BH, best NS). The Note 83 "pending check" on those NS entries can become a caveat line: the dipole central emitter borrowed BH-disc profiles at a weak node weight; removing it changes the model by up to −0.28 dex at 8.6 keV and χ² by −91 to +73, and no ranking changes.
+3. Δχ² under the single-node rule:
+   - M101ULS NS5ar/NS5r/NS6r: about −90;
+   - M81ULS NS5ar: −38;
+   - NGC247S NS5ar/NS5r: −27;
+   - NGC247SS 0.3–10 keV NS5ar/NS5r: +71/+73 (NS5ar stays best, 321 against BH3a 398);
+   - NGC247SS 0.3–1.7 keV NS5ar/NS5r/NS6r: −12 to −14;
+   - NGC55 NS5ar/NS5r: −8.
+4. Separate finding, code drift: the current code reproduces the paper's stored χ² only within −18. For NGC247SS 0.3–10 keV BH4a the paper has 264, the current code gives > 435. The NGC247SS row of the paper's table may need a look. P07* is bisecting the cause (no runs).
+5. 84.3° node: a targeted MC fill would cost about 2–3 CPU-h. Meanwhile recommended: quote the node-copy share with any ω-free BH fit above θ_c 78.5° (includes the M101ULS BH4s χ² 42 mode).
+6. Decision 57 pending.
+- Paper consequence: proposed caveat line for the affected NS entries (author to decide); NGC247SS row of tab:bestfit_params (BH4a 264) flagged by the code-drift finding — no change until the bisection reports.
