@@ -1057,3 +1057,10 @@ Source: xstar-results b60cf2b (local on the laptop; push is decision 55).
 3. README-F ×4 bug (Note 65 item 7) confirmed and fixed: with the weaker field, K_cont_F is ~4× the primary, not "nearly the same".
 4. Next: the think session builds a no-line opacity for all 30 elements from XSTAR's ion fractions and reruns the 23 fits.
 - Bearing on Notes 64 and 72: the edges-only list missed the S, N, C, Si, Ni, Ar L/K edges at 0.3–0.85 keV, and the R_cont classes include line scattering above 0.85 keV; the no-line rerun should give the class counts to quote.
+
+## Note 79 (2026-12-09): all-element continuum-edge opacity prepared (think session, relayed by the strategy session)
+
+Source: ULXspectra-sc 8bcaec4 (local).
+- Verner photoionization cross-sections for all 465 ions of H–Zn, all shells (reference VERIFY before paper use). L-shell edges checked: S XIV 707, Si XII 524, Ar XVI 918 eV.
+- Opacity summed over 30 elements with XSTAR's own ion fractions.
+- Runs on the 23 fits (~2 min, no MCMC) once XSTAR's b60cf2b is pushed (decision 55).
