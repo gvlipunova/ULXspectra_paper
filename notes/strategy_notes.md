@@ -909,3 +909,19 @@ Source: sc-xstar 03f5f19 (local), `docs/sc_xstar/prep_a3_doppler.md`. Values fro
    - a local three-stage balance calibrated on C/N/O (~×2);
    - a check by extrapolation in threshold energy: Ne X 2e-3, Mg XII 0.4 at the median-like point.
 4. Doppler kernel: the velocity at each ring's photosphere point along its streamline; poloidal only (the model has no v_φ); weighted by the model's per-φ visible area; shape only, energy-preserving, no D³ boost. The same kernel is applied to both the S-c and the stored spectra.
+
+## Note 67 (2026-12-09): author's decisions of 2026-12-09 (relayed by the strategy session; author's words quoted)
+
+- 34, for the paper (author: "yes, add to paper notice"): NGC247SS NS6s is genuinely windless. Forced onto the wind side, best χ² 365.1, against 205.3 without a wind (Δχ² +160).
+- HolmII BH1s and M101ULS BH4s: "keep both fits"; both modes stay as solutions.
+  - HolmII BH1s: χ² 0.257 vs 0.273; one mode disc-dominated above 1 keV, the other entirely wind photosphere.
+  - M101ULS BH4s: χ² 78 vs 42; both leave the same residual pattern.
+- 39: "There is no physical reason behind marking in any way 1.5 rin, the inner radius of the LSS (last-scatter surface with tau_perp=1) should be determined for each model." Stage 1 covers only light under the LSS (39: yes), starting at each model's own LSS inner radius.
+- Approved pushes: 27 (calc session's remaining commits); 43 (p07-star 8cc827c, 28cdf64, 7d3a484); 45 (sc-xstar c4e1aea, 78ea71d, 03f5f19).
+- 42: C44 full scope approved. After it, one refit round: the NS split (40: NS6sn/sw, NS7sn/sw) and the missed step-1 modes (35).
+- 38: step 3 uses the better of step 1 and step 2, with both shown on the plots.
+- 44: absorption criterion numbers adopted; 46: C0, a developer diagnostic for now; 47: approved, continuum edges plus Doppler smoothing in the S-c hook.
+- Own-geometry double counting: an adversarial review is running; decision 41 (inner-only MC test) depends on it.
+- Paper consequences (none made yet):
+  - decision 34 asks for a paper notice: one sentence for the P07* results (sections_v2/10_results.tex) that NGC247SS NS6s is windless, Δχ² +160 against the wind side;
+  - v2 Sect. 8.4 (sections_v2/11_discussion.tex:223, "These are upper bounds…") still to be reworded; stage 1 is now defined as light under the LSS from each model's own LSS inner radius, with no 1.5 r_in mark.
