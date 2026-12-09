@@ -842,3 +842,30 @@ Draft: ULXspectra-sc `docs/absorption_criterion/README.md`, branch sc-xstar (loc
   - 64d6ed2: the full grid (640/640), the thermal-balance check (Note 57), and the interpolation table `xstar_absorption_table.npz`, read with `absorption_table.py`.
 - Documentation: `docs/xstar_results/README.md`; scripts: `docs/scripts/xstar_results/`.
 - Next: the think session reruns S-c with XSTAR's per-ring factors on the 23 fits (Note 61), then fills the thresholds of the absorption-criterion draft (Note 62, decision 44).
+
+## Note 64 (2026-12-09): S-c with XSTAR's per-ring absorption factors reverses D.5 (preliminary; think session, relayed by the strategy session)
+
+Source: sc-xstar c4e1aea (local); `docs/sc_xstar/README.md`, `docs/absorption_criterion/README.md`.
+
+1. Main result: with K(E) from XSTAR the wind spectrum changes by more than σ (0.08 dex) in 12 of 18 wind fits (H free-free alone: 1 of 18).
+   - Default R_cont: max |Δlog νL_ν| median 0.16 dex, maximum 0.92 (M101ULS BH0, 0.56 keV).
+   - Variants: R_cont cut at 0.85 keV 4/18; R_mean 15/18; with P1 weak 17/18.
+2. Shape: a depression from ~0.8 to ~2 keV towards the full-thermalization curve, sharpest at the O VIII K edge; driven by that edge and the Fe L forest floor (R_cont 1e7–1e9 at 1–2 keV).
+   - Wien-tail light: thermalized energy small (median 0.012 of the 0.3–1 keV wind light). L(0.3–1) and H/S change ≤ 0.014 dex, except NGC5408 BH2 (−0.22/+0.22) and M101ULS BH0 (−0.08/+0.08). Above 2 keV ≤ 0.06 dex.
+3. Residuals: the dip reaches the fit residual in 4 of 5 cases, with the residual's sign. Shape Δχ² at fixed parameters: M101ULS BH3a −11; M101ULS BH0 +269; NGC247SS BH0 −11; NGC247SS BH4a −44; NGC247SS BH3a −16 (S 0.71).
+4. Caveats that decide it:
+   (1) above 0.87 keV R_cont is static thin gas (v_turb 100 km/s), not a 0.1–0.3c wind;
+   (2) XSTAR used the photosphere's field;
+   (3) T fixed at T_w;
+   (4) no Compton;
+   (5) 202 of 775 rings clamped to the table edges, ≤ 0.08 of the wind light.
+5. Criterion numbers:
+   - S decides; A^tot is a screen only, with A^tot ≥ 0.2 as an extra flag. S_LOW = 1/3, S_HIGH = 1.
+   - Classes: negligible 3 (NGC300 BH2, NGC247S BH3a, NGC6946 BH3a); matters 3 (NGC7793 NS7r, NGC247S BH0, NGC55 BH3a); dominates 12 (4 of them without the O VIII edge and Fe L).
+   - τ_crit at 0.95 keV: 0.007 / 0.08 / 68 / 210 / 1200 at log T_w,raw 5.7 / 6.0 / 6.3 / 6.6 / 6.9.
+   - No preset cut in log ṁ₀ works (Spearman of S: τ_col +0.79, T_w,raw −0.62).
+6. New decisions:
+   - 44 (f): should users see the class only after a better opacity above 0.87 keV?
+   - 45: push c4e1aea.
+   - 46: a moving-wind opacity above 0.87 keV, and possibly absorption as a model component (review asked, no runs).
+- Paper consequence (for later): v2 Sect. 8.4 says the correction is "grey unless the photoionization calculation shows otherwise"; this result points the other way for 12 of 18 fits, but depends on caveat (1). No paper change until decisions 44 and 46.
