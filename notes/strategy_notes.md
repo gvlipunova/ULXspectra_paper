@@ -1005,3 +1005,17 @@ Source: ULXspectra-sc 1f83aef (local), `docs/sc_xstar/a3/README.md`. The 23 test
 - Proposed wording: "Caveat (2026-12-07): this NGC 5408 BH3a case ran with the mass-scaled toll (toll_scaled = 1, the code default in that worktree), not the launch toll (0) of the stored best fit; its disc inside R_sph is up to 8.5% hotter. The MC and the v1 curve use the same set-up, so the MC/v1 ratios compare like with like; the own-geometry runs (Note 61, launch toll) supersede this case."
 - Proposed places: (a) Note 60 item 3, heading changed from "best fit" to "geometry, mass-scaled toll"; (b) v1_vs_mc/README.md; (c) v1_vs_mc.txt; (d) the figure's panel title.
 - Paper consequence if adopted: the NGC5408 BH3a numbers quoted in v2 Sect. 8.4 and in the low-wind draft would need the same caveat (offered earlier, not yet requested).
+
+## Note 74 (2026-12-09 ~14:00): author's decisions 48–51; C44 done; refit round on C44 launching (relayed by the strategy session)
+
+1. Decision 48: toll-scaling fits ended. The 8 paused and the 45 queued mass-scaled-toll fits are stopped and their outputs archived; the mass-scaled toll stays withdrawn.
+2. Decision 49: stage 1 launches from x_w, the inner edge of the first wind ring.
+3. Decision 50, pushes approved: low-wind repo 388cf7f, 5eee5ca (relay: "paper repo"); ULXspectra-mc 83c1630, ea72d0e; p07-star 479e42b, 8628ee0; ULXspectra-sc 1f83aef. reports.md entries may now be pushed at once.
+4. Decision 51: the Note 60 caveat (NGC 5408 BH3a ran with the mass-scaled toll; Note 73) is written in all four places.
+5. C44 done (p07-star b553a0c, local; `docs/c44/results.md`):
+   - defaults bit-identical; ∫h dμ = 1 to 4e-12; references change by ≤ 0.004 dex;
+   - interpolation cusps gone (8967× → 2×), and the M101ULS ṁ₀* stripes with them;
+   - held-out MC/C: better beyond θ_c, NS unchanged; inside the funnel slightly worse, all from M51ULS BH4a at θ_c 83° (open point 52);
+   - new finding: jumps ≤ 0.01 dex in i and ω from the ray-cast attenuation of the inner hot rings.
+6. Refit round on C44 launching: 24 NS branch runs (NS6sn/sw, NS7sn/sw × M51ULS, NGC247SS, NGC7793, NGC300, NGC1313B, NGC1313H) plus 2 missed-mode reruns (M101ULS BH4s, NGC55 BH1s); about 90 CPU-h, under the governor at an 8-core cap today.
+- Paper consequence: the NGC 5408 BH3a numbers in v2 Sect. 8.4 (sections_v2/11_discussion.tex:219) and in the low-wind draft would carry the same toll caveat; not yet requested for the paper.
