@@ -869,3 +869,28 @@ Source: sc-xstar c4e1aea (local); `docs/sc_xstar/README.md`, `docs/absorption_cr
    - 45: push c4e1aea.
    - 46: a moving-wind opacity above 0.87 keV, and possibly absorption as a model component (review asked, no runs).
 - Paper consequence (for later): v2 Sect. 8.4 says the correction is "grey unless the photoionization calculation shows otherwise"; this result points the other way for 12 of 18 fits, but depends on caveat (1). No paper change until decisions 44 and 46.
+
+## Note 65 (2026-12-09): caveats plan for S-c × XSTAR; the 1–2 keV opacity is mostly line scattering, not absorption (review only; think session, relayed by the strategy session)
+
+Source: sc-xstar 78ea71d (local), `docs/sc_xstar/caveats_plan.md`. Table lookups and analytic estimates only; no runs.
+
+1. Key point: the 1–2 keV opacity is mostly not absorption.
+   - Above the O VIII edge, R_cont is the floor of the Fe L line forest. At n_e ~ 1e16 the line destruction probability is ~1e-6, so the lines scatter; they belong with κ_es, not in ε.
+   - True absorption comes only from continuum edges: O VIII K 0.871, Ne IX/X 1.20/1.36, Mg, Fe L 1.7–2.05 keV.
+   - Median ring: O VIII alone gives R ~ 1.3e3 above 0.871 keV, against XSTAR's 3.8e3 at 0.9 keV. At 1–1.8 keV R_cont is ×25–300 above the edges: that excess is the line floor.
+2. Caveat (a), opacity above 0.87 keV, options:
+   - XSTAR with v_turb ~ v_w: not the fix;
+   - Sobolev / escape probability: physically right; needs the laptop, days;
+   - continuum edges only: ~½ day here, a lower bound; it and R_cont bracket the answer.
+3. Caveat (b), field inside the column (Eddington J ∝ 1 + 1.5τ), from the existing grid: the cool rings' K drops only ×1–3, so this alone does not remove the dip.
+4. Caveat (c), thermal balance: S ×1.0–1.2 (estimate).
+5. Caveat (d), Compton: negligible in the line-forest case.
+   - Bulk Doppler dominates: a 0.1–0.3c photosphere spreads the 0.871 keV edge over ~0.65–1.2 keV; v1 has no Doppler on wind emission.
+6. Model component or check:
+   - C0: validity check only, now;
+   - C1: fixed-physics component in the likelihood after the opacity is settled; ~1–2 days, evaluation ×1.8, one refit campaign;
+   - C2: C1 with a free opacity scale; not recommended.
+   - The dip's sign matching the residuals is not evidence for the physics.
+7. Side finding for the XSTAR session (not checked by a run): `map_rings.py` understates the README-F variant's K ×4 (missing 1/4 factor); affects only the _F columns, not the default numbers.
+8. Decisions: 46 reworded (C0/C1/C2); 47 new (code the continuum edges and Doppler smoothing in the hook, ~1 day, no MCMC); 45 now includes 78ea71d.
+- Paper consequence: the Note 64 "12 of 18" count is an upper bracket; the edges-only number (decision 47) gives the lower one. Sect. 8.4 still waits.
