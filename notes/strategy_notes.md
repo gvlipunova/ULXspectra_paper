@@ -1039,7 +1039,8 @@ Source: ULXspectra-sc 1f83aef (local), `docs/sc_xstar/a3/README.md`. The 23 test
 
 ## Note 77 (2026-12-09 14:32): C44 refit round, milestone 1 (preliminary; relayed by the strategy session)
 
-- NGC1313B NS6sn converged: χ² 2.58 (ṁ₀ 19.6, i 35°, x_launch 249, η_magn 0.84).
-- NGC1313H NS6sn converged: χ² 2.55 (ṁ₀ 8.1, i 26°, x_launch 281, η_magn 0.82).
-- Both slightly above the step-2 (C42) below-onset modes, 2.30 and 2.39; the P07* session is re-evaluating those points under C44 to tell a model change from sampling.
+- NGC1313B NS6sn converged: best χ² 2.335, at log ṁ₀ 1.238, log x_launch 2.396, i 34.9°, log η_magn −0.028.
+- NGC1313H NS6sn converged: best χ² 2.397, at log ṁ₀ 0.822, log x_launch 2.462, i 25.6°, log η_magn −0.009.
+- Same modes as the step-2 (C42) below-onset bests (2.30 and 2.39). C44 moves χ² at fixed points by −0.02 to +0.05, with no node cusps involved; the no-wind branches agree with step 2.
+- [Corrected 2026-12-09 14:41, P07* session: the first relay gave χ² 2.58/2.55 with parameters from a progress-line walker, not the runs' bests; replaced.]
 - NGC55 BH1s running with the 7 step-1 endpoints added to the walker pool (decision 35).
