@@ -1025,3 +1025,14 @@ Source: ULXspectra-sc 1f83aef (local), `docs/sc_xstar/a3/README.md`. The 23 test
 - Pushed: sc-xstar 1f83aef; mc-transfer-corrections ea72d0e (carrying 83c1630).
 - Decision 51 done: the Note 60 caveat (NGC 5408 BH3a ran with the mass-scaled toll) is written in all four places: 402e608 in the "paper repo" (relay wording; not found in local clones of ULXspectra_paper or the low-wind repo at 14:00), figure title now "NGC 5408 BH3a geometry, mass-scaled toll", numbers unchanged; ULXspectra-mc 3f06b7a, Note 60 item 3.
 - Both caveat commits are local; pushing them is decision 53.
+
+## Note 76 (2026-12-09 14:05): refit round on C44 running; stage-1 run plan from x_w; toll fits not yet stopped (relayed by the strategy session)
+
+1. Refit round on C44 running: 24 NS-branch runs plus the NGC55 BH1s rerun, 8 at a time under the governor, worktree c43b at b553a0c.
+   - NGC247SS NS6sw pre-scan best χ² 821, consistent with the windless result (Notes 59, 67).
+   - M101ULS BH4s rerun held: its step-1 mode (θ_c 84°, i 87°) sits where C44's inside-funnel error grew (decision 52).
+2. Stage-1 run plan from x_w (60ede02, local; relay: "paper repo"):
+   - section-C ranges: θ_c 45.6–82.3°; x_w/x_sp 0.0025–0.86; ψ = τ⊥v/c luminosity-weighted 0.03–1.1, but 3.7–3.9 in M51ULS/NGC1313H NS6s;
+   - about 101 runs (17 own geometries, a 72-run BH grid, a 12-run NS grid), 5–8 CPU-h, ~1 day of code. Decision 54.
+3. Toll fits: ending them is approved (decision 48), but the calc session's kill was refused by its own permission check. The 8 paused fits and the queue (54 unstarted, not 45) wait for the author.
+- Correction to Note 74 item 1: the toll fits are not yet stopped; the queue holds 54 unstarted fits, not 45.
