@@ -966,3 +966,16 @@ Source: p07-star 479e42b (local), `docs/c43/step3/results.md`; also the P07* ses
 5. Open, model-level: wind rings take T_w,raw from foot radii x_eff that lie under inner-thin rings (x_eff0 < x_w), and those rings also emit directly. Up to 10% of the wind power (NGC6946). The calc session is checking it in the C code.
 6. Decision 41 (inner-only v on/off MC) not run: the review finds it is not needed for the double count (author's rule: "if needed then - yes").
 - Correction to Note 58 item 3: total ≤ 0.022 (not ≤ 1%), power factor ≤ 0.021 (not ≤ 0.010); the +0.30 per-ring value is an artefact.
+
+## Note 71 (2026-12-09 13:10): no double count at the foot radii; stage-1 start at x_w (calc session, relayed by the strategy session)
+
+Source: ULX-low-wind-temperature-paper 388cf7f and 5eee5ca (local; the relay says "paper repo").
+
+1. README bound on the own-geometry double count corrected: net −0.0024 to +0.022 of the wind tally; power factor ≤ 0.021; positive first-ring shares are a bin-split artefact (cf. Note 70).
+2. The model has no double count at the foot radii (answers Note 70 item 5):
+   - the wind's energy budget L_disc_under_wind sums σT⁴ dA only over wind-surface rings (x ≥ x_w), and f_cor rescales the wind to it;
+   - x_eff = x/(1 + τ⊥ v/c) sets only the colour, T_w,raw = T_disc(x_eff); the rings in [x_eff0, x_w) count only as directly seen disc;
+   - share of wind power in rings whose x_eff < x_w: ≤ 0.05 in 15 fits; NGC6946 BH3a 0.12; NGC300 BH2 0.41.
+3. Stage-1 start (new decision 49): the calc session recommends x_w.
+   - From x_w, the MC's energy source is the model's own wind budget, and the x_eff colour mapping is tested rather than copied.
+   - Starting from x_eff0 would count up to 0.19 of L_disc,hidden twice (NGC300 BH2).
