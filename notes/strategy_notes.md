@@ -1023,5 +1023,5 @@ Source: ULXspectra-sc 1f83aef (local), `docs/sc_xstar/a3/README.md`. The 23 test
 ## Note 75 (2026-12-09 14:05): pushes done; toll caveat written in all four places (think session, relayed by the strategy session)
 
 - Pushed: sc-xstar 1f83aef; mc-transfer-corrections ea72d0e (carrying 83c1630).
-- Decision 51 done: the Note 60 caveat (NGC 5408 BH3a ran with the mass-scaled toll) is written in all four places: low-wind repo 402e608 (relay: "paper repo"), figure title now "NGC 5408 BH3a geometry, mass-scaled toll", numbers unchanged; ULXspectra-mc 3f06b7a, Note 60 item 3.
+- Decision 51 done: the Note 60 caveat (NGC 5408 BH3a ran with the mass-scaled toll) is written in all four places: 402e608 in the "paper repo" (relay wording; not found in local clones of ULXspectra_paper or the low-wind repo at 14:00), figure title now "NGC 5408 BH3a geometry, mass-scaled toll", numbers unchanged; ULXspectra-mc 3f06b7a, Note 60 item 3.
 - Both caveat commits are local; pushing them is decision 53.
