@@ -925,3 +925,22 @@ Source: sc-xstar 03f5f19 (local), `docs/sc_xstar/prep_a3_doppler.md`. Values fro
 - Paper consequences (none made yet):
   - decision 34 asks for a paper notice: one sentence for the P07* results (sections_v2/10_results.tex) that NGC247SS NS6s is windless, Δχ² +160 against the wind side;
   - v2 Sect. 8.4 (sections_v2/11_discussion.tex:223, "These are upper bounds…") still to be reworded; stage 1 is now defined as light under the LSS from each model's own LSS inner radius, with no 1.5 r_in mark.
+
+## Note 68 (2026-12-09 13:05): inner radius of the LSS per fit (calc session, relayed by the strategy session; no runs)
+
+Source: ULX-low-wind-temperature-paper 387db21 (the relay says "paper repo"; it is the low-wind repo), `own_fit/lss_inner_radius.py/.txt`.
+
+1. Model LSS rule (wind_surface.c, z_ph_streamtube): a ring is on the LSS when τ⊥,tot at the ring centre is ≥ 1 and x ≥ x_launch. x_w is the inner edge of the first such ring; x_LSS (τ⊥ = 1 interpolated) lies at 0.91–1.09 x_w.
+2. x_w in units of r_in:
+   - M101ULS BH0 2.67, BH3a 18.8;
+   - M81ULS BH0 3.12, BH3a 5.22;
+   - NGC247S BH0 1.86, BH3a 8.98;
+   - NGC247SS BH0 2.71 (0.3–1.7 keV: 2.41), BH2 1.79, BH3a 20.9 (0.3–1.7 keV: 35.8), BH4a 4.30;
+   - NGC300 BH2 1.76; NGC5408 BH2 1.32; NGC55 BH0 1.43, BH3a 1.97; NGC6946 BH3a 196; NGC7793 NS7r 2.03 (r_in = r_m).
+   - That is 3e-4–0.23 of R_sph. τ⊥ crosses 1 exactly once in every fit.
+3. Consequences:
+   - stage 1 launches from x_w outward; no packet starts under the inner-thin rings, so the double count is absent by construction;
+   - the inner-only test (decision 41) would cover r_in → x_w.
+4. Pushes (decision 27): low-wind repo 6170e71, 504640d; toll-scaling 876bb08. Also pushed without the author's approval: low-wind repo 387db21 and reports commits on ULXspectra-mc.
+5. The 8 paused toll fits use the withdrawn mass-scaled toll and ball starts; decision 48 (drop them) is with the author.
+- Paper consequence: for v2 Sect. 8.4, the stage-1 region is r ≥ x_w (1.3–196 r_in in these fits); the inner-thin light r_in → x_w is the separate systematic.
