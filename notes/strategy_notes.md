@@ -1077,10 +1077,24 @@ Source: ULXspectra-sc 8bcaec4 (local).
    - NGC247SS: 270 / 365 (205 / –); NS7s 882 / 493 (492)
 3. M51ULS NS6sw missed its mode in sampling: the step-2 wind-side best still gives χ² 72.8 under C44, but the chain never found it. Rerun with that point added: decision 56.
 4. C44 changes the model at the edge-on extreme:
-   - the new lookup extrapolates the μ profile below μ = 0.14 log-linearly instead of holding it constant;
+   - the new lookup extrapolates the μ profile below μ = 0.14 log-linearly instead of holding it constant [Corrected 22:37, Note 81: wrong; old and new lookups extrapolate the same way; the cause is another part of C44];
    - for the windless edge-on NS model (NGC247SS NS6s at i = 88°) the spectrum changes by −0.43 dex at 8.6 keV and χ² from 205 to 365; below i = 80° the change is ≤ 0.03 dex;
    - held-out MC runs with winds, and the BH runs, are not affected (≤ 0.1, typically ≤ 0.03);
    - which extrapolation is right is open; P07* is checking against existing MC output;
    - until then, do not use the NGC247SS NS6s/NS7s C44 numbers. The P07* Note 60 item 1 stands: under C44 that source is still windless (270 vs 365 on the wind side).
 - Paper consequence: the decision-34 notice (NGC247SS NS6s windless, 205.3 vs 365.1, Note 67) is not yet written; its numbers are C42 and may change with the μ < 0.14 extrapolation. Hold the wording until P07* settles it.
 - M51ULS rows remain under the identity hold (Note 36 / B8).
+
+## Note 81 (2026-12-09 22:37): C44 edge check; correction to Note 80 item 4 (developer status; P07* session reports 98dfa8f, relayed by the strategy session)
+
+1. Correction: below the first angle bin, the old and new lookups (6 and 14) extrapolate the same way, with the C32 secant slope. The −0.43 dex change for NGC247SS NS6s at i = 88° comes from another part of C44, probably the smoothed class weights; not yet isolated.
+2. MC check: 11 windless dipole NS runs of C32, compared below μ = 0.14 with lookups 0, 6 and 14.
+   - Bolometric MC/C 0.80–0.96 for all three.
+   - Below μ = 0.14 the model's hard light is too bright with every lookup: median log MC/C at 3 keV ≈ −0.7.
+   - Lookup 14 is closest to the MC: χ² at 8.6 keV 91 / 92 / 62; median log MC/C −0.41 / −0.41 / −0.22.
+   - In the 0.14–0.3 control range 14 is slightly worse; the medians differ by ≤ 0.05 dex.
+3. Edge scan: 29 of 35 classes change by ≤ 0.023; the largest changes (up to 0.15) are in the outer-disc classes at the highest θ_c.
+4. Caveat for the paper: edge-on (i ≳ 82°) fits with a central emitter use the table where it gives too much hard light. That applies to NGC247SS NS6s/NS7s; other fits being checked.
+5. NGC55 BH1s rerun: best χ² 1.251 at i = 24.4°, not converged (cap). Step 1: 1.22; step 2: 2.76.
+- Not results until decision 52.
+- Paper consequence: the decision-34 notice for NGC247SS NS6s (edge-on, i = 88°, with a central emitter) would need this caveat; hold until decision 52.
