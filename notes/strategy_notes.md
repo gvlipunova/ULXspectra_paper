@@ -1044,3 +1044,16 @@ Source: ULXspectra-sc 1f83aef (local), `docs/sc_xstar/a3/README.md`. The 23 test
 - Same modes as the step-2 (C42) below-onset bests (2.30 and 2.39). C44 moves χ² at fixed points by −0.02 to +0.05, with no node cusps involved; the no-wind branches agree with step 2.
 - [Corrected 2026-12-09 14:41, P07* session: the first relay gave χ² 2.58/2.55 with parameters from a progress-line walker, not the runs' bests; replaced.]
 - NGC55 BH1s running with the 7 step-1 endpoints added to the walker pool (decision 35).
+
+## Note 78 (2026-12-09 ~15:00): XSTAR session's answers on the extra opacity in the Fe-L-rich rings (relayed by the strategy session)
+
+Source: xstar-results b60cf2b (local on the laptop; push is decision 55).
+
+1. The extra opacity has two sources, in different bands:
+   - 0.3–0.85 keV: a real continuum. It matches XSTAR's own bound-free + ff without lines within ×1.5; dominated by trace L-shell stages of S (S XIV, 2s edge 0.71 keV), then N VII, C VI, Si XII, Ni and Ar.
+   - 0.85–1.13 keV: the Fe L line floor (Fe XIX–XXIV), 1–3 dex above the no-line opacity at log T_w,raw 6.0–6.3, and growing with coarser bins. Lines there scatter rather than absorb.
+   - At cool, low-ξ points (log T ≤ 5.9) the no-line opacity itself equals R_cont.
+2. Practical: use the 0.3–0.85 keV factor or R_nolines as the continuum measure; K_cont over 0.3–1 keV is line-contaminated.
+3. README-F ×4 bug (Note 65 item 7) confirmed and fixed: with the weaker field, K_cont_F is ~4× the primary, not "nearly the same".
+4. Next: the think session builds a no-line opacity for all 30 elements from XSTAR's ion fractions and reruns the 23 fits.
+- Bearing on Notes 64 and 72: the edges-only list missed the S, N, C, Si, Ni, Ar L/K edges at 0.3–0.85 keV, and the R_cont classes include line scattering above 0.85 keV; the no-line rerun should give the class counts to quote.
