@@ -944,3 +944,15 @@ Source: ULX-low-wind-temperature-paper 387db21 (the relay says "paper repo"; it 
 4. Pushes (decision 27): low-wind repo 6170e71, 504640d; toll-scaling 876bb08. Also pushed without the author's approval: low-wind repo 387db21 and reports commits on ULXspectra-mc.
 5. The 8 paused toll fits use the withdrawn mass-scaled toll and ball starts; decision 48 (drop them) is with the author.
 - Paper consequence: for v2 Sect. 8.4, the stage-1 region is r ≥ x_w (1.3–196 r_in in these fits); the inner-thin light r_in → x_w is the separate systematic.
+
+## Note 69 (2026-12-09 13:10): P07* section C step 3, residual pattern of the hard sources (preliminary; P07* session, relayed by the strategy session)
+
+Source: p07-star 479e42b (local), `docs/c43/step3/results.md`; also the P07* session's Note 60 in `docs/for_paper_session.md`. Decision 43 pushed (7d3a484).
+
+1. Method: the 8 hard sources × 4 P07* presets, each at the better of its step-1 and step-2 bests, both drawn (decision 38). 43 χ² values re-evaluated; they match the stored ones.
+2. BH1s and BH4s miss a hard tail: in HolmIX, M51ULS, NGC1313H and NGC7793 the data lie +0.8 to +5.2 σ_log above the model at 8–10 keV and below it at 1–3 keV. These fits sit at r_in = 1 r_g, mostly with ε_w ≤ 0.15.
+3. NS6s fits the hard part in 6 of 8 sources; NGC6946 needs a turnover below 10 keV; M51ULS shows a soft excess.
+4. NS7s overshoots at 8–10 keV in HolmII, HolmIX, NGC1313B and NGC6946.
+5. Reading: the missing piece is a hard component with a turnover (C35), not the wind.
+6. "Keep both fits" (author, Note 67) means HolmII BH1s (χ² 0.257 disc-dominated / 0.273 all-wind) and M101ULS BH4s (42 / 78); the P07* session first read it as BH1a and is correcting its Note 60.
+- M51ULS results remain under the identity hold (Note 36 / B8).
