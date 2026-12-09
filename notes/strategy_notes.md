@@ -998,3 +998,10 @@ Source: ULXspectra-sc 1f83aef (local), `docs/sc_xstar/a3/README.md`. The 23 test
 6. Doppler smoothing moves only NGC247SS BH4a; T_gas changes nothing.
 7. Side finding: Doppler alone on the grey wind changes 3–10 keV by up to 0.69 dex; ballistic β at the photosphere reaches ~1 near the launch. Relevant to stage 1.
 - Paper consequence (for later, v2 Sect. 8.4): absorption dominates in 7 fit-band cases under every opacity (item 2, counting NGC247SS BH0 in both bands); in the 8 listed in item 4 it depends on the Fe L opacity.
+
+## Note 73 (2026-12-09): proposed toll caveat for the NGC 5408 BH3a moving-wind case, decision 51 (think session wording, relayed by the strategy session; nothing changed until the author decides)
+
+- Concerns Note 60 of the code repo's `docs/for_paper_session.md` (moving-wind MC numbers used in v2 Sect. 8.4).
+- Proposed wording: "Caveat (2026-12-07): this NGC 5408 BH3a case ran with the mass-scaled toll (toll_scaled = 1, the code default in that worktree), not the launch toll (0) of the stored best fit; its disc inside R_sph is up to 8.5% hotter. The MC and the v1 curve use the same set-up, so the MC/v1 ratios compare like with like; the own-geometry runs (Note 61, launch toll) supersede this case."
+- Proposed places: (a) Note 60 item 3, heading changed from "best fit" to "geometry, mass-scaled toll"; (b) v1_vs_mc/README.md; (c) v1_vs_mc.txt; (d) the figure's panel title.
+- Paper consequence if adopted: the NGC5408 BH3a numbers quoted in v2 Sect. 8.4 and in the low-wind draft would need the same caveat (offered earlier, not yet requested).
