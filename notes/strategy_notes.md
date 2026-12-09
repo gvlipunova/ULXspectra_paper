@@ -956,3 +956,13 @@ Source: p07-star 479e42b (local), `docs/c43/step3/results.md`; also the P07* ses
 5. Reading: the missing piece is a hard component with a turnover (C35), not the wind.
 6. "Keep both fits" (author, Note 67) means HolmII BH1s (χ² 0.257 disc-dominated / 0.273 all-wind) and M101ULS BH4s (42 / 78); the P07* session first read it as BH1a and is correcting its Note 60.
 - M51ULS results remain under the identity hold (Note 36 / B8).
+
+## Note 70 (2026-12-09): adversarial review of the possible double count in the own-geometry numbers (independent read-only agent; numbers re-run by the strategy session)
+
+1. The double count is real but small: light launched under the inner-thin rings gives a net 0 to ≤ 0.022 of the wind-ring tally (NGC300 BH2 0.022, NGC6946 BH3a 0.014, NS7r 0.011). The power factor changes by ≤ 0.021. (The calc session's ≤ 0.010 in Note 58 came from a ln-x split of the bin that contains x_w.)
+2. The negative per-ring shares are robust (M101ULS BH3a −0.44); the positive first-ring shares (up to +0.30) are a binning artefact.
+3. Opposite sign: wind-launched light that leaves through the inner-thin walls (0–2.1%) or the outer edge (0–3.9%) is lost.
+4. The unlaunched 1–1.5 r_in annulus is 13.8% of launched power in NGC300 BH2; its inner wind rings' factor (0.51) is suspect.
+5. Open, model-level: wind rings take T_w,raw from foot radii x_eff that lie under inner-thin rings (x_eff0 < x_w), and those rings also emit directly. Up to 10% of the wind power (NGC6946). The calc session is checking it in the C code.
+6. Decision 41 (inner-only v on/off MC) not run: the review finds it is not needed for the double count (author's rule: "if needed then - yes").
+- Correction to Note 58 item 3: total ≤ 0.022 (not ≤ 1%), power factor ≤ 0.021 (not ≤ 0.010); the +0.30 per-ring value is an artefact.
