@@ -1142,7 +1142,20 @@ Source: ULXspectra-sc 8bcaec4 (local).
    - NGC247SS 0.3–10 keV NS5ar/NS5r: +71/+73 (NS5ar stays best, 321 against BH3a 398);
    - NGC247SS 0.3–1.7 keV NS5ar/NS5r/NS6r: −12 to −14;
    - NGC55 NS5ar/NS5r: −8.
-4. Separate finding, code drift: the current code reproduces the paper's stored χ² only within −18. For NGC247SS 0.3–10 keV BH4a the paper has 264, the current code gives > 435. The NGC247SS row of the paper's table may need a look. P07* is bisecting the cause (no runs).
+4. Separate finding, code drift: the current code reproduces the paper's stored χ² only within −18. For NGC247SS 0.3–10 keV BH4a the paper has 264, the current code gives > 435. [Corrected 22:56, Note 85: the current value is 1318; the cause is the intended C36 table change.] The NGC247SS row of the paper's table may need a look. P07* is bisecting the cause (no runs).
 5. 84.3° node: a targeted MC fill would cost about 2–3 CPU-h. Meanwhile recommended: quote the node-copy share with any ω-free BH fit above θ_c 78.5° (includes the M101ULS BH4s χ² 42 mode).
 6. Decision 57 pending.
 - Paper consequence: proposed caveat line for the affected NS entries (author to decide); NGC247SS row of tab:bestfit_params (BH4a 264) flagged by the code-drift finding — no change until the bisection reports.
+
+## Note 85 (2026-12-09 22:56): code drift traced to C36; which fit the paper carries for NGC247SS 0.3–10 keV BH4a (P07* session reports 7127a53, relayed by the strategy session; answered by this session)
+
+1. Correction to Note 84 item 4: at its stored best, NGC247SS 0.3–10 keV BH4a goes from χ² 264 to 1318 at commit 428984d, the C36 table data of 2026-12-05 (an intended change).
+   - A held-out 10⁶-packet MC at this point agrees better with the C36 model (rms ln MC/C beyond θ_c 0.417 → 0.189).
+   - Commit afaa8b3 reproduces the paper's χ² exactly.
+   - Smaller drifts are intended too: C32 moves the M101ULS NS fits by −17 to −18 and NS1a/NS2/NS3a by +10 to +12; C36 adds +79 to NGC247SS NS2.
+2. The refit exists (C36 refit round, 2026-12-06): ULXspectra-refit36 `results/mcmc_NGC247SS.BH4a.mc36_0p3-10keV`: χ² 302; ω 0.21, β_w 0.07, f_in 0.50 (were 0.30, 0.65, 0.27). The top-4 preset order is unchanged in all 6 sources.
+3. Question from strategy, and this session's answer (sent 2026-12-09): the paper carries the pre-C36 fit (264), not the mc36 refit (302).
+   - tab:bestfit_params, sections/10_results.tex:152 (v1) and sections_v2/10_results.tex:168 (v2): "264/29", β_w 0.65, Ω_w/4π 0.30, f_in 0.27; source ULXspectra-mc docs/data/table6_best_fits.md (b8e8f07).
+   - figs. chi2_overview and chi2_all: ULXspectra-mc summaries/final_round_all_fits.tsv (9fc8e3c, 2026-11-27), row mc28_0p3-10keV, code afaa8b3, χ² 264.3.
+   - All predate C36 (428984d, 2026-12-05). v1 is frozen; v2 marks these captions "Preliminary: fits of version 1".
+- No paper change until the author decides (v2 could carry the mc36 refit with a note, or keep v1 values as the preliminary reference).
