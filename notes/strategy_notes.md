@@ -997,4 +997,4 @@ Source: ULXspectra-sc 1f83aef (local), `docs/sc_xstar/a3/README.md`. The 23 test
    - where Fe XVII–XXIV dominate (all 8 open fits), R_cont exceeds edges-only by 0.2–1.8 dex: either XSTAR's line floor or missing L-shell ions of Ne–Ni; the XSTAR session is needed to decide.
 6. Doppler smoothing moves only NGC247SS BH4a; T_gas changes nothing.
 7. Side finding: Doppler alone on the grey wind changes 3–10 keV by up to 0.69 dex; ballistic β at the photosphere reaches ~1 near the launch. Relevant to stage 1.
-- Paper consequence (for later, v2 Sect. 8.4): absorption cannot be dismissed as grey for 6 fits under any opacity; for 8 more it depends on the Fe L opacity.
+- Paper consequence (for later, v2 Sect. 8.4): absorption dominates in 7 fit-band cases under every opacity (item 2, counting NGC247SS BH0 in both bands); in the 8 listed in item 4 it depends on the Fe L opacity.
