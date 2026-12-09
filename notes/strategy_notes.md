@@ -1159,3 +1159,4 @@ Source: ULXspectra-sc 8bcaec4 (local).
    - figs. chi2_overview and chi2_all: ULXspectra-mc summaries/final_round_all_fits.tsv (9fc8e3c, 2026-11-27), row mc28_0p3-10keV, code afaa8b3, χ² 264.3.
    - All predate C36 (428984d, 2026-12-05). v1 is frozen; v2 marks these captions "Preliminary: fits of version 1".
 - No paper change until the author decides (v2 could carry the mc36 refit with a note, or keep v1 values as the preliminary reference).
+- Decision 58 (strategy, 2026-12-09 ~23:00): (1) swap in the mc36 refit (302) for the NGC247SS 0.3–10 keV BH4a row now; or (2) keep the v1 fits throughout v2, with a footnote on that row and on the 11 NS fill-check rows (Note 84), until the v2 refit round replaces every row. Strategy recommends (2): one code version per table, since C32, C36 and C44 move other rows too. v1 and v2 unchanged until the author decides.
