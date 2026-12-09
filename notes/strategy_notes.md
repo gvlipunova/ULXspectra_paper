@@ -1019,3 +1019,9 @@ Source: ULXspectra-sc 1f83aef (local), `docs/sc_xstar/a3/README.md`. The 23 test
    - new finding: jumps ≤ 0.01 dex in i and ω from the ray-cast attenuation of the inner hot rings.
 6. Refit round on C44 launching: 24 NS branch runs (NS6sn/sw, NS7sn/sw × M51ULS, NGC247SS, NGC7793, NGC300, NGC1313B, NGC1313H) plus 2 missed-mode reruns (M101ULS BH4s, NGC55 BH1s); about 90 CPU-h, under the governor at an 8-core cap today.
 - Paper consequence: the NGC 5408 BH3a numbers in v2 Sect. 8.4 (sections_v2/11_discussion.tex:219) and in the low-wind draft would carry the same toll caveat; not yet requested for the paper.
+
+## Note 75 (2026-12-09 14:05): pushes done; toll caveat written in all four places (think session, relayed by the strategy session)
+
+- Pushed: sc-xstar 1f83aef; mc-transfer-corrections ea72d0e (carrying 83c1630).
+- Decision 51 done: the Note 60 caveat (NGC 5408 BH3a ran with the mass-scaled toll) is written in all four places: low-wind repo 402e608 (relay: "paper repo"), figure title now "NGC 5408 BH3a geometry, mass-scaled toll", numbers unchanged; ULXspectra-mc 3f06b7a, Note 60 item 3.
+- Both caveat commits are local; pushing them is decision 53.
