@@ -773,7 +773,7 @@ Results: xstar-results 64d6ed2 (local; the push is blocked by that session's per
 
 1. Decision 27 pushed: the band-share table is on main of ULX-low-wind-temperature-paper as 2647827 (after a rebase onto an Overleaf merge). The relay said "paper repo"; the commit is in the low-wind repo, not ULXspectra_paper.
 2. Section C step-2 plots (spectra with components; corners of fitted and derived parameters, coloured by χ²): ULXspectra-toll `docs/figures/c43_step2/` (commit 876bb08, local).
-   - HolmII BH1s: the MCMC best (χ² 0.257) and the step-1 point (0.273) fit equally well with different physics: at the MCMC best the disc outside the photosphere dominates above 1 keV; at the step-1 point the whole spectrum is wind photosphere.
+   - HolmII BH1s: the MCMC best (χ² 0.257) and the step-1 point (0.273) fit equally well with different physics: at the MCMC best a wind photosphere gives most of the 0.5–1 keV light and the disc 81% above 1 keV; the step-1 point has no photosphere and is pure disc. [Corrected 2026-12-09, P07* evaluation 8628ee0: step-1 point (log m 1.23, i 59°, ṁ₀* 116) launches and tolls a wind but forms no photosphere (L_wind = 0), so its spectrum is pure disc; MCMC best (log m 0.98, i 49°, ṁ₀* 194) has a wind photosphere at x 70–403 giving ~60% of νLν at 0.5–1 keV and 16% at 2 keV, the disc 81% above 1 keV. M101ULS BH4s: step 1 (χ² 42) disc only above 1 keV; step 2 (χ² 78) wind ~half above 1 keV.]
    - M101ULS BH4s: both points leave the same residual pattern (excess at 0.3 keV, dip near 1 keV, rise above 2 keV), suggesting a missing hard component (C35).
    - The M101ULS BH4s posterior falls into discrete stripes in ṁ₀* and r_in/R_sph; suspected grid discreteness, diagnosed under decision 36.
 3. Double counting in the own-geometry factors: the wind-ring factors do include light launched under the inner-thin rings, but at most 1% in total (NGC6946 BH3a 0.011, others less); the power factor changes by ≤ 0.010. Per ring it shapes the profile near the wind's inner edge (+0.30 to −0.44).
@@ -914,7 +914,7 @@ Source: sc-xstar 03f5f19 (local), `docs/sc_xstar/prep_a3_doppler.md`. Values fro
 
 - 34, for the paper (author: "yes, add to paper notice"): NGC247SS NS6s is genuinely windless. Forced onto the wind side, best χ² 365.1, against 205.3 without a wind (Δχ² +160).
 - HolmII BH1s and M101ULS BH4s: "keep both fits"; both modes stay as solutions.
-  - HolmII BH1s: χ² 0.257 vs 0.273; one mode disc-dominated above 1 keV, the other entirely wind photosphere.
+  - HolmII BH1s: χ² 0.257 vs 0.273; MCMC best: wind photosphere (~60% at 0.5–1 keV) plus disc (81% above 1 keV); step-1 point: no photosphere, pure disc. [Corrected 2026-12-09, P07* evaluation 8628ee0: step-1 point (log m 1.23, i 59°, ṁ₀* 116) launches and tolls a wind but forms no photosphere (L_wind = 0), so its spectrum is pure disc; MCMC best (log m 0.98, i 49°, ṁ₀* 194) has a wind photosphere at x 70–403 giving ~60% of νLν at 0.5–1 keV and 16% at 2 keV, the disc 81% above 1 keV. M101ULS BH4s: step 1 (χ² 42) disc only above 1 keV; step 2 (χ² 78) wind ~half above 1 keV.]
   - M101ULS BH4s: χ² 78 vs 42; both leave the same residual pattern.
 - 39: "There is no physical reason behind marking in any way 1.5 rin, the inner radius of the LSS (last-scatter surface with tau_perp=1) should be determined for each model." Stage 1 covers only light under the LSS (39: yes), starting at each model's own LSS inner radius.
 - Approved pushes: 27 (calc session's remaining commits); 43 (p07-star 8cc827c, 28cdf64, 7d3a484); 45 (sc-xstar c4e1aea, 78ea71d, 03f5f19).
@@ -954,7 +954,7 @@ Source: p07-star 479e42b (local), `docs/c43/step3/results.md`; also the P07* ses
 3. NS6s fits the hard part in 6 of 8 sources; NGC6946 needs a turnover below 10 keV; M51ULS shows a soft excess.
 4. NS7s overshoots at 8–10 keV in HolmII, HolmIX, NGC1313B and NGC6946.
 5. Reading: the missing piece is a hard component with a turnover (C35), not the wind.
-6. "Keep both fits" (author, Note 67) means HolmII BH1s (χ² 0.257 disc-dominated / 0.273 all-wind) and M101ULS BH4s (42 / 78); the P07* session first read it as BH1a and is correcting its Note 60.
+6. "Keep both fits" (author, Note 67) means HolmII BH1s (χ² 0.257 wind photosphere + disc / 0.273 pure disc, no photosphere; corrected per 8628ee0) and M101ULS BH4s (42 / 78); the P07* session first read it as BH1a and is correcting its Note 60.
 - M51ULS results remain under the identity hold (Note 36 / B8).
 
 ## Note 70 (2026-12-09): adversarial review of the possible double count in the own-geometry numbers (independent read-only agent; numbers re-run by the strategy session)
