@@ -979,3 +979,22 @@ Source: ULX-low-wind-temperature-paper 388cf7f and 5eee5ca (local; the relay say
 3. Stage-1 start (new decision 49): the calc session recommends x_w.
    - From x_w, the MC's energy source is the model's own wind budget, and the x_eff colour mapping is tested rather than copied.
    - Starting from x_eff0 would count up to 0.19 of L_disc,hidden twice (NGC300 BH2).
+
+## Note 72 (2026-12-09): decision 47 results, continuum edges and Doppler smoothing in S-c (preliminary; think session, relayed by the strategy session)
+
+Source: ULXspectra-sc 1f83aef (local), `docs/sc_xstar/a3/README.md`. The 23 test-D fits at stored bests; no fitting.
+
+1. Classes on the 18 wind fits (dominates / matters / negligible):
+   - XSTAR R_cont: 12/3/3;
+   - continuum edges only: 8/1/9;
+   - edges + Doppler: 7/3/8;
+   - R_cont + Doppler: 11/4/3.
+2. Dominate under every opacity: M101ULS BH0 and BH3a, M81ULS BH0, NGC5408 BH2, NGC247SS BH0 (both bands), NGC247SS BH2 (0.3–1.7 keV).
+3. Negligible under every opacity: NGC247S BH3a, NGC300 BH2, NGC6946 BH3a.
+4. Depend on the opacity choice (8): NGC247SS BH4a and BH3a (both bands), NGC55 BH0 and BH3a, M81ULS BH3a, NGC247S BH0, NGC7793 NS7r.
+5. Validation:
+   - where no Fe L-shell ions are present, edges-only matches XSTAR's R_cont to 0.1–0.2 dex;
+   - where Fe XVII–XXIV dominate (all 8 open fits), R_cont exceeds edges-only by 0.2–1.8 dex: either XSTAR's line floor or missing L-shell ions of Ne–Ni; the XSTAR session is needed to decide.
+6. Doppler smoothing moves only NGC247SS BH4a; T_gas changes nothing.
+7. Side finding: Doppler alone on the grey wind changes 3–10 keV by up to 0.69 dex; ballistic β at the photosphere reaches ~1 near the launch. Relevant to stage 1.
+- Paper consequence (for later, v2 Sect. 8.4): absorption cannot be dismissed as grey for 6 fits under any opacity; for 8 more it depends on the Fe L opacity.
