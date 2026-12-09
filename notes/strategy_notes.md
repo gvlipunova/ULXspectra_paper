@@ -1064,3 +1064,23 @@ Source: ULXspectra-sc 8bcaec4 (local).
 - Verner photoionization cross-sections for all 465 ions of H–Zn, all shells (reference VERIFY before paper use). L-shell edges checked: S XIV 707, Si XII 524, Ar XVI 918 eV.
 - Opacity summed over 30 elements with XSTAR's own ion fractions.
 - Runs on the 23 fits (~2 min, no MCMC) once XSTAR's b60cf2b is pushed (decision 55).
+
+## Note 80 (2026-12-09 22:32): C44 refit round, NS milestone (developer status, not results; P07* session reports c29aee2, relayed by the strategy session)
+
+1. Progress: 21 of 24 NS runs done, 19 converged. NS6sw M51ULS and NGC300 stopped at the 5000-step cap. NS7sw for NGC1313B/H and NGC300 still running.
+2. Best χ², no-wind / wind branch (step-2 values in brackets):
+   - NGC1313B: 2.335 / 2.89 (2.30 / 2.95)
+   - NGC1313H: 2.397 / 0.565 (2.39 / 0.635)
+   - NGC300: 0.527 / 0.342, capped (0.524 / 4.50)
+   - NGC7793: 28.2 / 0.860 (– / 0.934); NS7s 69.0 / 0.664 (0.689)
+   - M51ULS: 177 / 181, capped (– / 72.4); NS7s 171 / 148 (150)
+   - NGC247SS: 270 / 365 (205 / –); NS7s 882 / 493 (492)
+3. M51ULS NS6sw missed its mode in sampling: the step-2 wind-side best still gives χ² 72.8 under C44, but the chain never found it. Rerun with that point added: decision 56.
+4. C44 changes the model at the edge-on extreme:
+   - the new lookup extrapolates the μ profile below μ = 0.14 log-linearly instead of holding it constant;
+   - for the windless edge-on NS model (NGC247SS NS6s at i = 88°) the spectrum changes by −0.43 dex at 8.6 keV and χ² from 205 to 365; below i = 80° the change is ≤ 0.03 dex;
+   - held-out MC runs with winds, and the BH runs, are not affected (≤ 0.1, typically ≤ 0.03);
+   - which extrapolation is right is open; P07* is checking against existing MC output;
+   - until then, do not use the NGC247SS NS6s/NS7s C44 numbers. The P07* Note 60 item 1 stands: under C44 that source is still windless (270 vs 365 on the wind side).
+- Paper consequence: the decision-34 notice (NGC247SS NS6s windless, 205.3 vs 365.1, Note 67) is not yet written; its numbers are C42 and may change with the μ < 0.14 extrapolation. Hold the wording until P07* settles it.
+- M51ULS rows remain under the identity hold (Note 36 / B8).
