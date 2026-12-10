@@ -1,0 +1,723 @@
+% Sources: ULXspectra docs/green_surface_monte_carlo.md; PLAN.md C18
+% Code: ULXspectra, branch fix-results-integrity, commit 4da7c04 (all numbers and figures here);
+%       scripts docs/scripts/mc_green_surface.py, mc_green_surface_spectra.py (added in fa567f9),
+%       docs/scripts/funnel_beaming_mc.py (added in 4da7c04)
+% Preliminary results (requested by the author 2026-11-01). Nothing here goes beyond the doc.
+
+\section{Radiative transfer in the wind funnel: Monte Carlo}
+\label{app:mc}
+
+\subsection{What the ray cast assumes}
+\label{app:mc:raycast}
+
+The emitting surface of the wind is the surface $\taup = 1$ (Sect.~\ref{sec:wind:photosphere}), that is the last-scattering surface for photons that leave perpendicular to the disc.
+In the ray cast of Sect.~\ref{sec:spectrum} every element of this surface radiates a blackbody, Lambertian about its normal, and the wind above the surface is transparent to the observer.
+% source: docs/green_surface_monte_carlo.md, "What the code does"
+The temperatures are normalised so that the emitted energy is right (Sect.~\ref{sec:wtemp:budget}).
+The light that the surface itself blocks on the way to the observer is dropped, not redistributed, so that the energy received by observers at all inclinations, $\int L_{\rm iso}\,{\rm d}\mu$, is below the emitted energy.
+For the three fits of this appendix the share of the emitted energy that reaches observers is 0.86 (\srcHoIX), 0.95 (\srcNGCthirteen) and 0.50 (\srcNGCfiftyfour).
+% source: docs/green_surface_monte_carlo.md, table "share of emitted energy that reaches observers"; commit 4da7c04
+% Source names: macros in main.tex (author 2026-11-01: full names; NGC1313B to be decided)
+
+Seen obliquely, the surface of the last scattering lies elsewhere.
+In a plane-parallel scattering atmosphere the surface $\tau = 1$ along a ray at the cosine $\mu$ to the normal lies at $\taup = \mu$, slightly above the surface $\taup = 1$.
+This is limb darkening: for pure electron scattering \citep{Chandrasekhar1960}
+\begin{equation}
+\frac{I(\mu)}{I_{\rm Lambert}} = \frac{1 + 2.06\,\mu}{2.373} ,
+\label{eq:mc_limb}
+\end{equation}
+% source: docs/green_surface_monte_carlo.md, "Analytic expectations" (Chandrasekhar)
+which is 1.29 at $\mu = 1$, 0.86 at $\mu = 0.5$ and 0.42 at $\mu \to 0$.
+The Lambertian elements of the code give the same total, but miss this redistribution over angles by 30--60\%.
+In an extended wind with $\rho \propto R^{-2}$, $R$ the spherical radius, the optical depth from the distance $R$ to infinity along a straight ray at the angle $\psi$ to the radius vector is $\tau = \tau_R\,\psi/\sin\psi$, where $\tau_R = \kT\rho R$ is the radial optical depth.
+% derived (Claude, 2026-11-01): impact parameter b = r sin(psi); int_{r cos psi}^inf ds/(b^2 + s^2) = psi/b,
+%         so tau = kappa rho r^2 psi/b = tau_r psi/sin(psi)
+Since $\tau_R \propto 1/R$, the photosphere seen along rays leaving at $\psi$ lies at $\psi/\sin\psi$ times the radius of the radial one, that is further out by at most a factor $\pi/2$ for the rays that point outwards, $\psi \le \pi/2$.
+% source: docs/green_surface_monte_carlo.md, "Analytic expectations" (factor psi/sin psi <= pi/2); psi defined by Claude (author 2026-11-01: define)
+Neither estimate covers the case that dominates in our fits.
+Where $\taup < 1$ through the whole wind, the surface $\taup = 1$ lies on the disc, yet an inclined ray crosses the wind cone over a long path, and the optical depth along it is $\gg 1$.
+
+\subsection{Method}
+\label{app:mc:method}
+
+We followed photon packets with a Monte Carlo code (\code{docs/scripts/mc\_green\_surface.py} in the code repository).
+The packets start on the emitting surface of the model: the wind photosphere and the directly seen disc inside $\rout$.
+They are drawn in proportion to $T^4\,{\rm d}A$ and emitted Lambertian about the local normal, as in the ray cast.
+% source: docs/green_surface_monte_carlo.md, "Monte Carlo"; mc_green_surface.py docstring
+
+{After leaving the surface,} the packets scatter on electrons in the wind density of the model (Sect.~\ref{sec:wind:streamlines}, with the ballistic speed law) until they escape.
+Scattering is Thomson, isotropic and conservative, without change of photon energy, and the disc plane reflects diffusely with the albedo of unity.
+This is the physical case within these assumptions{; we call it the scattering case}.
+% source: docs/green_surface_monte_carlo.md, "Monte Carlo" and the table "How to read the lines"
+
+{The `ray cast' errs in two ways at once: it drops the light that the surface $\taup = 1$ occults, and it treats the wind above that surface as transparent.
+To separate them, we also ran a diagnostic case in which the wind has no opacity and the surface $\taup = 1$ is an opaque diffuse mirror: the geometry of the ray cast, with the blocked light kept (blue dashed in Fig.~\ref{fig:mc_spectra}).}
+% reflection case: its numbers are in archive/archive.tex (removed from tab:mc_ratio and tab:mc_funnel 2026-11-24, author)
+The ray cast of the code is reproduced in the script; at the best-fit inclination it gives the bolometric $L_{\rm iso}$ within 1.5\% of the code.
+% source: docs/green_surface_monte_carlo.md, "Monte Carlo" (Lbol_iso within 1.5% of model_energy_report.txt)
+
+We used the best fits of \srcHoIX, \srcNGCthirteen and \srcNGCfiftyfour with the preset BH3a over the full energy range, with $4\times10^4$ packets per run (Table~\ref{tab:mc_fits}).
+All three have $\theta_{\rm c} = 45.6^\circ$ ($\omf = 0.7$) and $\theta_{\rm d} = 90^\circ$, so that the edge of the funnel is at $i \approx 46^\circ$.
+% source: docs/green_surface_monte_carlo.md, "Monte Carlo" (fits, packets, theta_c, theta_d)
+The preset BH3a is the main model (Sect.~\ref{sec:model}) for a BH with the rule \code{Ledd} for $\Rsph$: the disc beyond $\Rsph$ releases $\LEdd$, Eq.~\eqref{eq:rsph_Ledd}.
+Its free parameters are $M$, $\mdot_0$, $f_{\rm in}$, $r_{\rm in,f}$, $\rout$, $i$, $\epsilon_{\rm w}$ and $\beta_{\rm w}$; $\omf = 0.7$ and $\hd = 0$ are fixed (Table~\ref{tab:params}).
+The full energy range means the whole SED from $10^{-4}$ to 100~keV, of which only 0.3--10~keV is constrained by X-ray data (Sect.~\ref{sec:fitting:data}).
+% code: ULX.conf [BH3a] (wind_scenario = set_mdot_in, free_params, dip = 0) and [DEFAULT]
+%       (omega_frac = 0.7, h_disc = 0); rsp_rule empty, so the legacy use_simple_rsp = 2 gives rsp_rule = Ledd
+%       (psrcs/flow_rules.py LEGACY_RSP_RULES {0: P07fit, 1: mdot0, 2: Ledd}; confirmed by the author 2026-11-01)
+%       run tag "full": run_adaptive_fits.sh ... full "BH2 BH3a" --Emax 1e3 (README);
+%       SED range: data/scripts/ISSI_ULX_make_SED_topsources.sh (author 2026-11-04)
+
+\begin{table}
+\centering
+\caption{Best fits used in the Monte Carlo test (preset BH3a, full energy range): inclination, share of the wind in the emitted luminosity $L_{\rm w}/L$, number of scatterings per packet (median and 90th percentile) and share of packets that escape without scattering (unscatt.).}
+\label{tab:mc_fits}
+\small
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}lcccc@{}}
+\toprule
+Source & $i_{\rm best}$ & $L_{\rm w}/L$ & scatterings & unscatt. \\
+\midrule
+\srcHoIX & $9.2^\circ$ & 0.011 & 3, 24 & 30\% \\
+\srcNGCthirteen & $19.5^\circ$ & 0.001 & 2, 16 & 32\% \\
+\srcNGCfiftyfour & $48.5^\circ$ & 0.93 & 32, 1207 & 11\% \\
+\bottomrule
+\end{tabular}
+% source: docs/green_surface_monte_carlo.md, table after "Fits:"; commit 4da7c04
+\end{table}
+
+\subsection{Spectra and luminosity against inclination}
+\label{app:mc:spectra}
+
+Figure~\ref{fig:mc_spectra} compares the intrinsic spectra, without absorption, of the ray cast and of the two Monte Carlo cases, and Table~\ref{tab:mc_ratio} gives the bolometric ratios.
+The result depends on whether the line of sight lies inside the funnel, $i < \theta_{\rm c}$, or crosses the wind cone, $i > \theta_{\rm c}$.
+
+Inside the funnel the ray cast underestimates $L_{\rm iso}$ by a factor of 1.5--2.4, and the shape of the spectrum above about 0.1~keV hardly changes.
+For \srcHoIX at $9^\circ$ and \srcNGCthirteen at $19^\circ$ the ratio is flat to within about 10\% from 0.3 to 30~keV.
+The factor has two parts.
+The occulted light that the ray cast drops {(the diagnostic case)} contributes a factor of 1.05--1.15 for \srcHoIX and \srcNGCthirteen and of 2.0 for the wind-dominated \srcNGCfiftyfour.
+The rest, a factor of 1.2--1.8, is the collimation by the funnel: light scattered off the funnel walls leaves along the axis (Sect.~\ref{app:mc:funnel}).
+% source: docs/green_surface_monte_carlo.md, "Conclusions" item 2; commit 4da7c04
+
+Beyond the edge of the funnel the error is large.
+The line of sight crosses the wind cone, which is thin perpendicularly but thick obliquely.
+The ray cast treats the wind above the surface $\taup = 1$ as transparent and still sees the hot inner disc.
+For \srcHoIX and \srcNGCthirteen it overestimates $L_{\rm iso}$ by a factor of 2.5--8 at $50$--$63^\circ$ (\srcNGCthirteen up to $75^\circ$), and its spectrum is too hard: the ratio of the Monte Carlo to the ray cast falls from 0.3--0.7 below 0.1~keV to 0.1--0.3 at 10~keV.
+Close to the disc plane the ray cast gives no hard flux at all, while the scattered light keeps a hard tail.
+{In the diagnostic case, which keeps the occulted light but not the wind, $L_{\rm iso}$ stays within about 15\% of the ray cast for \srcHoIX and \srcNGCthirteen at these inclinations: the error beyond the edge comes from the oblique wind, not from the dropped light.}
+% numbers: reflection/ray cast 1.13-1.16 (HolmIX) and 1.04-1.07 (NGC1313B) at 50-63 deg, old tab:mc_ratio (archive/archive.tex)
+The ratios above unity at the largest inclinations in Table~\ref{tab:mc_ratio} (\srcHoIX at $70^\circ$, \srcNGCfiftyfour at $63$--$70^\circ$) do not mean that the Monte Carlo is bright there.
+They arise because the ray cast becomes dark: the outer part of the emitting surface hides the inner disc from the observer.
+In \srcHoIX the wind photosphere rises to $z/r = 0.39$ at $x \approx 490$, which hides the surface well inside this radius for $i \gtrsim 68.5^\circ$, and $L_{\rm iso}/L_{\rm total}$ of the ray cast drops from 0.90 at $63^\circ$ to 0.033 at $70^\circ$.
+In \srcNGCfiftyfour the photosphere reaches $z/r = 0.88$ at $x \approx 320$, so the hiding begins at $i \approx 49^\circ$, and $L_{\rm iso}/L_{\rm total}$ of the ray cast falls from 0.19 at $57^\circ$ to 0.015 at $70^\circ$.
+The Monte Carlo, in contrast, changes smoothly with $i$: the light that leaks out of the funnel through the wind gives $L_{\rm iso}/L_{\rm total} \approx 0.06$--$0.09$ in both cases.
+In \srcNGCthirteen the photosphere is lower, $z/r \le 0.24$, the hiding begins only at $i \approx 77^\circ$, and the ratio stays below unity up to $75^\circ$.
+% derived (Claude, 2026-11-01) at the request of the author ("explain"): max z_ph/x of
+%   results/mcmc_{HolmIX,NGC1313B,NGC5408}.BH3a.full/surface_Python.dat (0.394 at x = 489; 0.237 at x = 647;
+%   0.882 at x = 320), i = 90 deg - arctan(max z/x); code and MC L_iso/L_tot per bin from mc_results.txt of the
+%   MC runs of 2026-10-31 (mc_green_surface.py, the runs behind docs/green_surface_monte_carlo.md, commit 4da7c04):
+%   HolmIX code 0.899 (63.3), 0.033 (69.5); MC scatter 0.105, 0.087; NGC5408 code 0.185 (56.6), 0.053, 0.015 (69.5);
+%   MC scatter 0.130, 0.075, 0.061. Not in the doc.
+% source: docs/green_surface_monte_carlo.md, "Conclusions" item 1; commit 4da7c04
+The surface $\taup = 1$ is therefore a good emitting surface for oblique views only where the wind is optically thick perpendicularly.
+Where it is thin perpendicularly, which is most of the surface in \srcHoIX and \srcNGCthirteen, the surface seen obliquely is a different one, the wind cone itself.
+% source: docs/green_surface_monte_carlo.md, "Conclusions" item 3
+
+The best-fit inclination of \srcNGCfiftyfour, $48.5^\circ$, lies just beyond the edge of the funnel, where both the ray cast and the Monte Carlo change fastest with $i$.
+In the bin $45$--$52^\circ$ the bolometric ratio is 0.91, because the dropped light and the hidden centre nearly cancel, and the spectrum above 3~keV is about 30\% softer in the Monte Carlo.
+This agreement is a coincidence, and the posterior of $i$ near the edge of the funnel is not reliable.
+% source: docs/green_surface_monte_carlo.md, "Conclusions" item 5
+
+The total emitted energy does not depend on the choice of the emitting surface, because it is fixed by $f_{\rm cor}$ (Eq.~\ref{eq:fcor}), and the temperatures depend on it only weakly, $T \propto A^{-1/4}$, by at most 25\%.
+What an observer at a given $i$ receives depends on this choice strongly, through the projected area, the occultation and the dropped light.
+The fitted parameters absorb this error.
+% source: docs/green_surface_monte_carlo.md, "Conclusions" item 4
+
+\begin{table}
+\centering
+\caption{Bolometric $L_{\rm iso}(i)$ of the Monte Carlo divided by that of the ray cast, for the scattering case, in bins $\Delta\mu = 0.1$. At $i \ge 76^\circ$ the ray cast gives $L_{\rm iso} \approx 0$ (for \srcNGCthirteen beyond the first bin, where the scattering ratio is 0.18).}
+\label{tab:mc_ratio}
+\small
+\begin{tabular}{@{}lccc@{}}
+\toprule
+$i$ & \srcHoIX & \srcNGCthirteen & \srcNGCfiftyfour \\
+\midrule
+$18^\circ$ & 1.95 & 1.85 & 2.35 \\
+$32^\circ$ & 1.80 & 1.72 & 2.29 \\
+$41^\circ$ & 1.58 & 1.55 & 2.24 \\
+$50^\circ$ & 0.27 & 0.40 & 0.70 \\
+$57^\circ$ & 0.14 & 0.20 & 0.70 \\
+$63^\circ$ & 0.12 & 0.18 & 1.42 \\
+$70^\circ$ & 2.6 & 0.16 & 4.0 \\
+\bottomrule
+\end{tabular}
+% source: docs/green_surface_monte_carlo.md, "Results" table; commit 4da7c04 (reflection columns: archive/archive.tex)
+\end{table}
+
+\begin{figure*}
+\centering
+\includegraphics[width=\textwidth]{mc_green_surface_spectra.png}
+\caption{Illustration why one should use Monte-Carlo radiation transfer. Intrinsic spectra $\nu L_\nu$ (no absorption) of the best fits of \srcHoIX, \srcNGCthirteen and \srcNGCfiftyfour (rows; preset BH3a, full energy range) in bins $\mu \pm 0.05$ around the best-fit inclination, $40^\circ$, $55^\circ$ and $70^\circ$ (columns).
+\textbf{Black}: the ray cast of the code (surface $\taup = 1$, occulted light lost).
+Blue dashed: Monte Carlo with the surface $\taup = 1$ as an opaque diffuse mirror.
+\textbf{Orange}: Monte Carlo with electron scattering in the wind of the model.
+The lower panels show the ratio of the Monte Carlo to the ray cast.
+Made with \code{docs/scripts/mc\_green\_surface.py} and \code{mc\_green\_surface\_spectra.py} (code commit fa567f9).}
+\label{fig:mc_spectra}
+% figure: ULXspectra docs/figures/mc_green_surface_spectra.png, commit fa567f9 (unchanged at 4da7c04)
+\end{figure*}
+
+\subsection{Limits of the test}
+\label{app:mc:limits}
+
+%These first results are preliminary.
+The scattering is grey: isotropic Thomson scattering, without the Rayleigh phase function, without Doppler shifts or bulk Comptonization by the outflow, and without thermal Comptonization.
+There is no absorption: a packet keeps the energy of the element that emitted it, and there is no thermalisation below the surface.
+The disc plane has the albedo of unity.
+The packets start on the surfaces of the model, so the test covers the transfer after emission, not where the light is emitted.
+With $4\times10^4$ packets per run, a few hundred packets fall into each bin at $i \ge 70^\circ$.
+% source: docs/green_surface_monte_carlo.md, "Limits of the Monte Carlo"
+\ifheldout
+Only the BH fits were tested here; the NS central emitter was added to the Monte Carlo later (Sect.~\ref{app:mc:heldout}).
+% source: docs/green_surface_monte_carlo.md, "Limits" (BH fits only); ULXspectra-mc commit ecdbb64 (NS central emitter)
+\else
+Only the BH fits were tested here; the NS central emitter was added to the Monte Carlo later (Sect.~\ref{app:mc:table}).
+\fi % heldout
+
+
+\subsection{The table of the transfer correction}
+\label{app:mc:table}
+% Source: ULXspectra-mc docs/transfer_correction_results.md (commit 2272e8a; state 2f22b12, branch
+%         mc-transfer-corrections), sects. 2, 3; README "Visibility and spectrum"
+
+The correction of Sect.~\ref{sec:spectrum:transfer} is calibrated with the same Monte Carlo, now with $10^5$ packets per run.
+For a NS the central emitter also emits packets, and its body reflects them diffusely with the albedo of unity, also in the throat of the dipole surface.
+% source: transfer_correction_results.md sect. 2 (albedo 1: author's decision 2026-11-06)
+The table holds 117 runs (Table~\ref{tab:mc_calib}).
+The rings are grouped into classes: wind or disc, each with $x/\xsp < 0.03$, 0.03--0.3 and $> 0.3$; and, for the dipole central emitter of a NS, $x < 0.01$ (the throat near the axis), 0.01--0.3 and $> 0.3$, with $x$ in units of $\rmag$.
+The central rings of the spherical emitter use the innermost disc class.
+The optical depth $\tau_j$ is binned at 0, 3, 6, 12, 25, 50 and 100.
+Of the table cells, 164 of 336 for the BH classes and 156 of 168 for the central ones receive no calibration packets and are filled from neighbouring cells or classes.
+% source: transfer_correction_results.md sects. 3, 6
+\vtwo{An empty cell borrows the Monte Carlo profile of a neighbouring bin in optical depth or of a neighbouring class, and where a node of $\theta_{\rm c}$ has no Monte Carlo run at all, its cells copy those of the next lower node.
+At the node $\theta_{\rm c} = 31.8^\circ$ the classes of the dipole central emitter therefore borrow BH-disc profiles.
+The NS fits of version~1 have $\theta_{\rm c} = 45.57^\circ$, just below the node at $45.6^\circ$, and the linear interpolation between the nodes gave the $31.8^\circ$ node a weight of 0.22\%; through it the borrowed profiles carry up to 47\% of the 3--10~keV light in 11 of these fits.
+Without them the $\chi^2$ of these fits changes by $-91$ to $+73$, and no ranking of the presets changes.
+A rule that takes the central classes from a single node will come with the next change of the table code.}
+% v2 source (author's decision 57, 2026-12-10, "yes, i agree"): P07* reports 8fba768 (fill-cell check: borrowed MC profiles,
+%   next-lower-node copies; 31.8 deg node, weight 0.22%; shares 0.09-0.47 of 3-10 keV in 11 old NS fits) and dd1c6dd, 37d0892
+%   (78 fits, 6 source/band rows x 13 presets, at stored bests: delta chi2 -91 to +73, no ranking change under the single-node
+%   rule); C44 (p07-star b553a0c) smoothstep weight on that node 1.5e-5; notes/strategy_notes.md Notes 82-84
+
+\begin{table*}
+\centering
+\caption{Monte Carlo runs in the table of the transfer correction.}
+\label{tab:mc_calib}
+\small
+\begin{tabular}{@{}p{0.62\textwidth}cl@{}}
+\toprule
+Set & Runs & Used for \\
+\midrule
+BH3a best fits of \srcHoIX, \srcNGCthirteen, \srcNGCfiftyfour; $\omf = 0.1$--$0.85$ ($\theta_{\rm c} = 31.8$--$84.3^\circ$, 8 nodes); $\log\mdot_0$ best and $\pm0.5$ & 72 & wind and disc classes \\
+BH0, BH1a, BH3a, BH4a best fits at other $\mdot_0$, $\beta_{\rm w}$, $f_{\rm in}$ (5 sources) & 14 & wind and disc classes \\
+NS best fits (NS1a, NS2, NS3a, NS4a, NS5, NS5a, NS6, NS7) of 9 sources, $\omf = 0.7$ & 31 & dipole central-emitter classes \\
+\bottomrule
+\end{tabular}
+% source: transfer_correction_results.md sect. 3 (5 sources: HolmIX, NGC1313B, NGC5408, NGC247SS, NGC6946;
+%         the dipole classes from the 10 dip = 1 runs among the 31); commit 2272e8a
+\end{table*}
+
+\paragraph{The revised table.}
+The first fits of this work used the table described above, built from 117 runs.
+We have since rebuilt the table in two steps.
+First, its Monte Carlo runs were redone with the current model (the wind toll restricted to $r < \Rsph$ and the diluted wind spectrum), 28 runs with weak winds were added at all funnel openings, the bins in optical depth were refined to $\taup = 0$, 0.3, 1, 3, 6, 12, 25, 50 and 100, and a fourth ring class was added with a boundary at $\Rsph$ (145 runs).
+This version left thick winds seen beyond the funnel edge at $i > 64^\circ$ too bright, by up to a factor of 1.5.
+Second, each ring class was split into four sub-classes by the ring's place in its own wind: its optical depth relative to the largest one of the wind photosphere, and its radius relative to the outer edge of the photosphere, each above or below 0.3; 45 runs at the best fits of all BH presets and sources were added (190 runs).
+\ifheldout
+For 17 held-out runs, the revised table gives MC/model per angle bin of 0.93--1.04 inside the funnel and 0.76--1.14 beyond its edge (117-run table: 0.64--1.22 beyond the edge; without the correction 0.59--2.49 inside and 0.37--18 beyond).
+The typical error per angle bin beyond the edge falls from 12.6\% to 7.5\% for the held-out runs, from 14.4\% to 6.8\% for the best fits, and from 14.2\% to 9.9\% for BH4a fits between the nodes of the funnel angle; the excess of thick winds at $i > 64^\circ$ is gone.
+\fi % heldout
+All the fits of Sect.~\ref{sec:results} were redone with the revised table.
+A last refinement resolves the angles close to edge-on better (200 runs): beyond the funnel edge the angular profiles are interpolated log-linearly, and windless NS runs were added.
+It changes the transfer only beyond the funnel edge, and the fits that it affected were redone with it.
+\vtwo{Compared with the Monte Carlo of eleven windless NS runs with the dipole surface, every interpolation of the table that we have tried gives the dipole central emitter about 0.7~dex too much light at 3~keV for $\mu < 0.14$ ($i \gtrsim 82^\circ$).
+This concerns the edge-on fits of NGC247SS with NS6s and one edge-on minimum of M101ULS with NS6s.
+The spherical central emitter (NS7s) is not covered by this check.}
+% v2 source (author 2026-12-10: "yes add to paper: Caveat for the paper, whatever you decide: at mu < 0.14 every lookup gives
+%   the NS central emitter about 0.7 dex too much 3 keV light"): P07* reports 98dfa8f (11 windless dipole NS runs of C32,
+%   lookups 0/6/14, median log MC/C at 3 keV about -0.7 below mu 0.14) and e3c59bf (fits concerned: NGC247SS NS6s, all edge-on
+%   minima; M101ULS NS6s step-1 minimum; dip 0 not covered); notes/strategy_notes.md Notes 81-82
+% source: PLAN C32 (ULXspectra-mc a650c54, 200 runs: log-linear v profiles beyond theta_c, first v bin split at 0.1,
+%         10 windless NS runs); Notes 17-18: 10 fits refitted (mc32), the chi2 of the others changes by < max(0.3, 5%).
+% source: calculation session 2026-11-19/20; ULXspectra-mc PLAN C26 (commits 1c7edf0, 4945ea7; 145 runs) and PLAN C28 (commit afaa8b3; 190 runs),
+%         docs/transfer_correction_results.md sect. 4, 6, 8. The 12.6% -> 7.5% etc. compare the 145-run (C26) and 190-run (C28) tables.
+% STATUS (2026-11-28): final round done: mc28/mc28b/mc28c/mc30 (190 runs) and mc32 (200 runs); Table 6 and all fit figures
+%         use it. v0 (tag v0) used the 117-run table.
+
+% ===== Held-out checks: whole subsection, Tables tab:mc_heldout_bh and tab:mc_heldout_ns (switch \ifheldout in main.tex)
+\ifheldout
+\subsection{Held-out checks of the correction}
+\label{app:mc:heldout}
+
+We checked the correction against Monte Carlo runs that are not in the table: 17 BH runs (best fits of 7 sources and 5 presets, three of them at other $\mdot_0$) and the 14 NS best fits of NGC~5408, NGC~300 and NGC~55.
+The NS fits here are earlier fits with the presets NS4a--NS7, in which two radius parameters are free (Sect.~\ref{sec:model:params}); the check uses only their best-fit models, so the implied prior on $\rmag$ does not affect it.
+% source: PLAN C23 (old NS4a-NS7 fits superseded; quote them with the note on the implied prior)
+Tables~\ref{tab:mc_heldout_bh} and~\ref{tab:mc_heldout_ns} give the ratio of the Monte Carlo luminosity to that of the model, MC/model, so that a ratio above unity means that the model is too faint.
+The ranges are over the bins $\Delta\mu = 0.1$ with at least 200 Monte Carlo packets, inside the funnel and beyond $\theta_{\rm c}$, without the correction and with it.
+% source: transfer_correction_results.md sects. 2, 4, 5
+% AUTHOR: the other source names (M51ULS, M81ULS, NGC1313H, NGC247S, NGC247SS, NGC300, NGC55, NGC6946, NGC7793)
+%         are written as in the code; full names?
+
+For the BH fits the corrected model gives MC/model = 0.94--1.03 inside the funnel and 0.78--1.23 beyond $\theta_{\rm c}$; without the correction the ratios are 0.67--2.5 inside, mostly with the model too faint, and 0.31--7.7 beyond.
+In the bands 0.01--0.1, 0.1--1 and 1--10~keV the corrected ratios are 0.91--1.05 inside and 0.68--1.30 beyond; the worst case is NGC5408 BH1a at $i = 86^\circ$ in the 1--10~keV band.
+The energy that reaches observers, $\int L_{\rm iso}\,{\rm d}\mu$ relative to the emitted energy, is 0.982--1.001 of that of the Monte Carlo.
+We also compared the packet counts of the 86 BH calibration runs with those the model predicts.
+A cell of this test is one run, one inclination group and one class of emitter temperature.
+Inside the funnel each of the 20 bins in $\mu$ is a group; beyond $\theta_{\rm c}$ neighbouring bins are merged until a group spans at least 0.15 in $\mu$.
+The temperature classes are bins of 0.25 in $\log T$ from 3.5 to 8.0.
+A packet keeps the temperature of the element that emitted it, so the test is free of spectral noise: the spectrum is $\sum_j n_j B_\nu(T_j)$.
+The model predicts $n_{\rm pred} = N L_{\rm cell}/L_{\rm tot}$ packets in a cell, where $L_{\rm cell}$ is the model luminosity into the cell, the direct escape plus $S_j h_j(\mu)$ summed over the emitting elements and integrated over the $\mu$ bins of the group, $L_{\rm tot}$ is the total luminosity of the run, and $N = 10^5$ is the number of packets in the run.
+A cell with $n_{\rm pred} \ge 10$ is counted as off when
+\begin{equation}
+|n_{\rm MC} - n_{\rm pred}| > \max\left(0.1\,n_{\rm pred},\ 2\sqrt{n_{\rm pred}}\right) ,
+\label{eq:mc_count_test}
+\end{equation}
+% code: ULXspectra-mc docs/scripts/mc_table/evaluate_counts.py (line 41, "bad = use & ..."), commit 8f2faa3;
+%       definitions of cells, groups and n_pred as given by the author 2026-11-09
+where $n_{\rm MC}$ is the number of Monte Carlo packets in the cell.
+The second term is twice the Poisson noise of the expected count; the first is larger when $n_{\rm pred} > 400$.
+Pooled over all runs, that is, the off cells of all runs divided by all tested cells of the region, 3.2\% of the cells inside the funnel and 21.2\% beyond $\theta_{\rm c}$ are off.
+% source: transfer_correction_results.md sect. 4; commit 2272e8a; pooling: evaluate_counts.py (tally) and the author 2026-11-09
+
+For the NS fits with the dipole surface and a deep throat (NGC5408 NS5, NS5a and NS6), most of the light comes from the central emitter: in NGC5408 NS5a 99\% of the emission, and 61\% of that from the throat ($x < 0.01$, $T$ up to 174 times $T(\rmag)$).
+The walls of the throat face the axis, and the light reflected between them leaves near the axis.
+With the BH classes alone these fits were at 0.64--2.25 inside the funnel and 0.17--0.82 beyond; with the dipole classes they are at 0.98--1.05 inside and 0.80--1.63 beyond.
+The ten fits with the spherical emitter are at 0.95--1.00 inside and 0.66--1.48 beyond.
+The energy that reaches observers is 1.001--1.011 of the emitted energy in the five fits checked.
+% source: transfer_correction_results.md sect. 5; README "Visibility and spectrum" (summary of the NS check)
+
+The correction has the following limits.
+The BH table covers all the $\theta_{\rm c}$ nodes only for BH3a, the other BH presets at one node each, and BH2 was only checked, not calibrated; the NS central classes come from $\theta_{\rm c} = 45.6^\circ$ only.
+Beyond $\theta_{\rm c}$ the model with the dipole surface is too faint by up to a factor of 1.6 (2.2 in the 0.1--10~keV band), and for the BH fits the error is largest at $i \gtrsim 55^\circ$.
+Compton energy exchange and absorption in the wind and heating by the scattered light are left out both in the Monte Carlo and in the table, and the albedo of the NS body is unity by assumption.
+% source: transfer_correction_results.md sect. 6
+
+\begin{table*}
+\centering
+\caption{Held-out check of the transfer correction for BH fits: MC/model of the bolometric $L_{\rm iso}$ per $\mu$ bin, without $\to$ with the correction.}
+\label{tab:mc_heldout_bh}
+\small
+\begin{tabular}{@{}lccc@{}}
+\toprule
+Best fit (changed parameter) & $\theta_{\rm c}$ & inside the funnel & beyond $\theta_{\rm c}$ \\
+\midrule
+HolmIX BH3a ($\log\mdot_0 = 0.5$) & $45.6^\circ$ & 1.4--1.5 $\to$ 0.97--0.99 & 0.52--1.2 $\to$ 0.99--1.14 \\
+M51ULS BH4a & $83.0^\circ$ & 0.67--1.2 $\to$ 1.00--1.03 & -- \\
+M81ULS BH2 & $45.6^\circ$ & 2.4--2.5 $\to$ 0.99--1.00 & 0.47--1.1 $\to$ 0.93--1.04 \\
+NGC1313B BH3a ($\log\mdot_0 = 0.5$) & $45.6^\circ$ & 1.2--1.3 $\to$ 0.98 & 0.67--1.3 $\to$ 1.02--1.19 \\
+NGC1313H BH4a & $79.4^\circ$ & 0.99--1 $\to$ 0.99--1.01 & 0.98--1 $\to$ 1.03--1.04 \\
+NGC247S BH3a & $45.6^\circ$ & 1.1--1.2 $\to$ 0.95--0.96 & 0.78--1.7 $\to$ 0.97--1.19 \\
+NGC247SS BH0 & $45.6^\circ$ & 1.4--1.5 $\to$ 1.00--1.01 & 0.49--2 $\to$ 1.01--1.08 \\
+NGC300 BH2 & $45.6^\circ$ & 1.9--2.1 $\to$ 1.01 & 0.31--4.2 $\to$ 0.89--1.19 \\
+NGC300 BH3a & $45.6^\circ$ & 1.4--1.5 $\to$ 1.00 & 0.46--2 $\to$ 0.96--1.11 \\
+NGC5408 BH0 & $45.6^\circ$ & 1.4--1.5 $\to$ 0.98--0.99 & 0.42--0.93 $\to$ 0.79--1.14 \\
+NGC5408 BH1a & $45.6^\circ$ & 1.4--1.5 $\to$ 0.99 & 0.36--0.89 $\to$ 0.78--1.14 \\
+NGC5408 BH2 & $45.6^\circ$ & 2.3--2.4 $\to$ 0.99--1.00 & 0.45--0.75 $\to$ 0.98--1.10 \\
+NGC5408 BH3a ($\log\mdot_0 = 0.5$) & $45.6^\circ$ & 1.7--1.9 $\to$ 0.99--1.00 & 0.4--3.8 $\to$ 0.98--1.15 \\
+NGC5408 BH3a ($\log\mdot_0 = 0$) & $45.6^\circ$ & 1 $\to$ 1.00--1.01 & 0.99--1 $\to$ 0.99--1.04 \\
+NGC5408 BH3a ($\log\mdot_0 = 1.0$) & $45.6^\circ$ & 1.9--2.1 $\to$ 0.99--1.01 & 0.36--6.7 $\to$ 0.93--1.00 \\
+NGC6946 BH4a & $32.2^\circ$ & 1.5 $\to$ 0.94 & 0.64--1.4 $\to$ 0.97--1.11 \\
+NGC7793 BH4a & $32.2^\circ$ & 2 $\to$ 0.97 & 0.57--7.7 $\to$ 0.91--1.23 \\
+\bottomrule
+\end{tabular}
+% source: transfer_correction_results.md sect. 4 table; commit 2272e8a (ranges like "0.98-0.98" written as one value)
+\end{table*}
+
+\begin{table*}
+\centering
+\caption{Held-out check of the transfer correction for NS fits ($\theta_{\rm c} = 45.6^\circ$): MC/model of $L_{\rm iso}$ per $\mu$ bin, without $\to$ with the correction. \code{dip} = 1: dipole surface; 0: sphere.}
+\label{tab:mc_heldout_ns}
+\small
+\begin{tabular}{@{}lccc@{}}
+\toprule
+Best fit & \code{dip} & inside the funnel & beyond $\theta_{\rm c}$ \\
+\midrule
+NGC5408 NS5 & 1 & 3.13--9.46 $\to$ 0.98--1.05 & 1.11--2.32 $\to$ 0.80--1.09 \\
+NGC5408 NS5a & 1 & 4.00--9.15 $\to$ 1.01--1.03 & 0.58--372 $\to$ 1.19--1.63 \\
+NGC5408 NS6 & 1 & 3.80--8.64 $\to$ 0.99--1.04 & 0.62--225 $\to$ 1.21--1.58 \\
+NGC300 NS5a & 1 & 2.70--2.86 $\to$ 0.98--0.99 & 0.43--47.7 $\to$ 1.12--1.64 \\
+NGC300 NS1a & 0 & 1.47--1.70 $\to$ 0.98--1.00 & 0.46--2.72 $\to$ 0.83--1.06 \\
+NGC300 NS4a & 0 & 1.47--1.70 $\to$ 0.98--1.00 & 0.44--2.71 $\to$ 0.83--1.08 \\
+NGC300 NS7 & 0 & 1.53--1.75 $\to$ 0.96--0.99 & 0.41--3.19 $\to$ 0.89--1.08 \\
+NGC5408 NS1a & 0 & 1.02--1.03 $\to$ 0.99--1.00 & 1.01--1.04 $\to$ 0.99--1.02 \\
+NGC5408 NS2 & 0 & 2.66--2.69 $\to$ 0.99--1.02 & 0.70--3.09 $\to$ 0.80--1.36 \\
+NGC5408 NS3a & 0 & 1.00--1.02 $\to$ 0.99--1.00 & 0.98--1.04 $\to$ 0.98--1.03 \\
+NGC5408 NS4a & 0 & 1.02--1.03 $\to$ 0.99--1.00 & 1.01--1.06 $\to$ 0.98--1.02 \\
+NGC5408 NS7 & 0 & 1.67--1.85 $\to$ 0.98--1.00 & 0.14--42.3 $\to$ 0.66--1.30 \\
+NGC55 NS4a & 0 & 2.30--2.39 $\to$ 1.00 & 0.52--32.8 $\to$ 0.86--1.48 \\
+NGC55 NS7 & 0 & 1.23--1.39 $\to$ 0.95--0.96 & 0.54--1.39 $\to$ 0.79--1.11 \\
+\bottomrule
+\end{tabular}
+% source: transfer_correction_results.md sect. 5 table; README "Visibility and spectrum"; commit 2272e8a
+\end{table*}
+\fi % heldout
+
+\subsection{Collimation by the funnel: comparison with Ahlberg et al.}
+\label{app:mc:funnel}
+\label{app:mc:ahlberg_corrected}
+% Merged 2026-11-19 (author): former subsections "Collimation by the funnel: comparison with Ahlberg et al." and
+% "The corrected model against the funnel of Ahlberg et al."; result summarised in Sect. sec:disc:funnel.
+
+We test the collimation of the light by the funnel in three steps against \textit{the opaque funnel} of \citet{Ahlberg2026}: 
+\begin{itemize}
+    \item[] our Monte Carlo of their opaque-funnel setting against their paper results (this step checks our Monte Carlo method);
+    \item[]  the Monte Carlo through the `real' wind  against the opaque funnel, which shows the effect of the semi-transparent walls and the extended source;
+    \item[]and the model with the transfer correction against both.
+    But - comparison with \cite{Ahlberg2026} is carried out for different geometries. - needs to rewrite.
+\end{itemize}
+
+The result is summarised in Sect.~\ref{sec:disc:funnel}.
+
+\paragraph{Their setup and our Monte Carlo of it.}
+\citet{Ahlberg2026} computed the geometric beaming by a funnel in the shape of a conical frustum with infinitely optically thick, conservative walls and a point source at the centre of its base.
+Their walls re-emit as Lambertian surfaces or reflect as an electron-scattering atmosphere; the two differ in the boost by at most 6\%.
+% source: Ahlberg et al. 2026 (arXiv:2610.23089v1), Sect. 3.3 and Fig. 5 ("remains <~6% across the whole parameter space"); checked in the PDF 2026-11-10
+They define the boost of the apparent luminosity $B(i)$ by $L_{\rm app}(i) = B(i) \int F\,{\rm d}\Omega$.
+Averaged over $i \le \alpha$, where $\alpha$ is the half-opening angle of the funnel, its geometric limit is (their equation~7)
+\begin{equation}
+B_{\rm max} = \frac{1}{1 - \cos\alpha} ,
+\label{eq:mc_Bmax}
+\end{equation}
+% source: Ahlberg et al. 2026 (arXiv:2610.23089v1), Eq. (7); checked in the PDF 2026-11-10
+and the mean boost inside the funnel is approximated to about 10\% by (their equation~15)
+\begin{equation}
+\frac{\ln B}{\ln B_{\rm max}} \approx \exp\left(1.14\,\frac{\ln\sin\alpha}{\ln R}\right) ,
+\label{eq:mc_AhlbergB}
+\end{equation}
+% source: Ahlberg et al. 2026 (arXiv:2610.23089v1), Eq. (15) and the sentence after it ("accuracy of ~10%"); checked in the PDF 2026-11-10
+where $R$ is the distance from the centre of the base to the edge of the funnel in units of the base radius.
+% source: docs/green_surface_monte_carlo.md, "Comparison with our MC"
+
+We  reproduced their setup with a Monte Carlo of our own (\code{docs/scripts/funnel\_beaming\_mc.py}): a conical frustum with Lambertian walls, an isotropic point source, and the plane $z = 0$ as a mirror for the lower half of the funnel.
+
+We  compared results of this setup, $2\times10^5$ packets per point, with the published results of \citet{Ahlberg2026}, read from their figures and \textbf{found a very good agreement which supports our MC transfer method} (see Fig.~\ref{fig:funnel_published}) .
+% method: the figures of arXiv:2610.23089v1 are vector graphics; curves (Fig. 2) and grid cells (Fig. 4, colour -> value
+%         through the viridis colorbar) are read from the drawing paths. Scripts and data: this repository,
+%         figures/ahlberg2026/ (extract_fig2.py, extract_fig4.py, cone_mc_runs.py); numbers: figures/ahlberg2026/data/summary.txt.
+%         Checks: their Fig. 2 curves integrate to 0.93-0.99 over mu (end at B = 0.01, the edge of the plot);
+%         Fig. 4a grid reproduces their contour levels B = 4-20 within 0.05; resolution of Fig. 4a +-0.11 in B.
+%         Code: ULXspectra branch mc-transfer-corrections, commit 2272e8a (docs/scripts/funnel_beaming_mc.py)
+Their $B(i)$ is tallied in 500 bins of equal solid angle, $\Delta\mu = 0.002$.
+% source: Ahlberg et al. 2026, Sect. 3.1 ("tallied them into 500 inclination bins of equal solid angle")
+For Lambertian walls (their figure~2: $\alpha = 5^\circ$--$25^\circ$ at $R = 10^3$, and $\alpha = 25^\circ$ at $R = 10$--$10^5$), our mean boost over their bins at $i \le \alpha$ is 1.001--1.021 of theirs, and outside the funnel the median ratio of $B(i)$ over their bins is 0.990--1.017.
+In all ten cases their curves match ours best if ours are moved by one bin ($\Delta\mu = 0.002$) towards the axis; with this shift the mean boosts at $i \le \alpha$ agree within 0.3\%.\footnote{There is no physical reason for the shift. Our comparison script tries shifting our curve by a few bins and finds that a shift of one bin ($\Delta\mu = 0.002$) fits their curves best. Even without the shift the mean boosts agree to 0--2\%, and with it to 0.3\%. The likely cause is how the bins are indexed or the steps drawn in their figure, but this is a guess.}
+% interpretation (Claude): no physical reason; the shift is found by the fit in plot_ahlberg_comparison.py (summary.txt item 1)
+% source: figures/ahlberg2026/data/summary.txt, items 1 (ratios 1.001-1.021 unshifted, 0.998-1.003 shifted; outside 0.990-1.017;
+%         best shift +1 bin for all ten curves); commit 2272e8a
+Their figure~4a gives the mean boost for the electron-scattering walls on a grid $\alpha = 6.25^\circ$--$45^\circ$, $R = 10$--$10^5$; our Lambertian mean boost is 0.94--1.02 of it at $\alpha = 10^\circ$--$45^\circ$ (Fig.~\ref{fig:funnel_published}c).
+This difference comes from the law of the walls, not from our Monte Carlo: their own figure~2a ($R = 10^3$) shows both laws, and there the Lambertian mean boost is 0.943--0.961 of the electron-scattering one for $\alpha = 10^\circ$--$25^\circ$, the same offset as ours (diamonds in Fig.~\ref{fig:funnel_published}c).
+% source: figures/ahlberg2026/data/summary.txt, items 2 and 3; commit 2272e8a
+
+
+{\footnotesize For the setting with $4\times10^4$ packets per point, we checked\footnote{To remove?} the boost inside the funnel against the dependence proposed by \citet{Ahlberg2026}.
+% source: funnel_beaming_mc.py docstring and cone_mc(alpha, R, n=40000) for the validation; commit 4da7c04
+The mean boost in the funnel agrees with their Eq.~\eqref{eq:mc_AhlbergB} within 1--13\% (Fig.~\ref{fig:funnel_validation}); Eq.~\eqref{eq:mc_AhlbergB} lies above our points at small $R$ and below them at large $R$, as \citet{Ahlberg2026} note.
+% source (sentence above): docs/green_surface_monte_carlo.md, "Our opaque-cone MC vs Ahlberg et al."; commit 4da7c04
+For the narrow and long funnel $\alpha = 10^\circ$, $R = 10^5$, their figure~4 gives $B/B_{\rm max} = 0.50$ (panel b) and 0.52 (panel a), and our Monte Carlo 0.50; the ``about 40\%'' in their text does not match their figure.
+% source: figures/ahlberg2026/data/ahlberg_fig4.npz (frac[alpha=10, logR=5] = 49.7; B = 34.28, B_max = 65.82);
+%         cone MC: 0.953 x 34.28 / 65.82 = 0.496 (summary.txt item 3); their text: Sect. 3.1, "only about 40% of B_max = 65.8 even at R = 10^5".
+%         Note: panel (a)/B_max of their Fig. 4 is 1-6\% above panel (b), more at small alpha.\par}
+}
+
+\begin{figure*}
+\centering
+\includegraphics[width=\textwidth]{ahlberg_published_vs_cone_mc.png}
+\caption{Our Monte Carlo of the opaque conical funnel against the published results of \citet{Ahlberg2026}.
+(a), (b): $B(i)$ for Lambertian walls; steps: their figure~2a ($R = 10^3$) and figure~2b ($\alpha = 25^\circ$), read from the figure, in their 500 bins of equal solid angle; dots: our Monte Carlo in bins of $1^\circ$.
+(c): our mean boost at $i \le \alpha$ (Lambertian walls) divided by that of their figure~4a (electron-scattering walls), for five $R$; diamonds: the same ratio between their own Lambertian and electron-scattering curves of figure~2a.
+Made with \code{figures/ahlberg2026/run\_all.sh} of the manuscript repository, which runs \code{docs/scripts/funnel\_beaming\_mc.py} (code commit 2272e8a).}
+\label{fig:funnel_published}
+% figure: figures/ahlberg_published_vs_cone_mc.png, script figures/ahlberg2026/plot_ahlberg_comparison.py; code commit 2272e8a
+\end{figure*}
+
+\begin{figure}
+\centering
+\includegraphics[width=\columnwidth]{funnel_beaming_validation.png}
+\caption{Mean boost inside an opaque conical funnel, $B/B_{\rm max}$, against the distance $R$ of the funnel edge in units of the base radius, for $\alpha = 10^\circ$, $25^\circ$ and $45.6^\circ$.
+Lines: Eq.~\eqref{eq:mc_AhlbergB} \citep[equation~15 of][]{Ahlberg2026}; dots: our Monte Carlo in their setup; star: the value quoted by \citet{Ahlberg2026} for $\alpha = 10^\circ$, $R = 10^5$.
+Made with \code{docs/scripts/funnel\_beaming\_mc.py} (code commit 4da7c04).}
+\label{fig:funnel_validation}
+% figure: ULXspectra docs/figures/funnel_beaming_validation.png, commit 4da7c04
+\end{figure}
+
+\paragraph{The wind against the opaque funnel.}
+In our model, the wind is not opaque, and the emitting source is not point-like. 
+%In our wind, the innermost streamline is a straight cone at $\theta_{\rm c}$ from the axis starting at $\rin$, which is their geometry with $\alpha = \theta_{\rm c} = 45.6^\circ$.
+Nevertheless, the scattering case of Sect.~\ref{app:mc:method} (wind funnel) agrees, on average, with the opaque cone  (see Table~\ref{tab:mc_funnel}).
+At the edge of their grid, $\alpha = 45^\circ$ and $R \approx 10^2$--$10^4$, their figure~4a gives $B = 3.10$--$3.31$ ($B_{\rm max} = 3.41$); for $\alpha = \theta_{\rm c} = 45.6^\circ$ ($B_{\rm max} = 3.33$) our wind gives 2.92--3.05, with 88--92\% of the light escaping inside the funnel.
+% source: their Fig. 4a, figures/ahlberg2026/data/summary.txt item 5 (alpha = 45: R = 93.1: 3.10, 1084 and 1e4: 3.31)
+Our values are 0.88--0.98 of theirs, although the walls of our wind funnel are semi-transparent (2--32 scatterings in the median, Table~\ref{tab:mc_fits}) and our emitting source, the disc under the wind or the wind photosphere, is extended.
+% source: docs/green_surface_monte_carlo.md, "Comparison with our MC" table and paragraph; commit 4da7c04 (our 2.92-3.05; 2.92/3.31 = 0.88, 3.05/3.10 = 0.98)
+
+\begin{table*}
+\centering
+\caption{Collimation by the funnel, $\alpha = \theta_{\rm c} = 45.6^\circ$: share of the light escaping at $i < \theta_{\rm c}$ and the mean boost $B$ there.}
+\label{tab:mc_funnel}
+\small
+\begin{tabular}{@{}lcc@{}}
+\toprule
+& share at $i < \theta_{\rm c}$ & $B$ \\
+\midrule
+\citet{Ahlberg2026}, figure~4a, $\alpha = 45^\circ$, $R \approx 10^2$--$10^4$ & -- & 3.10--3.31 \\
+\srcHoIX, scattering & 0.91 & 3.04 \\
+\srcNGCthirteen, scattering & 0.88 & 2.92 \\
+\srcNGCfiftyfour, scattering & 0.92 & 3.05 \\
+\bottomrule
+\end{tabular}
+% source: docs/green_surface_monte_carlo.md, "Comparison with our MC (scatter mode, 2026-10-31)"; commit 4da7c04
+% first row: Ahlberg et al. 2026 Fig. 4a read from the PDF, figures/ahlberg2026/data/summary.txt item 5 (R = 93.1, 1084, 1e4);
+%            replaces the values of Eq. (mc_AhlbergB) (3.02-3.17) of the earlier version
+\end{table*}
+
+The angular distributions differ more than the average values.
+%Inside the funnel, $B(i) = L_{\rm iso}(i)/L_{\rm total}$ of the wind is steeper than that of the opaque cone: 3.6--3.8 near the axis (cone 3.3--3.5) and 2.2--2.5 just inside the edge (cone 2.9).
+As an example, beyond $\theta_{\rm c}$ the wind leaks light with $B \approx 0.1$--$0.7$, and the opaque cone almost none.
+% source: docs/green_surface_monte_carlo.md, "B(i) cone vs wind"; commit 4da7c04
+
+%These runs differ from the opaque cone in two ways at once: the walls are semi-transparent, and the source is extended.
+To separate the effects of transparency and source size, we compared three cases at the same geometry, $\alpha = 10^\circ$, $25^\circ$,  and $45^\circ$ and $R = 10^2$--$10^4$, with $4\times10^5$ packets each (see Fig.~\ref{fig:funnel_wind}): (A) the opaque cone with a point source at the base centre, copying the Lambertian-walls setup of \citet{Ahlberg2026}; (B) the same funnel and point source, with the walls replaced by the wind of a BH3a fit, its inner streamline along the wall of the cone and the wind cut at the spherical distance $R$ from the base centre; and (C) the opaque cone with extended emission from wind photosphere and disc\footnote{
+The wind and disc are those of a preliminary BH3a fit of HolmIX over $10^{-6}$–$10^3$ keV: $M = 23.3\,M_\odot$, $\dot m_0 = 51.4$, $\rin = 1.05\,\rg$, $\dot m_{\rm in}/\dot m_0 = 0.85$, $\epsilon_{\rm w} = 0.98$, $\beta_{\rm w} = 0.057$, $\Rsph = 802\,\rin$; only $\omf$ is changed, so that the inner streamline lies on the wall of the cone.}, put on the wall at the same distance from the base centre.
+B differs from A only in the walls, C only in the source.
+% source: ULXspectra-mc docs/green_surface_monte_carlo.md, last section ("Opaque cone vs wind cone at equal alpha and R"),
+%         commits 1349a03-ef403b4, 3d3521b; table summaries/funnel_wind_cone_B.tsv; wind parameters
+%         docs/data/funnel_wind_cone_HolmIX_wind.md (f2beeda): omega_frac = cos zeta, tan zeta = (R sin alpha - 1)/(R cos alpha);
+%         Thomson scattering only; disc plane a mirror inside the base, diffuse reflector (albedo 1) outside.
+%         Three BH3a winds: HolmIX, NGC1313B, NGC5408; the figure shows HolmIX.
+
+Case A in Fig.~\ref{fig:funnel_wind}  agrees with the published results for  $B(i)$ for Lambertian walls (figure~2 of \citealt{Ahlberg2026}). %inside the funnel, the median ratio is 1.003--1.007 per panel, and against their mean boosts for electron-scattering walls (their figure~4) it is $-1$\% to $+2$\% at $\alpha = 45^\circ$ and 3--5\% lower at $25^\circ$ and $10^\circ$, as expected for Lambertian walls.
+\textbf{Semi-transparent walls (B) lower the boost in the funnel and send the light beyond $\alpha$.}
+For example, the thin wind of the HolmIX fit (parameters in the footnote above)
+%and NGC1313B fits keep 62--91\% of the opaque-cone boost at $\alpha = 45.6^\circ$ but only 33--48\% at $25^\circ$, with 60--80\% of the light beyond $\alpha$ (opaque cone 17--41\%), and 
+give $B = 2$--3.5 instead of 13--27
+inside a $10^\circ$ funnel.
+The thick wind of the NGC5408 BH3a fit (case B, not shown in Fig.~\ref{fig:funnel_wind}) is nearly opaque at $\alpha = 45.6^\circ$ (95--99\% of A) and keeps 67--79\% at $25^\circ$.
+% source: ULXspectra-mc docs/green_surface_monte_carlo.md, Fig. 8 section, table of mean boosts, column "B wind, point", NGC5408 BH3a
+%         (commit b7ad808); for_paper_session.md note 2.
+% AUTHOR: cite as "not shown" (as now), add an NGC5408 curve to Fig. funnel_wind (no new Monte Carlo runs needed), or drop the sentence?
+\textbf{The extended source (C) also lowers the boost}: by 3--20\% at $\alpha = 45^\circ$ and by 15--40\% at $25^\circ$: light emitted by the wall sees a wider opening than light from the base centre.
+
+For the thin winds the walls matter more, about a factor of 2 at $\alpha = 25^\circ$; for the thick wind the extended source matters more, by 9--17\% at $45^\circ$.
+
+As one can see in Fig.~\ref{fig:funnel_radius}, 
+%the full model, a wind with an extended source, is the case of Table~\ref{tab:mc_funnel}, computed only at $\alpha = 45.6^\circ$.
+the light emitted at different radii is collimated alike: inside the funnel its $B(i)$ is the same within about 10\%.
+Only the outermost wind photosphere of \srcNGCfiftyfour ($x > 300$, 25\% of the luminosity) gives a flatter $B(i)$ and leaks more.
+% source: docs/green_surface_monte_carlo.md, "B(i) by emission radius"; commit 4da7c04
+For this reason the share of the luminosity above 1~keV in the Monte Carlo is constant within 1--2\% inside the funnel.
+In the ray cast it is constant as well, because the directly seen surface is nearly flat and all rings scale as $\cos i$.
+Beyond $\theta_{\rm c}$ the Monte Carlo spectrum is softer than inside, because the hot centre is hidden.
+% source: docs/green_surface_monte_carlo.md, "Spectral shape against i"; commit 4da7c04
+
+\begin{figure*}
+\centering
+\includegraphics[width=\textwidth]{funnel_cone_vs_wind.png}
+\caption{Angular distribution of the escaping light, $B(i) = L_{\rm iso}(i)/L_{\rm total}$, for funnels of half-opening $\alpha = 45^\circ$, $25^\circ$ and $10^\circ$ (rows) and edge distance $R = 10^2$, $10^3$, $10^4$ base radii (columns).
+Black: opaque cone with Lambertian walls and a point source at the base centre (our Monte Carlo in the setup of \citealt{Ahlberg2026}); blue: the same funnel with the walls replaced by the wind of a model fit, same point source; blue dashed: the opaque cone with the fit's own emission put on the wall at the same distance from the base centre.
+Red: $B(i)$ of \citet{Ahlberg2026}, their figure~2 (Lambertian walls), at $\alpha = 25^\circ$ and $10^\circ$, %^not shifted; 
+dash-dot: their figure~4 mean boost at $i < \alpha$ (electron-scattering walls) at $\alpha = 45^\circ$.
+In the rows $\alpha = 25^\circ$ and $10^\circ$, $i < 18.2^\circ$ is drawn in their bins ($\Delta\mu = 0.002$), elsewhere in 20 bins in $\mu$.
+%the row $\alpha = 10^\circ$ is scaled to its curves.
+Made with \code{docs/scripts/funnel\_wind\_cone.py} (code commit ef403b4).}
+\label{fig:funnel_wind}
+\end{figure*}
+% figure: ULXspectra-mc docs/figures/funnel_cone_vs_wind.png, commit ef403b4 (replaces funnel_beaming_vs_wind.png of 4da7c04,
+%         author's request 2026-11-20: compare opaque and wind cones at the same geometry); wind of HolmIX BH3a
+%         (results/mcmc_HolmIX.BH3a.full; parameters docs/data/funnel_wind_cone_HolmIX_wind.md, f2beeda)
+
+\begin{figure*}
+\centering
+\includegraphics[width=\textwidth]{funnel_beaming_by_radius.png}
+\caption{$B(i)$ of the light emitted at different radii $x = r/\rin$, Monte Carlo with scattering through the wind of the three best fits; the share of the luminosity emitted in each range is given in the legends.
+The dotted line marks $\theta_{\rm c}$.
+Made with \code{docs/scripts/funnel\_beaming\_mc.py} (code commit 4da7c04).}
+\label{fig:funnel_radius}
+% figure: ULXspectra docs/figures/funnel_beaming_by_radius.png, commit 4da7c04
+\end{figure*}
+
+\subsection{Comparison of transfer-corrected model with full MC-transfer model.}
+% Code: ULXspectra branch mc-transfer-corrections, commit 2272e8a (C model with mc_transfer = 1 and 0;
+%       Monte Carlo docs/scripts/mc_green_surface.py, scattering, 1e5 packets).
+% Scripts and numbers: this repository, figures/ahlberg2026/ (run_all.sh; numbers in data/summary.txt, items 4-6).
+% Parameter sets: tests/reference/mcmc_NGC7793.{BH2,BH3a,BH4a}.wide_1keV.npz of the code (regression references),
+%       not the best fits in results/ (not available to this comparison).
+
+We compared the simple occultation model with the model with the transfer correction used for fits (see Sect.~\ref{sec:spectrum:transfer})
+%with  results of \citet{Ahlberg2026} and 
+and 
+with the Monte Carlo through the same wind (see Figs.~\ref{fig:mc_transfer_ahlberg}  and~\ref{fig:corrected_B}).
+We used the parameter sets of NGC~7793 for the presets BH2, BH3a and BH4a (Table~\ref{tab:ngc7793_sets}), and for BH3a also $\omf = 0.85$, 0.5, 0.3 and 0.1, so that $\theta_{\rm c} = 31.8^\circ$--$84.3^\circ$.
+
+\begin{table}
+\centering
+\caption{The NGC~7793 parameter sets of the comparison of the corrected model with the Monte Carlo (Sect.~\ref{sec:disc:funnel}, Figs.~\ref{fig:mc_transfer_ahlberg} and~\ref{fig:corrected_B}).
+They are regression references of the code, fits of the SED below 1~keV with an earlier model version, not the best fits of Sect.~\ref{sec:results}.
+All three: $\hd = 0$, ballistic speed, with the transfer correction.}
+\label{tab:ngc7793_sets}
+\small
+\begin{tabular}{@{}lccc@{}}
+\toprule
+ & BH2 & BH3a & BH4a \\
+\midrule
+$M$ ($M_\odot$) & 1.74 & 3.80 & 3.80 \\
+$\log\mdot_0$ & 3.099 & 2.140 & 2.175 \\
+$\epsilon_{\rm w}$ & 0.132 & 0.485 & 0.500 \\
+$\beta_{\rm w}$ & 1.0 & 0.180 & 0.207 \\
+$\mdot_{\rm in}/\mdot_0$ & SS73 & 0.626 & 0.580 \\
+$\omf$ ($\theta_{\rm c}$) & 0.70 ($45.6^\circ$) & 0.70 ($45.6^\circ$) & 0.513 ($59.2^\circ$) \\
+$i$ & $16.3^\circ$ & $14.9^\circ$ & $34.5^\circ$ \\
+$\Rsph/\rin$ & 2614 & 1615 & 1645 \\
+$L_{\rm bol}$ (erg\,s$^{-1}$) & $7.7\times10^{39}$ & $1.0\times10^{40}$ & $5.5\times10^{39}$ \\
+\bottomrule
+\end{tabular}
+% source: ULXspectra-mc docs/data/ngc7793_reference_params.md (commit 05213b8), from tests/reference/mcmc_NGC7793.*.wide_1keV.npz
+%         (2272e8a; fits mcmc_NGC7793.<preset>.wide_1keV, model commit 763a102); for_paper_session.md note 2.
+%         BH2: SS73 wind scenario, mdot_in follows from the wind; beta_w = 1 fixed in its preset.
+% checked (Claude): E_keV of the reference npz spans 0.0031-0.9985 keV (220 points).
+\end{table}
+%NGC~7793 is not among the sources of the table of the correction (Table~\ref{tab:mc_calib}), so these are held-out checks.
+% source: tab:mc_calib (5 sources: HolmIX, NGC1313B, NGC5408, NGC247SS, NGC6946); theta_c = arccos(omega_frac) for h_disc = 0
+
+%The mean boost at $i < \theta_{\rm c}$ is $\bar B = 4.43$ at $\theta_{\rm c} = 31.8^\circ$ and 2.96--3.10 at $45.6^\circ$ with the correction, 4.55 and 3.02--3.15 in the Monte Carlo, and 1.26 and 1.27--1.43 without the correction.
+% source: summary.txt item 4 (BH3a w = 0.85; BH3a and BH2 at w = 0.7); MC 2272e8a, model 07db0f3 (200-run table; v0: 4.48, 2.95-3.11)
+%Their figure~4a gives 3.74, 5.02, 5.87, 6.30 and 6.52 at $\alpha = 31.25^\circ$ and 2.67, 3.10, 3.31, 3.31 and 3.31 at $\alpha = 45^\circ$, for $R = 10$, $93$, $1.1\times10^3$, $10^4$ and $10^5$.
+% source: summary.txt item 5 (their grid: R = 10, 93.1, 1084, 1e4, 1e5)
+%Our $\bar B$ lies between their values for $R = 10$ and $R \approx 10^2$.
+%For $\theta_{\rm c} = 59.2^\circ$--$84.3^\circ$, beyond their grid, the corrected model gives $\bar B = 1.97$, 1.93, 1.41 and 1.10, the Monte Carlo 2.01, 1.96, 1.42 and 1.11, and Eq.~\eqref{eq:mc_Bmax} 2.05, 2.00, 1.43 and 1.11.
+% source: summary.txt item 4 (BH4a, w = 0.513; BH3a w = 0.5, 0.3, 0.1)
+
+
+% source: summary.txt item 4 (int B1 dmu, int B0 dmu)
+
+% The angular distribution inside the funnel is steeper than theirs.
+% Near the edge of the funnel, $B(\theta_{\rm c} - 1^\circ)$ is 0.79 ($\theta_{\rm c} = 31.8^\circ$) and 0.62 ($45.6^\circ$) of $B$ near the axis, whereas in their figure~2a ($R = 10^3$, electron-scattering walls) the ratio is 0.93 for $\alpha = 20^\circ$ and 0.90 for $\alpha = 25^\circ$.
+% At $10^\circ$ beyond the edge, the ratio is 0.12 and 0.048 for us and 0.092 and 0.075 for them.
+% % source: summary.txt item 6 (ours: B at i = 5 deg as "near the axis"; theirs: B at i = 1 deg); commit 2272e8a
+% Their results stop at $\alpha = 25^\circ$ for $B(i)$ and at $\alpha = 45^\circ$ for $\bar B$, so the shape of $B(i)$ can be compared only with their narrower funnels, and $\bar B$ at $\theta_{\rm c} > 45^\circ$ only with $B_{\rm max}$.
+
+As we see in Fig.~\ref{fig:corrected_B},  the transfer-corrected model follows Monte-Carlo results $B(i)$ at all seven openings, inside the funnel and beyond its edge, whereas without the correction the funnel is too faint and the light beyond the edge too bright.
+The energy that reaches observers, $\int_0^1 B\,{\rm d}\mu$, is 0.982--0.993 with the correction and 0.35--0.99 without it.
+
+\begin{figure*}
+\centering
+\includegraphics[width=\textwidth]{corrected_B_of_i.png}
+\caption{$B(i) = L_{\rm iso}(i)/L_{\rm total}$ for the NGC~7793 parameter sets of the text: the model with (solid) and without (dashed) the transfer correction and the Monte Carlo through the wind (dots, $10^5$ packets, scattering); the dotted line marks $\theta_{\rm c}$.
+Made with \code{figures/ahlberg2026/plot\_corrected\_B.py} of the manuscript repository from the runs of \code{run\_all.sh} (code commit 2272e8a; model curves with the final table of the correction, code commit 07db0f3).}
+\label{fig:corrected_B}
+\end{figure*}
+% figure: figures/corrected_B_of_i.png (author's request 2026-11-20), data figures/ahlberg2026/data/wind_mc.npz, replaced 2026-11-28 by
+%         ULXspectra-mc docs/data/ahlberg2026/wind_mc_c32.npz (62050f6; Note 18 item 5); redrawn here, identical to the calc session's.
+
+\subsection{Outlook: a slim disc}
+\label{app:mc:slim}
+% Source: ULXspectra-mc, branch mc-transfer-corrections, docs/slim_disc_geometry.md (commit 1896e10; PLAN C29, planned,
+%         not implemented); sketch docs/scripts/plot_slim_disc_streamlines.py and figures (commit b2dc222);
+%         MC estimate from the 43 runs of the C28 table with theta_c = 45.6 deg (same document, Sect. 4).
+% Calculation-session notes 2026-11-21 and 2026-11-23 (author's request: beaming section of the appendix).
+All fits use a flat disc ($\hd = 0$).
+We considered, but did not implement, a slim disc, whose surface is
+\begin{equation}
+z_{\rm disc}(r) =
+\begin{cases}
+H_1 r, & r \le R_{\rm b},\\
+H_1 R_{\rm b}, & R_{\rm b} < r \le (H_1/H_2) R_{\rm b},\\
+H_2 r, & r > (H_1/H_2) R_{\rm b},
+\end{cases}
+\label{eq:slim_disc}
+\end{equation}
+% source: docs/slim_disc_geometry.md, Sect. 1 (commit 1896e10)
+where $R_{\rm b} = \max(\Rsph, \Rtrap)$, with $H_1 = 0.5$ and $H_2 = 0.05$ as proposed defaults: a conical bowl, a flat top, and the outer disc.
+Inside $\Rsph$ the disc is critical and $z/r \approx$ const; outside it, in the radiation-pressure zone, the half-thickness $H \approx (3/8\pi)\,\kT \dot M_0/c$ is constant \citep{Shakura1973}; further out, where gas pressure dominates, $z/r \approx 0.01$--0.05.
+The streamlines start on the bowl, with $\cos\theta_0$ linear in $R_0$ from $\cos\theta_{\rm c} = \omf$ at $\rin$ to $\cos\theta_{\rm d} = H_1/\sqrt{1 + H_1^2}$ at $\Rsph$, so that the outermost streamline is tangent to the bowl.
+The funnel keeps its opening ($\theta_{\rm c} = 45.6^\circ$ for $\omf = 0.7$), and the wind fills $\theta_{\rm c}$--$\theta_{\rm d} = 45.6^\circ$--$63.4^\circ$ instead of $45.6^\circ$--$90^\circ$ (Fig.~\ref{fig:slim_disc}).
+
+\textbf{The wind becomes denser but hardly more opaque vertically.}
+For the NGC5408 BH3a fit, the peak density on a vertical rises by a factor 2.1--2.2, and at the same point in mid-wind by 3.4--5.1, but $\taup$ from the top to the disc rises only by a factor 1.03--1.15 (Fig.~\ref{fig:slim_disc_columns}).
+The vertical column at a given $r$ is $\Sigma \approx \dot M_{\rm w}/(2\pi r v \sin\theta_0)$, which does not depend on the solid angle of the wind: a narrower wind is denser but also thinner in $z$.
+The photosphere keeps its radial extent ($r = 84$--$8.3\times10^3\,\rin$) but is lifted onto the bowl, to $z \le 4.1\times10^3\,\rin$ (flat disc: $716\,\rin$).
+The advection ratio $\taup v_{\rm w}/c$ changes by the same 12--15\%, and the energy budget is unchanged, so the wind temperature changes by about 10\% or less.
+Above the flat top a gap without wind opens, of height $\approx H_1(r - R_{\rm b})$; light from the flat top at $i > \theta_{\rm d}$ escapes through it without meeting the wind.
+
+\textbf{The beaming inside the funnel hardly changes.}
+In the Monte Carlo of the 43 runs of the revised table with $\theta_{\rm c} = 45.6^\circ$, only 0--10\% (median 2\%) of the light emitted inside $\Rsph$ leaves at $i > 63.4^\circ$, whereas 51--97\% (median 73\%) of all the light already escapes inside the funnel.
+Even if the bowl sent all the light it intercepts into the funnel, $L_{\rm iso}$ at $i < \theta_{\rm c}$ would rise by about 3\% (median) and at most 17\%.
+The collimation is set by the wind funnel, not by the thickness of the disc.
+The slim disc adds a second occultation edge at $\theta_{\rm d} = \arctan(1/H_1) = 63.4^\circ$: beyond it the bowl rim hides the centre and the inner wind, $L_{\rm iso}$ falls by about 25\% (median, up to 60\%), and the spectrum becomes softer.
+% H_1 = 0.5: arctan(2) = 63.4 deg. Of the 182 best fits of the previous round, 13 have i > 63.4 deg (same document, Sect. 4).
+Of the 182 best fits of the previous round, 13 have $i > 63.4^\circ$.
+To implement this geometry, the table of the correction would need a new axis, $\theta_{\rm d}$, and the visibility would need to describe the gap.
+
+\begin{figure*}
+\centering
+\includegraphics[width=0.86\textwidth]{slim_disc_streamlines.pdf}
+\caption{Wind of the NGC5408 BH3a fit (run \code{mc28\_0p3-10keV}; $M = 19.9\,M_\odot$, $\log\dot m_0 = 2.153$, $\dot m_{\rm in}/\dot m_0 = 0.609$, $\beta_{\rm w} = 2.68$, $\omf = 0.7$, $\Rsph = 1924\,\rin$, $\Rtrap = 1570\,\rin$) above a flat disc (a, b) and a slim disc, Eq.~\eqref{eq:slim_disc} with $H_1 = 0.5$, $H_2 = 0.05$ (c, d), in linear (units of $\Rsph$) and logarithmic (units of $\rin$) axes.
+Thin lines: streamlines; blue: the funnel wall; colour: the wind density; green: the surface $\taup = 1$; brown: the disc.
+The slim disc is planned, not implemented.
+Made with \code{docs/scripts/plot\_slim\_disc\_streamlines.py} (code commit b2dc222).}
+\label{fig:slim_disc}
+% figure: ULXspectra-mc docs/figures/slim_disc_streamlines.pdf, commit b2dc222 (described in docs/slim_disc_geometry.md, 1896e10)
+\end{figure*}
+
+\begin{figure*}
+\centering
+\includegraphics[width=0.8\textwidth]{slim_disc_streamlines_columns.pdf}
+\caption{Flat against slim disc for the wind of Fig.~\ref{fig:slim_disc}: (a) $\taup$ from the top to the disc surface, (b) the peak density on each vertical, against $r$.
+The spike at $\Rsph$ comes from the outermost streamline, which runs along the disc surface, in both geometries.
+Made with \code{docs/scripts/plot\_slim\_disc\_streamlines.py} (code commit b2dc222).}
+\label{fig:slim_disc_columns}
+% figure: ULXspectra-mc docs/figures/slim_disc_streamlines_columns.pdf, commit b2dc222
+\end{figure*}
+
+\subsection{Monte Carlo check of the best fits}
+\label{app:mc:bestfits}
+% Source: ULXspectra-mc summaries/mc_check_table6.tsv (f41efec; script docs/scripts/mc_table/check_best_fits.py), Table 6
+%         docs/data/table6_best_fits.md (b8e8f07), for_paper_session Notes 15-19. Final round, C model of the 200-run table.
+%         v0 text (round mc_0p3-10keV, 29 fits, 117- and 145-run tables): archive/archive.tex, block 2026-11-28.
+
+We checked each best fit of Table~\ref{tab:bestfit_params} by a Monte Carlo run with its parameters ($10^5$ or $10^6$ packets); none of these runs is in the table of the correction.
+We compare the packets that leave within $\cos i \pm 0.05$ with the model averaged over the same range of $\mu$, at the energies of the fitted data, and compute the rms deviation of the data from the model multiplied by the ratio of the Monte Carlo to the model, that is, how well the same parameters fit if the spectrum is that of the Monte Carlo (Table~\ref{tab:bestfit_params}, column rms).
+% source: mc_check_table6.tsv columns n_mc, Liso_off, Liso_on, ratio_min/max, chi2_fit, chi2_mc; Table 6 notes
+
+With the correction, the bolometric $L_{\rm iso}$ of the model agrees with the Monte Carlo to within 10\% for all fits, inside the funnel and beyond its edge, whereas without it the model funnel is too faint, by up to a factor of 3.5.
+In the band of the data the two spectra differ most at the ends of the band and for the poorest fits.
+With the Monte Carlo spectrum, all fits stay within 0.055\,dex of the data, except the three poorest ones (M101ULS, M51ULS and NGC247SS over 0.3--10\,keV), whose misfit is larger than the transfer correction.
+% source: mc_check_table6.tsv: Liso_on 0.925-1.10 (NGC1313H NS5r 0.925, NGC6946 BH3a 1.10); Liso_off inside the funnel
+%         1.50-3.49 (NGC55, NGC7793, NGC1313B, NGC1313H; HolmIX BH2 0.999); band ratio 0.70-1.35 (M51ULS NS6r 0.70,
+%         M101ULS BH3a 1.35); rms with MC 0.016-0.054 except M101ULS 0.199, M51ULS 0.180, NGC247SS BH4a 0.233 (Note 16).
+
+Two of the fits of the first round that were seen almost edge-on (NGC247S BH4a and M101ULS BH4a) failed this check; neither is a best fit in the final round, and the final-round fit of NGC247S with BH4a passes it.
+Over 0.3--10\,keV the lowest $\chi^2$ of NGC247SS is reached by the NS presets near edge-on, through light of the central emitter reflected towards the plane of the disc; the Monte Carlo gives several times less of this hard light, so these fits are rejected (Sect.~\ref{sec:fitting:data}).
+% source: Note 18 item 7 (NGC247S BH4a mc28: i = 72, theta_c = 69, MC/C 1.03-1.11, rms 0.012 -> 0.028 dex);
+%         Note 15 (NGC247SS NS5ar/NS5r, i = 86 deg: MC/C = 0.06-0.1 at 2-8 keV).
+
+For the three fits at the funnel edge (Table~\ref{tab:bestfit_params}) the window $\cos i \pm 0.05$ crosses the edge, so the check compares averages across the edge rather than the spectrum at the fitted inclination.
+% source: Note 19; Note 18 item 1 (NGC5408: MC/model 1.00).
+
+Figure~\ref{fig:best_fits_mc} (Sect.~\ref{sec:results:overview}) shows the spectra of the best fits of Table~\ref{tab:bestfit_params} against the Monte Carlo for the same parameters.
+% figure: f41efec (Note 18 item 1).
+
+\subsection{Fits with and without the correction: HolmIX}
+\label{app:mc:nomc}
+
+Figure~\ref{fig:holmix_mcnomc} shows the fits of HolmIX with BH3a, made with and without the transfer correction, discussed in Sect.~\ref{sec:results:mcnomc}, and the wind and disc components of the model spectrum.
+
+\begin{figure}
+\centering
+\includegraphics[width=\columnwidth]{HolmIX_mc_vs_nomc_BH3a.pdf}
+\caption{HolmIX fitted with BH3a over 0.3--10\,keV with (blue) and without (orange) the transfer correction: the SED (black, grey outside the fitted band), the model total (solid), wind (dashed) and disc (dotted) components and the model at the data energies (points); the fitted band is shaded.
+Lower panel: $\log$(model/data), with $\pm0.08$\,dex shaded.
+{Without the correction the wind of the fit is not seen, so that model has no wind component and its disc component lies under its total.}}
+\label{fig:holmix_mcnomc}
+\end{figure}
+% figure: ULXspectra-mc docs/figures/HolmIX_mc_vs_nomc_BH3a.pdf, docs/scripts/plot_mc_vs_nomc.py (one-preset mode), commit d349619 (Note 21: out-of-band SED drawn in two parts; was e13c491)
+%         (Note 18 item 3): mc28_0p3-10keV (chi2 10.0, i = 2 deg) and nomc32_0p3-10keV (a650c54, mc_transfer = 0; chi2 35.5).
+%         v0: e402ace (mc_0p3-10keV, nomc_0p3-10keV).
