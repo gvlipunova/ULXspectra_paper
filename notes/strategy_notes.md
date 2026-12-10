@@ -1284,7 +1284,7 @@ Asked by the strategy session: the 22 remaining toll MCMC dirs back toll_review 
 ## Note 97 (2026-12-10 11:19): all-element edge opacity (a3-all) done (developer diagnostic C0; think session reports 66010d1, relayed by the strategy session)
 
 1. Method: edges only, XSTAR's ion fractions for 30 elements at all stages; stored bests, no MCMC.
-2. Check against XSTAR's line-free bound-free opacity at 10 points: 0.85–1.13 keV within 0.04 dex; 0.5–0.85 keV 0 to −0.44 dex (Ni from excited levels missing); 0.3–0.4 keV at the hot points +0.5 to +1.9 dex from H I / He II, where XSTAR's own outputs disagree with each other (asked the XSTAR session).
+2. Check against XSTAR's line-free bound-free opacity at 10 points: 0.85–1.13 keV within 0.04 dex; 0.5–0.85 keV 0 to −0.44 dex (Ni from excited levels missing); [the reference here, XSTAR's line-free rebuild, had the Li-like edges ×20–40 too strong (Note 107); the explanation "Ni from excited levels missing" is WITHDRAWN] 0.3–0.4 keV at the hot points +0.5 to +1.9 dex from H I / He II, where XSTAR's own outputs disagree with each other (asked the XSTAR session).
 3. Classes of the 18 wind fits (dominates / matters / negligible): 8/2/8, with Doppler 7/3/8; without H/He edges 8/1/9, with Doppler 7/2/9.
 4. The 8 open fits (Note 72):
    - negligible in every case: NGC247SS BH3a (both bands), NGC55 BH0, NGC55 BH3a, NGC247S BH0;
@@ -1383,7 +1383,7 @@ Companion to the inventory in notes/v1_P07star_inventory.md (Note 99).
 
 - Cause: XSTAR's edge-list output prints all photoionization channels of a level at the ground threshold, including channels to excited final states (inner-shell). Its opacity routine places them correctly, so XSTAR's total opacity is right.
 - Effect: the 2026-12-09 line-free rebuild put them all at threshold; the Li-like S XIV, Si XII, Ar XVI, Ca XVIII and Ni XVIII edges came out ×20–40 too strong.
-- Withdrawn: "0.3–0.85 keV is a real continuum from trace L-shell S (S XIV), Si, Ni, Ar". Marked WITHDRAWN where quoted: Note 78 item 1 and its bearing line, Note 105 (Ni item), Note 106 (XSTAR edge-list gap).
+- Withdrawn: "0.3–0.85 keV is a real continuum from trace L-shell S (S XIV), Si, Ni, Ar". Marked WITHDRAWN where quoted: Note 78 item 1 and its bearing line, Note 97 item 2 (0.5–0.85 keV explanation), Note 105 (Ni item), Note 106 (XSTAR edge-list gap).
 - Corrected picture at 0.5–0.85 keV:
   - the bound-free is led by N VII and C VI, then O VII–VIII; S, Si and Ar are 2–3× lower; Ni is minor;
   - at T_w,raw 10^5.9–6.1 K, line clusters at ~0.6 and 0.8–0.85 keV raise XSTAR's R_cont 5–41× above the line-free opacity;
