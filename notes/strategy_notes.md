@@ -1023,7 +1023,7 @@ Source: ULXspectra-sc 1f83aef (local), `docs/sc_xstar/a3/README.md`. The 23 test
 ## Note 75 (2026-12-09 14:05): pushes done; toll caveat written in all four places (think session, relayed by the strategy session)
 
 - Pushed: sc-xstar 1f83aef; mc-transfer-corrections ea72d0e (carrying 83c1630).
-- Decision 51 done: the Note 60 caveat (NGC 5408 BH3a ran with the mass-scaled toll) is written in all four places: 402e608 in the "paper repo" (relay wording; not found in local clones of ULXspectra_paper or the low-wind repo at 14:00), figure title now "NGC 5408 BH3a geometry, mass-scaled toll", numbers unchanged; ULXspectra-mc 3f06b7a, Note 60 item 3.
+- Decision 51 done: the Note 60 caveat (NGC 5408 BH3a ran with the mass-scaled toll) is written in all four places: 402e608 in the "paper repo" (relay wording; not found in local clones of ULXspectra_paper or the low-wind repo at 14:00) [Updated 2026-12-10: pushed as 695333e (402e608 rebased onto 60ede02, same content); cite 695333e], figure title now "NGC 5408 BH3a geometry, mass-scaled toll", numbers unchanged; ULXspectra-mc 3f06b7a, Note 60 item 3.
 - Both caveat commits are local; pushing them is decision 53.
 
 ## Note 76 (2026-12-09 14:05): refit round on C44 running; stage-1 run plan from x_w; toll fits not yet stopped (relayed by the strategy session)
@@ -1183,3 +1183,21 @@ Files local in ULXspectra-p07s; P07*'s Note 64 in its `docs/for_paper_session.md
 2. Controls: the 6 other fits with θ_c > 78.5° but i ≤ θ_c give exactly 0 (HolmII, HolmIX, NGC6946); the criterion separates the affected fits cleanly.
 3. Summary figure: `docs/c44/round_check/round_summary.png/.pdf`; the round against steps 1 and 2 per source and branch, NGC247SS rows marked withheld.
 - Paper consequence: small. The old NGC247SS BH4a 0.3–1.7 keV fit (0.08 of its bolometric light from copied rows) is not in tab:bestfit_params (that row is BH2); it appears only in figs. chi2_all and the fits overview of v1. The M101ULS BH4s χ² 42 mode (P07*, not in the paper) needs this caveat if it is ever quoted.
+
+## Note 88 (2026-12-10): author's decisions for the paper (relayed by the strategy session; author's words quoted); written into v2 (bcd37c2)
+
+- "yes add to paper: "Caveat for the paper, whatever you decide: at μ < 0.14 every lookup gives the NS central emitter about 0.7 dex too much 3 keV light,""
+  → sections_v2/A3_monte_carlo.tex (new v2 copy of App. D; main_v2.tex now inputs it), end of the "revised table" paragraph in app:mc:table: fits concerned NGC247SS NS6s (edge-on fits) and one edge-on M101ULS NS6s minimum; NS7s (dip 0) not covered.
+- "keep the v1 fits throughout v2 with a footnote until the v2 refit round replaces all rows; add footnote" (decision 58, option 2)
+  → note at the end of the tab:bestfit_params footnotes and one sentence in the fig:chi2_overview and fig:chi2_all captions: v1 fits until the v2 refit round; NGC247SS 0.3–10 keV BH4a: current table χ² 1318 at that point, C36 refit 302; 11 NS fill-check fits Δχ² −91 to +73, no ranking change.
+- "decision 57 - yes,  i agree"
+  → sections_v2/A3_monte_carlo.tex, after the sentence on filled table cells: borrowed MC profiles, next-lower-node copies, BH-disc profiles at the 31.8° node with 0.22% weight, up to 47% of 3–10 keV light in 11 old NS fits; single-node rule at the next table-code change.
+- "limits ω ≥ 0.20, so the funnel is not too thick"
+  → a model-space choice of the author, not a fit result. BH4a/BH4s from now on have ω ≥ 0.20 (θ_c ≤ 78.5°). The M101ULS BH4s χ² 42 mode (θ_c 84°) is no longer in the model space. Written in sections_v2/parameters.tex (presets paragraph) and the BH4s row of tab:fitpresets.
+  - P07* is listing old and new BH4a/BH4s fits with ω < 0.20; any cited one is marked "pending (ω limit)". v2 cites none at present (NGC247SS 0.3–10 BH4a has Ω_w/4π 0.30).
+- v1 (main.tex, sections/, versions/main_v1.pdf) unchanged. main_v2.tex builds without errors.
+
+## Note 89 (2026-12-10 10:57): decision-53 caveat commits pushed (think session, checked on origin by the strategy session)
+
+- ULXspectra-mc 3f06b7a: Note 60 item 3, heading "geometry, mass-scaled toll".
+- "Paper repo" (as relayed): the caveat commit is now 695333e (402e608 rebased onto 60ede02, same content); cite 695333e, not 402e608. 60ede02 (stage-1 run plan) also pushed.
