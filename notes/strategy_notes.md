@@ -1259,3 +1259,10 @@ Asked by the strategy session: the 22 remaining toll MCMC dirs back toll_review 
    - against the old 1.5 x_launch tallies the differences are noise, except the first 1–4 rings, which the old runs fed from inside x_w.
 3. Rings whose colour comes from disc inside x_w: the first 1–5 rings of each fit; power share ≤ 7% in 14 of 17 fits; HolmII BH1s 11%, HolmII BH4s 19%, NGC5408 BH4s 31%. Not a double count: this is what C_T is meant to correct (cf. Note 71).
 4. Correction to Note 76 item 2: the model's own ψ = τ⊥ v/c is ≤ 1.43 in all 17 fits; the plan's values (up to 32) came from an inversion being checked. No NS thick corner; the grid is cheaper.
+
+## Note 94 (2026-12-10 11:10): stage-1 ψ discrepancy explained (calc session, no runs; relayed by the strategy session)
+
+- Cause: the plan's ψ came from inverting the ring colour T_w,raw against the stored disc temperature after the launch toll. C builds T_w,raw from the untolled T_vis at x_eff = x/(1 + ψ), times the toll factor at x_eff.
+- Check: rebuilt that way with the model's exported ψ, T_w,raw agrees to ≤ 3e-15 in all 524 wind rings of the 17 fits.
+- Size of the error: only for large ε_w. NGC1313H NS6s (ε_w 0.998): 1.43 against the inverted 29; exact for ε_w ≤ 0.52.
+- Possible paper detail: the wind colour carries the toll evaluated at x_eff, not at x. The stage-1 C_T will include that mismatch.
