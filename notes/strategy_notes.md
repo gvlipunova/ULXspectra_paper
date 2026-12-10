@@ -1271,3 +1271,30 @@ Asked by the strategy session: the 22 remaining toll MCMC dirs back toll_review 
 
 - Branch xstar-results. Contents: the README-F ×4 fix (Note 78), ion fractions of 30 elements over the grid (`grid_ions_all.npz`), and the no-line opacity at 10 points.
 - Next: the think session runs the all-element edge opacity (Note 79) on the 23 fits; no MCMC.
+
+## Note 96 (2026-12-10): author's decisions 59 and stage-1 checks, written into the drafts (relayed by the strategy session; author's words quoted)
+
+1. "Decision 59 - keep  in footnotes  those statements as a variant that was tested and rejected -" → ULX-low-wind-temperature-paper 892fc1c (local):
+   - 02_model.tex: the launch toll stated as the rule used; the mass-scaled toll, "removes the softest fits" and the eight test fits (rms ≤ 0.005 dex) moved into a footnote as a variant tested and rejected, with Nelder–Mead tests of the first-version model and "about 0, 0.1 or 0.5" for the launch toll only. The Spearman sentence (launch-toll fits) stays in the text.
+   - 06_discussion.tex: "the fits do not want a toll proportional to Ṁ_w" moved into a footnote (tested and rejected, Sect. sec:model:toll).
+   - AUTHOR suggestions only (not decided): 05_cooling wording (8.96 MK at ε_w = 0.5, 2.75 MK at 0.996; "3.5/3.0 dex" is a slope difference, level at 1.5 keV 4.3/2.5 dex); 06_discussion R_sp/r_in ≳ 100 condition for "a few per cent".
+   - The draft builds without errors; the calc session's untracked files were not committed.
+2. "get checks of the the stage-1 code, be secribed in v2 paper" → ULXspectra_paper fe46b5e (local): new v2 subsection app:mc:stage1 "Checks of the Monte Carlo for a moving wind" in sections_v2/A3_monte_carlo.tex (method and checks only, no results): launch from x_w; τ⊥ 0.985–1.000 (run stops beyond 2%); energy to 1e-5; launched power 0.998–1.000; vs 1.5 x_launch tallies noise level except first 1–4 rings; colour mapping to 3e-15 in 524 rings, ψ ≤ 1.43; first 1–5 rings coloured from inside x_w, ≤ 7% of wind power in 14 of 17 fits, up to 31% (NGC5408 BH4s). AUTHOR comment: numbers to be checked against the stage-1 README when its path arrives.
+
+## Note 97 (2026-12-10 11:19): all-element edge opacity (a3-all) done (developer diagnostic C0; think session reports 66010d1, relayed by the strategy session)
+
+1. Method: edges only, XSTAR's ion fractions for 30 elements at all stages; stored bests, no MCMC.
+2. Check against XSTAR's line-free bound-free opacity at 10 points: 0.85–1.13 keV within 0.04 dex; 0.5–0.85 keV 0 to −0.44 dex (Ni from excited levels missing); 0.3–0.4 keV at the hot points +0.5 to +1.9 dex from H I / He II, where XSTAR's own outputs disagree with each other (asked the XSTAR session).
+3. Classes of the 18 wind fits (dominates / matters / negligible): 8/2/8, with Doppler 7/3/8; without H/He edges 8/1/9, with Doppler 7/2/9.
+4. The 8 open fits (Note 72):
+   - negligible in every case: NGC247SS BH3a (both bands), NGC55 BH0, NGC55 BH3a, NGC247S BH0;
+   - M81ULS BH3a: matters;
+   - NGC247SS BH4a: dominates without Doppler, matters with it;
+   - NGC7793 NS7r: matters with H/He edges, negligible without.
+5. Unchanged: the 7 always-dominating fits still dominate, the 3 always-negligible still are. S rises for NGC247SS BH0 (2.32 → 6.36) and M81ULS BH0 (1.74 → 3.72), from the L-shell metals.
+6. Decision 61: keep or drop H/He bound-free; whether to add excited-level Ni edges.
+
+## Note 98 (2026-12-10 11:18): reruns running (P07* session reports 5496296, relayed by the strategy session)
+
+- M51ULS NS6sw rerun (decision 56, part): tag c44pool_0p3-10keV, same setup as the round run, step-2 best (χ² 72.4) added to the walker pool.
+- NGC55 BH1s resume also running. Results to follow.
