@@ -1330,3 +1330,9 @@ Companion to the inventory in notes/v1_P07star_inventory.md (Note 99).
 4. Refit plan in v1 scope: 65 new C44 runs, ~660 core-h, 4–5 days; smaller option 23 runs in 2.5 days. Decision 62.
 5. R_sph edge-fix reference for the model text: commit e9fa1a9 (README "P07star profile" and its CHANGELOG entry), not presets_for_ULX_conf.txt (inventory item 5.2 corrected).
 - Paper consequence (for the author): with P07* only, the family verdict of fig:chi2_overview changes for HolmIX and NGC300 (BH → NS), and several soft sources fit worse (M81ULS 0.18 → 57 at a step-1 point, NGC247S 0.121 → 1.1, NGC247SS 0.3–1.7 keV 1.05 → 8.28). M51ULS remains under the identity hold.
+
+## Note 101 (2026-12-10 11:34): NGC5408 BH2 drift traced to C36; M81ULS prior-edge check (P07* session reports 4a7f526, 27f4d8f, relayed by the strategy session)
+
+- NGC5408 BH2: the paper's stored χ² 2.49 becomes 7.85 at commit 428984d (C36 table, τ bins above 100 split; an intended change, recorded at install). A converged C36 refit exists: ULXspectra-refit36 results/mcmc_NGC5408.BH2.mc36_0p3-10keV, χ² 2.227 (checked in best_params.txt); log M 0.89, log ṁ₀ 3.17, i 45.9°, r_in 2.52, ε_w 0.010. Like NGC247SS BH4a, the paper's row is pre-C36.
+  → v2 (51ebc19): added to the v1-fits footnote of tab:bestfit_params and to the fig:chi2_overview / fig:chi2_all caption sentences (decision 58).
+- M81ULS: the P07* step-1 points sit at the prior bounds (log ṁ₀ 5, r_in 20), but χ² rises beyond the bounds on every line tested, so the misfit (57 against v1 0.18) is not caused by the prior. An MCMC could still find another mode.
