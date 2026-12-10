@@ -1171,3 +1171,15 @@ Source: ULXspectra-sc 8bcaec4 (local).
 2. Not converged (cap): M51ULS NS6sw, NGC300 NS6sw, the three NS7sw above, NGC55 BH1s.
 3. Withheld: NGC247SS NS6s/NS7s until decision 52.
 4. Held: M101ULS BH4s (decision 52); the M51ULS NS6sw rerun (decision 56).
+
+## Note 87 (2026-12-10 04:16): 84.3° node-copy flag table and round summary figure (developer status until decisions 52, 56, 57; P07* session reports 6366e27, d236b6d, relayed by the strategy session)
+
+Files local in ULXspectra-p07s; P07*'s Note 64 in its `docs/for_paper_session.md`.
+
+1. 84.3° node-copy share (fit's own lookup / C44) at 1, 3, 8.6 keV and bolometric; three fits meet θ_c > 78.5° and i > θ_c:
+   - M101ULS BH4s step-1 χ² 42 mode: 0.16/0.28, 0.75/0.96, 0.95/0.99; bolometric 0.60/0.64. Its hard light is almost entirely from copied 78.5° profiles.
+   - NGC247SS BH4s 0.3–1.7 keV step 1: ≤ 0.07; bolometric 0.03.
+   - Old NGC247SS BH4a 0.3–1.7 keV: 0.13/0.12 at 1 keV, 0 above; bolometric 0.08/0.06.
+2. Controls: the 6 other fits with θ_c > 78.5° but i ≤ θ_c give exactly 0 (HolmII, HolmIX, NGC6946); the criterion separates the affected fits cleanly.
+3. Summary figure: `docs/c44/round_check/round_summary.png/.pdf`; the round against steps 1 and 2 per source and branch, NGC247SS rows marked withheld.
+- Paper consequence: the old NGC247SS BH4a 0.3–1.7 keV fit (v1/v2 tab:bestfit_params) has 0.08 of its bolometric light from copied rows — a possible footnote under decision 58 option 2.
