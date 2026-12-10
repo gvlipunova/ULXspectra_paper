@@ -1390,3 +1390,10 @@ Companion to the inventory in notes/v1_P07star_inventory.md (Note 99).
   - at hotter and at cool dense points the factor is 1.2–2.1.
 - Unchanged: 0.85–1.13 keV is the Fe L line floor; He II needs the 1s population (Note 105).
 - What is used: the think session's Verner-edge opacity (a3-all, Note 97) agrees with XSTAR's total between the line clusters; it is the continuum measure.
+
+## Note 108 (2026-12-10 ~12:30): pushes after the author's "push c9d8bf2, and the hash list" (checked on origin by the strategy session)
+
+- ω prior (0.2, 0.85): p07-star 8e2caa7, the cherry-pick of c9d8bf2 alone; cite 8e2caa7 from now on (decision 60 done; v2 source comment in sections_v2/parameters.tex updated).
+- Low-wind paper main: 695333e..fbcd307, 8 commits including 892fc1c (decision 59) and the stage-1 code and README (26839ee, 755bb89).
+- ULXspectra stage1-tally: new branch at 1521bf2.
+- ULXspectra_paper: held, waiting for the author (98 unpushed commits; pushing any named commit carries its unnamed ancestors).
