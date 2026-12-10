@@ -254,6 +254,25 @@ The spherical central emitter (NS7s) is not covered by this check.}
 % STATUS (2026-11-28): final round done: mc28/mc28b/mc28c/mc30 (190 runs) and mc32 (200 runs); Table 6 and all fit figures
 %         use it. v0 (tag v0) used the 117-run table.
 
+% v2 (author 2026-12-10: "get checks of the the stage-1 code, be secribed in v2 paper"): method and checks only, no stage-1 results yet
+\vtwo{\subsection{Checks of the Monte Carlo for a moving wind}
+\label{app:mc:stage1}
+The correction for a moving wind (Sect.~\ref{sec:disc:moving}) will be calibrated with a second Monte Carlo calculation, which follows photons from the disc under the wind up to the surface $\taup = 1$ in the model's own wind.
+We describe here its method and its checks; its results are not yet available.
+The photons are launched from the disc under the wind, from the inner edge $x_{\rm w}$ of the first wind ring outward, with the power that the model assigns to the wind, so that no photon starts under the inner rings that have no surface $\taup = 1$ above them.
+The calculation builds the wind in its own code, and its vertical optical depth reproduces that of the model within 0.985--1.000 in all 17 fits with a wind; each run repeats this check and stops if the difference exceeds 2\%.
+Energy is conserved: the escaped, recaptured and absorbed power add up to the launched power to $10^{-5}$, and each escaped photon crosses the surface once outward, net.
+The launched power is 0.998--1.000 of the power the model gives to the wind.
+Compared with earlier runs that launched photons from $1.5$ times the launch radius, the rings and colour temperatures are identical, and the differences are at the level of the noise (median 0.5--0.9 standard deviations), except in the first 1--4 rings, which the earlier runs fed from inside $x_{\rm w}$.
+The model gives each wind ring the colour of the disc at the shifted radius $x/(1 + \psi)$, with $\psi = \taup v/c$ and the wind toll taken at that radius; the calculation reproduces these colours to $3\times10^{-15}$ in all 524 wind rings, and $\psi \le 1.43$ in all the fits.
+In the first 1--5 rings of each fit the colour comes from the disc inside $x_{\rm w}$, which the calculation does not launch; these rings carry at most 7\% of the wind power in 14 of the 17 fits, and up to 31\% (NGC~5408 BH4s).
+The correction of the colour temperature is meant to correct this.}
+% source: calculation session, 2026-12-10 11:05 (reports cdda7a2) and 11:10 (no runs), relayed by the strategy session;
+%   code: ULXspectra stage1-tally 1521bf2 (C interface: ring edges, psi, theta, z_disc, x_sp), ULX-low-wind-temperature-paper
+%   26839ee (tally script launching from x_w, coverage scan); README surface_tally/stage1/ in the low-wind repo (path to be sent);
+%   x_w per fit: Note 68 (387db21); author's decision 49 (launch from x_w); notes/strategy_notes.md Notes 68, 71, 93, 94
+% AUTHOR: exact numbers to be checked against the stage-1 README once its path arrives
+
 % ===== Held-out checks: whole subsection, Tables tab:mc_heldout_bh and tab:mc_heldout_ns (switch \ifheldout in main.tex)
 \ifheldout
 \subsection{Held-out checks of the correction}
