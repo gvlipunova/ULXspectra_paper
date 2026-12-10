@@ -1474,3 +1474,10 @@ Companion to the inventory in notes/v1_P07star_inventory.md (Note 99).
 - Suggested methods text (for the v2 refit description, not yet in the paper): "starting walkers: the 200 lowest-χ² points of 5000 prior draws, supplemented by previously found best fits of the same preset".
 - This refines the 2026-12-07 rule (new fits start from prior walkers only, no --init-from ball): prior walkers stay the base; known bests join the pool.
 - The night CPU cap was raised to 12 until 06:00 on 2026-12-11.
+
+## Note 118 (2026-12-11): decision 64, the τ factor of the stage-1 table (author's words quoted; relayed by the strategy session)
+
+- "Decided 64 : : (b), then targeted runs where it fails."
+- Stage-1 table: C_T tabulated as C_T·(τ⊥/τ_0)^(−0.193) in (θ_c, x/x_sp, ψ), from the existing runs (Note 116). C_L stays in three variables.
+- Check against the held-out set A; extra τ runs only in cells where it fails.
+- For the v3 model text: the temperature factor carries an explicit τ⊥^0.19 dependence, fitted on 4 families (slope 0.18–0.21). Not in the v2 text.
