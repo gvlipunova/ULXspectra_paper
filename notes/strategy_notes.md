@@ -1298,3 +1298,10 @@ Asked by the strategy session: the 22 remaining toll MCMC dirs back toll_review 
 
 - M51ULS NS6sw rerun (decision 56, part): tag c44pool_0p3-10keV, same setup as the round run, step-2 best (χ² 72.4) added to the walker pool.
 - NGC55 BH1s resume also running. Results to follow.
+
+## Note 99 (2026-12-10): author's decisions on v1 scope, capped runs and ω (relayed by the strategy session; author's words quoted)
+
+- "for version v1 of the paper; what would change if we limit all models to BH1s, BH4s, NS6sw/n, NS7sw/n.  If needed  plan refits within the scope of v1 version (so no fast-wind-correction and no absorption checks)."
+  → read-only inventory in notes/v1_P07star_inventory.md (tables, figures, text, model sections; each marked replace from P07* fits / refit / remove / keep; the P07* model text needed). The P07* session does the matching χ² analysis and refit plan.
+- "run other capped runs at low priority;" → the 4 remaining capped C44 round runs (NGC300 NS6sw; NS7sw of NGC1313B, NGC1313H, NGC300) resumed at low priority.
+- "I do not beleive this result anyway (Old M101ULS BH4a ...). Set 0.20 limit on  ω" → bound 0.20 exactly, for every ω-free preset (BH4a and BH4s). v2 (29f1089): stated for both presets in sections_v2/parameters.tex and the BH4/BH4a and BH4s rows of tab:fitpresets; ω sentence in the fig:chi2_all caption (HolmII, NGC247SS 0.3–1.7 keV, M101ULS BH4a with ω < 0.20; χ² inside the bound 1.38 → 1.57, 9.63 → 12.3, 219.4 → 220.4, Note 92); first-round M101ULS BH4a (ω = 0.10) marked outside the limit at sections_v2/10_results.tex (with/without correction) and sections_v2/A3_monte_carlo.tex (first-round MC check).
