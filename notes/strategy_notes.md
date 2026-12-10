@@ -1160,3 +1160,14 @@ Source: ULXspectra-sc 8bcaec4 (local).
    - All predate C36 (428984d, 2026-12-05). v1 is frozen; v2 marks these captions "Preliminary: fits of version 1".
 - No paper change until the author decides (v2 could carry the mc36 refit with a note, or keep v1 values as the preliminary reference).
 - Decision 58 (strategy, 2026-12-09 ~23:00): (1) swap in the mc36 refit (302) for the NGC247SS 0.3–10 keV BH4a row now; or (2) keep the v1 fits throughout v2, with a footnote on that row and on the 11 NS fill-check rows (Note 84), until the v2 refit round replaces every row. Strategy recommends (2): one code version per table, since C32, C36 and C44 move other rows too. v1 and v2 unchanged until the author decides.
+
+## Note 86 (2026-12-10 04:14): C44 refit round complete, all 25 runs ended (developer status until decisions 52 and 56; P07* session reports 012903b, relayed by the strategy session)
+
+1. Last NS7sw runs, all at the 5000-step cap, not converged:
+   - NGC1313B 7.777 (i 62.9°, ε_w 0.45);
+   - NGC1313H 9.649 (i 63.3°, ε_w 0.87);
+   - NGC300 0.734 (i 60.1°, ε_w 0.08).
+   Each is below its NS7sn (10.06 / 10.17 / 57.29) but above the source's NS6s best (2.335 / 0.565 / 0.342).
+2. Not converged (cap): M51ULS NS6sw, NGC300 NS6sw, the three NS7sw above, NGC55 BH1s.
+3. Withheld: NGC247SS NS6s/NS7s until decision 52.
+4. Held: M101ULS BH4s (decision 52); the M51ULS NS6sw rerun (decision 56).
