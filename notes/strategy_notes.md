@@ -1343,3 +1343,10 @@ Companion to the inventory in notes/v1_P07star_inventory.md (Note 99).
 - The planned regular grid (Note 76) covers only 41 of the 60 table cells occupied by the section C fits, and has duplicates: NS7s rings are identical to NS6s, and m, η_magn and β_w barely change the rings.
 - New design: 42 grid runs chosen by set cover with τ⊥,max ≤ 20 (≥ 3 runs in 55 cells, ≥ 2 in 58 of 60), plus the 17 own-geometry runs; ~2 CPU-h in all, plus a 5e4-packet bound run first for NGC1313H NS6s (τ⊥ 350).
 - The strategy session approved it as within the author's decision 54, with cells carrying posterior mass added. (This session has no relayed record of decision 54 being decided; Note 76 listed it as open.)
+
+## Note 103 (2026-12-10 11:42): stage-1 MC runs started (developer status, no results; calc session reports ef284d8, relayed by the strategy session)
+
+- 78 runs: NGC1313H NS6s at 5e4 packets, 16 own-geometry runs, 61 grid runs. Expected done ~12:45–13:00.
+- Grid extended from 42 to 61 runs to cover the cells carrying the step-2 posterior mass, not only the bests: 115 of 116 posterior cells and 59 of 60 best cells have ≥ 2 runs.
+- Caveats for later use of the table: some posterior samples lie below the first θ_c node (41.9°), where the table extrapolates; posterior τ⊥ reaches 200–430 while the grid stops at 20 (a small τ-dependence test is planned).
+- Started under the strategy session's reading of decision 54 (Note 102); this session has no relayed record of the author deciding 54.
