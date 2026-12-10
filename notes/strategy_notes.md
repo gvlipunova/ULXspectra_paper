@@ -1266,3 +1266,8 @@ Asked by the strategy session: the 22 remaining toll MCMC dirs back toll_review 
 - Check: rebuilt that way with the model's exported ψ, T_w,raw agrees to ≤ 3e-15 in all 524 wind rings of the 17 fits.
 - Size of the error: only for large ε_w. NGC1313H NS6s (ε_w 0.998): 1.43 against the inverted 29; exact for ε_w ≤ 0.52.
 - Possible paper detail: the wind colour carries the toll evaluated at x_eff, not at x. The stage-1 C_T will include that mismatch.
+
+## Note 95 (2026-12-10): XSTAR b60cf2b pushed (decision 55; checked by the strategy session)
+
+- Branch xstar-results. Contents: the README-F ×4 fix (Note 78), ion fractions of 30 elements over the grid (`grid_ions_all.npz`), and the no-line opacity at 10 points.
+- Next: the think session runs the all-element edge opacity (Note 79) on the 23 fits; no MCMC.
