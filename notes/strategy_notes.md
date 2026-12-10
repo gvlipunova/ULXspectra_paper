@@ -1410,3 +1410,47 @@ Companion to the inventory in notes/v1_P07star_inventory.md (Note 99).
   - plus the 7 that always dominate and the 3 always negligible (Note 72).
 - Check against XSTAR: at 0.5–0.85 keV the edge opacity lies between XSTAR's ground-channel and all-channel rebuilds, and within −0.36 to +0.05 dex of XSTAR's total at 8 of 10 points. The remaining gap is the Li/Be-like 2s edges of S, Si, Ar and Ca; the strategy session has asked the XSTAR session.
 - Decision 61 is thereby a correction (1s rule), as Note 105 said.
+
+## Note 110 (2026-12-10): v3 milestone; ULXspectra_paper pushed
+
+- Author: "write v3 into the plan and on the map as the next milestone; ask to add to short versions-readme to paper; then push." → versions/readme.txt v3 entry (7a1bdbe): v2 plus the moving-wind (stage-1) correction in the model; absorption as a diagnostic class per fit, not in the likelihood; absorption in the model a later version.
+- Pushed ULXspectra_paper main 6358712..7a1bdbe (102 commits: strategy_notes Notes 25–109, notes/v1_P07star_inventory.md, versions/readme.txt, main_v2.tex and sections_v2 edits), after the author confirmed in this session.
+
+## Note 111 (2026-12-10): XSTAR rebuild from its own cross-section tables (XSTAR session, fab739c local; revises Note 107 on which ions lead)
+
+- The line-free rebuild had picked inner-shell records for the Li-like 2s edges; with the correct outer-shell records the true continuum lies between the two earlier rebuilds and agrees with the Verner edge opacity.
+- Agreement with XSTAR's total at 0.7 keV, between the line clusters: −0.06 to +0.35 dex at all 10 points.
+- Leading bound-free at 0.5–0.85 keV: N, C, S and Si with similar weights; S leads at three points (g0067, g0162, g0195), O at the cool dense points. "S leads" was not wrong everywhere; the ×20–40 overstatement was the problem (Note 107 "led by N VII and C VI ... S, Si, Ar 2–3× lower" revised accordingly).
+- Line clusters at 0.6 and 0.8–0.85 keV raise XSTAR's total 3.5–28× at T_w,raw 10^5.9–6.1 K; elsewhere 0.87–1.5.
+- XSTAR data gap: no S XIV 2s opacity at 0.707–0.80 keV (its table starts at 801 eV); same for Ar XVI, Ca XVIII, Mg X, Ne VIII. The Verner edges include it.
+- No change to the absorption classes.
+
+## Note 112 (2026-12-10): decision 61 accepted (author's words quoted)
+
+- "61 -  accept,  though I do not fully understand the risks".
+- Default opacity for the absorption diagnostic (C0): Verner edges with XSTAR ion fractions, 1s-population share for H I and He II. No Ni change. NGC7793 NS7r borderline.
+- Developer diagnostic, not part of the fits; goes into v3 as a class per fit. Not in the v2 text.
+
+## Note 113 (2026-12-10 13:00): band check of the absorption opacity against XSTAR's table-based rebuild (think session reports f10de36)
+
+- Median dex at 9 points, our edge opacity vs XSTAR: 0.30–0.50 keV −0.20 to +0.15; 0.50–0.70 −0.04 to +0.15; 0.80–0.85 −0.07 to +0.03; 0.85–1.13 −0.09 to +0.05; 0.70–0.80 up to +0.73, entirely S XIV 2s opacity that XSTAR lacks below 801 eV (with XSTAR's S: −0.03 to +0.01).
+- H/He at 0.30–0.50 keV: ground-state share −0.20 to +0.15; whole ion up to +0.85; no H/He down to −3.35. XSTAR supports decision 61.
+- Limits of the default (for a v3 caveat): no lines (with lines the total is 1.5–2.5 dex higher at Fe L and the line clusters, the upper variant); 1s share held constant (≤ 0.32 dex at 0.3 keV); C VI and O VII shares not applied (≤ −0.36 dex at 0.4–0.6 keV, coolest points); Verner cross sections ground-state without resonances; evaluated at fixed fit parameters.
+- Classes unchanged.
+
+## Note 114 (2026-12-10 ~13:00): decision 62, the full v1-scope refit (author's words quoted); set-up
+
+- "62 - run the full v1-scope refit". These are the v2 fits: P07* presets only, C44 table, ω ≥ 0.20, no moving-wind correction, no absorption checks. Sect. 7.3 pairs: evaluation only. v2 text keeps the v1 fits with the footnote until this round replaces all rows.
+- Set-up (P07* session, 13:01): 71 runs, ~660 core-h. A: finish 6; B: BH4s ×15; C: BH1s ×14; D: NS6s/NS7s n/w for 9 rows (36 runs).
+- Code: worktree ULXspectra-v1p07, frozen at origin/p07-star bc0e790 (C44 + ω prior 8e2caa7). Data: v1 data and bands.
+- Start: random prior walkers (best 200 of 5000, seed saved), max 15000 steps. Run tags v1p07_0p3-10keV, v1p07_0p3-1p7keV.
+- Gate: at most 4 fits run until the stage-1 batch finishes tonight.
+
+## Note 115 (2026-12-10 13:48): M51ULS NS6sw pool rerun converged (P07* session reports ea23053)
+
+- Converged at 1000 steps, best χ² 72.91, against 180.8 for the capped round run.
+- Best: log ṁ₀ 2.09, log x_launch 0.056, i ≈ 0°, log η −1.33, ε_w 0.992. Posterior: log ṁ₀ 2.073 +0.021/−0.034; i 4.1 +4.1/−3.0°; log η −1.38 ± 0.16; ε_w 0.993 ± 0.001.
+- ε_w at its physical bound (≤ 1), i at 0.
+- Bimodal: the round run stayed in a no-wind mode (log x_launch 3.97, i 63°, ε_w 0, χ² 181); only the step-2 point in the walker pool reached the wind mode (Δχ² ≈ 108).
+- Paper consequence: the M51ULS row would rest on a converged C44 MCMC, NS6sw χ² 72.9 (still under the identity hold, Note 36 / B8).
+- Method caveat: random prior walkers can miss a narrow wind mode; decision 63 (seed the v1p07 pool with known bests) asked of the author.
