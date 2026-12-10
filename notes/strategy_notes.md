@@ -1481,3 +1481,9 @@ Companion to the inventory in notes/v1_P07star_inventory.md (Note 99).
 - Stage-1 table: C_T tabulated as C_T·(τ⊥/τ_0)^(−0.193) in (θ_c, x/x_sp, ψ), from the existing runs (Note 116). C_L stays in three variables.
 - Check against the held-out set A; extra τ runs only in cells where it fails.
 - For the v3 model text: the temperature factor carries an explicit τ⊥^0.19 dependence, fitted on 4 families (slope 0.18–0.21). Not in the v2 text.
+
+## Note 119 (2026-12-11 00:40): v1p07 refit queue moving (developer status; P07* session reports 7e2afba, relayed by the strategy session)
+
+- Pool points: 47 runs carry 57 known-best points (decision 63, Note 117). Check on M81ULS BH4s: the added point (χ² 57.0) is rank 1 among the 5001 prescan points and is one of the 200 starting walkers; the best random draw is 67.1.
+- Group B (BH4s) started: M81ULS, HolmIX, NGC300, NGC247SS 0.3–1.7, M101ULS, HolmII; NGC6946 next.
+- Load: 11 fits running under the night cap of 12.
