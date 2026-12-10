@@ -1050,13 +1050,13 @@ Source: ULXspectra-sc 1f83aef (local), `docs/sc_xstar/a3/README.md`. The 23 test
 Source: xstar-results b60cf2b (local on the laptop; push is decision 55).
 
 1. The extra opacity has two sources, in different bands:
-   - 0.3–0.85 keV: a real continuum. It matches XSTAR's own bound-free + ff without lines within ×1.5; dominated by trace L-shell stages of S (S XIV, 2s edge 0.71 keV), then N VII, C VI, Si XII, Ni and Ar.
+   - 0.3–0.85 keV: a real continuum. It matches XSTAR's own bound-free + ff without lines within ×1.5; dominated by trace L-shell stages of S (S XIV, 2s edge 0.71 keV), then N VII, C VI, Si XII, Ni and Ar. [WITHDRAWN 2026-12-10, Note 107: XSTAR's edge list put inner-shell channels at the ground threshold; the Li-like S XIV, Si XII, Ar XVI, Ca XVIII, Ni XVIII edges were ×20–40 too strong]
    - 0.85–1.13 keV: the Fe L line floor (Fe XIX–XXIV), 1–3 dex above the no-line opacity at log T_w,raw 6.0–6.3, and growing with coarser bins. Lines there scatter rather than absorb.
    - At cool, low-ξ points (log T ≤ 5.9) the no-line opacity itself equals R_cont.
 2. Practical: use the 0.3–0.85 keV factor or R_nolines as the continuum measure; K_cont over 0.3–1 keV is line-contaminated.
 3. README-F ×4 bug (Note 65 item 7) confirmed and fixed: with the weaker field, K_cont_F is ~4× the primary, not "nearly the same".
 4. Next: the think session builds a no-line opacity for all 30 elements from XSTAR's ion fractions and reruns the 23 fits.
-- Bearing on Notes 64 and 72: the edges-only list missed the S, N, C, Si, Ni, Ar L/K edges at 0.3–0.85 keV, and the R_cont classes include line scattering above 0.85 keV; the no-line rerun should give the class counts to quote.
+- Bearing on Notes 64 and 72: the edges-only list missed the S, N, C, Si, Ni, Ar L/K edges at 0.3–0.85 keV, and the R_cont classes include line scattering above 0.85 keV; the no-line rerun should give the class counts to quote. [WITHDRAWN 2026-12-10, Note 107: XSTAR's edge list put inner-shell channels at the ground threshold; the Li-like S XIV, Si XII, Ar XVI, Ca XVIII, Ni XVIII edges were ×20–40 too strong]
 
 ## Note 79 (2026-12-09): all-element continuum-edge opacity prepared (think session, relayed by the strategy session)
 
@@ -1368,12 +1368,25 @@ Companion to the inventory in notes/v1_P07star_inventory.md (Note 99).
 ## Note 105 (2026-12-10): XSTAR's answer on the edge-opacity questions of Note 97 (XSTAR session, local 21e5fd5, from level populations, no new runs; relayed by the strategy session)
 
 - He II: XSTAR's ion fraction counts all levels; only 10–16% of He II is in the 1s ground state, the rest in excited levels whose edges lie below 13.6 eV. Edge opacity at 0.3–0.4 keV must use the 1s population; the full fraction overestimates it 6–10×. Only H I and He II are affected among the ions that matter; L-shell ions are fully in their ground configuration.
-- Ni at 0.6–0.85 keV: from the ground 3s edges of trace Ni XVIII (608 eV) and Ni XVII (571 eV), not from excited Ni XIX.
+- Ni at 0.6–0.85 keV: from the ground 3s edges of trace Ni XVIII (608 eV) and Ni XVII (571 eV), not from excited Ni XIX. [WITHDRAWN 2026-12-10, Note 107: XSTAR's edge list put inner-shell channels at the ground threshold; the Li-like S XIV, Si XII, Ar XVI, Ca XVIII, Ni XVIII edges were ×20–40 too strong]
 - Consequence: the think session reruns the diagnostic with the 1s rule once 21e5fd5 is pushed. Decision 61 (keep or drop H/He bound-free; excited Ni edges) becomes a correction rather than a choice.
 
 ## Note 106 (2026-12-10 12:20): Ni edge check (think session reports bb0b7d4, relayed by the strategy session)
 
 - The think session's Ni XVII/XVIII 3s edges are correct (Verner, 5.1e-20 cm² at threshold; reference VERIFY before paper use).
-- The gap is in XSTAR's edge list, which implies ~45× that per Ni XVIII ion; XSTAR's own total opacity at 0.7 keV agrees with the think session's edges within 0.21 dex.
+- The gap is in XSTAR's edge list, which implies ~45× that per Ni XVIII ion; XSTAR's own total opacity at 0.7 keV agrees with the think session's edges within 0.21 dex. [WITHDRAWN 2026-12-10, Note 107: XSTAR's edge list put inner-shell channels at the ground threshold; the Li-like S XIV, Si XII, Ar XVI, Ca XVIII, Ni XVIII edges were ×20–40 too strong]
 - Consequence: XSTAR's line-free rebuild (Note 97 item 2) may overstate the bound-free at 0.7–0.75 keV. The strategy session has asked the XSTAR session which cross section its atomic data and opacity routine use.
 - No change to the absorption classes.
+
+
+## Note 107 (2026-12-10): correction from the XSTAR session on the edge list (commit 1018c7e, local; replaces its 2026-12-09 statements; relayed by the strategy session)
+
+- Cause: XSTAR's edge-list output prints all photoionization channels of a level at the ground threshold, including channels to excited final states (inner-shell). Its opacity routine places them correctly, so XSTAR's total opacity is right.
+- Effect: the 2026-12-09 line-free rebuild put them all at threshold; the Li-like S XIV, Si XII, Ar XVI, Ca XVIII and Ni XVIII edges came out ×20–40 too strong.
+- Withdrawn: "0.3–0.85 keV is a real continuum from trace L-shell S (S XIV), Si, Ni, Ar". Marked WITHDRAWN where quoted: Note 78 item 1 and its bearing line, Note 105 (Ni item), Note 106 (XSTAR edge-list gap).
+- Corrected picture at 0.5–0.85 keV:
+  - the bound-free is led by N VII and C VI, then O VII–VIII; S, Si and Ar are 2–3× lower; Ni is minor;
+  - at T_w,raw 10^5.9–6.1 K, line clusters at ~0.6 and 0.8–0.85 keV raise XSTAR's R_cont 5–41× above the line-free opacity;
+  - at hotter and at cool dense points the factor is 1.2–2.1.
+- Unchanged: 0.85–1.13 keV is the Fe L line floor; He II needs the 1s population (Note 105).
+- What is used: the think session's Verner-edge opacity (a3-all, Note 97) agrees with XSTAR's total between the line clusters; it is the continuum measure.
