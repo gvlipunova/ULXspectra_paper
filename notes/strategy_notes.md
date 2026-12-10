@@ -1305,3 +1305,28 @@ Asked by the strategy session: the 22 remaining toll MCMC dirs back toll_review 
   → read-only inventory in notes/v1_P07star_inventory.md (tables, figures, text, model sections; each marked replace from P07* fits / refit / remove / keep; the P07* model text needed). The P07* session does the matching χ² analysis and refit plan.
 - "run other capped runs at low priority;" → the 4 remaining capped C44 round runs (NGC300 NS6sw; NS7sw of NGC1313B, NGC1313H, NGC300) resumed at low priority.
 - "I do not beleive this result anyway (Old M101ULS BH4a ...). Set 0.20 limit on  ω" → bound 0.20 exactly, for every ω-free preset (BH4a and BH4s). v2 (29f1089): stated for both presets in sections_v2/parameters.tex and the BH4/BH4a and BH4s rows of tab:fitpresets; ω sentence in the fig:chi2_all caption (HolmII, NGC247SS 0.3–1.7 keV, M101ULS BH4a with ω < 0.20; χ² inside the bound 1.38 → 1.57, 9.63 → 12.3, 219.4 → 220.4, Note 92); first-round M101ULS BH4a (ω = 0.10) marked outside the limit at sections_v2/10_results.tex (with/without correction) and sections_v2/A3_monte_carlo.tex (first-round MC check).
+
+## Note 100 (2026-12-10 11:31): P07*-only v1 analysis (provisional until the refits; P07* session reports 05f88ff, ULXspectra-p07s docs/v1_p07only/summary.md, local)
+
+Companion to the inventory in notes/v1_P07star_inventory.md (Note 99).
+1. Method: 135 existing P07* bests re-evaluated under C44 on the v1 data. Step-1/2 values are upper bounds for a C44 refit.
+2. Row best χ², v1 (current code) → P07*:
+   - HolmII: BH0 0.179 → BH1s 0.315
+   - HolmIX: BH2 1.86 → NS6sn 9.64 (BH → NS)
+   - M101ULS: BH3a 98.9 → BH4s 75.7
+   - M51ULS: NS5ar 180 → NS6sw 72.8
+   - M81ULS: BH0 0.18 → BH4s 57 (step-1 point at the prior edges)
+   - NGC1313B: NS5r 2.24 → NS6sn 2.25
+   - NGC1313H: NS5r 2.21 → NS6sw 0.565
+   - NGC247S: BH3a 0.121 → BH4s 1.1
+   - NGC247SS 0.3–1.7 keV: BH2 1.05 → BH4s 8.28
+   - NGC247SS 0.3–10 keV: NS5ar 250 → NS6sn 270
+   - NGC300: BH2 0.159 → NS6sw 0.342 (BH → NS)
+   - NGC5408: BH1a 3.43 → BH4s 1.58. The stored BH2 2.49 is 7.85 with current code; that drift is being bisected.
+   - NGC55: BH0 1.19 → BH1s 1.25
+   - NGC6946: BH3a 6.26 → BH1s 7.89
+   - NGC7793: NS7r 0.597 → NS7sw 0.551
+3. Wind vs windless: windless → wind in M51ULS and NGC1313H; the soft fits keep a wind photosphere.
+4. Refit plan in v1 scope: 65 new C44 runs, ~660 core-h, 4–5 days; smaller option 23 runs in 2.5 days. Decision 62.
+5. R_sph edge-fix reference for the model text: commit e9fa1a9 (README "P07star profile" and its CHANGELOG entry), not presets_for_ULX_conf.txt (inventory item 5.2 corrected).
+- Paper consequence (for the author): with P07* only, the family verdict of fig:chi2_overview changes for HolmIX and NGC300 (BH → NS), and several soft sources fit worse (M81ULS 0.18 → 57 at a step-1 point, NGC247S 0.121 → 1.1, NGC247SS 0.3–1.7 keV 1.05 → 8.28). M51ULS remains under the identity hold.

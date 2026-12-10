@@ -85,7 +85,7 @@ The scope is v1. There is no moving-wind correction and no absorption check. The
 ## 5. Model-description text that P07* needs (new, or taken from v2)
 
 1. **The ṁ₀* link:** ṁ₀* = ṁ₀ · 6 r_g / r_in. P07 eqs. 21/23 are evaluated at the actual r_in. f_in is tied to ε_w. No wind for ṁ₀* ≤ 2.5. R_sph is matched for 2.5 < ṁ₀* < 5. v2 has eq:mdot0star and the P07* row of tab:presets (sections_v2/02_model_overview.tex).
-2. **The R_sph edge fix:** how R_sph is set near the wind onset (the matching for 2.5 < ṁ₀* < 5 and the edge correction of the code). Source: the P07* session's preset notes (p07-star docs/p07star/presets_for_ULX_conf.txt, e9fa1a9; to be confirmed with that session).
+2. **The R_sph edge fix:** how R_sph is set near the wind onset (the matching for 2.5 < ṁ₀* < 5 and the edge correction of the code). Source (confirmed by the P07* session, 2026-12-10): commit e9fa1a9, README section "P07star profile" and its CHANGELOG entry.
 3. **The n/w split:** NS6sn/NS6sw, NS7sn/NS7sw are one model, split by a prior cut on the derived ṁ₀* (no wind below the onset; ε_w fixed in the no-wind branch, where it has no effect). It is a split of the sampling, not a new physics choice (Note 59 item 4, decision 40).
 4. **ω ≥ 0.20** (θ_c ≤ 78.5°), "so the funnel is not too thick". This is the author's model-space choice, for every ω-free preset (Notes 88, 99).
 5. **Fixed values:** R_out = 10⁹ r_g, r_in ≥ 1 r_g, launch toll. Why the presets were reduced (v2 sections_v2/parameters.tex "Fewer presets, tied by the energy").
