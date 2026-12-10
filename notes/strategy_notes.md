@@ -1370,3 +1370,10 @@ Companion to the inventory in notes/v1_P07star_inventory.md (Note 99).
 - He II: XSTAR's ion fraction counts all levels; only 10–16% of He II is in the 1s ground state, the rest in excited levels whose edges lie below 13.6 eV. Edge opacity at 0.3–0.4 keV must use the 1s population; the full fraction overestimates it 6–10×. Only H I and He II are affected among the ions that matter; L-shell ions are fully in their ground configuration.
 - Ni at 0.6–0.85 keV: from the ground 3s edges of trace Ni XVIII (608 eV) and Ni XVII (571 eV), not from excited Ni XIX.
 - Consequence: the think session reruns the diagnostic with the 1s rule once 21e5fd5 is pushed. Decision 61 (keep or drop H/He bound-free; excited Ni edges) becomes a correction rather than a choice.
+
+## Note 106 (2026-12-10 12:20): Ni edge check (think session reports bb0b7d4, relayed by the strategy session)
+
+- The think session's Ni XVII/XVIII 3s edges are correct (Verner, 5.1e-20 cm² at threshold; reference VERIFY before paper use).
+- The gap is in XSTAR's edge list, which implies ~45× that per Ni XVIII ion; XSTAR's own total opacity at 0.7 keV agrees with the think session's edges within 0.21 dex.
+- Consequence: XSTAR's line-free rebuild (Note 97 item 2) may overstate the bound-free at 0.7–0.75 keV. The strategy session has asked the XSTAR session which cross section its atomic data and opacity routine use.
+- No change to the absorption classes.
