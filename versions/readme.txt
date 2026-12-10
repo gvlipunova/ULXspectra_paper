@@ -24,4 +24,10 @@ v2  (main_v2.tex, not yet frozen)
                  the v2 refit round (see the footnote of tab:bestfit_params).
                  Changes since v1 are shown in blue.
 
+v3  (planned, not started)
+                 v2 plus the moving-wind (stage-1) correction of the wind
+                 photosphere in the model; absorption in the wind reported as a
+                 diagnostic class per fit (not in the fit likelihood).
+                 Absorption as part of the model: a later version.
+
 The PDFs in this folder are frozen and are not rebuilt.
