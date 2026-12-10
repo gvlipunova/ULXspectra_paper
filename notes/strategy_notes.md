@@ -1182,4 +1182,4 @@ Files local in ULXspectra-p07s; P07*'s Note 64 in its `docs/for_paper_session.md
    - Old NGC247SS BH4a 0.3–1.7 keV: 0.13/0.12 at 1 keV, 0 above; bolometric 0.08/0.06.
 2. Controls: the 6 other fits with θ_c > 78.5° but i ≤ θ_c give exactly 0 (HolmII, HolmIX, NGC6946); the criterion separates the affected fits cleanly.
 3. Summary figure: `docs/c44/round_check/round_summary.png/.pdf`; the round against steps 1 and 2 per source and branch, NGC247SS rows marked withheld.
-- Paper consequence: the old NGC247SS BH4a 0.3–1.7 keV fit (v1/v2 tab:bestfit_params) has 0.08 of its bolometric light from copied rows — a possible footnote under decision 58 option 2.
+- Paper consequence: small. The old NGC247SS BH4a 0.3–1.7 keV fit (0.08 of its bolometric light from copied rows) is not in tab:bestfit_params (that row is BH2); it appears only in figs. chi2_all and the fits overview of v1. The M101ULS BH4s χ² 42 mode (P07*, not in the paper) needs this caveat if it is ever quoted.
