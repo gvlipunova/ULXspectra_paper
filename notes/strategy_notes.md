@@ -1201,3 +1201,16 @@ Files local in ULXspectra-p07s; P07*'s Note 64 in its `docs/for_paper_session.md
 
 - ULXspectra-mc 3f06b7a: Note 60 item 3, heading "geometry, mass-scaled toll".
 - "Paper repo" (as relayed): the caveat commit is now 695333e (402e608 rebased onto 60ede02, same content); cite 695333e, not 402e608. 60ede02 (stage-1 run plan) also pushed.
+
+## Note 90 (2026-12-10): where the drafts rely on toll_review_2026-12-03.md (mass-scaled-toll results; listed for the author, nothing changed)
+
+Asked by the strategy session: the 22 remaining toll MCMC dirs back toll_review sects 1, 2 and 8; those results use the mass-scaled toll withdrawn on 2026-12-06; the dirs are kept until the author decides.
+- Main paper v2 (all main_v2.tex inputs): no text or comment cites toll_review or toll_compare.
+- ULX-low-wind-temperature-paper (the "paper repo" of the relay), text lines with a toll_review source comment:
+  - 00_summary.tex:3,5 (sect. 7): disc 2.7–7.6 MK needed vs 10–17 MK; ε_w ≈ 0.9–1.
+  - 01_introduction.tex:17–18 (sect. 7): ε_w 0.89–0.997, near the prior bound 0.999.
+  - 02_model.tex:44–50 (sect. 0, toll definition); 51 (sect. 0, the two rules); 53 (sect. 0: "The mass-scaled toll ... removes the softest fits"); 55 (sect. 10 Q1, Spearman −0.25); 57 (sect. 11.1, eight test fits under either rule, rms ≤ 0.005 dex); 59 (sect. 7); 61 (the "thermostat" conclusion).
+  - 05_cooling.tex:291–297 (sect. 8): M81 ULS BH3a inclination scan (launch toll), excess 3.5 vs 3.0 dex at ε_w = 0.5.
+  - 06_discussion.tex:13–14 (sects. 4, 7, 11.1): "the fits do not want a toll proportional to Ṁ_w"; 16–17 (sect. 7).
+- Reading: directly mass-scaled-toll results are 02_model 51–57 and 06_discussion 13–14; sect. 7 numbers are launch-toll fits; 05_cooling 291–297 rests on sect. 8, reported as backed by the toll dirs.
+- Hashes sent to strategy for Note 88: bcd37c2 (v2 edits), cf79c5c (Notes 88–89).
