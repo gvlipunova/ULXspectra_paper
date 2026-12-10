@@ -1350,3 +1350,17 @@ Companion to the inventory in notes/v1_P07star_inventory.md (Note 99).
 - Grid extended from 42 to 61 runs to cover the cells carrying the step-2 posterior mass, not only the bests: 115 of 116 posterior cells and 59 of 60 best cells have ≥ 2 runs.
 - Caveats for later use of the table: some posterior samples lie below the first θ_c node (41.9°), where the table extrapolates; posterior τ⊥ reaches 200–430 while the grid stops at 20 (a small τ-dependence test is planned).
 - Started under the strategy session's reading of decision 54 (Note 102); this session has no relayed record of the author deciding 54.
+
+## Note 104 (2026-12-10 12:16): stage-1 interim result, C_T rises with the ring's own τ⊥ (developer status, preliminary; calc session reports f9eb7de, relayed by the strategy session)
+
+- 45 of 78 runs done; the rest paused by the governor.
+- Finding: the colour correction C_T rises with the ring's own optical depth τ⊥, at fixed (θ_c, x/x_sp, ψ).
+- NGC1313H NS6s (τ⊥ up to 350, 5e4 packets), C_T relative to the τ ≤ 20 grid rings at matched (θ, x/x_sp, ψ within ~20%):
+  - ring τ⊥ 3–10: 1.09
+  - 10–30: 1.33
+  - 30–100: 1.60
+  - > 100: 1.74
+- The matching is not the cause: the control M51ULS NS6s (same preset and θ_c, τ ≤ 15, 5e5 packets) gives 0.94–1.16 through the same matching.
+- C_L shows no clear trend with τ.
+- Still open: a 5e4-packet bias, which the queued τ test measures.
+- If confirmed: the stage-1 table needs τ⊥ as a fourth axis (cf. Note 103 caveat: posterior τ⊥ 200–430, grid ≤ 20).
