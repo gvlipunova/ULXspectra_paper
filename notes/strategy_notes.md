@@ -1032,7 +1032,7 @@ Source: ULXspectra-sc 1f83aef (local), `docs/sc_xstar/a3/README.md`. The 23 test
    - NGC247SS NS6sw pre-scan best χ² 821, consistent with the windless result (Notes 59, 67).
    - M101ULS BH4s rerun held: its step-1 mode (θ_c 84°, i 87°) sits where C44's inside-funnel error grew (decision 52).
 2. Stage-1 run plan from x_w (60ede02, local; relay: "paper repo"):
-   - section-C ranges: θ_c 45.6–82.3°; x_w/x_sp 0.0025–0.86; ψ = τ⊥v/c luminosity-weighted 0.03–1.1, but 3.7–3.9 in M51ULS/NGC1313H NS6s;
+   - section-C ranges: θ_c 45.6–82.3°; x_w/x_sp 0.0025–0.86; ψ = τ⊥v/c luminosity-weighted 0.03–1.1, but 3.7–3.9 in M51ULS/NGC1313H NS6s; [Corrected 2026-12-10, Note 93: the model's own ψ is ≤ 1.43 in all 17 fits; the larger values came from an inversion under check; no NS thick corner]
    - about 101 runs (17 own geometries, a 72-run BH grid, a 12-run NS grid), 5–8 CPU-h, ~1 day of code. Decision 54.
 3. Toll fits: ending them is approved (decision 48), but the calc session's kill was refused by its own permission check. The 8 paused fits and the queue (54 unstarted, not 45) wait for the author.
 - Correction to Note 74 item 1: the toll fits are not yet stopped; the queue holds 54 unstarted fits, not 45.
@@ -1248,3 +1248,14 @@ Asked by the strategy session: the 22 remaining toll MCMC dirs back toll_review 
 6. Old M101ULS BH4a has ω 0.1995 (θ_c 78.49°), so 0.20 excludes it narrowly; whether the bound should be 0.199 is part of decision 60.
 7. Scope: strategy reads the author's limit as BH4a/BH4s (thick funnel generally). v2 (bcd37c2) states it for BH4s only, in the P07* presets paragraph and the BH4s row.
 - Check by this session: the three old BH4a fits with ω < 0.20 (HolmII; NGC247SS 0.3–1.7 keV; M101ULS) are not rows of tab:bestfit_params (whose BH4a row, NGC247SS 0.3–10 keV, has ω 0.30). They appear in fig:chi2_all, whose caption carries the general v1-fits sentence (not ω-specific); M101ULS BH4a is also named in text at sections_v2/10_results.tex:230 (first-round with/without correction) and sections_v2/A3_monte_carlo.tex:697 (first-round MC check). None is marked "pending (ω limit)" yet; possible addition to the fig:chi2_all caption for the author.
+
+## Note 93 (2026-12-10 11:05): stage-1 report 1 (developer status; calc session reports cdda7a2, relayed by the strategy session)
+
+1. Code (local; push needs named hashes): ULXspectra stage1-tally 1521bf2 (interface only: ring edges, ψ, θ, z_disc, x_sp exported from C); 26839ee in the "paper repo" of the relay (new tally script launching from x_w, plus the coverage scan).
+2. Checks:
+   - wind field matches C's τ⊥ to 0.985–1.000;
+   - energy closes to 1.00000;
+   - launched power / the model's L_disc_under_wind = 0.998–1.000;
+   - against the old 1.5 x_launch tallies the differences are noise, except the first 1–4 rings, which the old runs fed from inside x_w.
+3. Rings whose colour comes from disc inside x_w: the first 1–5 rings of each fit; power share ≤ 7% in 14 of 17 fits; HolmII BH1s 11%, HolmII BH4s 19%, NGC5408 BH4s 31%. Not a double count: this is what C_T is meant to correct (cf. Note 71).
+4. Correction to Note 76 item 2: the model's own ψ = τ⊥ v/c is ≤ 1.43 in all 17 fits; the plan's values (up to 32) came from an inversion being checked. No NS thick corner; the grid is cheaper.
