@@ -1487,3 +1487,11 @@ Companion to the inventory in notes/v1_P07star_inventory.md (Note 99).
 - Pool points: 47 runs carry 57 known-best points (decision 63, Note 117). Check on M81ULS BH4s: the added point (χ² 57.0) is rank 1 among the 5001 prescan points and is one of the 200 starting walkers; the best random draw is 67.1.
 - Group B (BH4s) started: M81ULS, HolmIX, NGC300, NGC247SS 0.3–1.7, M101ULS, HolmII; NGC6946 next.
 - Load: 11 fits running under the night cap of 12.
+
+## Note 120 (2026-12-11 00:45): stage-1 report 4, τ-scaled table checked on set A (developer status; calc session reports a9562b3, relayed by the strategy session)
+
+- Table: C_T·(τ⊥/20)^(−0.193) (decision 64, Note 118). On held-out set A the rms of ln(measured/predicted) falls from 0.211 to 0.123 (cell lookup), or 0.093 with the 3-nearest lookup; 14 of 17 fits within ±6%.
+- Fails: HolmII BH1s 1.12, M101ULS BH4s 1.13, NGC6946 BH1s 1.14, and 3 cells. All where set A lies outside the table's τ range; the BH1s rings are at τ⊥ ≈ 1–1.6, where a power law should flatten.
+- Slope varies 0.16–0.22 across θ and ψ (second order).
+- Targeted runs: 21 (~0.7 CPU-h) running.
+- Open: the BH1s C_L is off by 1.7–1.9, which a τ factor cannot cure; under investigation.
