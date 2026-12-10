@@ -1212,5 +1212,19 @@ Asked by the strategy session: the 22 remaining toll MCMC dirs back toll_review 
   - 02_model.tex:44–50 (sect. 0, toll definition); 51 (sect. 0, the two rules); 53 (sect. 0: "The mass-scaled toll ... removes the softest fits"); 55 (sect. 10 Q1, Spearman −0.25); 57 (sect. 11.1, eight test fits under either rule, rms ≤ 0.005 dex); 59 (sect. 7); 61 (the "thermostat" conclusion).
   - 05_cooling.tex:291–297 (sect. 8): M81 ULS BH3a inclination scan (launch toll), excess 3.5 vs 3.0 dex at ε_w = 0.5.
   - 06_discussion.tex:13–14 (sects. 4, 7, 11.1): "the fits do not want a toll proportional to Ṁ_w"; 16–17 (sect. 7).
-- Reading: directly mass-scaled-toll results are 02_model 51–57 and 06_discussion 13–14; sect. 7 numbers are launch-toll fits; 05_cooling 291–297 rests on sect. 8, reported as backed by the toll dirs.
+- Reading: directly mass-scaled-toll results are 02_model 51–57 and 06_discussion 13–14; sect. 7 numbers are launch-toll fits; 05_cooling 291–297 rests on sect. 8, reported as backed by the toll dirs. [Superseded by Note 91: the calc session's trace shows none of these lines uses the mass-scaled-toll MCMC.]
 - Hashes sent to strategy for Note 88: bcd37c2 (v2 edits), cf79c5c (Notes 88–89).
+
+## Note 91 (2026-12-10 10:57): sources of the low-wind toll lines traced (calc session, read only; relayed by the strategy session). Decision 59 with the author; nothing changed
+
+- Overall: none of the Note 90 lines uses the killed or the finished mass-scaled-toll MCMC. All numbers are from the manuscript-v1 model (mc28), not P07*; P07* uses only the launch toll. The 22 kept toll MCMC dirs back toll_review sects 1, 2 and 8, but no paper line.
+- 05_cooling.tex:291–297: launch toll only (inclination scan from the M81ULS BH3a launch-toll re-optimum, at ε_w 0.996 and 0.5). Wording points:
+  - 8.96 MK is the hottest visible disc T at ε_w = 0.5; at the fitted 0.996 it is 2.75 MK (answers the AUTHOR comment at l. 293);
+  - "3.5 dex at i = 0, 3.0 at 88°" is a tilt (residual at 1.5 keV minus residual at 0.3 keV), not an excess level; the level at 1.5 keV is 4.3 / 2.5 dex.
+- 02_model.tex:
+  - l. 53: rests on Nelder–Mead re-optimizations under both rules; valid as the reason the rule was dropped;
+  - l. 55: Spearman −0.25 over 15 stored BH3a launch-toll bests;
+  - l. 57: "≤ 0.005 dex" holds (0.0010–0.0049), but "about 0, 0.1 or 0.5" describes only the launch-toll column;
+  - l. 59: the ε_w values are stored manuscript-v1 bests.
+- 06_discussion.tex:13–14: "unbinding costs a few per cent for f_in ≳ 0.3" holds only for R_sp/r_in ≳ 100; at R_sp/r_in = 10 it is 0.60 at f_in = 0.3.
+- Possible draft fixes (for decision 59, not made): 05_cooling 293–294 wording (tilt vs level; 2.75 MK at the fitted ε_w); 02_model 57 ("about 0, 0.1 or 0.5" for the launch toll only); 06_discussion 14 (add the R_sp/r_in condition).
