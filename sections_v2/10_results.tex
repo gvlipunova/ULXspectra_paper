@@ -45,7 +45,7 @@ BH1/BH1a & BH & main & mdot0/Ledd & $M$, $\mdot_0$, $f_{\rm in}$, $i$, $r_{\rm i
 % BH1a & BH & main & Ledd & as BH1 & \dots alterntive spherization radius \\
 BH3/BH3a & BH & main & mdot0/Ledd & BH1 $+$ $\epsilon_{\rm w}$, $\beta_{\rm w}$ & $+$ free wind velocity and emission\\
 % BH3a & BH & main & Ledd & as BH3 & \\
-BH4/BH4a & BH & main & mdot0/Ledd & BH1 $+$ $\beta_{\rm w}$, $\omf$ & $+$ free wind velocity and geometry \\
+BH4/BH4a & BH & main & mdot0/Ledd & BH1 $+$ $\beta_{\rm w}$, $\omf$ & $+$ free wind velocity and geometry\vtwo{; $\omf \ge 0.20$ from version~2} \\
 % BH4a & BH & main & Ledd & as BH4 & \\
 \midrule
 NS3 & NS /sph & --- & --- &
@@ -101,8 +101,10 @@ The parameters and spectra of all these fits are shown in App.~\ref{app:fitsover
 \centering
 \includegraphics[width=\columnwidth]{chi2_all.pdf}
 \caption{\vtwo{Preliminary: fits of version~1 with the presets of free $f_{\rm in}$, to be replaced by the fits with the P07* presets (Sect.~\ref{sec:model:params}).} As Fig.~\ref{fig:chi2_overview}, for the best fit of every preset: the five BH presets (black, above the row centre) and the eight NS presets (orange, below), with the transfer correction, 0.3--10\,keV, and for NGC247SS also below 1.7\,keV. \vtwo{These are the fits of version~1, kept until the refit round of version~2; the transfer table has changed since, which moves the NGC247SS (0.3--10\,keV) BH4a fit to $\chi^2 = 302$ when refitted, and the 11 NS fits whose central emitter borrowed BH-disc profiles by $-91$ to $+73$ in $\chi^2$, with no ranking changed (Table~\ref{tab:bestfit_params}).}
-The open square is NGC247SS NS5ar (0.3--10\,keV), which fails the Monte Carlo check (Sect.~\ref{sec:fitting:data}).}
+The open square is NGC247SS NS5ar (0.3--10\,keV), which fails the Monte Carlo check (Sect.~\ref{sec:fitting:data}). \vtwo{Three BH4a fits shown here have $\omf < 0.20$, outside the range allowed from version~2 on (Sect.~\ref{sec:model:params}): HolmII, NGC247SS (0.3--1.7\,keV) and M101ULS; within $\omf \ge 0.20$ their $\chi^2$ rises from 1.38 to 1.57, from 9.63 to 12.3 and from 219.4 to 220.4.}}
 \label{fig:chi2_all}
+% v2 omega sentence: P07* reports b11f75a (bests inside omega >= 0.20 from existing samples), notes/strategy_notes.md Note 92;
+%   old M101ULS BH4a omega 0.1995 (mc28_0p3-10keV posterior_summary); author 2026-12-10 "Set 0.20 limit on omega" (Note 99)
 % v2 (author 2026-12-07): marked preliminary; P07* fits in progress (notes/strategy_notes.md Notes 13, 17, 23)
 \end{figure}
 % figure: this repository, figures/plot_chi2_all.py (author's request 2026-11-19), data ULXspectra-mc
@@ -227,7 +229,9 @@ With the correction the fit is better in nearly all pairs, and for several BH4a 
 %         Inclinations, first round: BH3a M51ULS 49 -> 4 deg, NGC247SS 47 -> 2, NGC6946 47 -> 5, NGC300 56 -> 22;
 %         BH4a NGC1313H 1 -> 68, NGC5408 35 -> 79, NGC1313B 22 -> 68, NGC247SS 62 -> 86 (with -> without).
 The physical parameters change too, in several fits by more than three standard deviations.
-Without the correction the accretion rate comes out lower, in some fits by an order of magnitude or more, and for M101ULS BH4a the mass is lower and the inner radius of the disc larger.
+Without the correction the accretion rate comes out lower, in some fits by an order of magnitude or more, and for M101ULS BH4a the mass is lower and the inner radius of the disc larger\vtwo{ (this fit, with $\omf = 0.10$, lies outside the range $\omf \ge 0.20$ allowed from version~2 on)}.
+% v2: first-round M101ULS BH4a with the correction (mc_0p3-10keV) omega_frac 0.1008, without (nomc_0p3-10keV) 0.66
+%   (ULXspectra-refit26 results/*/posterior_summary.txt); author 2026-12-10 "Set 0.20 limit on omega" (Note 99)
 For HolmIX, BH3a with the correction is a supercritical wind solution, while without it the fit is subcritical and leaves the wind parameters unconstrained (Fig.~\ref{fig:holmix_mcnomc} in App.~\ref{app:mc:nomc}).
 % values: posterior medians with / without (mc_vs_nomc_BH3a_BH4a.txt; earlier round mc_0p3-10keV / nomc_0p3-10keV),
 %         shifts by 3 sigma or more: M51ULS BH3a mdot0 672 / 30, eps_w 0.02 / 0.92; M101ULS BH4a M 2900 / 106 Msun,
