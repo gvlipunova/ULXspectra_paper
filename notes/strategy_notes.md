@@ -1336,3 +1336,10 @@ Companion to the inventory in notes/v1_P07star_inventory.md (Note 99).
 - NGC5408 BH2: the paper's stored χ² 2.49 becomes 7.85 at commit 428984d (C36 table, τ bins above 100 split; an intended change, recorded at install). A converged C36 refit exists: ULXspectra-refit36 results/mcmc_NGC5408.BH2.mc36_0p3-10keV, χ² 2.227 (checked in best_params.txt); log M 0.89, log ṁ₀ 3.17, i 45.9°, r_in 2.52, ε_w 0.010. Like NGC247SS BH4a, the paper's row is pre-C36.
   → v2 (51ebc19): added to the v1-fits footnote of tab:bestfit_params and to the fig:chi2_overview / fig:chi2_all caption sentences (decision 58).
 - M81ULS: the P07* step-1 points sit at the prior bounds (log ṁ₀ 5, r_in 20), but χ² rises beyond the bounds on every line tested, so the misfit (57 against v1 0.18) is not caused by the prior. An MCMC could still find another mode.
+
+## Note 102 (2026-12-10 11:36): stage-1 report 2, coverage scan and new grid design (developer status; calc session reports d690a5e, relayed by the strategy session)
+
+- Coverage scan: 9015 model points (model only); ψ = τ⊥ v/c ≤ 1.54 everywhere.
+- The planned regular grid (Note 76) covers only 41 of the 60 table cells occupied by the section C fits, and has duplicates: NS7s rings are identical to NS6s, and m, η_magn and β_w barely change the rings.
+- New design: 42 grid runs chosen by set cover with τ⊥,max ≤ 20 (≥ 3 runs in 55 cells, ≥ 2 in 58 of 60), plus the 17 own-geometry runs; ~2 CPU-h in all, plus a 5e4-packet bound run first for NGC1313H NS6s (τ⊥ 350).
+- The strategy session approved it as within the author's decision 54, with cells carrying posterior mass added. (This session has no relayed record of decision 54 being decided; Note 76 listed it as open.)
