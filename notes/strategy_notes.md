@@ -1228,3 +1228,23 @@ Asked by the strategy session: the 22 remaining toll MCMC dirs back toll_review 
   - l. 59: the ε_w values are stored manuscript-v1 bests.
 - 06_discussion.tex:13–14: "unbinding costs a few per cent for f_in ≳ 0.3" holds only for R_sp/r_in ≳ 100; at R_sp/r_in = 10 it is 0.60 at f_in = 0.3.
 - Possible draft fixes (for decision 59, not made): 05_cooling 293–294 wording (tilt vs level; 2.75 MK at the fitted ε_w); 02_model 57 ("about 0, 0.1 or 0.5" for the launch toll only); 06_discussion 14 (add the R_sp/r_in condition).
+
+## Note 92 (2026-12-10 10:56): C44 pushed; NGC247SS released; ω ≥ 0.20 in code; fits with ω < 0.20 (P07* session reports b11f75a, relayed by the strategy session)
+
+1. C44 pushed as merge 84dcf38 on p07-star (exactly b553a0c + 1b35591; checked by strategy).
+2. NGC247SS NS6s/NS7s round numbers released, with the μ < 0.14 caveat (Note 88).
+3. NGC55 BH1s resumed (run c44ext_0p3-10keV, up to 15000 steps).
+4. ω ≥ 0.20: the prior lives in code (psrcs/config_loader.py); changed in local c9d8bf2, not pushed; push is decision 60.
+5. Bests with ω < 0.20 (χ² → best inside ω ≥ 0.20, from existing samples):
+   - M101ULS BH4s step-1 mode: 42.37 → 78.25 (ω 0.465);
+   - NGC247SS BH4s 0.3–1.7 keV step 1: 3.42 → 7.89;
+   - HolmII BH4s step 1: 0.664 → 0.985;
+   - HolmIX BH4s step 1: 35.36 → 35.36;
+   - NGC6946 BH4s step 2: 8.359 → 8.588;
+   - HolmII BH4s step 2: 0.878 → 0.985;
+   - old HolmII BH4a: 1.381 → 1.567;
+   - old NGC247SS BH4a 0.3–1.7 keV: 9.632 → 12.28;
+   - old M101ULS BH4a: 219.40 → 220.38.
+6. Old M101ULS BH4a has ω 0.1995 (θ_c 78.49°), so 0.20 excludes it narrowly; whether the bound should be 0.199 is part of decision 60.
+7. Scope: strategy reads the author's limit as BH4a/BH4s (thick funnel generally). v2 (bcd37c2) states it for BH4s only, in the P07* presets paragraph and the BH4s row.
+- Check by this session: the three old BH4a fits with ω < 0.20 (HolmII; NGC247SS 0.3–1.7 keV; M101ULS) are not rows of tab:bestfit_params (whose BH4a row, NGC247SS 0.3–10 keV, has ω 0.30). They appear in fig:chi2_all, whose caption carries the general v1-fits sentence (not ω-specific); M101ULS BH4a is also named in text at sections_v2/10_results.tex:230 (first-round with/without correction) and sections_v2/A3_monte_carlo.tex:697 (first-round MC check). None is marked "pending (ω limit)" yet; possible addition to the fig:chi2_all caption for the author.
