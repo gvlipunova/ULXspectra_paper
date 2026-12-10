@@ -1364,3 +1364,9 @@ Companion to the inventory in notes/v1_P07star_inventory.md (Note 99).
 - C_L shows no clear trend with τ.
 - Still open: a 5e4-packet bias, which the queued τ test measures.
 - If confirmed: the stage-1 table needs τ⊥ as a fourth axis (cf. Note 103 caveat: posterior τ⊥ 200–430, grid ≤ 20).
+
+## Note 105 (2026-12-10): XSTAR's answer on the edge-opacity questions of Note 97 (XSTAR session, local 21e5fd5, from level populations, no new runs; relayed by the strategy session)
+
+- He II: XSTAR's ion fraction counts all levels; only 10–16% of He II is in the 1s ground state, the rest in excited levels whose edges lie below 13.6 eV. Edge opacity at 0.3–0.4 keV must use the 1s population; the full fraction overestimates it 6–10×. Only H I and He II are affected among the ions that matter; L-shell ions are fully in their ground configuration.
+- Ni at 0.6–0.85 keV: from the ground 3s edges of trace Ni XVIII (608 eV) and Ni XVII (571 eV), not from excited Ni XIX.
+- Consequence: the think session reruns the diagnostic with the 1s rule once 21e5fd5 is pushed. Decision 61 (keep or drop H/He bound-free; excited Ni edges) becomes a correction rather than a choice.
