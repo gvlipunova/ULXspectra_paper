@@ -1466,3 +1466,11 @@ Companion to the inventory in notes/v1_P07star_inventory.md (Note 99).
 - Consequence: a table in (θ_c, x/x_sp, ψ) alone would carry a factor 0.65–1.75 systematic.
 - Decision 64 (asked of the author): (a) τ as a 4th axis, ~180 runs; (b) a τ^0.19 factor from the existing runs; (c) a reduced variable. Recommended: (b).
 - No physical interpretation of the slope yet.
+
+## Note 117 (2026-12-11 ~00:25): decision 63, known bests added to the starting pool (author's words quoted; relayed by the strategy session)
+
+- "63: add the known best points to the starting pool,"
+- For the v1p07 refits: the step-1, step-2 and C44-round bests of each row and preset are appended to the 5000 random prior draws: 57 points in 47 of 65 runs. Walkers are still the best 200 by χ²; the draws and seed are unchanged.
+- Suggested methods text (for the v2 refit description, not yet in the paper): "starting walkers: the 200 lowest-χ² points of 5000 prior draws, supplemented by previously found best fits of the same preset".
+- This refines the 2026-12-07 rule (new fits start from prior walkers only, no --init-from ball): prior walkers stay the base; known bests join the pool.
+- The night CPU cap was raised to 12 until 06:00 on 2026-12-11.
