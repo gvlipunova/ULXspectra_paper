@@ -1495,3 +1495,10 @@ Companion to the inventory in notes/v1_P07star_inventory.md (Note 99).
 - Slope varies 0.16–0.22 across θ and ψ (second order).
 - Targeted runs: 21 (~0.7 CPU-h) running.
 - Open: the BH1s C_L is off by 1.7–1.9, which a τ factor cannot cure; under investigation.
+
+## Note 121 (2026-12-11 00:45): cause of the BH1s C_L offset (developer status; calc session reports eddf358, relayed by the strategy session)
+
+- Cause: a real structure term. Light launched under the wind leaves mostly near the wind's outer edge, so C_L rises toward that edge (M51ULS BH4s: 0.7 → 1.6). Not the preset, not a matching bug.
+- The fits: HolmII and NGC6946 BH1s have narrow, thin winds with every ring near the edge (x_w/x_sp 0.28 and 0.57; extent 1.8 and 0.8 e-folds; τ⊥ ≤ 1.6; ε_w 0.14 and 0.10). The table has no such winds.
+- Partial fix: adding edge distance to the matching takes HolmII BH1s from 1.52 to 1.11, but worsens others while the table is sparse.
+- Decision 65 (asked of the author): 6 narrow-wind runs (~5 CPU-min), and whether C_L gets a 4th variable (place in the wind).
