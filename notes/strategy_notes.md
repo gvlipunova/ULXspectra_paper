@@ -1454,3 +1454,15 @@ Companion to the inventory in notes/v1_P07star_inventory.md (Note 99).
 - Bimodal: the round run stayed in a no-wind mode (log x_launch 3.97, i 63°, ε_w 0, χ² 181); only the step-2 point in the walker pool reached the wind mode (Δχ² ≈ 108).
 - Paper consequence: the M51ULS row would rest on a converged C44 MCMC, NS6sw χ² 72.9 (still under the identity hold, Note 36 / B8).
 - Method caveat: random prior walkers can miss a narrow wind mode; decision 63 (seed the v1p07 pool with known bests) asked of the author.
+
+## Note 116 (2026-12-10 14:09): stage-1 report 3, C_T ∝ τ⊥^0.19 (developer status; calc session reports e4e3451; low-wind repo 650e6e2, local; relayed by the strategy session)
+
+- Runs: all 78 grid/set-A runs and 20 τ-test runs done; energy and net-crossing checks pass.
+- τ test: 4 families, only ṁ₀ varied, ψ fixed within 5%. C_T ∝ τ⊥^(0.193 ± 0.002) (913 rings; families 0.18–0.21; rms 0.067 in ln C_T).
+  - Holds at both θ nodes, in both presets, for ψ 0.5–1.15.
+  - C_L ∝ τ^−0.05, within its scatter.
+  - Packet count (5e4 vs 5e5) makes no difference (answers Note 104's open point).
+- Held-out set A: offsets from the grid are almost entirely τ (τ/τ_grid 0.12–18); measured/predicted 0.90–1.16 per fit; NGC1313H 0.905.
+- Consequence: a table in (θ_c, x/x_sp, ψ) alone would carry a factor 0.65–1.75 systematic.
+- Decision 64 (asked of the author): (a) τ as a 4th axis, ~180 runs; (b) a τ^0.19 factor from the existing runs; (c) a reduced variable. Recommended: (b).
+- No physical interpretation of the slope yet.
