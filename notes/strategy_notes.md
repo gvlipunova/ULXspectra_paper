@@ -1251,7 +1251,7 @@ Asked by the strategy session: the 22 remaining toll MCMC dirs back toll_review 
 
 ## Note 93 (2026-12-10 11:05): stage-1 report 1 (developer status; calc session reports cdda7a2, relayed by the strategy session)
 
-1. Code (local; push needs named hashes): ULXspectra stage1-tally 1521bf2 (interface only: ring edges, ψ, θ, z_disc, x_sp exported from C); 26839ee in the "paper repo" of the relay (new tally script launching from x_w, plus the coverage scan).
+1. Code (local; push needs named hashes): ULXspectra stage1-tally 1521bf2 (interface only: ring edges, ψ, θ, z_disc, x_sp exported from C); ULX-low-wind-temperature-paper 26839ee (relay: "paper repo") (new tally script launching from x_w, plus the coverage scan).
 2. Checks:
    - wind field matches C's τ⊥ to 0.985–1.000;
    - energy closes to 1.00000;
