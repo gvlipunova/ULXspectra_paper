@@ -1397,3 +1397,16 @@ Companion to the inventory in notes/v1_P07star_inventory.md (Note 99).
 - Low-wind paper main: 695333e..fbcd307, 8 commits including 892fc1c (decision 59) and the stage-1 code and README (26839ee, 755bb89).
 - ULXspectra stage1-tally: new branch at 1521bf2.
 - ULXspectra_paper: held, waiting for the author (98 unpushed commits; pushing any named commit carries its unnamed ancestors).
+
+## Note 109 (2026-12-10 12:37): absorption diagnostic rerun with ground-state H I and He II (developer diagnostic C0; think session reports ebdaf78, relayed by the strategy session)
+
+- Method: 1s share = median over XSTAR's 10 points: H I 0.082, He II 0.120 (Note 105).
+- Classes of the 18 wind fits (dominates / matters / negligible): 8/1/9, with Doppler 7/2/9. Earlier variants: edges-only 8/2/8; no H/He 8/1/9 (Note 97).
+- Only NGC7793 NS7r changes between variants; it sits at the matters/negligible border (S 0.29–0.59 around 1/3).
+- The other 17 keep their class in every variant:
+  - negligible: NGC247SS BH3a (both bands), NGC55 BH0 and BH3a, NGC247S BH0;
+  - matters: M81ULS BH3a;
+  - NGC247SS BH4a: dominates, or matters with Doppler;
+  - plus the 7 that always dominate and the 3 always negligible (Note 72).
+- Check against XSTAR: at 0.5–0.85 keV the edge opacity lies between XSTAR's ground-channel and all-channel rebuilds, and within −0.36 to +0.05 dex of XSTAR's total at 8 of 10 points. The remaining gap is the Li/Be-like 2s edges of S, Si, Ar and Ca; the strategy session has asked the XSTAR session.
+- Decision 61 is thereby a correction (1s rule), as Note 105 said.
