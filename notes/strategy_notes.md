@@ -1686,3 +1686,19 @@ Companion to the inventory in notes/v1_P07star_inventory.md (Note 99).
 - Bearing on decision 69: the full band pins the mass (log m 2.35 ± 0.03), whereas the 0.3–1.7 keV fit left log m 1.2–3.9 degenerate; its best point (log m 2.54) lies inside that range.
 - Group B: 10 of 15 done. Converged (7): HolmIX, NGC300, HolmII, M101ULS, M51ULS, NGC7793, NGC247SS 0.3–10. Capped (3): decisions 69, 70, 71.
 - Running (8): BH4s NGC5408, NGC247S, NGC55, NGC1313B, NGC1313H; BH1s M81ULS, HolmIX, NGC300 (from 22:15).
+
+## Note 140 (2026-12-11 23:12): v1p07 HolmIX BH1s (χ² 35.36) and NGC5408 BH4s (χ² 1.24) converged; no decision (P07* report c2c4c24, table 8e53c08 local; relayed by the strategy session)
+
+- Both ended 23:08–23:10 and are archived.
+- HolmIX BH1s (group C): 1000 steps, 22 τ.
+  - best_eval 35.361 is the pool point itself; the chain never went below it. best_posterior 35.570 (gap 0.21, no flag).
+  - Best point on three bounds: i 0°, r_in 1.000, ε_w 1e-4 (bounds stay, decision 37).
+  - Posterior: r_in at 1, ε_w toward 1e-4 (0.009), i 5.6° (95% below 18°), log m 1.43 ± 0.04, log ṁ₀ −0.04 ± 0.08.
+  - Row: HolmIX BH4s 34.48 (Note 122). P07* row best NS6sn 9.64 (v1 BH2 1.86); neither BH preset is the row best; NS reruns in group D.
+- NGC5408 BH4s (group B): 8000 steps, τ_max 382, 20 τ.
+  - best_eval 1.236 = best_posterior, below the pool points 1.58 and 3.14.
+  - Single mode. β_w flat across the prior. log m and log ṁ₀ anticorrelated (r −0.71). r_in toward 1 (1.31, +0.45/−0.23).
+  - log m 1.32 (+0.16/−0.23), log ṁ₀ 2.13 (+0.41/−0.32), i 60° ± 8°, ω 0.64, ε_w 0.15.
+  - Row: earlier P07* best BH4s 1.58; v1 under current code: C36 BH2 refit 2.227 (v2 footnote). BH4s 1.24 is the row best so far.
+- Group B: 11 of 15 done; 8 converged, 3 capped (decisions 69–71).
+- Running (8): BH4s NGC247S, NGC55, NGC1313B, NGC1313H; BH1s M81ULS, NGC300, NGC247SS, M101ULS (from 23:10).
