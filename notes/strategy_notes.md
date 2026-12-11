@@ -1534,3 +1534,10 @@ Companion to the inventory in notes/v1_P07star_inventory.md (Note 99).
    - NGC300 BH4s: converged; posterior best 10.25, but the added start point is 9.22. At bounds: log m 0.10, r_in 1.10, ω 0.839.
    - HolmIX BH4s: 34.5 (Note 122).
    - Decision 67 asked of the author: which best χ² goes in the table.
+
+## Note 124 (2026-12-11): decisions 65 and 67; push of today's Notes (author's words quoted; relayed by the strategy session)
+
+- "65: Adopt the flattened τ factor": the stage-1 C_T table uses ((τ+1)/21)^0.207 (Note 123). The 4th C_L variable (distance to the wind's outer edge) is not decided.
+- "67: the lowest χ² evaluated anywhere in the run": the tables quote, as best χ², the lowest value among all points evaluated in the run (prescan, added start points, chain), with its parameters. Posterior ranges still come from the chain; rows where the two differ are flagged. Example: NGC300 BH4s 9.22, not 10.25.
+  - v2 methods sentence (requested): "best-fit χ² is the minimum over all model evaluations of a run, including the starting-point search; uncertainties are from the posterior sample."
+- Push approved: "Main paper repo, today's Notes: aeb6e08 and later."
