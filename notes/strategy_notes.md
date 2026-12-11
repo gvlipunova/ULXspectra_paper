@@ -1577,3 +1577,9 @@ Companion to the inventory in notes/v1_P07star_inventory.md (Note 99).
 - Held-out fits by preset (rms ln C_L): BH1s 0.42, BH4s 0.21 (0.30 with the 60 runs), NS6s 0.39, NS7s 0.20.
 - Proposed v3 wording: "ln C_L to ±0.11 (68%), rms 0.24 on left-out runs; held-out fits ≈ 0.2 (BH4s, NS7s) to ≈ 0.4 (BH1s, NS6s)".
 - Decision 68 (keep the 60 runs) still with the author.
+
+## Note 130 (2026-12-11): decision 68; push of the methods sentence; governor (author's words quoted; relayed by the strategy session)
+
+- "Decision 68: should the 60 runs stay in the luminosity table - yes". The C_L table (3 variables, 3-nearest lookup) includes the 60 option-1 runs; the quoted C_L error (Note 129) uses 161 runs.
+- Push: "push: the main paper's 5ad2a18 and 5011f12 together, the methods sentence and Note 125" → pushed f80f1c8..5011f12 (git push origin 5011f12:main); the later Notes commits stay local.
+- Governor: short jobs now under 2 min; code default changed in ULXspectra 3ea1a45 (local, committed as the author asked).
