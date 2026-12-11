@@ -1628,3 +1628,17 @@ Companion to the inventory in notes/v1_P07star_inventory.md (Note 99).
 - Best point: log m 0.567, log ṁ₀ 3.308, i 57.85°, r_in 1.001, β_w 0.939, ω 0.550, ε_w 0.056.
 - Group B: 6 of 15 done. NGC247SS BH4s 0.3–10 keV started 19:21 under the night cap of 8; 8 fits running.
 - M51ULS identity still ON HOLD (Note 36 / B8): no paper change.
+
+## Note 135 (2026-12-11 19:50): v1p07 M81ULS BH4s, PROVISIONAL χ² 0.233 at high inclination, not converged; decision 70 asked (P07* report a6c9948, table 08bbaae local, for_paper_session Note 67 f7ae8b3; relayed by the strategy session). Do not quote numbers yet.
+
+- Code bc0e790; 1 pool point (χ² 56.98, the earlier best). Hit the 15000-step cap at 19:46: τ_max 1748, 8 τ. best_eval 0.233 (re-evaluated under bc0e790) = best_posterior.
+- The chain crept along a ridge; best walker χ² 56.98 (step 10), 20.3 (500), 12.5 (2000), 3.4 (5000), 0.58 (8000), 0.233 (end).
+- Posterior: i 79° (+5/−3), 95% 71–87°, toward the bound 88°; log m 3.59 (+0.33/−0.87), 95% 2.0–3.99, toward the bound 4; r_in and β_w span their priors; ω 0.32 (+0.09/−0.10); ε_w 0.80 (+0.14/−0.32).
+- Best point: log m 3.259, log ṁ₀ 1.070, i 84.85°, r_in 1.665, β_w 1.799, ω 0.221, ε_w 0.920.
+- Context: stored v1 best for M81ULS BH0 0.18. The 10 Dec edge check (Note 101) was made at the χ² 57 point and does not cover this region. The best point lies at μ = cos i ≈ 0.09, below the transfer table's last bin centre (μ < 0.14); held-out MC for BH wind fits at i 81–89° agreed within ≤ 0.1 dex (typically ≤ 0.03); the v2 μ < 0.14 caveat concerns windless NS.
+- Decision 70 (open, author): resume or not. Decision 37 ("bounds stay") applies unless the author says otherwise. Strategy has asked P07* for a no-run drift check.
+- Places that say M81ULS is poorly fitted by P07* or quote χ² ≈ 57 (listed, no edits):
+  - paper .tex (v2 and v1), both repos: none. sections_v2/10_results.tex:166 has the v1 M81ULS BH0 row (0.208), which the refit round replaces anyway.
+  - notes/strategy_notes.md: Note 87 (line ~1318, "M81ULS: BH0 0.18 → BH4s 57") and its paper-consequence line (~1332, "several soft sources fit worse"); Note 101 (~1338, the prior-edge check); Note 119 (~1487, pool point χ² 57.0).
+  - notes/v1_P07star_inventory.md: no M81ULS χ² 57 statement.
+  - low-wind repo: no such statement (notes/thermalization_plan.md "M81ULS BH1a 57.6 → 61.6" and results/degeneracy/wind_thermalization_survey.txt "57.0" are other quantities, not the P07* misfit).
