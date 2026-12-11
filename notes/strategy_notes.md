@@ -1604,3 +1604,15 @@ Companion to the inventory in notes/v1_P07star_inventory.md (Note 99).
 - Decision 69 (open, author): accept flagged as capped, or resume. Strategy recommends accepting now, and revisiting only if it is the best P07* fit for NGC247SS 0.3–1.7 after groups C/D (BH1s, NS6s/NS7s soft band pending).
 - Group B: 4 of 15 done (HolmIX, NGC300, HolmII converged; this one capped). NGC55 BH4s running. Nothing new starts before the 19:00 night cap.
 - No paper tex change: the decision is open.
+
+## Note 133 (2026-12-11 17:08): v1p07 M101ULS BH4s converged, best χ² 74.12, at three prior bounds (P07* session report 5650d74; relayed by the strategy session)
+
+- Code bc0e790; pool points χ² 75.72 and 209.25. Converged at 8000 steps (τ_max 377, 20 τ), 17:04.
+- best_eval 74.123, best_posterior 74.670: under 1%, no DIFFER flag (decision 67).
+- For comparison: stored v1 best for M101ULS BH3a 99.2; step-2 BH4s 78.2; the step-1 χ² 42 mode lay at ω 0.1 and is excluded by ω ≥ 0.20 (decision 60).
+- At bounds: r_in/r_g 1.008 (+0.012/−0.006), bound 1 (physical); β_w 2.98 (+0.02/−0.03), bound 3 (arbitrary; decision 37: bounds stay); ε_w 0.985 ± 0.004, toward 0.999.
+- Not bimodal: a correlated, lumpy ridge in log m 2.34 (+0.14/−0.19), log ṁ₀ 1.83 (+0.10/−0.08), i 68° (+4/−3); parts differ by at most Δχ² 2.6. Same region as the step-2 posterior.
+- Best point: log m 2.246, log ṁ₀ 1.868, i 66.6°, r_in 1.000, β_w 3.000, ω 0.468, ε_w 0.988.
+- The archiver skipped the run (thinned quantiles off by 0.124 sd), so the full chain is kept (2.4 GB). best_eval.py and run_digest.py now read the full chain in that case: local 7542996, push needs the author.
+- Group B: 5 of 15 done (HolmIX, NGC300, HolmII, M101ULS converged; NGC247SS 0.3–1.7 capped, decision 69 open). NGC55 BH4s running.
+- M101ULS identity is not on hold (only M51ULS is); no paper change until the refit round replaces the rows.
