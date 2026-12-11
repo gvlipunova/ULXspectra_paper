@@ -1652,3 +1652,16 @@ Companion to the inventory in notes/v1_P07star_inventory.md (Note 99).
 - Resume cost: 1.3 core-h per 1000 steps; a resume counts its own burn and τ: at τ_max 1748 it needs ≥ 35300 steps, ≈ 45 core-h and ≈ 45 h wall, more if τ grows.
 - Reading: χ² (~0.23) settled; mass and inclination ranges not. log m 3.6 (+0.3/−0.9) from the capped chain is not a result (Note 135 posterior superseded).
 - Decision 70 still open; strategy recommends resuming.
+
+## Note 137 (2026-12-11 20:21): v1p07 NGC6946 BH4s capped at 11 τ and bimodal, best χ² 4.62; group B all handed over, group C started; decision 71 asked (P07* report b0f9512, table c02bf18 local; relayed by the strategy session)
+
+- Code bc0e790; pool points χ² 8.17 and 8.55. Ended 20:16, capped: τ_max 1332, 11 τ, 19.6 h wall. best_eval 4.623 = best_posterior.
+- Not drifting: median parameters and median χ² (~12) flat since step ~5000.
+- Bimodal: main mode log ṁ₀ < 2.6, 61% of samples, best 4.62 (log m 1.26, i 55°, ω 0.74); second mode log ṁ₀ > 3.5, 18%, best 8.31 (Δχ² 3.7; ω 0.27, i 69°); 21% between (best 7.0); 21 of 200 walkers in the second mode at the end.
+- r_in toward 1 (1.45, +0.85/−0.34); β_w and ω span the prior.
+- Best point: log m 1.392, log ṁ₀ 1.691, i 66.6°, r_in 1.274, β_w 2.878, ω 0.402, ε_w 0.237.
+- Context: v1 best NGC6946 BH3a 6.26; earlier P07* best BH1s 7.89; step-2 BH4s 8.36 (capped). BH4s is the P07* row best so far; BH1s reruns in group C.
+- Archive skipped (0.134 sd); full chain kept (4.5 GB).
+- Decision 71 (open, author): accept flagged as capped and bimodal (precedent: decision 32, HolmII BH1a), or resume (≈ 35 core-h). Strategy recommends accepting, since the chain is stationary.
+- Group B: all 15 handed over; 8 done. Converged: HolmIX, NGC300, HolmII, M101ULS, M51ULS. Capped: NGC247SS 0.3–1.7 (decision 69), M81ULS (decision 70), NGC6946 (decision 71). Running: NGC247SS 0.3–10, NGC5408, NGC247S, NGC55, NGC1313B, NGC1313H, NGC7793.
+- Group C started with M81ULS BH1s at 20:16.
