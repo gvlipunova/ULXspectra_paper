@@ -1541,3 +1541,10 @@ Companion to the inventory in notes/v1_P07star_inventory.md (Note 99).
 - "67: the lowest χ² evaluated anywhere in the run": the tables quote, as best χ², the lowest value among all points evaluated in the run (prescan, added start points, chain), with its parameters. Posterior ranges still come from the chain; rows where the two differ are flagged. Example: NGC300 BH4s 9.22, not 10.25.
   - v2 methods sentence (requested): "best-fit χ² is the minimum over all model evaluations of a run, including the starting-point search; uncertainties are from the posterior sample."
 - Push approved: "Main paper repo, today's Notes: aeb6e08 and later."
+
+## Note 125 (2026-12-11 12:54): decision 67 applied to the 9 finished v1p07 runs (P07* session reports 6555153, relayed by the strategy session)
+
+- best_eval = the lowest χ² among all stored evaluations of a run (prescan draws, added points, progress log, chain), re-evaluated under the run's code. Rejected proposals are not stored, so "anywhere" means "anywhere stored".
+  → v2 methods sentence (5ad2a18) reworded to "minimum over all stored model evaluations" (this session's commit after this Note).
+- Differences: only NGC300 BH4s, best_eval 9.221 against posterior best 10.250. M51ULS NS6sw 72.59 against 72.91, under the 1% flag.
+- The other 7 runs: identical within rounding.
