@@ -1642,3 +1642,13 @@ Companion to the inventory in notes/v1_P07star_inventory.md (Note 99).
   - notes/strategy_notes.md: Note 87 (line ~1318, "M81ULS: BH0 0.18 → BH4s 57") and its paper-consequence line (~1332, "several soft sources fit worse"); Note 101 (~1338, the prior-edge check); Note 119 (~1487, pool point χ² 57.0).
   - notes/v1_P07star_inventory.md: no M81ULS χ² 57 statement.
   - low-wind repo: no such statement (notes/thermalization_plan.md "M81ULS BH1a 57.6 → 61.6" and results/degeneracy/wind_thermalization_survey.txt "57.0" are other quantities, not the P07* misfit).
+
+## Note 136 (2026-12-11 19:52): M81ULS BH4s no-run chain check, χ² settled, parameters drifting (P07* reports bb83ed0; relayed by the strategy session)
+
+- Likelihood: median log P flat from step ~12000 at 21.3–21.6 (median χ² 5.1–6.1); best walker 0.23–0.56.
+- Drift: median log m keeps falling, 3.53 (step 8000) → 3.33 → 3.20 → 3.11 → 2.93 → 2.83 → 2.77 → 2.61 (step 15000); median i 80.4–81.3° → 77.9°. The walkers slide along a flat-likelihood ridge.
+- Below the last v-bin (i > 81.95°, μ < 0.14): 30.1% of post-burn samples, 23% in the last 2000 steps. Best point μ 0.090.
+- At the bounds (post-burn / last 2000 steps): i > 85° 12.2% / 9.0% (i > 87°: 1.1%); log m > 3.5 54% / 22% (log m > 3.9: 21%). The pile-up is from the early chain and is shrinking.
+- Resume cost: 1.3 core-h per 1000 steps; a resume counts its own burn and τ: at τ_max 1748 it needs ≥ 35300 steps, ≈ 45 core-h and ≈ 45 h wall, more if τ grows.
+- Reading: χ² (~0.23) settled; mass and inclination ranges not. log m 3.6 (+0.3/−0.9) from the capped chain is not a result (Note 135 posterior superseded).
+- Decision 70 still open; strategy recommends resuming.
