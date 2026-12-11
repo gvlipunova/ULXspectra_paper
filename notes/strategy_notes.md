@@ -1560,3 +1560,11 @@ Companion to the inventory in notes/v1_P07star_inventory.md (Note 99).
 - "66: accept NGC1313B NS7sw and NGC1313H NS7sw as they are, flagged as capped, since neither is the best for its source".
 - Rows final: NGC1313B NS7sw χ² 7.06, NGC1313H NS7sw χ² 6.32 (Note 123). Mark them in the tables as capped (15000 steps, ~12–13 τ).
 - NGC55 BH1s (capped, 1.18): decided after NGC55 BH4s ends.
+
+## Note 128 (2026-12-11 13:07): 4th C_L variable result (developer status; calc session reports 31af510, relayed by the strategy session)
+
+- 60 option-1 runs done (Note 126).
+- With the distance to the outer edge: set-A fits outside ±10% drop from 7 to 1, but leave-one-run-out gets worse, 0.254 against 0.240 in ln C_L.
+- By the agreed rule (Note 126) the 4th variable is not kept.
+- Decision 68 (asked of the author): should the 60 runs stay in the C_L table under the three variables? Set-A rms 0.298 → 0.333; leave-one-run-out 0.237 → 0.240.
+- The C_L table carries ~25–35% uncertainty per ring either way.
