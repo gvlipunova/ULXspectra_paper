@@ -1548,3 +1548,9 @@ Companion to the inventory in notes/v1_P07star_inventory.md (Note 99).
   → v2 methods sentence (5ad2a18) reworded to "minimum over all stored model evaluations" (this session's commit after this Note).
 - Differences: only NGC300 BH4s, best_eval 9.221 against posterior best 10.250. M51ULS NS6sw 72.59 against 72.91, under the 1% flag.
 - The other 7 runs: identical within rounding.
+
+## Note 126 (2026-12-11): 4th C_L variable, runs approved (author's words quoted; relayed by the strategy session)
+
+- "I changed my mind - The 4th variable for the luminosity factor: 61 runs, about 1 CPU-hour -  run them".
+- The calc session runs option 1, sampling the distance to the wind's outer edge (u_out): 61 stage-1 runs.
+- Rule: the variable is kept in the C_L table only if leave-one-run-out improves (Note 123: 0.242 with it vs 0.232 without, before these runs).
