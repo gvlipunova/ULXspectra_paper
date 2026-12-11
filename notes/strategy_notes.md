@@ -1616,3 +1616,15 @@ Companion to the inventory in notes/v1_P07star_inventory.md (Note 99).
 - The archiver skipped the run (thinned quantiles off by 0.124 sd), so the full chain is kept (2.4 GB). best_eval.py and run_digest.py now read the full chain in that case: local 7542996, push needs the author.
 - Group B: 5 of 15 done (HolmIX, NGC300, HolmII, M101ULS converged; NGC247SS 0.3–1.7 capped, decision 69 open). NGC55 BH4s running.
 - M101ULS identity is not on hold (only M51ULS is); no paper change until the refit round replaces the rows.
+
+## Note 134 (2026-12-11 19:23): v1p07 M51ULS BH4s converged, best χ² 321.95, r_in at bound (P07* session report 48c5bf2, table e01d135 local; relayed by the strategy session)
+
+- Code bc0e790; pool points χ² 331.53 and 342.88. Converged at 1200 steps (τ_max 39, 21 τ), 19:20.
+- best_eval 321.953, best_posterior 322.400 (under 1%, no flag).
+- For comparison: step-2 BH4s 328 (pre-C44); stored BH4a 405. The source's best remains NS6sw 72.6 (group A, Notes 115, 125), so BH4s is not M51ULS's best.
+- At bound: r_in/r_g 1.016 (+0.025/−0.012), bound 1 (physical). β_w spans the prior (0.5–2.9). Single mode.
+- Posterior: log m 0.58 ± 0.04, log ṁ₀ 3.33 (+0.05/−0.06), i 57.8° ± 0.2°, ω 0.552 ± 0.002, ε_w 0.076 (+0.038/−0.024).
+- i and ω still as narrow as in step 2 (57.62°, ω 0.552 ± 0.002), now on the smooth C44 table. Fact only; no cause traced.
+- Best point: log m 0.567, log ṁ₀ 3.308, i 57.85°, r_in 1.001, β_w 0.939, ω 0.550, ε_w 0.056.
+- Group B: 6 of 15 done. NGC247SS BH4s 0.3–10 keV started 19:21 under the night cap of 8; 8 fits running.
+- M51ULS identity still ON HOLD (Note 36 / B8): no paper change.
