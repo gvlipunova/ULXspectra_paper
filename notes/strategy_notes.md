@@ -1502,3 +1502,12 @@ Companion to the inventory in notes/v1_P07star_inventory.md (Note 99).
 - The fits: HolmII and NGC6946 BH1s have narrow, thin winds with every ring near the edge (x_w/x_sp 0.28 and 0.57; extent 1.8 and 0.8 e-folds; τ⊥ ≤ 1.6; ε_w 0.14 and 0.10). The table has no such winds.
 - Partial fix: adding edge distance to the matching takes HolmII BH1s from 1.52 to 1.11, but worsens others while the table is sparse.
 - Decision 65 (asked of the author): 6 narrow-wind runs (~5 CPU-min), and whether C_L gets a 4th variable (place in the wind).
+
+## Note 122 (2026-12-11 02:19): first v1p07 result, HolmIX BH4s (P07* session reports 34986f4, relayed by the strategy session)
+
+- Converged at 1600 steps (τ_max 58); best χ² 34.48 (the added pool point was 35.36).
+- At physical lower bounds: r_in/r_g 1.008 (+0.012/−0.006); i 5.5° (+5.9/−3.9).
+- Low ε_w: 0.012, 95% below 0.077.
+- Unconstrained: β_w and ω; no second mode.
+- m 26.7 ± 2.7; ṁ₀ 9.4 (+2.2/−1.6).
+- For the HolmIX row: v1 best BH2 1.86; P07* NS6sn 9.64 (step 1). BH4s is not competitive; NS6sn/NS6sw come in group D.
