@@ -1573,7 +1573,7 @@ Companion to the inventory in notes/v1_P07star_inventory.md (Note 99).
 
 - C_T: the 60 runs change almost nothing. Set-A fits failing: 0 (cell table), 1 (3-nearest); leave-one-out 0.114 (cell), 0.073 (3-nearest).
 - C_L lookup: use 3-nearest. The cell table is too coarse (leave-one-out 0.43) because it averages over the wind's outer edge.
-- C_L leave-one-out error: rms ln C_L 0.236; |ln| median 0.063, 68% 0.11, 95% 0.47 (heavy tails).
+- C_L leave-one-out error: rms ln C_L 0.236; |ln| median 0.063, 68% 0.11, 95% 0.47 (heavy tails). [Corrected 2026-12-11, Note 131: these mixed two lookups; for the default (M0, no distance cut, 161 runs) rms 0.240, 68% 0.112, 95% 0.48]
 - Held-out fits by preset (rms ln C_L): BH1s 0.42, BH4s 0.21 (0.30 with the 60 runs), NS6s 0.39, NS7s 0.20.
 - Proposed v3 wording: "ln C_L to ±0.11 (68%), rms 0.24 on left-out runs; held-out fits ≈ 0.2 (BH4s, NS7s) to ≈ 0.4 (BH1s, NS6s)".
 - Decision 68 (keep the 60 runs) still with the author.
@@ -1583,3 +1583,13 @@ Companion to the inventory in notes/v1_P07star_inventory.md (Note 99).
 - "Decision 68: should the 60 runs stay in the luminosity table - yes". The C_L table (3 variables, 3-nearest lookup) includes the 60 option-1 runs; the quoted C_L error (Note 129) uses 161 runs.
 - Push: "push: the main paper's 5ad2a18 and 5011f12 together, the methods sentence and Note 125" → pushed f80f1c8..5011f12 (git push origin 5011f12:main); the later Notes commits stay local.
 - Governor: short jobs now under 2 min; code default changed in ULXspectra 3ea1a45 (local, committed as the author asked).
+
+## Note 131 (2026-12-11 ~13:22): pushes; decision 68 committed; C_L error corrected (all checked on origin by the strategy session)
+
+- p07-star 5f6a83d: v1p07 launcher, run list and the 47 starting-point files (md5s equal the files the runs used).
+- p07-star 60d72f3: decision-67 scripts and results table.
+- Low-wind repo c04b1ab..f9cc015: flattened τ factor default, README limits.
+- Decision 68 in local 2a7cfa0: C_L table uses 161 runs, M0, 3-nearest; C_T stays at 101 runs.
+- Correction to Note 129: the C_L error 0.236/0.11/0.47 mixed two lookups. For the default (M0, no distance cut, 161 runs): rms ln C_L 0.240, 68% 0.112, 95% 0.48.
+- Held-out fits: 0.333 overall (BH1s 0.42, BH4s 0.30, NS6s 0.39, NS7s 0.20).
+- Proposed v3 wording: "ln C_L to ±0.11 (68%), rms 0.24 on left-out runs".
