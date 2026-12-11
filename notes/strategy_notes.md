@@ -1702,3 +1702,12 @@ Companion to the inventory in notes/v1_P07star_inventory.md (Note 99).
   - Row: earlier P07* best BH4s 1.58; v1 under current code: C36 BH2 refit 2.227 (v2 footnote). BH4s 1.24 is the row best so far.
 - Group B: 11 of 15 done; 8 converged, 3 capped (decisions 69–71).
 - Running (8): BH4s NGC247S, NGC55, NGC1313B, NGC1313H; BH1s M81ULS, NGC300, NGC247SS, M101ULS (from 23:10).
+
+## Note 141 (2026-12-12 00:07): v1p07 NGC300 BH1s converged, χ² 29.14, log m and r_in at lower bounds; no decision (P07* report 2393ebc, table 30ddee2 local; relayed by the strategy session)
+
+- Group C; converged in 1100 steps (τ_max 39, 20 τ), ended 00:04, archived.
+- best_eval 29.137 = best_posterior 29.140, below the pool point 35.15.
+- At bounds: log m 0.067 (+0.072/−0.049), 95% below 0.23, toward the lower bound 0 (1 M☉); r_in 1.10 (+0.16/−0.08), toward 1 (bounds stay, decision 37).
+- Other: log ṁ₀ 1.42 ± 0.17, i 24° (+11/−15), ε_w 0.51.
+- Row: NGC300 BH4s 9.22 (Note 125); row best NS6sw 0.27 (group A, bimodal); v1 BH2 0.159. BH1s is far from the row best.
+- Running (8): BH4s NGC247S, NGC55, NGC1313B, NGC1313H; BH1s M81ULS, NGC247SS, M101ULS, HolmII (from 00:04).
