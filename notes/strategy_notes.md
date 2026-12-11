@@ -1593,3 +1593,14 @@ Companion to the inventory in notes/v1_P07star_inventory.md (Note 99).
 - Correction to Note 129: the C_L error 0.236/0.11/0.47 mixed two lookups. For the default (M0, no distance cut, 161 runs): rms ln C_L 0.240, 68% 0.112, 95% 0.48.
 - Held-out fits: 0.333 overall (BH1s 0.42, BH4s 0.30, NS6s 0.39, NS7s 0.20).
 - Proposed v3 wording: "ln C_L to ±0.11 (68%), rms 0.24 on left-out runs".
+
+## Note 132 (2026-12-11 16:39): v1p07 NGC247SS BH4s (0.3–1.7 keV) capped at 10 τ, best χ² 1.118; decision 69 asked (P07* session reports 7edaa4b, results table e8ef350 local; relayed by the strategy session)
+
+- Ended 16:36 at code bc0e790; 2 pool points (χ² 8.69, 8.28). Capped: 15000 steps, τ_max 1471, so 10 τ (20 needed).
+- best_eval 1.118 at progress step 12730, equal to best_posterior and far below both pool points. For comparison: previous step-2 BH4s soft-band best 7.89; stored v1 best for this band BH2 1.09.
+- Posterior: one broad degeneracy, not separate modes. log m 1.2–3.9 (95%), same maximum log P on both sides of log m 2.2; r_in 1.1–18, β_w 0.2–2.9, i 6–87°.
+- ε_w at the upper prior bound: 0.95 (+0.04/−0.33).
+- Best point: log m 2.543, log ṁ₀ 1.284, i 80.8°, r_in 1.052, β_w 2.682, ω 0.506, ε_w 0.974.
+- Decision 69 (open, author): accept flagged as capped, or resume. Strategy recommends accepting now, and revisiting only if it is the best P07* fit for NGC247SS 0.3–1.7 after groups C/D (BH1s, NS6s/NS7s soft band pending).
+- Group B: 4 of 15 done (HolmIX, NGC300, HolmII converged; this one capped). NGC55 BH4s running. Nothing new starts before the 19:00 night cap.
+- No paper tex change: the decision is open.
