@@ -1665,3 +1665,14 @@ Companion to the inventory in notes/v1_P07star_inventory.md (Note 99).
 - Decision 71 (open, author): accept flagged as capped and bimodal (precedent: decision 32, HolmII BH1a), or resume (≈ 35 core-h). [Corrected 2026-12-11 20:23 (P07*): ≈ 33 core-h. The run was paused 09:00–10:32 by the day cap, so 18.1 h active for 15000 steps (1.21 core-h per 1000 steps); a resume needs 20 × 1332 + burn 500 ≈ 27100 steps. P07* also gave ≈ 27 h wall at 1 core; at 1.21 h per 1000 steps that is ≈ 33 h, plus any day-cap pauses, more if τ grows (this session's arithmetic; confirmed by strategy and P07* 2026-12-11: the "27 h" was the step count 27100 misread as hours, 1 core throughout; P07*'s reports.md never carried it. P07*'s 20:21/20:23 stamps may be off by a few minutes).] Strategy recommends accepting, since the chain is stationary.
 - Group B: all 15 handed over; 8 done. Converged: HolmIX, NGC300, HolmII, M101ULS, M51ULS. Capped: NGC247SS 0.3–1.7 (decision 69), M81ULS (decision 70), NGC6946 (decision 71). Running: NGC247SS 0.3–10, NGC5408, NGC247S, NGC55, NGC1313B, NGC1313H, NGC7793.
 - Group C started with M81ULS BH1s at 20:16.
+
+## Note 138 (2026-12-11 21:41): v1p07 NGC7793 BH4s converged, χ² 85.67, r_in and ω at bounds; no decision (P07* report 0642998, table c4b1462 local; relayed by the strategy session)
+
+- Code bc0e790; converged in 1100 steps (τ_max 39, 20 τ), ended 21:37. Archived: thin 19, 8600 samples.
+- best_eval 85.673 (trace_chain, step 290), best_posterior 86.070 (gap 0.40, under the 1% flag); both below the pool point 90.27 (earlier NGC7793 BH4s fit).
+- Context: the NGC7793 row's best stays NS7sw 0.551 (v1 NS7r 0.597); BH4s is far from the row best.
+- At bounds: r_in 1.016 (+0.026/−0.012), lower bound 1 (physical); ω 0.848, upper bound 0.85 (bounds stay, decision 37).
+- Inclination: one broad mode, i 13° (+4/−10), 95% 0.5–19.7°; unconstrained below 20°, not bimodal.
+- Other: log m 0.614 ± 0.04, log ṁ₀ 0.88 ± 0.12, β_w 0.32 ± 0.10, ε_w 0.40 ± 0.05.
+- Group B: 9 of 15 done. Converged (6): HolmIX, NGC300, HolmII, M101ULS, M51ULS, NGC7793. Capped (3), decisions 69, 70, 71 open: NGC247SS 0.3–1.7, M81ULS, NGC6946.
+- Running (8): BH4s NGC247SS 0.3–10, NGC5408, NGC247S, NGC55, NGC1313B, NGC1313H; BH1s M81ULS and HolmIX (HolmIX started 21:37).
