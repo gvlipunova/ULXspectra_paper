@@ -1554,3 +1554,9 @@ Companion to the inventory in notes/v1_P07star_inventory.md (Note 99).
 - "I changed my mind - The 4th variable for the luminosity factor: 61 runs, about 1 CPU-hour -  run them".
 - The calc session runs option 1, sampling the distance to the wind's outer edge (u_out): 61 stage-1 runs.
 - Rule: the variable is kept in the C_L table only if leave-one-run-out improves (Note 123: 0.242 with it vs 0.232 without, before these runs).
+
+## Note 127 (2026-12-11): decision 66, capped NS7sw runs accepted (author's words quoted; relayed by the strategy session)
+
+- "66: accept NGC1313B NS7sw and NGC1313H NS7sw as they are, flagged as capped, since neither is the best for its source".
+- Rows final: NGC1313B NS7sw χ² 7.06, NGC1313H NS7sw χ² 6.32 (Note 123). Mark them in the tables as capped (15000 steps, ~12–13 τ).
+- NGC55 BH1s (capped, 1.18): decided after NGC55 BH4s ends.
