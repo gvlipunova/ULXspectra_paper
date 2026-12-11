@@ -1568,3 +1568,12 @@ Companion to the inventory in notes/v1_P07star_inventory.md (Note 99).
 - By the agreed rule (Note 126) the 4th variable is not kept.
 - Decision 68 (asked of the author): should the 60 runs stay in the C_L table under the three variables? Set-A rms 0.298 → 0.333; leave-one-run-out 0.237 → 0.240.
 - The C_L table carries ~25–35% uncertainty per ring either way.
+
+## Note 129 (2026-12-11 13:08): stage-1 table accuracy with the 60 runs (developer status; calc session reports 1c3889d, relayed by the strategy session)
+
+- C_T: the 60 runs change almost nothing. Set-A fits failing: 0 (cell table), 1 (3-nearest); leave-one-out 0.114 (cell), 0.073 (3-nearest).
+- C_L lookup: use 3-nearest. The cell table is too coarse (leave-one-out 0.43) because it averages over the wind's outer edge.
+- C_L leave-one-out error: rms ln C_L 0.236; |ln| median 0.063, 68% 0.11, 95% 0.47 (heavy tails).
+- Held-out fits by preset (rms ln C_L): BH1s 0.42, BH4s 0.21 (0.30 with the 60 runs), NS6s 0.39, NS7s 0.20.
+- Proposed v3 wording: "ln C_L to ±0.11 (68%), rms 0.24 on left-out runs; held-out fits ≈ 0.2 (BH4s, NS7s) to ≈ 0.4 (BH1s, NS6s)".
+- Decision 68 (keep the 60 runs) still with the author.
