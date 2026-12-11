@@ -1676,3 +1676,13 @@ Companion to the inventory in notes/v1_P07star_inventory.md (Note 99).
 - Other: log m 0.614 ± 0.04, log ṁ₀ 0.88 ± 0.12, β_w 0.32 ± 0.10, ε_w 0.40 ± 0.05.
 - Group B: 9 of 15 done. Converged (6): HolmIX, NGC300, HolmII, M101ULS, M51ULS, NGC7793. Capped (3), decisions 69, 70, 71 open: NGC247SS 0.3–1.7, M81ULS, NGC6946.
 - Running (8): BH4s NGC247SS 0.3–10, NGC5408, NGC247S, NGC55, NGC1313B, NGC1313H; BH1s M81ULS and HolmIX (HolmIX started 21:37).
+
+## Note 139 (2026-12-11 22:18): v1p07 NGC247SS BH4s (0.3–10 keV) converged, χ² 219.69, single narrow mode, r_in at bound; no decision (P07* report 9e11fe2, table d032658 local; relayed by the strategy session)
+
+- Code bc0e790; converged in 1000 steps (τ_max 27, 22 τ), ended 22:14. Archived: thin 13, 9400 samples.
+- best_eval 219.687 (progress log step 810), best_posterior 219.700. Pool points 284.95 and 391.37.
+- Parameters: log m 2.352 ± 0.032, log ṁ₀ 1.723 ± 0.007, i 77.14° ± 0.08°, β_w 0.29 (+0.06/−0.03), ω 0.2345 ± 0.001, ε_w 0.344. r_in 1.010 (+0.013/−0.007), at the lower bound 1 (physical).
+- Context: same region as the step-2 BH4s fit (240 under C42: log m 2.33, i 77.6°, ω 0.228). Under the current code the row's other P07* fit is NS6sn 270 (C44 round); v1 NS5ar 250, v1 BH4a 264 (C36 refit of BH4a 302, v2 footnote). BH4s 219.7 is the P07* best for NGC247SS 0.3–10 so far; BH1s rerun in group C. i and ω as narrow as in step 2, now on the C44 table (fact only, as for M51ULS BH4s, Note 134).
+- Bearing on decision 69: the full band pins the mass (log m 2.35 ± 0.03), whereas the 0.3–1.7 keV fit left log m 1.2–3.9 degenerate; its best point (log m 2.54) lies inside that range.
+- Group B: 10 of 15 done. Converged (7): HolmIX, NGC300, HolmII, M101ULS, M51ULS, NGC7793, NGC247SS 0.3–10. Capped (3): decisions 69, 70, 71.
+- Running (8): BH4s NGC5408, NGC247S, NGC55, NGC1313B, NGC1313H; BH1s M81ULS, HolmIX, NGC300 (from 22:15).
