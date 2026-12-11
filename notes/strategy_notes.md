@@ -1511,3 +1511,26 @@ Companion to the inventory in notes/v1_P07star_inventory.md (Note 99).
 - Unconstrained: β_w and ω; no second mode.
 - m 26.7 ± 2.7; ṁ₀ 9.4 (+2.2/−1.6).
 - For the HolmIX row: v1 best BH2 1.86; P07* NS6sn 9.64 (step 1). BH4s is not competitive; NS6sn/NS6sw come in group D.
+
+## Note 123 (2026-12-11 ~12:40): stage-1 narrow-wind test, table (b) update, v1p07 groups A and B (relayed by the strategy session)
+
+1. Stage-1 narrow-wind test (calc session; reports 770d1d0, 8dfb911)
+   - With 5 narrow-wind runs in the table, BH1s C_L meas/pred: HolmII 1.53 → 1.05, NGC6946 1.71 → 1.01. A gap in the table, not a missing term (answers Note 121).
+   - A 4th variable (distance to the wind's outer edge) helps per fit (2 against 7 outside ±10%), but leave-one-run-out is slightly worse (0.242 vs 0.232).
+2. Table (b) update (reports ec6557f)
+   - 101 runs; flattened factor ((τ+1)/21)^0.207.
+   - Held-out fits failing: 3 → 0; largest offset 1.04. rms ln C_T 0.117 (cell), 0.083 (3-nearest).
+   - 2 cells still fail; one is not τ. Above τ 10, set A is ~5% low.
+   - Decision 65 (revised) asked of the author.
+3. v1p07 group A done (P07* session; reports 4c6f63c)
+   - NGC300 NS6sw: 8400 steps, converged, best χ² 0.27; bimodal, 8% at log ṁ₀ 3.5–4.3 with χ² ≈ 10.
+   - NGC300 NS7sw: 4900 steps, converged, 0.49.
+   - NGC1313B NS7sw: capped (13 τ), 7.06; log ṁ₀ toward 5.
+   - NGC1313H NS7sw: capped, 6.32; multimodal in ṁ₀.
+   - NGC55 BH1s: capped, 1.18; i and ε_w unconstrained.
+   - Decision 66 (resume or accept the capped runs) asked of the author.
+4. v1p07 group B, 3 of 15 (reports c88c401)
+   - HolmII BH4s: χ² 0.50, converged.
+   - NGC300 BH4s: converged; posterior best 10.25, but the added start point is 9.22. At bounds: log m 0.10, r_in 1.10, ω 0.839.
+   - HolmIX BH4s: 34.5 (Note 122).
+   - Decision 67 asked of the author: which best χ² goes in the table.
