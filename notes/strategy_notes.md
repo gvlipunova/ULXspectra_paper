@@ -1797,3 +1797,12 @@ Companion to the inventory in notes/v1_P07star_inventory.md (Note 99).
 - Row: NGC5408 BH4s 1.236 stays the row best.
 - P07*'s results table labels the 6 rows waiting on the author "decision 69–73 open": NGC247SS BH4s 0.3–1.7, M81ULS BH4s, NGC6946 BH4s, NGC1313B BH4s, NGC55 BH4s, NGC55 BH1s.
 - Running (8): BH4s NGC247S; BH1s M81ULS, NGC247SS 0.3–1.7, NGC247SS 0.3–10 (from 09:02), HolmII, NGC247S, NGC1313B, NGC1313H.
+
+## Note 149 (2026-12-12 09:20): v1p07 NGC1313B BH1s converged, χ² 20.54, single mode; no decision (P07* report 17eb74a, table 94a03a3 local; relayed by the strategy session)
+
+- Group C; converged in 900 steps (τ_max 28, 21 τ), ended 09:14, archived.
+- best_eval 20.537, best_posterior 20.540; just below the pool point 20.76.
+- Parameters: log m 0.858 (+0.077/−0.056), log ṁ₀ 0.69 ± 0.12, i 14° (+16/−10), ε_w 0.15 ± 0.09.
+- At bound: r_in 1.16 (+0.16/−0.11), toward 1 (bounds stay, decision 37).
+- Row: worse than NGC1313B BH4s 10.25 (capped, decision 72 open); row best stays NS6sn 2.25.
+- Running (8): BH4s NGC247S; BH1s M81ULS, NGC247SS 0.3–1.7 and 0.3–10, HolmII, NGC247S, NGC1313H, NGC7793 (from 09:15).
