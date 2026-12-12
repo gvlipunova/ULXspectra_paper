@@ -1842,3 +1842,14 @@ Companion to the inventory in notes/v1_P07star_inventory.md (Note 99).
 - Decision 74 (open, author): accept flagged capped (as for 71), or resume (≈ 6900 steps, ≈ 9 core-h if τ does not grow). Strategy recommends accept: a resume would only refine the widths.
 - Group B: all 15 done; 9 converged, 6 capped (decisions 69–74, all open).
 - Running (8): BH1s M81ULS, NGC247SS ×2, HolmII, NGC247S, NGC7793; group D M81ULS NS7sw and NS6sn (from 11:36).
+
+## Note 153 (2026-12-12 12:00): v1p07 NGC247SS BH1s (0.3–10 keV) converged, χ² 484.57, single narrow mode; no decision (P07* report 53ef684, table 4856611 local; relayed by the strategy session)
+
+- Group C; converged in 1000 steps (τ_max 28, 21 τ), ended 11:53, archived.
+- best_eval 484.572, best_posterior 484.600; far below the pool point 690.04.
+- Parameters: log m 1.015 ± 0.035, log ṁ₀ 1.923 ± 0.01, i 49.0° ± 0.6°.
+- At bounds (bounds stay, decision 37): r_in 1.004, at 1; ε_w 0.983 ± 0.001, toward the upper bound 0.999.
+- Row: worse than NGC247SS BH4s 0.3–10 keV 219.7, which stays the row best so far (v1 NS5ar 250).
+- P07*'s table also labels NGC247S BH4s "decision 74 open".
+- Group C: 9 of 14 done, all converged.
+- Running (8): BH1s M81ULS, NGC247SS 0.3–1.7, HolmII, NGC247S, NGC7793; group D M81ULS NS7sw, NS6sn, NS7sn (from 11:54).
