@@ -2182,7 +2182,7 @@ Companion to the inventory in notes/v1_P07star_inventory.md (Note 99).
 - Group D: 24 of 36 done.
 - Running (8): BH1s M81ULS, NGC247SS 0.3–1.7, HolmII; NGC6946 NS6sw, NS7sw; NGC5408 NS6sw, NS7sw; NGC247S NS6sw (from 18:33).
 
-## Note 177 (2026-12-12 19:55): v1p07 NGC5408 NS7sw (χ² 59.73) and NGC6946 NS7sw (χ² 79.56) converged; no decision; group D 26 of 36 (P07* report 6f59a56; tables 8a1667d, a0eb967 and STATUS wording fix 58ecc20 local; relayed by the strategy session)
+## Note 177 [Corrected 19:58] (2026-12-12 19:55): v1p07 NGC5408 NS7sw (χ² 59.73) and NGC6946 NS7sw (χ² 79.56) converged; no decision; group D 26 of 36 (P07* report 6f59a56; tables 8a1667d, a0eb967 and STATUS wording fix 58ecc20 local; relayed by the strategy session)
 
 - Both wind fits, ended 19:48–19:49; prior walkers plus one pool point; no stuck walkers, no cap.
 - No μ < 0.14 caveat: wind presets; the held-out MC for NS with winds at i 81–89° stays within 0.1 dex.
@@ -2198,12 +2198,26 @@ Companion to the inventory in notes/v1_P07star_inventory.md (Note 99).
   - log η_magn −1.17 (−1.18; −1.29 to −1.10);
   - ε_w 0.087, flat over the whole prior.
   - Strategy: the first NS7sw fit near edge-on, and the first with log η_magn away from −5.
-    [Check, paper session] HolmIX NS7sw (Note 164) already has log η_magn −1.00 (95% −3.20 to −0.72), away from −5; "first near edge-on" holds.
+    [Corrected 19:58, confirmed by the strategy session] HolmIX NS7sw (Note 164) already has log η_magn −1.00 (95% −3.20 to −0.72), away from −5; "first near edge-on" holds, "first away from −5" was wrong.
   - Row: BH4s 4.623 (best; decision 71), BH1s 7.109, NS6sn 57.203, NS7sw 79.561, NS7sn 84.723 (μ caveat).
 - Wind fits with log η_magn at −5, by preset (strategy):
   - NS6sw at intermediate i: M81ULS 27.8°, M101ULS 17.6°;
   - NS7sw near face-on: M81ULS 5.2°, M101ULS 0.01°, NGC5408 0.6°, HolmII 0.8°;
   - both NGC247SS 0.3–1.7 wind fits near face-on; NGC6946 NS7sw outside this set.
-  [Check, paper session] HolmII NS7sw best log η is −4.70 (Note 172), 95% −4.77 to −3.81 (without the 5 stuck walkers), so not at −5; it is near face-on with low η but its range excludes the bound.
+  [Corrected 19:58, confirmed by the strategy session] HolmII NS7sw does not belong in this list: best log η −4.70 (Note 172); 95% −4.77 to −3.81 without the 5 stuck walkers, −4.77 to −3.26 with them; neither reaches −5. It is near face-on with low η, not at the bound.
+  The list came from P07*'s 19:52 η −5 list; P07* is asked to add a correction line in its next reports.md entry.
 - Open question (strategy to P07*, no run): NGC6946 NS7sw is at μ 0.035 with ε_w unconstrained; is the central emitter's share of the 3–8.6 keV light small there, i.e. does the held-out MC exemption cover it? Not urgent (far above the row best).
 - Running (8): BH1s M81ULS, NGC247SS 0.3–1.7, HolmII; NGC6946 NS6sw; NGC5408 NS6sw; NGC247S NS6sw, NS7sw, NS6sn (the last two from 19:49).
+
+## Note 178 (2026-12-12 19:58): NGC6946 NS7sw is effectively windless at μ < 0.14; decision 76 open (P07* check 19:54; relayed by the strategy session)
+
+- Method: one evaluation of model_split_from_pars at the stored best_params, under 2 minutes, no MCMC, nothing written. Totals match SED_model_components.txt within 1% at 1 keV and 0.3% at 3–10 keV.
+- The central emitter gives 1.000 of νL_ν at every energy from 1 to 10 keV (3 keV 1.81e39, 8.6 keV 1.68e39 erg/s); the wind and the disc outside it give 0.
+- The wind has no photosphere at the best point: ṁ_w/ṁ₀ 0.0012, L_wind 0, wind_energy_flag no_photosphere, x_ph nan. This is why ε_w is flat over its prior.
+  L_central,direct 3.68e39 erg/s of L_bol 1.70e40.
+- So at i 87.96° (μ 0.035) this is the windless case of the μ < 0.14 caveat. The 2026-12-10 held-out MC that exempted wind presets assumed a wind that emits.
+- Decision 76 (open, author; plan E.32):
+  (a) add the caveat to the NGC6946 NS7sw row, and widen P07*'s rule from "NS6sn/NS7sn with best i > 81.95°" to "any NS fit with best i > 81.95° whose wind has no photosphere at the best point";
+  (b) keep the rule by preset.
+  Strategy recommends (a). The row is unchanged until the author answers.
+- Strategy asked P07* for a read-only scan of the other v1p07 NS wind fits at i > 81.95°, and for the same check at the end of each remaining wind fit.
