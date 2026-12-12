@@ -1863,3 +1863,13 @@ Companion to the inventory in notes/v1_P07star_inventory.md (Note 99).
 - Row: worse than NGC7793 BH4s 85.7; row best stays NS7sw 0.55.
 - Group C: 10 of 14 done, all converged; running M81ULS, NGC247SS 0.3–1.7, HolmII, NGC247S.
 - Group D running: M81ULS NS7sw, NS6sn, NS7sn; HolmIX NS6sw (from 12:12).
+
+## Note 155 (2026-12-12 12:26): v1p07 M81ULS NS7sn converged, χ² 280.78, single narrow mode; no decision (P07* report a249442, table e3c118b local; relayed by the strategy session)
+
+- Group D; new run, from prior walkers only (no pool point); best prescan draw 405.44.
+- Converged in 900 steps (τ_max 20, 25 τ), ended 12:19, archived.
+- best_eval 280.784, best_posterior 281.000 (gap 0.22, under the 1% flag).
+- Parameters: log ṁ₀ 2.820 ± 0.03, log x_launch 2.584 ± 0.011.
+- At bounds (bounds stay, decision 37): log η_magn −4.99, at −5; i 3.1° (+3.3/−2.2), 95% below 10°.
+- Row: worse than M81ULS NS6sw 192.6; row best stays BH4s 0.233 (capped, decision 70 open).
+- Running (8): BH1s M81ULS, NGC247SS 0.3–1.7, HolmII, NGC247S; group D M81ULS NS7sw, NS6sn; HolmIX NS6sw, NS7sw (from 12:20).
