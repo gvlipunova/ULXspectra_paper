@@ -2039,3 +2039,17 @@ Companion to the inventory in notes/v1_P07star_inventory.md (Note 99).
 - M101ULS so far: BH4s 74.12 (row best), BH1s 110.89, NS6sn 397.99 (μ caveat), NS7sn 835.41.
 - Group D: 14 of 36 done.
 - Running (8): BH1s M81ULS, NGC247SS 0.3–1.7, HolmII, NGC247S; M101ULS NS6sw, NS7sw; HolmII NS6sw, NS7sw (from 15:31).
+
+## Note 167 (2026-12-12 16:14): v1p07 NGC247S BH1s converged, χ² 0.424, one broad mode, no bounds; no decision; group C 11 of 14 done (P07* report e869304, table 03bc417 local; relayed by the strategy session)
+
+- Group C; new run, from prior walkers. Converged in 4700 steps (τ_max 208, 20 τ), ended 16:08. best_eval = stored best.
+- Parameters, best (median; 95%):
+  - log m 1.72 (1.71; 1.11–2.12);
+  - log ṁ₀ 1.30 (1.31; 1.10–1.64);
+  - i 63° (63°; 45–87°);
+  - r_in 2.84 (2.99; 1.73–5.21);
+  - ε_w 0.924 (0.919; 0.889–0.974).
+- Shape: one broad mode; max log P within ~0.3 over most of the i and log m ranges; each walker covers the posterior (spread 0.89–0.96 of total). Acceptance 5.8%, 339 walker resets.
+- Row: NGC247S BH4s 0.169 (capped, decision 74 open) stays the row best; BH1s 0.424 is a converged fit Δχ² 0.26 above it with a similarly broad posterior. v1 BH3a 0.121. NGC247S NS fits still to come in group D.
+- Group C: 11 of 14 done, all converged.
+- Running (8): BH1s M81ULS, NGC247SS 0.3–1.7, HolmII; group D M101ULS NS6sw, NS7sw; HolmII NS6sw, NS7sw, NS6sn (from 16:08).
