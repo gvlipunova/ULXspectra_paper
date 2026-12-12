@@ -1972,3 +1972,19 @@ Companion to the inventory in notes/v1_P07star_inventory.md (Note 99).
 - The table commit adds "μ < 0.14 caveat (windless NS, i > 81.95°)" to the M81ULS NS6sn and NGC247SS NS6sn 0.3–1.7 rows; P07* now applies this to every NS6sn/NS7sn best point at i > 81.95°.
 - Group D: 9 of 36 done.
 - Running (8): BH1s M81ULS, NGC247SS 0.3–1.7, HolmII, NGC247S; group D HolmIX NS7sw; NGC247SS 0.3–1.7 NS6sw, NS7sn; M101ULS NS6sw (from 14:44).
+
+## Note 163 (2026-12-12 14:56): v1p07 NGC247SS NS6sw (0.3–1.7 keV) converged, χ² 342.43; log η_magn at −5, i toward 0; no decision (P07* report 73cba49, table 71d2867 local; relayed by the strategy session)
+
+- Group D; new run, from prior walkers. Converged in 1100 steps (τ_max 32, 22 τ), ended 14:47.
+- best_eval 342.427 vs stored 342.400 (0.03, below the flag).
+- Parameters, best (median; 95%):
+  - log ṁ₀ 3.31 (3.33; 3.23–3.46);
+  - log x_launch 2.32 (2.32; 2.29–2.35);
+  - i 0.0° (3.1°; 0.1–14.6°);
+  - log η_magn −5.00 (−4.99; −5.00 to −4.94), at the bound (bounds stay, decision 37);
+  - ε_w 0.126 (0.119; 0.084–0.149).
+- Shape: one narrow mode; each walker covers 0.91–0.97 of the total spread. Same pattern as NGC247SS NS7sw on this band (Note 162: η at −5, near face-on).
+- Has a wind, so the μ < 0.14 caveat does not apply.
+- Same band: NS7sw 296.8; NS6sn 20.46 (μ caveat); BH4s 1.118 (capped, decision 69 open) stays the band best; v1 BH2 1.09.
+- Group D: 10 of 36 done.
+- Running (8): BH1s M81ULS, NGC247SS 0.3–1.7, HolmII, NGC247S; group D HolmIX NS7sw; NGC247SS 0.3–1.7 NS7sn; M101ULS NS6sw, NS7sw (NS7sw from 14:48).
