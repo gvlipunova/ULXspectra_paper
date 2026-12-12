@@ -2181,3 +2181,29 @@ Companion to the inventory in notes/v1_P07star_inventory.md (Note 99).
 - NGC5408 so far: BH4s 1.236 (row best), BH1s 3.59, NS6sn 53.71 (i 56°), NS7sn 100.57 (i 88°, μ caveat).
 - Group D: 24 of 36 done.
 - Running (8): BH1s M81ULS, NGC247SS 0.3–1.7, HolmII; NGC6946 NS6sw, NS7sw; NGC5408 NS6sw, NS7sw; NGC247S NS6sw (from 18:33).
+
+## Note 177 (2026-12-12 19:55): v1p07 NGC5408 NS7sw (χ² 59.73) and NGC6946 NS7sw (χ² 79.56) converged; no decision; group D 26 of 36 (P07* report 6f59a56; tables 8a1667d, a0eb967 and STATUS wording fix 58ecc20 local; relayed by the strategy session)
+
+- Both wind fits, ended 19:48–19:49; prior walkers plus one pool point; no stuck walkers, no cap.
+- No μ < 0.14 caveat: wind presets; the held-out MC for NS with winds at i 81–89° stays within 0.1 dex.
+- NGC5408 NS7sw: 1100 steps, τ_max 28 (25 τ); pool point 75.86. Best (median; 95%):
+  - log ṁ₀ 4.91 (4.65; 4.08–4.93); log x_launch 1.20 (1.18; 1.06–1.34);
+  - i 0.6° (4.9°; 0.2–13.1°);
+  - log η_magn −4.99 (−4.73; −4.99 to −4.15), at the lower bound (bounds stay, decision 37);
+  - ε_w 0.012 (0.020; 0.011–0.044), low but not at the floor.
+  - Row: BH4s 1.236 (best), BH1s 3.590, NS6sn 53.708, NS7sw 59.727, NS7sn 100.567 (μ caveat).
+- NGC6946 NS7sw: 3000 steps, τ_max 134 (20 τ); pool point 84.55. Best (median; 95%):
+  - log ṁ₀ 3.54 (3.50; 3.40–3.61); log x_launch 3.25 (3.21; 3.12–3.29);
+  - i 87.96° (87.55°; 86.5–88.0°), at the 88° bound;
+  - log η_magn −1.17 (−1.18; −1.29 to −1.10);
+  - ε_w 0.087, flat over the whole prior.
+  - Strategy: the first NS7sw fit near edge-on, and the first with log η_magn away from −5.
+    [Check, paper session] HolmIX NS7sw (Note 164) already has log η_magn −1.00 (95% −3.20 to −0.72), away from −5; "first near edge-on" holds.
+  - Row: BH4s 4.623 (best; decision 71), BH1s 7.109, NS6sn 57.203, NS7sw 79.561, NS7sn 84.723 (μ caveat).
+- Wind fits with log η_magn at −5, by preset (strategy):
+  - NS6sw at intermediate i: M81ULS 27.8°, M101ULS 17.6°;
+  - NS7sw near face-on: M81ULS 5.2°, M101ULS 0.01°, NGC5408 0.6°, HolmII 0.8°;
+  - both NGC247SS 0.3–1.7 wind fits near face-on; NGC6946 NS7sw outside this set.
+  [Check, paper session] HolmII NS7sw best log η is −4.70 (Note 172), 95% −4.77 to −3.81 (without the 5 stuck walkers), so not at −5; it is near face-on with low η but its range excludes the bound.
+- Open question (strategy to P07*, no run): NGC6946 NS7sw is at μ 0.035 with ε_w unconstrained; is the central emitter's share of the 3–8.6 keV light small there, i.e. does the held-out MC exemption cover it? Not urgent (far above the row best).
+- Running (8): BH1s M81ULS, NGC247SS 0.3–1.7, HolmII; NGC6946 NS6sw; NGC5408 NS6sw; NGC247S NS6sw, NS7sw, NS6sn (the last two from 19:49).
