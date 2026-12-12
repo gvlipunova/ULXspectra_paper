@@ -2069,3 +2069,18 @@ Companion to the inventory in notes/v1_P07star_inventory.md (Note 99).
 - HolmII so far: BH4s 0.504 (row best), NS6sn 13.26; BH1s still running.
 - Group D: 16 of 36 done.
 - Running (8): BH1s M81ULS, NGC247SS 0.3–1.7, HolmII; M101ULS NS6sw; HolmII NS6sw, NS7sw, NS7sn; NGC6946 NS6sw (the last two new from 16:29).
+
+## Note 169 (2026-12-12 16:54): v1p07 M101ULS NS6sw converged, χ² 657.33, log η_magn at −5, i 18°; all M101ULS fits done; no decision (P07* report ea90053, table 4c298c5 local; relayed by the strategy session)
+
+- Group D; new run, from prior walkers. Converged in 1000 steps (τ_max 21, 24 τ), ended 16:47. best_eval 657.332 vs stored 657.300.
+- Parameters, best (median; 95%):
+  - log ṁ₀ 2.72 (2.73; 2.70–2.76); log x_launch 2.32 (2.32; 2.28–2.36);
+  - i 17.6° (18.1°; 16.8–19.4°);
+  - log η_magn −5.00 (−5.00; −5.00 to −4.98), at the bound (bounds stay, decision 37);
+  - ε_w 0.81 (0.81; 0.76–0.86).
+  - One narrow mode.
+- Correction (strategy) to P07*'s wording "unlike the other wind fits with log η at −5, i does not go toward 0": M81ULS NS6sw (i 27.8°) also stays at intermediate i (Note 162).
+  Wind fits with log η at −5 so far: intermediate i: NS6sw M81ULS 27.8°, M101ULS 17.6°; near face-on: NS7sw M81ULS 5.2°, M101ULS 0.01°; NGC247SS 0.3–1.7 NS6sw 0.0° and NS7sw 0.2°.
+- M101ULS complete: BH4s 74.12 (row best; v1 BH3a 99.2), BH1s 110.89, NS6sn 397.99 (μ caveat), NS7sw 645.84, NS6sw 657.33, NS7sn 835.41.
+- Group D: 17 of 36 done.
+- Running (8): BH1s M81ULS, NGC247SS 0.3–1.7, HolmII; HolmII NS6sw, NS7sw, NS7sn; NGC6946 NS6sw, NS7sw (NS7sw from 16:48).
