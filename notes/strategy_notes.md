@@ -2109,3 +2109,26 @@ Companion to the inventory in notes/v1_P07star_inventory.md (Note 99).
 - NGC6946 so far: BH4s 4.62 (capped, decision 71 open; row best), BH1s 7.11, NS6sn 57.20.
 - Group D: 19 of 36 done.
 - Running (8): BH1s M81ULS, NGC247SS 0.3–1.7, HolmII; HolmII NS6sw, NS7sw; NGC6946 NS6sw, NS7sw, NS7sn (from 17:23).
+
+## Note 172 (2026-12-12 17:37): v1p07 HolmII NS7sw converged, χ² 47.29, but 5 of 200 walkers stuck at the pool point; decision 75 open (P07* report 933423f, table 038d2ca local; relayed by the strategy session)
+
+- Group D; converged in 1100 steps (τ_max 35, 20 τ), acceptance 11%, ended 17:28. best_eval 47.292 vs stored 47.290.
+- Best: log ṁ₀ 4.98 (near the upper bound 5), log x_launch 1.01, i 0.8° (toward 0), log η −4.70, ε_w 0.011 (low end, not at the bound).
+- Stuck walkers: 0, 3, 49, 109, 185 never left the pool point from HolmII_NS7sw_10.json (decision 63), a separate local optimum (log ṁ₀ 3.22, i 86.8°, ε_w 0.75, χ² ≈ 57.3, ~10 worse than the best).
+  1–2 distinct positions each; the sampler flagged only 2 as frozen. 2.5% of stored samples.
+  Best point and medians unaffected; upper 95% limits widened.
+- 95% ranges, all walkers vs without the 5:
+  - log ṁ₀ 3.66–4.99 vs 4.11–4.99;
+  - log x_launch 0.54–1.74 vs 0.54–1.32;
+  - i 0.2–18.6° vs 0.2–12.0°;
+  - log η −4.77 to −3.26 vs −4.77 to −3.81;
+  - ε_w 0.011–0.099 vs 0.011–0.044.
+- A read-only scan of every v1p07 run found no other run with stuck walkers.
+- Decision 75 (open, author):
+  (a) exclude the 5 from the stored posterior and quantiles (README note; no MCMC);
+  (b) leave as stored, flagged (current state).
+  Strategy recommends (b) for this fit, raw chain kept, with the without-the-5 ranges beside it.
+  If this fit's ranges are ever quoted, use the without-the-5 ranges with a note, or wait for 75.
+- HolmII so far: BH4s 0.504 (row best), NS6sn 13.26, NS7sw 47.29, NS7sn 60.35 (μ caveat).
+- Group D: 20 of 36 done.
+- Running (8): BH1s M81ULS, NGC247SS 0.3–1.7, HolmII; HolmII NS6sw; NGC6946 NS6sw, NS7sw, NS7sn; NGC5408 NS6sw (from 17:29).
