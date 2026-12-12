@@ -2258,3 +2258,21 @@ Companion to the inventory in notes/v1_P07star_inventory.md (Note 99).
   Running: NGC6946 NS6sw, NGC5408 NS6sw, NGC247S NS6sw and NS7sw. To come: NGC55 NS6sw and NS7sw.
 - Time correction (strategy): its last three Notes reports carried stamps ahead of the clock; the one marked 20:03 (Note 179) was sent at ~19:57 (header fixed); the plan's "corrected 20:00" and "20:02" were also ~19:57.
   The 19:55 and 19:58 stamps on Notes 177 and 178 come from the same reports and are likewise a few minutes ahead (paper-session clock at receipt: 19:54 and 19:56).
+
+## Note 181 (2026-12-12 20:05): v1p07 M81ULS BH1s converged, χ² 0.326, ε_w at its upper bound; M81ULS row complete; strategy recommendation on decision 70 changed to accept (P07* report 6d17f1d, pushed; table 6c9668f local; relayed by the strategy session)
+
+- Group C (12 of 14 done); new run from prior walkers. Converged in 12900 steps (τ_max 613, 20 τ), just under the cap; ended 20:00.
+- best_eval = stored best. Acceptance 3.4%, 384 walker resets, no stuck walkers.
+- Best (median; 95%):
+  - log m 2.20 (1.66; 0.92–2.30);
+  - log ṁ₀ 1.61 (1.90; 1.57–2.28);
+  - i 80.6° (58.4°; 15–85°);
+  - r_in 1.66 (7.74; 1.57–18.3), more than 80% of the prior;
+  - ε_w 0.997 (0.994; 0.984–0.999), at the upper bound (the physical limit, not one of the bounds in decision 37).
+- One broad mode: max log P within 0.5 over most of the i, r_in, log m and log ṁ₀ ranges.
+- BH preset: no central emitter, no μ caveat.
+- M81ULS row complete: BH4s 0.233 (capped, decision 70), BH1s 0.326, NS7sw 159.03, NS6sw 192.57, NS7sn 280.78, NS6sn 285.50 (μ caveat).
+- Decision 70 update (plan E.26): the row now has a converged fit, BH1s, Δχ² 0.09 from BH4s, as in decisions 73 (NGC55, Δχ² 0.045) and 74 (NGC247S, Δχ² 0.26).
+  Strategy now recommends accepting BH4s flagged as capped, its ranges marked non-stationary, with BH1s's converged ranges quoted beside it (earlier recommendation: resume).
+  Resume BH4s (≈ 45 core-h) only if the paper needs BH4s's own mass and inclination ranges. Author decides.
+- Running (8): BH1s NGC247SS 0.3–1.7, HolmII (last two of group C); NGC6946 NS6sw, NGC5408 NS6sw, NGC247S NS6sw, NS7sw, NS6sn, NS7sn (NS7sn from 20:01). Group D 26 of 36.
