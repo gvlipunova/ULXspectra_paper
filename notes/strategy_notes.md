@@ -1953,3 +1953,22 @@ Companion to the inventory in notes/v1_P07star_inventory.md (Note 99).
   The same applies to M81ULS NS6sn (i 87.98°, χ² 285.5, Note 156), not marked in the 12:29 report. Neither is a row best.
 - Group D: 8 of 36 done.
 - Running (8): BH1s M81ULS, NGC247SS 0.3–1.7, HolmII, NGC247S; group D HolmIX NS7sw; NGC247SS 0.3–1.7 NS6sw, NS7sw, NS7sn (from 14:34).
+
+## Note 162 (2026-12-12 14:50): v1p07 NGC247SS NS7sw (0.3–1.7 keV) converged, χ² 296.85; log η_magn at −5, i toward 0; no decision (P07* report 7c465c3, table a5a822d local; relayed by the strategy session)
+
+- Group D; new run, from prior walkers. Converged in 900 steps (τ_max 30, 20 τ), ended 14:44.
+- best_eval 296.848 vs stored 296.800 (0.05, below the flag).
+- Parameters, best (median; 95%):
+  - log ṁ₀ 3.65 (3.63; 3.50–3.75);
+  - log x_launch 2.35 (2.35; 2.31–2.38);
+  - i 0.2° (3.0°; 0.1–10.4°);
+  - log η_magn −5.00 (−4.99; −5.00 to −4.92), at the bound (bounds stay, decision 37);
+  - ε_w 0.074 (0.077; 0.040–0.101).
+- Shape: one narrow mode; each walker covers 0.90–0.95 of the total spread.
+  Strategy: same pattern as M81ULS NS6sw and NS7sw (η at −5, near face-on).
+  [Check, paper session] η at −5 holds for both, but M81ULS NS6sw has i 27.8° (Note 151), not near face-on; near face-on are M81ULS NS7sw (5.2°, Note 158) and NS7sn (3.1°, Note 155).
+- Has a wind, so the μ < 0.14 caveat does not apply.
+- Same band: NS6sn 20.46 (μ caveat); BH4s 1.118 (capped, decision 69 open) stays the band best; v1 BH2 1.09.
+- The table commit adds "μ < 0.14 caveat (windless NS, i > 81.95°)" to the M81ULS NS6sn and NGC247SS NS6sn 0.3–1.7 rows; P07* now applies this to every NS6sn/NS7sn best point at i > 81.95°.
+- Group D: 9 of 36 done.
+- Running (8): BH1s M81ULS, NGC247SS 0.3–1.7, HolmII, NGC247S; group D HolmIX NS7sw; NGC247SS 0.3–1.7 NS6sw, NS7sn; M101ULS NS6sw (from 14:44).
