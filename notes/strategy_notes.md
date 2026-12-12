@@ -2324,3 +2324,12 @@ Companion to the inventory in notes/v1_P07star_inventory.md (Note 99).
 - μ caveat: windless, best i 84.8° > 81.95° (both modes at 83–85°); the row carries the caveat.
 - NGC247S row complete: BH4s 0.169 (best; capped, decision 74), BH1s 0.424, NS6sw 124.75, NS7sw 133.63, NS6sn 314.73 (μ caveat, bimodal), NS7sn 733.0. Strategy: a converged BH1s near the capped BH4s supports accepting 74 flagged as capped.
 - Running (8): BH1s NGC247SS 0.3–1.7, HolmII (group C, 12 of 14 done); NGC6946 NS6sw; NGC5408 NS6sw; NGC55 NS6sw, NS7sw, NS6sn, NS7sn (these bear on decision 73).
+
+## Note 186 (2026-12-12 23:03): v1p07 NGC55 NS6sn converged, χ² 183.53, near face-on, no μ caveat; no decision (P07* report 089d759, pushed; table 498849f local; relayed by the strategy session)
+- Group D (31 of 36 done); new fit from prior walkers (best start 389.84). Converged in 900 steps (τ_max 18, 28 τ), ended 22:58. No stuck walkers, no cap.
+- best_eval 183.526 from the progress record at step 260; stored best 183.700. Difference 0.17 < max(0.1, 1% = 1.84), so no DIFFER flag.
+- One narrow mode. i toward 0: best 1.3°, 95% below 11.6°. log η_magn −3.13; no parameter at a bound.
+- μ check: windless but i far below 81.95°; no caveat.
+- NGC55 so far: BH4s 1.135 and BH1s 1.180 (both capped, decision 73; Note 147), NS6sn 183.53; NS6sw, NS7sw, NS7sn running.
+  [Check] BH values agree with Note 147.
+- Running (7, all that is left of v1p07): BH1s NGC247SS 0.3–1.7, HolmII (group C, 12 of 14 done); NGC6946 NS6sw; NGC5408 NS6sw; NGC55 NS6sw, NS7sw, NS7sn.
