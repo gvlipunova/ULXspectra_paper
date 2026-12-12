@@ -1758,3 +1758,13 @@ Companion to the inventory in notes/v1_P07star_inventory.md (Note 99).
 - r_in 1.28 (+0.35/−0.20), toward 1 (bounds stay, decision 37).
 - Row: NGC6946 BH4s 4.62 (capped, bimodal, decision 71) stays the P07* row best; v1 BH3a 6.26.
 - Running (8): BH4s NGC247S, NGC55; BH1s M81ULS, NGC247SS, HolmII, NGC5408, NGC247S, M51ULS (from 05:43).
+
+## Note 146 (2026-12-12 07:55): v1p07 M51ULS BH1s converged, χ² 458.46, r_in at its lower bound; no decision (P07* report 4835cc6, table 205e069 local; relayed by the strategy session)
+
+- Group C; converged in 800 steps (τ_max 19, 27 τ), ended 07:50, archived.
+- best_eval 458.457, best_posterior 458.500; both below the pool point 465.88.
+- Single narrow mode: log m 0.289 ± 0.05, log ṁ₀ 3.255 ± 0.07, i 50.3° ± 0.7°, ε_w 0.077 ± 0.007.
+- At bound: r_in 1.04 (+0.06/−0.03), at 1 (bounds stay, decision 37).
+- Row: M51ULS BH4s 321.95; row best stays NS6sw 72.59 (C44 pool).
+- M51ULS identity stays ON HOLD (Note 36/B8); no paper change from this fit.
+- Running (8): BH4s NGC247S, NGC55; BH1s M81ULS, NGC247SS, HolmII, NGC5408, NGC247S, NGC1313B (from 07:50).
