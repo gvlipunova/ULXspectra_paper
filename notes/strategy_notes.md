@@ -2399,3 +2399,13 @@ Companion to the inventory in notes/v1_P07star_inventory.md (Note 99).
 - Effect on decision 69: under 69 (b), BH4s needs no revisit now that it is no longer the band best (the revisit condition was BH1s not beating 1.118). Decision 69 still open.
 - Running (3): HolmII BH1s (last of group C); NS6sw for NGC6946 and NGC5408 (last of group D, 34 of 36).
 - Plan D.6 and new E.33; map version 1797118201-2c68 (new decision 77 card, decision 69 card updated).
+
+## Note 193 (2026-12-13 00:30): decision 77 follow-up: a resume of NGC247SS BH1s 0.3–1.7 to 20 τ would cost 1.3–7.9 core-h, with a second cap possible; strategy still recommends (a); 77 open (P07* message 00:30, report-only cfb9a41 pushed; relayed by the strategy session)
+- 19.0 τ is the rule's N_prod/τ_max = (15000 − 600 burn)/758; 15000/758 = 19.8 is not what the rule uses.
+- Step time 5.97 s/step on one core; the run used ~25 core-h (queue estimate 18).
+- Resume to 20 τ: 760 steps (1.3 core-h) if τ stays at 758; 1650 steps (2.7 core-h) at the last-1000-step τ growth of 0.027 per step; 4750 steps (7.9 core-h) at the last-3000-step growth of 0.042; never at growth ≥ 0.05.
+  [Check] Arithmetic reproduced: 14400/758 = 19.0; n = 760/(1 − 20g) gives 760, 1652, 4750 steps; × 5.97 s gives 1.26, 2.74, 7.88 core-h; no finite n for g ≥ 0.05.
+- τ growth per step in 1000-step blocks fell from 0.071 to 0.027 but has not levelled off (0.052 at steps 13–14k); the ratio stalled at 18.2–18.3 over steps 12100–13900.
+- P07*: budget 2–8 core-h and allow for a second cap; same risk as decision 69, but much nearer the target (19.0 vs 10 τ).
+- Strategy: recommendation unchanged, (a); (b) is cheap (2–8 core-h) if the author wants a converged band best.
+- Plan E.33 updated; map version 1797118240-e51b.
