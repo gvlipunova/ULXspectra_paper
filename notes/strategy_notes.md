@@ -2222,7 +2222,7 @@ Companion to the inventory in notes/v1_P07star_inventory.md (Note 99).
   Strategy recommends (a). The row is unchanged until the author answers.
 - Strategy asked P07* for a read-only scan of the other v1p07 NS wind fits at i > 81.95°, and for the same check at the end of each remaining wind fit.
 
-## Note 179 (2026-12-12 20:03): decision-76 scan of 14 v1p07 NS wind fits: only NGC6946 NS7sw has best i > 81.95°; scan of the 10 C44-round wind fits still to come (P07* report 68e6275, pushed; relayed by the strategy session)
+## Note 179 (2026-12-12 ~19:57; stamped 20:03 by the strategy session, ahead of the clock): decision-76 scan of 14 v1p07 NS wind fits: only NGC6946 NS7sw has best i > 81.95°; scan of the 10 C44-round wind fits still to come (P07* report 68e6275, pushed; relayed by the strategy session)
 
 - Scanned: the 12 group D wind fits done so far and two group A fits, NGC300 NS7sw and NGC1313H NS7sw (c44ext).
   - Next highest i: NGC1313H NS7sw 77.85°, with a photosphere (x_ph_in 1.14).
@@ -2234,3 +2234,27 @@ Companion to the inventory in notes/v1_P07star_inventory.md (Note 99).
 - Strategy correction to its own list: NGC7793, NGC300 and NGC1313B/H wind fits are from the C44 round and already done, not remaining.
 - Group D: 10 runs left. Running: NGC6946 NS6sw, NGC5408 NS6sw, NGC247S NS6sw, NS7sw, NS6sn. To come: NGC247S NS7sn, NGC55 ×4.
 - NGC6946 NS7sw row unchanged until decision 76.
+
+## Note 180 (2026-12-12 19:59): extended decision-76 scan: none of the 10 C44-round wind fits above 81.95°; NGC6946 NS7sw is the only one of all 24 completed v1p07 NS wind fits (P07* report 8ca3b57, pushed; relayed by the strategy session)
+
+- Method (read-only): best i at the best_eval point; for NGC300 NS6sw, NGC1313B NS7sw and the M51ULS NS6sw pool rerun from the v1p07 table, for the other 7 c44 runs from best_eval.py (output to P07*'s scratchpad, run directories untouched). Flag and x_ph from each run's stored model_energy_report.txt. No model evaluations needed.
+
+| Fit | best i | flag | x_ph_in |
+|---|---|---|---|
+| NGC1313B NS7sw | 67.25° | – | 1.18 |
+| NGC300 NS6sw | 61.39° | no_photosphere | nan |
+| NGC7793 NS7sw | 41.77° | – | 1.53 |
+| NGC7793 NS6sw | 41.41° | – | 1.40 |
+| NGC1313B NS6sw | 27.90° | – | 1.14 |
+| NGC1313H NS6sw | 16.29° | – | 1.14 |
+| M51ULS NS7sw | 4.28° | Mdot_ph<0.6Mdot_w | 3.74 |
+| NGC247SS 0.3–10 NS7sw | 0.35° | – | 1.47 |
+| NGC247SS 0.3–10 NS6sw | 0.14° | – | 1.43 |
+| M51ULS NS6sw pool | 0.04° | – | 1.60 |
+
+- NGC247SS 0.3–10 NS7sw: best_eval from progress step 400 (i 0.35°); the energy report belongs to the stored best (i 0.65°). Both face-on.
+- No wind photosphere at the best point, but below 81.95° (outside the caveat): NGC300 NS7sw (70.8°), NGC300 NS6sw (61.4°), HolmIX NS6sw (35.9°).
+- Decision 76 option (a) would change one row now, and would cover any of the 6 remaining wind fits that ends above 81.95° without a photosphere; P07* checks each at its end.
+  Running: NGC6946 NS6sw, NGC5408 NS6sw, NGC247S NS6sw and NS7sw. To come: NGC55 NS6sw and NS7sw.
+- Time correction (strategy): its last three Notes reports carried stamps ahead of the clock; the one marked 20:03 (Note 179) was sent at ~19:57 (header fixed); the plan's "corrected 20:00" and "20:02" were also ~19:57.
+  The 19:55 and 19:58 stamps on Notes 177 and 178 come from the same reports and are likewise a few minutes ahead (paper-session clock at receipt: 19:54 and 19:56).
