@@ -2084,3 +2084,16 @@ Companion to the inventory in notes/v1_P07star_inventory.md (Note 99).
 - M101ULS complete: BH4s 74.12 (row best; v1 BH3a 99.2), BH1s 110.89, NS6sn 397.99 (μ caveat), NS7sw 645.84, NS6sw 657.33, NS7sn 835.41.
 - Group D: 17 of 36 done.
 - Running (8): BH1s M81ULS, NGC247SS 0.3–1.7, HolmII; HolmII NS6sw, NS7sw, NS7sn; NGC6946 NS6sw, NS7sw (NS7sw from 16:48).
+
+## Note 170 (2026-12-12 17:05): v1p07 HolmII NS7sn converged, χ² 60.35; windless at i 85.2°, μ < 0.14 caveat; no decision (P07* report 74a61d0, table 498aa30 local; relayed by the strategy session)
+
+- Group D; new run, from prior walkers. Converged in 800 steps (τ_max 13, 39 τ), ended 16:59. best_eval = stored best.
+- Parameters, best (median; 95%):
+  - log ṁ₀ 3.12 (2.72; 2.08–3.15); log x_launch 2.87 (2.88; 2.81–2.97);
+  - i 85.2° (85.1°; 83.7–86.1°); log η_magn −1.07 (−0.68; −1.12 to −0.04).
+- μ < 0.14 caveat: the whole 95% range of i lies above 81.95°; i is not at the 88° bound.
+- Shape: one mode; log ṁ₀ and log η on a flat ridge reaching the η = 1 bound (log η 0); max log P within 0.5 along it; the best point is inside the bound.
+- HolmII so far: BH4s 0.504 (row best), NS6sn 13.26 (i 44°), NS7sn 60.35 (i 85°, caveat).
+  Unlike NGC247SS 0.3–1.7 and M101ULS, HolmII NS6sn and NS7sn do not end at opposite inclination bounds.
+- Group D: 18 of 36 done.
+- Running (8): BH1s M81ULS, NGC247SS 0.3–1.7, HolmII; HolmII NS6sw, NS7sw; NGC6946 NS6sw, NS7sw, NS6sn (from 16:59).
