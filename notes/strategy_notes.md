@@ -1988,3 +1988,23 @@ Companion to the inventory in notes/v1_P07star_inventory.md (Note 99).
 - Same band: NS7sw 296.8; NS6sn 20.46 (μ caveat); BH4s 1.118 (capped, decision 69 open) stays the band best; v1 BH2 1.09.
 - Group D: 10 of 36 done.
 - Running (8): BH1s M81ULS, NGC247SS 0.3–1.7, HolmII, NGC247S; group D HolmIX NS7sw; NGC247SS 0.3–1.7 NS7sn; M101ULS NS6sw, NS7sw (NS7sw from 14:48).
+
+## Note 164 (2026-12-12 15:08): v1p07 NGC247SS NS7sn (0.3–1.7 keV, χ² 656.15) and HolmIX NS7sw (χ² 11.61) converged; HolmIX and NGC247SS 0.3–1.7 NS fits complete; no decision (P07* report b4292c7, tables a919779 and fda459f local; relayed by the strategy session)
+
+- Both group D, new runs from prior walkers; best_eval = stored best.
+- NGC247SS NS7sn 0.3–1.7 (ended 15:00): 900 steps, τ_max 18 (27 τ). Best (median; 95%):
+  - log ṁ₀ 2.53 (2.53; 2.51–2.55); log x_launch 2.25 (2.26; 2.24–2.29);
+  - i 0.2° (2.0°; 0.1–6.8°); log η_magn −4.93 (−4.56; −4.97 to −4.02), flat from −5 to ≈ −4.2.
+  - One mode. Windless, but i → 0, far from 81.95°: no μ < 0.14 caveat.
+  - NS6sn and NS7sn on this band end at opposite inclination bounds (88° and 0°).
+- HolmIX NS7sw (ended 15:03): 1900 steps, τ_max 78 (20 τ). No bounds. Best (median; 95%):
+  - log ṁ₀ 2.46 (2.64; 2.29–4.74); log x_launch 1.82 (1.86; 1.73–2.04);
+  - i 0.06° (17.9°; 1.0–43.4°); log η_magn −1.00 (−1.16; −3.20 to −0.72); ε_w 0.24 (0.34; 0.03–0.77).
+  - One mode with the same tail as HolmIX NS6sw toward high log ṁ₀ and low log η (Δχ² ≈ 5).
+  - i flat from 0 to ~30° (max log P within 0.1): the 0.06° best is not a pull to the bound.
+- HolmIX complete: NS6sn 9.64 (row best), NS6sw 9.83, NS7sw 11.61, NS7sn 14.93, BH4s 34.5, BH1s 35.4. The stored v1 best BH2 1.86 stays well below every P07* fit for HolmIX.
+- NGC247SS 0.3–1.7 NS complete: NS6sn 20.46 (μ caveat), NS7sw 296.8, NS6sw 342.4, NS7sn 656.2.
+  BH4s 1.118 (capped, decision 69 open) leads the band; only BH1s 0.3–1.7 (running) can still take it.
+  If it does not, the revisit condition of the strategy recommendation for 69 (Note 132: "revisit only if it is the best P07* fit for NGC247SS 0.3–1.7 after groups C/D") is met.
+- Group D: 12 of 36 done.
+- Running (8): BH1s M81ULS, NGC247SS 0.3–1.7, HolmII, NGC247S; M101ULS NS6sw, NS7sw, NS6sn, NS7sn.
