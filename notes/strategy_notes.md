@@ -2288,3 +2288,18 @@ Companion to the inventory in notes/v1_P07star_inventory.md (Note 99).
 - Windless but near face-on: no μ < 0.14 caveat.
 - NGC247S so far: BH4s 0.169 (best; capped, decision 74), BH1s 0.424, NS7sn 733.0.
 - Running (8): BH1s NGC247SS 0.3–1.7, HolmII; NGC6946 NS6sw; NGC5408 NS6sw; NGC247S NS6sw, NS7sw, NS6sn; NGC55 NS6sw (from 20:31).
+
+## Note 183 (2026-12-12 20:50): v1p07 NGC247S NS6sw converged, χ² 124.75, log η_magn at −5, i toward 0; no decision (P07* report c39b477, pushed; table 2e41c8e local; relayed by the strategy session)
+
+- Group D (28 of 36 done); prior walkers plus one pool point (126.32). Converged in 1400 steps (τ_max 53, 21 τ), ended 20:45. best_eval 124.750 = stored best. No stuck walkers.
+- Best (median; 95%):
+  - log ṁ₀ 3.18 (3.16; 3.06–3.25);
+  - log x_launch 1.52 (1.52; 1.49–1.59);
+  - i 3.2° (6.3°; 0.3–19.8°);
+  - log η_magn −5.00 (−4.98; −5.00 to −4.90), at the bound (bounds stay, decision 37);
+  - ε_w 0.087 (0.083; 0.037–0.188).
+- Shape: one mode, with a shoulder at log x 1.55–1.59 and ε_w 0.15–0.18 (Δχ² ≈ 4); walkers mix between them.
+- μ check: the wind has a photosphere (x_ph_in 2.84 r_in), and i is far below 81.95°; not triggered.
+- η −5 pattern, refined by P07*: NS6sw at η −5 is near face-on for NGC247S (3.2°) and NGC247SS 0.3–1.7 (0.03°), but at intermediate i for M81ULS (27.8°) and M101ULS (17.6°); the split is not by preset alone.
+- NGC247S so far: BH4s 0.169 (best; decision 74), BH1s 0.424, NS6sw 124.75, NS7sn 733.0.
+- Running (8): BH1s NGC247SS 0.3–1.7, HolmII; NGC6946 NS6sw; NGC5408 NS6sw; NGC247S NS7sw, NS6sn; NGC55 NS6sw, NS7sw (NS7sw from 20:46).
