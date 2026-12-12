@@ -2313,3 +2313,14 @@ Companion to the inventory in notes/v1_P07star_inventory.md (Note 99).
   [Check] Consistent with Note 172 and the Note 177 correction (HolmII best −4.70).
 - NGC247S so far: BH4s 0.169 (best; decision 74), BH1s 0.424, NS6sw 124.75, NS7sw 133.63, NS7sn 733.0; NS6sn running.
 - Running (8): BH1s NGC247SS 0.3–1.7, HolmII (group C, 12 of 14 done); NGC6946 NS6sw; NGC5408 NS6sw; NGC247S NS6sn; NGC55 NS6sw, NS7sw, NS6sn.
+
+## Note 185 (2026-12-12 22:48): v1p07 NGC247S NS6sn converged, χ² 314.73, bimodal, best i 84.8° so the μ < 0.14 caveat applies; no decision (P07* report 848d943, pushed; table b58672e local; relayed by the strategy session)
+- Group D (30 of 36 done); new fit from prior walkers (best start 405.82). Converged in 6700 steps (τ_max 313, 20 τ), ended 22:44. best_eval 314.734 from best_params; the stored 314.700 is rounded; no DIFFER flag. No parameter at a bound, no stuck walkers, no cap.
+- Bimodal, reported as such following the decision 32 precedent (HolmII BH1a high-m and low-m modes):
+  - Mode 1 (72%, holds the best): log ṁ₀ 3.21–3.58, log η_magn −1.40 to −1.04, i 83.7–85.0°.
+  - Mode 2 (28%, Δχ² 2.4): log ṁ₀ 2.20–2.92, log η_magn −0.74 to −0.05, i 83.1–84.4°.
+  - log x_launch 3.23–3.38 in both. All 200 walkers visit both modes; the crossings cause the long τ.
+  - Fits the windless ṁ₀–η ridge pattern (lower ṁ₀ with higher η).
+- μ caveat: windless, best i 84.8° > 81.95° (both modes at 83–85°); the row carries the caveat.
+- NGC247S row complete: BH4s 0.169 (best; capped, decision 74), BH1s 0.424, NS6sw 124.75, NS7sw 133.63, NS6sn 314.73 (μ caveat, bimodal), NS7sn 733.0. Strategy: a converged BH1s near the capped BH4s supports accepting 74 flagged as capped.
+- Running (8): BH1s NGC247SS 0.3–1.7, HolmII (group C, 12 of 14 done); NGC6946 NS6sw; NGC5408 NS6sw; NGC55 NS6sw, NS7sw, NS6sn, NS7sn (these bear on decision 73).
