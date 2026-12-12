@@ -2388,3 +2388,14 @@ Companion to the inventory in notes/v1_P07star_inventory.md (Note 99).
   [Check] Decision 76 was raised for NGC6946 NS7sw (Note 178), which is still its case; the two remaining fits could only add cases. Flagged to strategy. [Confirmed 00:10 by the strategy session: decision 76 is still about NGC6946 NS7sw; the remaining NGC6946 and NGC5408 NS6sw fits could add rows under option (a) only if one ends above 81.95° with no wind photosphere; the map's decision 76 card already said so; only the 00:10 relay was wrong.]
 - Running (4): BH1s NGC247SS 0.3–1.7, HolmII (group C, 12 of 14 done); NS6sw for NGC6946, NGC5408 (the last two NS fits).
 - Plan D.6 and E.29 updated; map version 1797117021-dc07.
+
+## Note 192 (2026-12-13 00:30): DECISION 77 (new, open): v1p07 NGC247SS BH1s 0.3–1.7 capped at 19.0 τ, χ² 1.113, now the band's row best by Δχ² 0.005 over BH4s 1.118 (P07* report 124ed7e, pushed; table 069af55 local, P07* now 61 local commits; relayed by the strategy session)
+- Group C (13 of 14 done); prior walkers plus one pool point (35.72). Stopped at the 15000-step cap: τ_max 758, 19.0 τ against the rule's 20 (5% short). Acceptance 2.8%, 422 walker resets, no stuck walkers. best_eval 1.113 from best_params; no DIFFER flag.
+- ε_w at the upper bound 0.999 (best 0.996, 95% > 0.967; bounds stay, decision 37). The rest form one broad flat mode: log m 1.1–2.4, log ṁ₀ 1.3–2.0, i 4–85° (> 80% of the prior), r_in 1.1–15; max log P within 1 across these.
+- Mixing: within-walker/total sd 0.88–0.95; the walkers move; the long τ comes from the flat directions.
+- Band complete: BH1s 1.113 and BH4s 1.118 (both capped; BH4s is decision 69), NS6sn 20.458 (μ caveat), NS7sw 296.848, NS6sw 342.427, NS7sn 656.152. Stored v1 band best BH2 1.09.
+  [Check] NS values agree with Notes 161–164; NS6sn carries the μ caveat (Note 161), not restated in the relay.
+- Decision 77 options: (a) accept flagged capped (19.0 of 20 τ), reporting the band as BH1s ≈ BH4s with broad ranges; (b) resume BH1s to 20 τ (P07* asked for an estimate; no run). The rule proposed in 72 does not cover it, as it is a row best. Strategy recommends (a): a resume would only refine the widths of a flat degeneracy whose τ may grow.
+- Effect on decision 69: under 69 (b), BH4s needs no revisit now that it is no longer the band best (the revisit condition was BH1s not beating 1.118). Decision 69 still open.
+- Running (3): HolmII BH1s (last of group C); NS6sw for NGC6946 and NGC5408 (last of group D, 34 of 36).
+- Plan D.6 and new E.33; map version 1797118201-2c68 (new decision 77 card, decision 69 card updated).
