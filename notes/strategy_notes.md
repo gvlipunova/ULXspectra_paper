@@ -1806,3 +1806,18 @@ Companion to the inventory in notes/v1_P07star_inventory.md (Note 99).
 - At bound: r_in 1.16 (+0.16/−0.11), toward 1 (bounds stay, decision 37).
 - Row: worse than NGC1313B BH4s 10.25 (capped, decision 72 open); row best stays NS6sn 2.25.
 - Running (8): BH4s NGC247S; BH1s M81ULS, NGC247SS 0.3–1.7 and 0.3–10, HolmII, NGC247S, NGC1313H, NGC7793 (from 09:15).
+
+## Note 150 (2026-12-12 09:46): v1p07 NGC1313H BH1s converged, χ² 18.24, flagged DIFFER; group C all handed over, group D (NS) started; no decision (P07* report 47fe66c, table 10154a3 local; relayed by the strategy session)
+
+- Group C; converged in 1000 steps (τ_max 26, 23 τ), ended 09:40, archived.
+- best_eval 18.243 is the pool point itself; best_posterior 18.490.
+  Gap 0.247 > flag 0.18 (max(0.1, 1% of best_eval)): DIFFER.
+  The 0.1 floor first appears in the notes here; decision 67 as recorded says 1%; here both give the flag.
+- Same cause as NGC300 BH4s: the walker left its pool point in burn-in and the post-burn chain did not return as low.
+  The two points nearly coincide: log m 0.496/0.497, r_in 1.000/1.001, ε_w 0.090/0.091, log ṁ₀ 1.113/1.100, i 7.7°/2.0°.
+- Single mode: log m 0.532 (+0.058/−0.045), log ṁ₀ 1.07 ± 0.10, ε_w 0.097.
+- At bounds (bounds stay, decision 37): r_in 1.055, at 1; i 12° (+15/−8), 95% below 38°.
+- Row: worse than NGC1313H BH4s 9.64; row best stays NS6s ≈ 0.6.
+- Group C: all 14 handed over; 8 done, all converged; 6 running (M81ULS, NGC247SS ×2, HolmII, NGC247S, NGC7793).
+- Group D: 36 NS runs; started 09:40 with M81ULS NS6sw.
+- Running (8): BH4s NGC247S; the 6 group C runs; M81ULS NS6sw.
