@@ -1907,3 +1907,12 @@ Companion to the inventory in notes/v1_P07star_inventory.md (Note 99).
   log η_magn at −5 in NS6sw, NS7sw, NS7sn; NS6sn bimodal at −0.34 / −1.70.
 - Row: best stays BH4s 0.233 (capped, decision 70 open), far below every NS fit (v1 BH0 0.18).
 - Running (8): BH1s M81ULS, NGC247SS 0.3–1.7, HolmII, NGC247S; group D HolmIX NS6sw, NS7sw, NS7sn; NGC247SS NS6sw 0.3–1.7 (from 13:02).
+
+## Note 159 (2026-12-12 13:20): v1p07 HolmIX NS7sn converged, χ² 14.93, single mode, i toward 0; no decision (P07* report 4a764e9, table 3b57908 local; relayed by the strategy session)
+
+- Group D; new run, no pool point; best prescan draw 149.31.
+- Converged in 800 steps (τ_max 20, 25 τ), ended 13:15, archived.
+- best_eval 14.929 = best_posterior.
+- Parameters: log ṁ₀ 2.33 (+0.07/−0.10), log x_launch 2.16 ± 0.04, log η_magn −0.63 ± 0.09; i 12.8° (+12.8/−9.1), 95% below 38°, toward 0 (bounds stay, decision 37).
+- Row: worse than HolmIX NS6sn 9.64, which stays the HolmIX P07* row best (v1 BH2 1.86).
+- Running (8): BH1s M81ULS, NGC247SS 0.3–1.7, HolmII, NGC247S; group D HolmIX NS6sw, NS7sw; NGC247SS 0.3–1.7 NS6sw, NS7sw (NS7sw from 13:15).
