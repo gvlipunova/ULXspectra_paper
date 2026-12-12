@@ -1768,3 +1768,22 @@ Companion to the inventory in notes/v1_P07star_inventory.md (Note 99).
 - Row: M51ULS BH4s 321.95; row best stays NS6sw 72.59 (C44 pool).
 - M51ULS identity stays ON HOLD (Note 36/B8); no paper change from this fit.
 - Running (8): BH4s NGC247S, NGC55; BH1s M81ULS, NGC247SS, HolmII, NGC5408, NGC247S, NGC1313B (from 07:50).
+
+## Note 147 (2026-12-12 08:12): v1p07 NGC55 BH4s capped at 15000 steps (11 τ), χ² 1.135, broad and not stationary; with NGC55 BH1s (capped, 1.180) decision 73 open (P07* report 1fb47ff, table ff55f78 local; relayed by the strategy session)
+
+- NGC55 BH4s, group B: τ_max 1296, acceptance 1%, ended 08:02 at the 15000-step cap (11 τ); archived (thin 648, 4600 samples, within 0.034 sd); the full chain is not kept.
+- best_eval 1.135 = best_posterior; below the pool points 1.51 and 8.42.
+- Shape: broad degenerate main mode.
+  - i 2.5–85°; β_w, ω, ε_w each span > 80% of the prior;
+  - r_in 10.4 (95% 4.4–18.7); log m 0.82 (+0.50/−0.37); log ṁ₀ 1.84 (+0.17/−0.23);
+  - minor tail at log ṁ₀ > 2.3 (7% of samples, best χ² 10.5), draining.
+- Not stationary: median χ² 9.4 → 6.9 by 80% of the run, then held (7.2); median log m 0.93 → 0.64, i 56° → 47°.
+- NGC55 BH1s (group A c44ext, already resumed once on the author's 2026-12-10 answer): capped at 13 τ, best_eval 1.180. Δχ² to BH4s 0.045: indistinguishable. v1 BH0 1.19.
+- Decision 73 (open, author):
+  (a) accept both, flagged capped;
+  (b) accept both now, flag the BH4s ranges as non-stationary, and revisit a BH4s resume (≈ 14 core-h, may grow at 1% acceptance) only if BH4s is still the NGC55 row best after group D (four NGC55 NS fits); strategy recommends (b);
+  (c) resume BH4s now;
+  (d) resume both.
+  Until decided, NGC55 BH ranges are not quoted as converged.
+- Group B: 14 of 15 done (9 converged, 5 capped: decisions 69–73); NGC247S BH4s running.
+- Group C: 5 done, all converged; NGC1313H BH1s started 08:02.
