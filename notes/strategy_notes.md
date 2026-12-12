@@ -2144,3 +2144,16 @@ Companion to the inventory in notes/v1_P07star_inventory.md (Note 99).
 - Group D: 21 of 36 done.
 - Running (8): BH1s M81ULS, NGC247SS 0.3–1.7, HolmII; NGC6946 NS6sw, NS7sw, NS7sn; NGC5408 NS6sw, NS7sw (from 17:43).
 - P07* commits: table 3236b0e also carries the "decision 75 open" label. Slip: an empty report-only commit da89eba was pushed before 7e25729 (failed insert; no file changed); left as is.
+
+## Note 174 (2026-12-12 17:56): v1p07 NGC6946 NS7sn converged, χ² 84.72; windless at i 86.7°, μ < 0.14 caveat; no decision (P07* reports feea4b1 and a412730, table b14281e local; relayed by the strategy session)
+
+- Group D; new run, from prior walkers. Converged in 700 steps (τ_max 11, 35 τ), ended 17:49. best_eval 84.723 vs stored 84.720. No stuck walkers.
+- Parameters, best (median; 95%):
+  - log ṁ₀ 2.88 (2.84; 2.26–3.40); log x_launch 3.15 (3.15; 3.08–3.24);
+  - i 86.7° (86.7°; 86.0–87.3°); log η −0.66 (−0.62; −1.18 to −0.03).
+- μ < 0.14 caveat: the whole 95% range of i lies above 81.95°; i not at the 88° bound.
+- Shape: one mode; log ṁ₀ and log η on a flat ridge reaching η = 1 (log η 0), as in HolmII NS7sn.
+- NGC6946 so far: BH4s 4.62 (capped, decision 71 open; row best), BH1s 7.11, NS6sn 57.20, NS7sn 84.72 (μ caveat).
+- Group D: 22 of 36 done.
+- Running (8): BH1s M81ULS, NGC247SS 0.3–1.7, HolmII; NGC6946 NS6sw, NS7sw; NGC5408 NS6sw, NS7sw, NS6sn (from 17:49).
+- P07* report a412730 corrects the step count in its feea4b1 entry to 700.
