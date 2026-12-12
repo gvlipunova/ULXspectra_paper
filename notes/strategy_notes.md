@@ -1787,3 +1787,13 @@ Companion to the inventory in notes/v1_P07star_inventory.md (Note 99).
   Until decided, NGC55 BH ranges are not quoted as converged.
 - Group B: 14 of 15 done (9 converged, 5 capped: decisions 69–73); NGC247S BH4s running.
 - Group C: 5 done, all converged; NGC1313H BH1s started 08:02.
+
+## Note 148 (2026-12-12 09:08): v1p07 NGC5408 BH1s converged, χ² 3.59, single mode; no decision (P07* report 7991405, table ce39b6f local; relayed by the strategy session)
+
+- Group C; converged in 2700 steps (τ_max 119, 20 τ), ended 09:02, archived.
+- best_eval 3.590 = best_posterior; below the pool point 5.69.
+- Parameters: log m 1.21 ± 0.21, log ṁ₀ 2.28 (+0.28/−0.20), i 54° (+6/−5), ε_w 0.139.
+- r_in 1.46 (+0.55/−0.33); 95% range reaches 1.02, near the bound (bounds stay, decision 37).
+- Row: NGC5408 BH4s 1.236 stays the row best.
+- P07*'s results table labels the 6 rows waiting on the author "decision 69–73 open": NGC247SS BH4s 0.3–1.7, M81ULS BH4s, NGC6946 BH4s, NGC1313B BH4s, NGC55 BH4s, NGC55 BH1s.
+- Running (8): BH4s NGC247S; BH1s M81ULS, NGC247SS 0.3–1.7, NGC247SS 0.3–10 (from 09:02), HolmII, NGC247S, NGC1313B, NGC1313H.
