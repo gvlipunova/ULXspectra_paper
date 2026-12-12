@@ -2276,3 +2276,15 @@ Companion to the inventory in notes/v1_P07star_inventory.md (Note 99).
   Strategy now recommends accepting BH4s flagged as capped, its ranges marked non-stationary, with BH1s's converged ranges quoted beside it (earlier recommendation: resume).
   Resume BH4s (≈ 45 core-h) only if the paper needs BH4s's own mass and inclination ranges. Author decides.
 - Running (8): BH1s NGC247SS 0.3–1.7, HolmII (last two of group C); NGC6946 NS6sw, NGC5408 NS6sw, NGC247S NS6sw, NS7sw, NS6sn, NS7sn (NS7sn from 20:01). Group D 26 of 36.
+
+## Note 182 (2026-12-12 20:36): v1p07 NGC247S NS7sn converged, χ² 733.0, near face-on, no μ caveat; no decision (P07* report 7a2daea, pushed; table c3f84c8 local; relayed by the strategy session)
+
+- Group D (27 of 36 done); new run from prior walkers. Converged in 900 steps (τ_max 20, 25 τ), ended 20:31. best_eval 732.995 = stored best. One narrow mode, no stuck walkers.
+- Best (median; 95%):
+  - log ṁ₀ 1.79 (1.78; 1.77–1.81);
+  - log x_launch 1.52 (1.51; 1.50–1.54);
+  - i 0.4° (1.7°; 0.1–5.7°), toward 0;
+  - log η_magn −3.54 (−3.54; −3.62 to −3.47).
+- Windless but near face-on: no μ < 0.14 caveat.
+- NGC247S so far: BH4s 0.169 (best; capped, decision 74), BH1s 0.424, NS7sn 733.0.
+- Running (8): BH1s NGC247SS 0.3–1.7, HolmII; NGC6946 NS6sw; NGC5408 NS6sw; NGC247S NS6sw, NS7sw, NS6sn; NGC55 NS6sw (from 20:31).
