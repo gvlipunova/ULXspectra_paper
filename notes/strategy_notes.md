@@ -1722,3 +1722,12 @@ Companion to the inventory in notes/v1_P07star_inventory.md (Note 99).
 - Row: NGC1313H P07* best NS6s ≈ 0.6 (step-2 wind mode 0.60; v1 NS6r 2.33); BH4s is not the row best.
 - Group B: 12 of 15 done (9 converged, 3 capped: decisions 69–71); NGC247S, NGC55, NGC1313B running.
 - Running (8): those three BH4s; BH1s M81ULS, NGC247SS, M101ULS, HolmII, NGC6946 (from 00:56).
+
+## Note 143 (2026-12-12 02:36): v1p07 M101ULS BH1s converged, χ² 110.89, ε_w and r_in at bounds; no decision (P07* report 28dfbc6, table 5b58adf local; relayed by the strategy session)
+
+- Group C; converged in 1300 steps (τ_max 39, 20 τ), ended 02:33, archived.
+- best_eval 110.892, best_posterior 110.900; both far below the pool point 261.07 (the prior walkers found the mode, not the pool point).
+- At bounds: ε_w 0.998, upper bound 0.999 (as in BH4s); r_in 1.01, at 1 (bounds stay, decision 37).
+- Single narrow mode: log m 1.66 ± 0.06, log ṁ₀ 2.06 (+0.02/−0.04), i 50.1° ± 1°.
+- Row: M101ULS BH4s 74.12 (Note 133) stays the row best; v1 BH3a 99.2.
+- Running (8): BH4s NGC247S, NGC55, NGC1313B; BH1s M81ULS, NGC247SS, HolmII, NGC6946, NGC5408 (from 02:33).
