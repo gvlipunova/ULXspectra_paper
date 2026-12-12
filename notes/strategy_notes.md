@@ -2221,3 +2221,16 @@ Companion to the inventory in notes/v1_P07star_inventory.md (Note 99).
   (b) keep the rule by preset.
   Strategy recommends (a). The row is unchanged until the author answers.
 - Strategy asked P07* for a read-only scan of the other v1p07 NS wind fits at i > 81.95°, and for the same check at the end of each remaining wind fit.
+
+## Note 179 (2026-12-12 20:03): decision-76 scan of 14 v1p07 NS wind fits: only NGC6946 NS7sw has best i > 81.95°; scan of the 10 C44-round wind fits still to come (P07* report 68e6275, pushed; relayed by the strategy session)
+
+- Scanned: the 12 group D wind fits done so far and two group A fits, NGC300 NS7sw and NGC1313H NS7sw (c44ext).
+  - Next highest i: NGC1313H NS7sw 77.85°, with a photosphere (x_ph_in 1.14).
+  - No wind photosphere at the best point also in NGC300 NS7sw (70.8°) and HolmIX NS6sw (35.9°); both above μ 0.14, outside the caveat; listed for completeness.
+- SED_model_components.txt has no central column; the 100% central share came from the single 19:53 evaluation; no other fit needed one.
+- P07* now checks every wind fit that ends with best i > 81.95°.
+- 68e6275 also carries the HolmII/HolmIX η correction of Note 177; the 19:52 entry is left as it is.
+- Scan incomplete: the other 10 wind fits of the 6 rows taken from the C44 round (M51ULS NS6sw (pool rerun) and NS7sw; NGC300 NS6sw; NGC1313B NS6sw and NS7sw; NGC1313H NS6sw; NGC7793 NS6sw and NS7sw; NGC247SS 0.3–10 NS6sw and NS7sw); P07* asked to check them, read-only.
+- Strategy correction to its own list: NGC7793, NGC300 and NGC1313B/H wind fits are from the C44 round and already done, not remaining.
+- Group D: 10 runs left. Running: NGC6946 NS6sw, NGC5408 NS6sw, NGC247S NS6sw, NS7sw, NS6sn. To come: NGC247S NS7sn, NGC55 ×4.
+- NGC6946 NS7sw row unchanged until decision 76.
