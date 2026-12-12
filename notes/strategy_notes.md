@@ -1886,3 +1886,13 @@ Companion to the inventory in notes/v1_P07star_inventory.md (Note 99).
 - To be reported as bimodal (as HolmII BH1a, decision 32).
 - Row: not the row best (BH4s 0.233, capped, decision 70 open); NS6sw 192.6, NS7sn 280.8.
 - Running (8): BH1s M81ULS, NGC247SS 0.3–1.7, HolmII, NGC247S; group D M81ULS NS7sw; HolmIX NS6sw, NS7sw, NS6sn (from 12:26).
+
+## Note 157 (2026-12-12 12:55): v1p07 HolmIX NS6sn converged, χ² 9.64, flagged DIFFER; no parameter at a bound; no decision (P07* report d18b807, table 23a4ed5 local; relayed by the strategy session)
+
+- Group D; converged in 700 steps (τ_max 15, 26 τ), ended 12:50, archived.
+- best_eval 9.643 is the pool point itself (the earlier P07* step-1 best, 9.64); best_posterior 9.759.
+  Gap 0.116 > flag 0.10 (max(0.1, 1% of best_eval); 1% alone gives 0.096, also flagged): DIFFER.
+- Same cause as NGC1313H BH1s (Note 150): the walker left its pool point in burn-in. The points are close: log ṁ₀ 2.530/2.512, i 33.5°/34.5°.
+- Single mode: log ṁ₀ 2.43 (+0.08/−0.11), log x_launch 2.27 ± 0.04, i 33.0° ± 2.8°, log η_magn −0.83 ± 0.11.
+- Row: stays the HolmIX P07* row best (BH4s 34.5, BH1s 35.4); the stored v1 best is BH2 1.86, so for HolmIX no P07* fit so far reaches v1 quality.
+- Running (8): BH1s M81ULS, NGC247SS 0.3–1.7, HolmII, NGC247S; group D M81ULS NS7sw; HolmIX NS6sw, NS7sw, NS7sn (from 12:50).
