@@ -2333,3 +2333,13 @@ Companion to the inventory in notes/v1_P07star_inventory.md (Note 99).
 - NGC55 so far: BH4s 1.135 and BH1s 1.180 (both capped, decision 73; Note 147), NS6sn 183.53; NS6sw, NS7sw, NS7sn running.
   [Check] BH values agree with Note 147.
 - Running (7, all that is left of v1p07): BH1s NGC247SS 0.3–1.7, HolmII (group C, 12 of 14 done); NGC6946 NS6sw; NGC5408 NS6sw; NGC55 NS6sw, NS7sw, NS7sn.
+
+## Note 187 (2026-12-12 23:06): v1p07 NGC55 NS7sw converged, χ² 11.54, log η_magn at −5 with i 46.1°: the first NS7sw at −5 not near face-on; results.md lacks the 19 reused C44-round NS runs; no decision (P07* report 7a1a173, pushed; table 477f813 local; relayed by the strategy session)
+- Group D (32 of 36 done); prior walkers plus one pool point (12.70). Converged in 900 steps (τ_max 27, 23 τ), ended 23:02. best_eval 11.544 from best_params; the stored 11.540 is rounded; no DIFFER flag. One mode, no stuck walkers, no cap.
+- log η_magn at the lower bound −5 (95% above −4.62; bounds stay, decision 37). i narrow: 46.1 ± 0.2°.
+- μ check: the wind has a photosphere (x_ph_in 7.21), i below 81.95°; not triggered.
+- η −5 pattern: first NS7sw fit at −5 away from face-on. Strategy checked the NS7sw runs outside group D too (v1p07 table 477f813, c43b best_params): NGC1313B −0.77 at 67°, NGC1313H −0.86 at 78°, NGC300 −1.32 at 71°, NGC7793 −1.65 at 42°, M51ULS −3.39 at 4°, NGC247SS 0.3–10 −5.0 at 0.65°. None is at −5 away from face-on, so the "first" holds across all NS7sw fits.
+  [Check] NGC7793 NS7sw 41.77° and NGC247SS 0.3–10 NS7sw face-on (stored best 0.65°) agree with Note 180's table.
+- NGC55 so far: BH4s 1.135, BH1s 1.180 (both capped, decision 73), NS7sw 11.54, NS6sn 183.53; NS6sw and NS7sn running.
+- Strategy finding: docs/v1p07/results.md ("v1p07 refit and group A", 66 rows at 477f813) lacks the 19 converged C44-round NS runs of the 6 rows reused for v1p07. They include the row bests NGC7793 NS7sw, NGC1313B NS6sn and NGC1313H NS6s, and the NGC247SS 0.3–10 NS6sn row that carries the μ caveat. Strategy asked P07* whether they are planned; if not, P07* should run best_eval.py on them (read-only), add them in one table commit, and apply the μ rule and DIFFER flags.
+- Running (6): BH1s NGC247SS 0.3–1.7, HolmII (group C, 12 of 14 done); NGC6946 NS6sw; NGC5408 NS6sw; NGC55 NS6sw, NS7sn.
