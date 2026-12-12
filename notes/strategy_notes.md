@@ -2375,3 +2375,16 @@ Companion to the inventory in notes/v1_P07star_inventory.md (Note 99).
 - μ check: windless but i far below 81.95°; no caveat.
 - NGC55 so far: BH4s 1.135, BH1s 1.180 (both capped, decision 73), NS7sw 11.54, NS6sn 183.53, NS7sn 197.69; NS6sw running.
 - Running (5): BH1s NGC247SS 0.3–1.7, HolmII (group C, 12 of 14 done); NS6sw for NGC6946, NGC5408, NGC55.
+
+## Note 191 (2026-12-13 00:10): v1p07 NGC55 NS6sw converged, χ² 10.49, best NS fit for NGC55; NGC55 row complete, BH4s 1.135 stays the row best; decision 73's revisit condition met, still open (P07* report 4c4a6f1, pushed; table c0acdb8 local, P07* now 60 local commits; relayed by the strategy session)
+- Group D (34 of 36 done); prior walkers plus one pool point (16.50). Converged in 1500 steps (τ_max 31, 23 τ), ended 00:06. best_eval 10.494 from best_params; the stored 10.490 is rounded; no DIFFER flag. No cap.
+- log η_magn at the lower bound −5 (bounds stay, decision 37). i narrow: 46.1 ± 0.2°, the same as NGC55 NS7sw (46.1°, Note 187).
+- μ check: the wind has a photosphere (x_ph_in 6.32), i below 81.95°; not triggered.
+- Chain: single mode, no stuck walkers. Walker 72 joins late: its first 11 post-burn samples (0.1% of the chain) sit at i 30–31° (Δχ² ≈ 25); the within-walker/total sd ratio for i is 0.38 with it, 0.96 without.
+- NGC55 complete: BH4s 1.135 (row best), BH1s 1.180 (both capped, decision 73), NS6sw 10.494, NS7sw 11.544, NS6sn 183.526, NS7sn 197.693.
+- Decision 73 (strategy reading, not an author decision): the (b) revisit condition (Note 147: BH4s still the NGC55 row best after group D) is now met. Recommendation, as for 70: accept BH4s flagged as capped, ranges marked non-stationary, BH1s ranges (also capped, 13 τ) beside them; resume BH4s (≈ 14 core-h) only if the paper needs BH4s's own NGC55 ranges. Decision 73 open.
+- η −5 pattern: NS6sw at −5 with intermediate i: M81ULS (28°), M101ULS (18°), now NGC55 (46°); near face-on: NGC247S, NGC247SS 0.3–1.7.
+- Decision 76: strategy says it "now covers only" the two remaining NS6sw fits (NGC6946, NGC5408) if either ends above 81.95° without a photosphere.
+  [Check] Decision 76 was raised for NGC6946 NS7sw (Note 178), which is still its case; the two remaining fits could only add cases. Flagged to strategy.
+- Running (4): BH1s NGC247SS 0.3–1.7, HolmII (group C, 12 of 14 done); NS6sw for NGC6946, NGC5408 (the last two NS fits).
+- Plan D.6 and E.29 updated; map version 1797117021-dc07.
