@@ -1749,3 +1749,12 @@ Companion to the inventory in notes/v1_P07star_inventory.md (Note 99).
   Strategy also asks whether decision 66's reason ("not the best for its source") becomes a standing rule for capped runs that are not their row's best.
 - Group B: 13 of 15 done (9 converged, 4 capped: decisions 69–72); NGC247S, NGC55 running.
 - Running (8): BH4s NGC247S, NGC55; BH1s M81ULS, NGC247SS, HolmII, NGC6946, NGC5408, NGC247S.
+
+## Note 145 (2026-12-12 05:46): v1p07 NGC6946 BH1s converged, χ² 7.11, r_in toward its lower bound; no decision (P07* report ae1393b, table c30de97 local; relayed by the strategy session)
+
+- Group C; converged in 2100 steps (τ_max 90, 20 τ), ended 05:42, archived.
+- best_eval 7.109, best_posterior 7.166; both below the pool points 8.15 and 7.89.
+- Single mode: log m 1.29 (+0.16/−0.18), log ṁ₀ 1.89 (+0.27/−0.21), i 55° (+9/−6), ε_w 0.094 ± 0.025.
+- r_in 1.28 (+0.35/−0.20), toward 1 (bounds stay, decision 37).
+- Row: NGC6946 BH4s 4.62 (capped, bimodal, decision 71) stays the P07* row best; v1 BH3a 6.26.
+- Running (8): BH4s NGC247S, NGC55; BH1s M81ULS, NGC247SS, HolmII, NGC5408, NGC247S, M51ULS (from 05:43).
