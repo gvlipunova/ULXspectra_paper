@@ -2132,3 +2132,15 @@ Companion to the inventory in notes/v1_P07star_inventory.md (Note 99).
 - HolmII so far: BH4s 0.504 (row best), NS6sn 13.26, NS7sw 47.29, NS7sn 60.35 (μ caveat).
 - Group D: 20 of 36 done.
 - Running (8): BH1s M81ULS, NGC247SS 0.3–1.7, HolmII; HolmII NS6sw; NGC6946 NS6sw, NS7sw, NS7sn; NGC5408 NS6sw (from 17:29).
+
+## Note 173 (2026-12-12 17:50): v1p07 HolmII NS6sw converged, χ² 5.55, bimodal (second mode 12%, Δχ² 5.4); no decision (P07* report 7e25729, table 3236b0e local; relayed by the strategy session)
+
+- Group D; prior walkers plus one pool point. Converged in 1600 steps (τ_max 64, 20 τ), ended 17:43. best_eval 5.553 = stored best, next to the pool point (5.567).
+- Main mode (88%), best (median): log ṁ₀ 4.99 (4.26), at the upper bound 5 (bounds stay, decision 37); log x_launch 2.58 (2.63); i 39.3° (40.0°); log η −3.97 (−3.17); ε_w 0.09 (0.20).
+- Second mode (12%): log ṁ₀ 4.26 (4.38); log x_launch 3.59 (3.65); i 54.9° (58.2°); log η −1.27 (−1.25); ε_w 0.61 (0.58). Max log P 2.7 lower (Δχ² 5.4).
+- Split stable: 21–26 of 200 walkers in the second mode after step 160; 22 walkers cross between modes. ε_w broad overall (0.02–0.83). No stuck walkers.
+- To be reported as bimodal (as decision 32).
+- HolmII so far: BH4s 0.504 (row best), NS6sw 5.55, NS6sn 13.26, NS7sw 47.29 (decision 75 open), NS7sn 60.35 (μ caveat); BH1s running.
+- Group D: 21 of 36 done.
+- Running (8): BH1s M81ULS, NGC247SS 0.3–1.7, HolmII; NGC6946 NS6sw, NS7sw, NS7sn; NGC5408 NS6sw, NS7sw (from 17:43).
+- P07* commits: table 3236b0e also carries the "decision 75 open" label. Slip: an empty report-only commit da89eba was pushed before 7e25729 (failed insert; no file changed); left as is.
