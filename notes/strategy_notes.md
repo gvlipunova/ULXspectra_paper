@@ -1884,6 +1884,7 @@ Companion to the inventory in notes/v1_P07star_inventory.md (Note 99).
   Shares stable through the run (79–91 of 200 walkers in mode 2).
 - Both modes: log x_launch 3.69 ± 0.02; i 87.98°, at the upper bound 88° (bounds stay, decision 37).
 - To be reported as bimodal (as HolmII BH1a, decision 32).
+- [Added per Note 161] Falls under the μ < 0.14 caveat (windless NS at i ≈ 88°, μ ≈ 0.035); not marked in the original report.
 - Row: not the row best (BH4s 0.233, capped, decision 70 open); NS6sw 192.6, NS7sn 280.8.
 - Running (8): BH1s M81ULS, NGC247SS 0.3–1.7, HolmII, NGC247S; group D M81ULS NS7sw; HolmIX NS6sw, NS7sw, NS6sn (from 12:26).
 
@@ -1933,3 +1934,22 @@ Companion to the inventory in notes/v1_P07star_inventory.md (Note 99).
 - Row: HolmIX P07* row best stays NS6sn 9.64 (Δχ² 0.19 to this fit); v1 BH2 1.86.
 - Group D: 7 of 36 done.
 - Running (8): BH1s M81ULS, NGC247SS 0.3–1.7, HolmII, NGC247S; group D HolmIX NS7sw; NGC247SS 0.3–1.7 NS6sw, NS7sw, NS6sn (new).
+
+## Note 161 (2026-12-12 14:42): v1p07 NGC247SS NS6sn (0.3–1.7 keV) converged, χ² 20.46, i at the 88° bound; under the μ < 0.14 caveat, as is M81ULS NS6sn (Note 156); no decision (P07* report 4d0ae1e, table 157a90a local; relayed by the strategy session)
+
+- Group D; new run, from prior walkers. Converged in 900 steps (τ_max 22, 27 τ), ended 14:33.
+- best_eval 20.458 vs stored 20.460: no difference.
+- Parameters, best (median; 95%):
+  - log ṁ₀ 3.44 (3.46; 2.62–4.13);
+  - log x_launch 3.85 (3.86; 3.80–3.94), near the bound 4 but not at it;
+  - i 88.0° (87.9°; 87.6–88), at the bound (bounds stay, decision 37);
+  - log η_magn −0.93 (−0.95; −1.59 to −0.10).
+- Shape: one narrow curved ridge; log ṁ₀ 2.4 → 4.2 as log η_magn goes ~0 → −1.7.
+  1-D histograms show several peaks, but they lie along the ridge; walkers move along it (within-walker sd 0.43 = total 0.44), counts steady; max log P varies ~0.5 (Δχ² ≈ 1). Not bimodal.
+- Row: the 0.3–1.7 keV band best stays NGC247SS BH4s 1.118 (capped, decision 69 open); v1 BH2 1.09.
+- Caveat (strategy): a windless NS fit at i 88° (μ ≈ 0.035) is the case of the μ < 0.14 caveat the author approved for the paper on 2026-12-10 (every lookup gives the dipole central emitter ~0.7 dex too much 3 keV light).
+  NGC247SS NS6s is already on that caveat list.
+  The error was measured at 3 and 8.6 keV; its size inside 0.3–1.7 keV is not measured.
+  The same applies to M81ULS NS6sn (i 87.98°, χ² 285.5, Note 156), not marked in the 12:29 report. Neither is a row best.
+- Group D: 8 of 36 done.
+- Running (8): BH1s M81ULS, NGC247SS 0.3–1.7, HolmII, NGC247S; group D HolmIX NS7sw; NGC247SS 0.3–1.7 NS6sw, NS7sw, NS7sn (from 14:34).
