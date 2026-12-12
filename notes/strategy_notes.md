@@ -1719,7 +1719,7 @@ Companion to the inventory in notes/v1_P07star_inventory.md (Note 99).
 - Toward bounds (bounds stay, decision 37): i 9.8° (+11/−7) toward 0; r_in 1.08 toward 1; β_w 0.30 (+0.32/−0.18) toward 0.05; ω 0.821 toward 0.85.
 - Single mode; log ṁ₀ has a tail to low values (27% below 1.46, log P falling along it).
 - Other: log m 0.378 (+0.106/−0.081), log ṁ₀ 1.61 (+0.14/−0.40), ε_w 0.32.
-- Row: NGC1313H P07* best NS6s ≈ 0.6 (step-2 wind mode 0.60; v1 NS6r 2.33); BH4s is not the row best.
+- Row: NGC1313H P07* best NS6s ≈ 0.6 (step-2 wind mode 0.60; v1 NS6r 2.33); BH4s is not the row best. [Corrected 23:09 (Note 188): the NGC1313H row best is NS6sw 0.565, not NS6s ≈ 0.6.]
 - Group B: 12 of 15 done (9 converged, 3 capped: decisions 69–71); NGC247S, NGC55, NGC1313B running.
 - Running (8): those three BH4s; BH1s M81ULS, NGC247SS, M101ULS, HolmII, NGC6946 (from 00:56).
 
@@ -1744,7 +1744,7 @@ Companion to the inventory in notes/v1_P07star_inventory.md (Note 99).
   21–35 of 200 walkers sit in the best mode throughout (16 at the end), so the shares are stable.
 - r_in 1.15 (+0.19/−0.11), toward 1 (bounds stay, decision 37).
 - Resume: ≈ 6400 more steps to 20 τ, ≈ 8 core-h, if τ does not grow.
-- Row: NGC1313B row best NS6sn 2.25 (v1 NS5r 2.24); BH4s is not the row best.
+- Row: NGC1313B row best NS6sn 2.25 (v1 NS5r 2.24); BH4s is not the row best. [Corrected 23:09 (Note 188): 2.25 is a step-1 optimiser point from v1_p07only; under decision 67 the v1p07 row best is the run's own best, NGC1313B NS6sn 2.309.]
 - Decision 72 (open, author): accept flagged capped as in decision 66, or resume.
   Strategy also asks whether decision 66's reason ("not the best for its source") becomes a standing rule for capped runs that are not their row's best.
 - Group B: 13 of 15 done (9 converged, 4 capped: decisions 69–72); NGC247S, NGC55 running.
@@ -1804,7 +1804,7 @@ Companion to the inventory in notes/v1_P07star_inventory.md (Note 99).
 - best_eval 20.537, best_posterior 20.540; just below the pool point 20.76.
 - Parameters: log m 0.858 (+0.077/−0.056), log ṁ₀ 0.69 ± 0.12, i 14° (+16/−10), ε_w 0.15 ± 0.09.
 - At bound: r_in 1.16 (+0.16/−0.11), toward 1 (bounds stay, decision 37).
-- Row: worse than NGC1313B BH4s 10.25 (capped, decision 72 open); row best stays NS6sn 2.25.
+- Row: worse than NGC1313B BH4s 10.25 (capped, decision 72 open); row best stays NS6sn 2.25. [Corrected 23:09 (Note 188): 2.25 is a step-1 optimiser point from v1_p07only; under decision 67 the v1p07 row best is the run's own best, NGC1313B NS6sn 2.309.]
 - Running (8): BH4s NGC247S; BH1s M81ULS, NGC247SS 0.3–1.7 and 0.3–10, HolmII, NGC247S, NGC1313H, NGC7793 (from 09:15).
 
 ## Note 150 (2026-12-12 09:46): v1p07 NGC1313H BH1s converged, χ² 18.24, flagged DIFFER; group C all handed over, group D (NS) started; no decision (P07* report 47fe66c, table 10154a3 local; relayed by the strategy session)
@@ -1817,7 +1817,7 @@ Companion to the inventory in notes/v1_P07star_inventory.md (Note 99).
   The two points nearly coincide: log m 0.496/0.497, r_in 1.000/1.001, ε_w 0.090/0.091, log ṁ₀ 1.113/1.100, i 7.7°/2.0°.
 - Single mode: log m 0.532 (+0.058/−0.045), log ṁ₀ 1.07 ± 0.10, ε_w 0.097.
 - At bounds (bounds stay, decision 37): r_in 1.055, at 1; i 12° (+15/−8), 95% below 38°.
-- Row: worse than NGC1313H BH4s 9.64; row best stays NS6s ≈ 0.6.
+- Row: worse than NGC1313H BH4s 9.64; row best stays NS6s ≈ 0.6. [Corrected 23:09 (Note 188): the NGC1313H row best is NS6sw 0.565, not NS6s ≈ 0.6.]
 - Group C: all 14 handed over; 8 done, all converged; 6 running (M81ULS, NGC247SS ×2, HolmII, NGC247S, NGC7793).
 - Group D: 36 NS runs; started 09:40 with M81ULS NS6sw.
 - Running (8): BH4s NGC247S; the 6 group C runs; M81ULS NS6sw.
@@ -1860,7 +1860,7 @@ Companion to the inventory in notes/v1_P07star_inventory.md (Note 99).
 - best_eval 120.452 is the pool point itself; best_posterior 120.500 (gap 0.05, under the flag threshold).
 - Best point on bounds: i 0.008°, r_in 1.000, ε_w 1.1e-4.
 - Posterior (bounds stay, decision 37): r_in 1.015, at 1; i 7.6° (95% below 25°); ε_w at 1e-4 for 86% of samples, with a flat tail up to 1 at Δχ² ≈ 6; log m 1.01 (+0.11/−0.08), log ṁ₀ −0.15 (+0.17/−0.21).
-- Row: worse than NGC7793 BH4s 85.7; row best stays NS7sw 0.55.
+- Row: worse than NGC7793 BH4s 85.7; row best stays NS7sw 0.55. [Corrected 23:09 (Note 188): 0.55 is a step-1 optimiser point from v1_p07only; under decision 67 the v1p07 row best is the run's own best, NGC7793 NS7sw 0.664.]
 - Group C: 10 of 14 done, all converged; running M81ULS, NGC247SS 0.3–1.7, HolmII, NGC247S.
 - Group D running: M81ULS NS7sw, NS6sn, NS7sn; HolmIX NS6sw (from 12:12).
 
@@ -2338,8 +2338,18 @@ Companion to the inventory in notes/v1_P07star_inventory.md (Note 99).
 - Group D (32 of 36 done); prior walkers plus one pool point (12.70). Converged in 900 steps (τ_max 27, 23 τ), ended 23:02. best_eval 11.544 from best_params; the stored 11.540 is rounded; no DIFFER flag. One mode, no stuck walkers, no cap.
 - log η_magn at the lower bound −5 (95% above −4.62; bounds stay, decision 37). i narrow: 46.1 ± 0.2°.
 - μ check: the wind has a photosphere (x_ph_in 7.21), i below 81.95°; not triggered.
-- η −5 pattern: first NS7sw fit at −5 away from face-on. Strategy checked the NS7sw runs outside group D too (v1p07 table 477f813, c43b best_params): NGC1313B −0.77 at 67°, NGC1313H −0.86 at 78°, NGC300 −1.32 at 71°, NGC7793 −1.65 at 42°, M51ULS −3.39 at 4°, NGC247SS 0.3–10 −5.0 at 0.65°. None is at −5 away from face-on, so the "first" holds across all NS7sw fits.
-  [Check] NGC7793 NS7sw 41.77° and NGC247SS 0.3–10 NS7sw face-on (stored best 0.65°) agree with Note 180's table.
+- η −5 pattern: first NS7sw fit at −5 away from face-on. Strategy checked the NS7sw runs outside group D too (v1p07 table 477f813, c43b best_params): NGC1313B −0.77 at 67°, NGC1313H −0.86 at 78°, NGC300 −1.32 at 71°, NGC7793 −1.65 at 42°, M51ULS −3.39 at 4°, NGC247SS 0.3–10 −5.0 at 0.35° [Corrected 23:09 (Note 188): 0.35° at best_eval; 0.65° is the best_params value; still face-on]. None is at −5 away from face-on, so the "first" holds across all NS7sw fits.
+  [Check] NGC7793 NS7sw 41.77° and NGC247SS 0.3–10 NS7sw face-on (stored best 0.65°) agree with Note 180's table. (Note 180 gives 0.35° at best_eval, which the relay first quoted as 0.65°; corrected in Note 188.)
 - NGC55 so far: BH4s 1.135, BH1s 1.180 (both capped, decision 73), NS7sw 11.54, NS6sn 183.53; NS6sw and NS7sn running.
 - Strategy finding: docs/v1p07/results.md ("v1p07 refit and group A", 66 rows at 477f813) lacks the 19 converged C44-round NS runs of the 6 rows reused for v1p07. They include the row bests NGC7793 NS7sw, NGC1313B NS6sn and NGC1313H NS6s, and the NGC247SS 0.3–10 NS6sn row that carries the μ caveat. Strategy asked P07* whether they are planned; if not, P07* should run best_eval.py on them (read-only), add them in one table commit, and apply the μ rule and DIFFER flags.
 - Running (6): BH1s NGC247SS 0.3–1.7, HolmII (group C, 12 of 14 done); NGC6946 NS6sw; NGC5408 NS6sw; NGC55 NS6sw, NS7sn.
+
+## Note 188 (2026-12-12 23:09): the 19 C44-round NS runs added to docs/v1p07/results.md (84 rows); NGC247SS 0.3–10 NS6sn carries the μ caveat; row-best figures corrected; no decision (P07* report d6e136c, pushed; table 45b556b local; relayed by the strategy session)
+- P07* ran best_eval.py on the 19 converged C44-round NS runs of the 6 rows reused for v1p07 (one model evaluation per run, read-only, no MCMC). The table now has 84 rows; these are labelled "C44 round".
+- All 19 converged; none is a resume. No DIFFER flag, no stuck walkers.
+- μ caveat: the only windless fit with best i > 81.95° is NGC247SS 0.3–10 NS6sn (86.7°); its row carries the caveat. No wind fit among the 19 is above 81.95°.
+- best_eval differs from the stored best in five runs (best_eval vs stored): M51ULS NS7sn 171.063 vs 171.100; NGC1313B NS6sn 2.309 vs 2.335; NGC1313H NS7sn 10.148 vs 10.170; NGC247SS 0.3–10 NS6sn 269.832 vs 270.000; NGC247SS 0.3–10 NS7sw 492.741 vs 492.800. All below max(0.1, 1%).
+- P07* did not re-check the mode shapes of these older runs; their STATUS gives bounds and i ranges only.
+- Correction to Note 187: NGC247SS 0.3–10 NS7sw has i 0.35° at best_eval (0.65° is the best_params value). Still face-on at −5; the "first NS7sw at −5 not face-on" claim (NGC55) is unaffected. Note 187 marked.
+- Correction to earlier row bests: NGC7793 NS7sw 0.55 and NGC1313B NS6sn 2.25 were step-1 optimiser points from P07*'s v1_p07only analysis. The table, following decision 67, gives the runs' own bests: 0.664 and 2.309 (Δχ² 0.11 and 0.06); rankings unchanged. These 6 rows were reused, not refit, so the decision 63 pool never reached them. NGC1313H's row best is NS6sw 0.565, not "NS6s ≈ 0.6". Strategy corrected the map (including the decision 72 card) and asked P07* for a STATUS note on the two rows naming the lower step-1 point.
+  [Check] Marked: NGC1313H "NS6s ≈ 0.6" in Notes 142 and 150; NGC1313B "NS6sn 2.25" in Notes 144 and 149; NGC7793 "NS7sw 0.55" in Note 154. Left unmarked: Note 100's v1_p07only list (NGC1313B NS6sn 2.25, explicitly step-1/2 upper bounds) and the pre-v1p07 step-1 0.55 lines of the earlier NGC7793 notes.
