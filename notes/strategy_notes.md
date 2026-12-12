@@ -1711,3 +1711,14 @@ Companion to the inventory in notes/v1_P07star_inventory.md (Note 99).
 - Other: log ṁ₀ 1.42 ± 0.17, i 24° (+11/−15), ε_w 0.51.
 - Row: NGC300 BH4s 9.22 (Note 125); row best NS6sw 0.27 (group A, bimodal); v1 BH2 0.159. BH1s is far from the row best.
 - Running (8): BH4s NGC247S, NGC55, NGC1313B, NGC1313H; BH1s M81ULS, NGC247SS, M101ULS, HolmII (from 00:04).
+
+## Note 142 (2026-12-12 00:59): v1p07 NGC1313H BH4s converged, χ² 9.64, four parameters toward bounds; no decision (P07* report ed08804, table dafa7da local; relayed by the strategy session)
+
+- Group B; converged in 6000 steps (τ_max 279, 20 τ), ended 00:56, archived.
+- best_eval 9.635 = best_posterior, below the pool point 12.62.
+- Toward bounds (bounds stay, decision 37): i 9.8° (+11/−7) toward 0; r_in 1.08 toward 1; β_w 0.30 (+0.32/−0.18) toward 0.05; ω 0.821 toward 0.85.
+- Single mode; log ṁ₀ has a tail to low values (27% below 1.46, log P falling along it).
+- Other: log m 0.378 (+0.106/−0.081), log ṁ₀ 1.61 (+0.14/−0.40), ε_w 0.32.
+- Row: NGC1313H P07* best NS6s ≈ 0.6 (step-2 wind mode 0.60; v1 NS6r 2.33); BH4s is not the row best.
+- Group B: 12 of 15 done (9 converged, 3 capped: decisions 69–71); NGC247S, NGC55, NGC1313B running.
+- Running (8): those three BH4s; BH1s M81ULS, NGC247SS, M101ULS, HolmII, NGC6946 (from 00:56).
