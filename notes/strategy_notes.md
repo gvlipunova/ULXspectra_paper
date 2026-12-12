@@ -1873,3 +1873,16 @@ Companion to the inventory in notes/v1_P07star_inventory.md (Note 99).
 - At bounds (bounds stay, decision 37): log η_magn −4.99, at −5; i 3.1° (+3.3/−2.2), 95% below 10°.
 - Row: worse than M81ULS NS6sw 192.6; row best stays BH4s 0.233 (capped, decision 70 open).
 - Running (8): BH1s M81ULS, NGC247SS 0.3–1.7, HolmII, NGC247S; group D M81ULS NS7sw, NS6sn; HolmIX NS6sw, NS7sw (from 12:20).
+
+## Note 156 (2026-12-12 12:32): v1p07 M81ULS NS6sn converged, χ² 285.50, bimodal, i at the 88° bound; no decision (P07* report ac406e2, table 5127ab5 local; relayed by the strategy session)
+
+- Group D; new run, no pool point; best prescan draw 588.29.
+- Converged in 2200 steps (τ_max 89, 20 τ), ended 12:26, archived.
+- best_eval 285.496 = best_posterior.
+- Mode 1: log ṁ₀ 2.29, log η_magn −0.34; 59% of samples; best χ² 285.53.
+- Mode 2: log ṁ₀ 3.64, log η_magn −1.70; 41%; best χ² 287.17 (Δχ² 1.7).
+  Shares stable through the run (79–91 of 200 walkers in mode 2).
+- Both modes: log x_launch 3.69 ± 0.02; i 87.98°, at the upper bound 88° (bounds stay, decision 37).
+- To be reported as bimodal (as HolmII BH1a, decision 32).
+- Row: not the row best (BH4s 0.233, capped, decision 70 open); NS6sw 192.6, NS7sn 280.8.
+- Running (8): BH1s M81ULS, NGC247SS 0.3–1.7, HolmII, NGC247S; group D M81ULS NS7sw; HolmIX NS6sw, NS7sw, NS6sn (from 12:26).
