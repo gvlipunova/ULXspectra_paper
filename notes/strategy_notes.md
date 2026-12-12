@@ -2008,3 +2008,19 @@ Companion to the inventory in notes/v1_P07star_inventory.md (Note 99).
   If it does not, the revisit condition of the strategy recommendation for 69 (Note 132: "revisit only if it is the best P07* fit for NGC247SS 0.3–1.7 after groups C/D") is met.
 - Group D: 12 of 36 done.
 - Running (8): BH1s M81ULS, NGC247SS 0.3–1.7, HolmII, NGC247S; M101ULS NS6sw, NS7sw, NS6sn, NS7sn.
+
+## Note 165 (2026-12-12 15:33): v1p07 M101ULS NS6sn converged, χ² 397.99, i at 88° (μ < 0.14 caveat) and log x_launch at its upper bound 4; no decision requested (P07* report 3de5784, table 7aba05c local; relayed by the strategy session)
+
+- Group D; new run, from prior walkers. Converged in 1000 steps (τ_max 22, 28 τ), ended 15:27. best_eval = stored best.
+- Parameters, best (median; 95%):
+  - log ṁ₀ 4.11 (4.03; 3.89–4.16);
+  - log x_launch 3.99 (3.99; 3.97–4.00), at the upper bound 4;
+  - i 88.0° (88.0°; 87.93–88), at the bound;
+  - log η_magn −1.85 (−1.78; −1.91 to −1.65).
+- Shape: one mode; log ṁ₀ and log η_magn on a flat ridge (max log P within 0.1 across both 95% ranges); each walker covers the ridge (spread 0.98 of total).
+- μ < 0.14 caveat: first fit under P07*'s new rule; its row reads "μ < 0.14 caveat (windless NS, i > 81.95°)". (The M101ULS NS6s step-1 minimum at i 88° was already on the caveat list.)
+- log x_launch at the upper bound 4: not among the bounds decision 37 covered (β_w 3 and 0.05, ω 0.1, η_magn 1e-5; author: "no (bounds stay)").
+  Strategy has not raised it as a new decision, as this fit is far from the row best; it is mentioned to the author.
+- M101ULS so far: BH4s 74.12 (row best), BH1s 110.89, NS6sn 397.99.
+- Group D: 13 of 36 done.
+- Running (8): BH1s M81ULS, NGC247SS 0.3–1.7, HolmII, NGC247S; M101ULS NS6sw, NS7sw, NS7sn; HolmII NS6sw (from 15:28).
