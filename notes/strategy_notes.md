@@ -2385,6 +2385,6 @@ Companion to the inventory in notes/v1_P07star_inventory.md (Note 99).
 - Decision 73 (strategy reading, not an author decision): the (b) revisit condition (Note 147: BH4s still the NGC55 row best after group D) is now met. Recommendation, as for 70: accept BH4s flagged as capped, ranges marked non-stationary, BH1s ranges (also capped, 13 τ) beside them; resume BH4s (≈ 14 core-h) only if the paper needs BH4s's own NGC55 ranges. Decision 73 open.
 - η −5 pattern: NS6sw at −5 with intermediate i: M81ULS (28°), M101ULS (18°), now NGC55 (46°); near face-on: NGC247S, NGC247SS 0.3–1.7.
 - Decision 76: strategy says it "now covers only" the two remaining NS6sw fits (NGC6946, NGC5408) if either ends above 81.95° without a photosphere.
-  [Check] Decision 76 was raised for NGC6946 NS7sw (Note 178), which is still its case; the two remaining fits could only add cases. Flagged to strategy.
+  [Check] Decision 76 was raised for NGC6946 NS7sw (Note 178), which is still its case; the two remaining fits could only add cases. Flagged to strategy. [Confirmed 00:10 by the strategy session: decision 76 is still about NGC6946 NS7sw; the remaining NGC6946 and NGC5408 NS6sw fits could add rows under option (a) only if one ends above 81.95° with no wind photosphere; the map's decision 76 card already said so; only the 00:10 relay was wrong.]
 - Running (4): BH1s NGC247SS 0.3–1.7, HolmII (group C, 12 of 14 done); NS6sw for NGC6946, NGC5408 (the last two NS fits).
 - Plan D.6 and E.29 updated; map version 1797117021-dc07.
