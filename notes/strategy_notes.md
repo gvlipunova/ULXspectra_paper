@@ -1853,3 +1853,13 @@ Companion to the inventory in notes/v1_P07star_inventory.md (Note 99).
 - P07*'s table also labels NGC247S BH4s "decision 74 open".
 - Group C: 9 of 14 done, all converged.
 - Running (8): BH1s M81ULS, NGC247SS 0.3–1.7, HolmII, NGC247S, NGC7793; group D M81ULS NS7sw, NS6sn, NS7sn (from 11:54).
+
+## Note 154 (2026-12-12 12:18): v1p07 NGC7793 BH1s converged, χ² 120.45, best point on three prior bounds (as HolmIX BH1s); no decision (P07* report 8805b26, table da7611c local; relayed by the strategy session)
+
+- Group C; converged in 2700 steps (τ_max 119, 20 τ), ended 12:12, archived.
+- best_eval 120.452 is the pool point itself; best_posterior 120.500 (gap 0.05, under the flag threshold).
+- Best point on bounds: i 0.008°, r_in 1.000, ε_w 1.1e-4.
+- Posterior (bounds stay, decision 37): r_in 1.015, at 1; i 7.6° (95% below 25°); ε_w at 1e-4 for 86% of samples, with a flat tail up to 1 at Δχ² ≈ 6; log m 1.01 (+0.11/−0.08), log ṁ₀ −0.15 (+0.17/−0.21).
+- Row: worse than NGC7793 BH4s 85.7; row best stays NS7sw 0.55.
+- Group C: 10 of 14 done, all converged; running M81ULS, NGC247SS 0.3–1.7, HolmII, NGC247S.
+- Group D running: M81ULS NS7sw, NS6sn, NS7sn; HolmIX NS6sw (from 12:12).
