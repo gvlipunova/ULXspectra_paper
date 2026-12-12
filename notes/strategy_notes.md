@@ -1731,3 +1731,21 @@ Companion to the inventory in notes/v1_P07star_inventory.md (Note 99).
 - Single narrow mode: log m 1.66 ± 0.06, log ṁ₀ 2.06 (+0.02/−0.04), i 50.1° ± 1°.
 - Row: M101ULS BH4s 74.12 (Note 133) stays the row best; v1 BH3a 99.2.
 - Running (8): BH4s NGC247S, NGC55, NGC1313B; BH1s M81ULS, NGC247SS, HolmII, NGC6946, NGC5408 (from 02:33).
+
+## Note 144 (2026-12-12 04:47): v1p07 NGC1313B BH4s capped at 15000 steps (14 τ), bimodal in ε_w, χ² 10.25; decision 72 open (P07* report f836721, table dec4bfe local; relayed by the strategy session)
+
+- Group B; τ_max 1054, ended 04:44 at the 15000-step cap (14 τ); archived (thin 527, 5600 samples, within 0.049 sd); the full chain is not kept.
+- best_eval 10.250 (step 230), best_posterior 10.290; pool point 10.30.
+- Stationary: median log P flat over the whole run (35.8–36.1).
+- Modes:
+  - best, ε_w > 0.5: 15% of samples, best 10.25; β_w toward 0.05 (median 0.10), ω toward 0.85 (median 0.82), i 8°, r_in 1.12;
+  - bulk, ε_w < 0.3: 77%, best 18.9 (Δχ² 8.6); ε_w 0.11, β_w 1.19, ω 0.59, i 17°;
+  - between, ε_w 0.3–0.5: 8%, best 15.5.
+  21–35 of 200 walkers sit in the best mode throughout (16 at the end), so the shares are stable.
+- r_in 1.15 (+0.19/−0.11), toward 1 (bounds stay, decision 37).
+- Resume: ≈ 6400 more steps to 20 τ, ≈ 8 core-h, if τ does not grow.
+- Row: NGC1313B row best NS6sn 2.25 (v1 NS5r 2.24); BH4s is not the row best.
+- Decision 72 (open, author): accept flagged capped as in decision 66, or resume.
+  Strategy also asks whether decision 66's reason ("not the best for its source") becomes a standing rule for capped runs that are not their row's best.
+- Group B: 13 of 15 done (9 converged, 4 capped: decisions 69–72); NGC247S, NGC55 running.
+- Running (8): BH4s NGC247S, NGC55; BH1s M81ULS, NGC247SS, HolmII, NGC6946, NGC5408, NGC247S.
