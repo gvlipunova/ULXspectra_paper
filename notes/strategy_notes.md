@@ -1916,3 +1916,20 @@ Companion to the inventory in notes/v1_P07star_inventory.md (Note 99).
 - Parameters: log ṁ₀ 2.33 (+0.07/−0.10), log x_launch 2.16 ± 0.04, log η_magn −0.63 ± 0.09; i 12.8° (+12.8/−9.1), 95% below 38°, toward 0 (bounds stay, decision 37).
 - Row: worse than HolmIX NS6sn 9.64, which stays the HolmIX P07* row best (v1 BH2 1.86).
 - Running (8): BH1s M81ULS, NGC247SS 0.3–1.7, HolmII, NGC247S; group D HolmIX NS6sw, NS7sw; NGC247SS 0.3–1.7 NS6sw, NS7sw (NS7sw from 13:15).
+
+## Note 160 (2026-12-12 14:18): v1p07 HolmIX NS6sw converged, χ² 9.83; no parameter at a bound; no decision (P07* report 24201b2, table c7840ec local; relayed by the strategy session)
+
+- Group D; new run, from prior walkers, no pool point.
+- Converged in 1200 steps (τ_max 43, 21 τ), ended 14:12.
+- best_eval 9.829, the same as the stored best.
+- Parameters, best (median; 95%):
+  - log ṁ₀ 2.81 (3.06; 2.43–4.81);
+  - log x_launch 2.11 (1.94; 1.83–2.13);
+  - i 35.9° (33.3°; 24–43°);
+  - log η_magn −1.23 (−1.57; −3.30 to −0.92);
+  - ε_w 0.015 (0.28; 0.014–0.63).
+- Shape: one mode with a long tail toward high log ṁ₀ and low log η_magn; max log P falls by ~2 along it (Δχ² ≈ 4).
+  ε_w weakly constrained, highest log P at its low end, not at the bound.
+- Row: HolmIX P07* row best stays NS6sn 9.64 (Δχ² 0.19 to this fit); v1 BH2 1.86.
+- Group D: 7 of 36 done.
+- Running (8): BH1s M81ULS, NGC247SS 0.3–1.7, HolmII, NGC247S; group D HolmIX NS7sw; NGC247SS 0.3–1.7 NS6sw, NS7sw, NS6sn (new).
