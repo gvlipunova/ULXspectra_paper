@@ -2354,7 +2354,7 @@ Companion to the inventory in notes/v1_P07star_inventory.md (Note 99).
 - Correction to earlier row bests: NGC7793 NS7sw 0.55 and NGC1313B NS6sn 2.25 were step-1 optimiser points from P07*'s v1_p07only analysis. The table, following decision 67, gives the runs' own bests: 0.664 and 2.309 (Δχ² 0.11 and 0.06); rankings unchanged. These 6 rows were reused, not refit, so the decision 63 pool never reached them. NGC1313H's row best is NS6sw 0.565, not "NS6s ≈ 0.6". Strategy corrected the map (including the decision 72 card) and asked P07* for a STATUS note on the two rows naming the lower step-1 point.
   [Check] Marked: NGC1313H "NS6s ≈ 0.6" in Notes 142 and 150; NGC1313B "NS6sn 2.25" in Notes 144 and 149; NGC7793 "NS7sw 0.55" in Note 154. Left unmarked: Note 100's v1_p07only list (NGC1313B NS6sn 2.25, explicitly step-1/2 upper bounds) and the pre-v1p07 step-1 0.55 lines of the earlier NGC7793 notes.
 
-## Note 189 (2026-12-12 23:12): lower step-1/2 points found for 7 C44-round rows, not 2; STATUS notes added; no ranking change; no decision (P07* check 23:10, read-only; STATUS edit uncommitted, goes into P07*'s next table commit; relayed by the strategy session)
+## Note 189 (2026-12-12 23:10; the relay was stamped 23:12, see Note 190): lower step-1/2 points found for 7 C44-round rows, not 2; STATUS notes added; no ranking change; no decision (P07* check 23:10, read-only; STATUS edit uncommitted, goes into P07*'s next table commit; relayed by the strategy session)
 - Strategy confirms the corrected marks of Note 188 (Notes 142, 144, 149, 150, 154).
 - Method: P07* compared every C44-round row with the v1_p07only step-1/2 points (χ² under C44), taken from points.json and out/N.json, assigned to the n or w branch by ṁ₀* ≤ 2.5 (as relayed), over all 6 sources × 4 presets, including the c44ext and c44pool rows.
 - Rows with a step point below the run's best_eval:
@@ -2367,3 +2367,11 @@ Companion to the inventory in notes/v1_P07star_inventory.md (Note 99).
   - NGC247SS 0.3–10 NS7sw: step-2 492.422 vs 492.741
 - No ranking changes. Each row gets a STATUS note: "a step-1/2 … point (v1_p07only) gives X; not in this run's evaluations". Every other C44-round row is at or below all step points of its branch.
   [Check] best_eval values for NGC1313B NS6sn (2.309), NGC1313H NS7sn (10.148) and NGC247SS 0.3–10 NS7sw (492.741) agree with Note 188; NGC7793 NS7sw 0.664 agrees with the Note 188 correction.
+
+## Note 190 (2026-12-12 23:12): v1p07 NGC55 NS7sn converged, χ² 197.69, near face-on, no μ caveat; no decision (P07* report 510dbd8, pushed; table 3103684 local, also carrying the 7 step-1/2 STATUS notes of Note 189; relayed by the strategy session)
+- Strategy: its previous report (Note 189) was stamped 23:12 but sent at 23:10; Note 189's header fixed.
+- Group D (33 of 36 done); new fit from prior walkers (best start 277.16). Converged in 700 steps (τ_max 16, 25 τ), ended 23:07. best_eval 197.693 from the trace; stored 197.700; no DIFFER flag. No stuck walkers, no cap.
+- One narrow mode. i toward 0: best 0.3°, 95% below 11.8°. log η_magn −3.20.
+- μ check: windless but i far below 81.95°; no caveat.
+- NGC55 so far: BH4s 1.135, BH1s 1.180 (both capped, decision 73), NS7sw 11.54, NS6sn 183.53, NS7sn 197.69; NS6sw running.
+- Running (5): BH1s NGC247SS 0.3–1.7, HolmII (group C, 12 of 14 done); NS6sw for NGC6946, NGC5408, NGC55.
