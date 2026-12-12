@@ -2169,3 +2169,15 @@ Companion to the inventory in notes/v1_P07star_inventory.md (Note 99).
 - NGC5408 so far: BH4s 1.236 (row best), BH1s 3.59, NS6sn 53.71.
 - Group D: 23 of 36 done.
 - Running (8): BH1s M81ULS, NGC247SS 0.3–1.7, HolmII; NGC6946 NS6sw, NS7sw; NGC5408 NS6sw, NS7sw, NS7sn (from 18:08).
+
+## Note 176 (2026-12-12 18:39): v1p07 NGC5408 NS7sn converged, χ² 100.57; windless, i at the 88° bound, μ < 0.14 caveat; no decision (P07* report 8d0ac11, table 2fc3bbf local; relayed by the strategy session)
+
+- Group D; new run, from prior walkers. Converged in 800 steps (τ_max 17, 30 τ), ended 18:33. best_eval = stored best. No stuck walkers.
+- Parameters, best (median; 95%):
+  - log ṁ₀ 3.36 (2.76; 2.10–3.37); log x_launch 3.12 (3.13; 3.06–3.22);
+  - i 88.0° (87.9°; 87.7–88), at the bound (bounds stay, decision 37);
+  - log η −1.29 (−0.70; −1.30 to −0.04).
+- Shape: one mode; log ṁ₀ and log η on a flat ridge reaching η = 1 (log η 0), as in HolmII NS7sn and NGC6946 NS7sn.
+- NGC5408 so far: BH4s 1.236 (row best), BH1s 3.59, NS6sn 53.71 (i 56°), NS7sn 100.57 (i 88°, μ caveat).
+- Group D: 24 of 36 done.
+- Running (8): BH1s M81ULS, NGC247SS 0.3–1.7, HolmII; NGC6946 NS6sw, NS7sw; NGC5408 NS6sw, NS7sw; NGC247S NS6sw (from 18:33).
