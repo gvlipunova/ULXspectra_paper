@@ -1896,3 +1896,14 @@ Companion to the inventory in notes/v1_P07star_inventory.md (Note 99).
 - Single mode: log ṁ₀ 2.43 (+0.08/−0.11), log x_launch 2.27 ± 0.04, i 33.0° ± 2.8°, log η_magn −0.83 ± 0.11.
 - Row: stays the HolmIX P07* row best (BH4s 34.5, BH1s 35.4); the stored v1 best is BH2 1.86, so for HolmIX no P07* fit so far reaches v1 quality.
 - Running (8): BH1s M81ULS, NGC247SS 0.3–1.7, HolmII, NGC247S; group D M81ULS NS7sw; HolmIX NS6sw, NS7sw, NS7sn (from 12:50).
+
+## Note 158 (2026-12-12 13:07): v1p07 M81ULS NS7sw converged, χ² 159.03; all four M81ULS NS fits done; no decision (P07* report 6f30c0c, table 2f2da20 local; relayed by the strategy session)
+
+- Group D; converged in 900 steps (τ_max 30, 20 τ), ended 13:02, archived.
+- best_eval 159.025, best_posterior 159.000 (rounded stored value); below the pool point 162.15.
+- Single mode: log ṁ₀ 2.740 ± 0.034, log x_launch 2.364 ± 0.05, ε_w 0.774.
+- At bounds (bounds stay, decision 37): log η_magn −4.99, at −5; i 5.2° (95% below 17°), toward 0.
+- M81ULS NS summary: NS7sw 159.0, NS6sw 192.6, NS7sn 280.8, NS6sn 285.5 (bimodal).
+  log η_magn at −5 in NS6sw, NS7sw, NS7sn; NS6sn bimodal at −0.34 / −1.70.
+- Row: best stays BH4s 0.233 (capped, decision 70 open), far below every NS fit (v1 BH0 0.18).
+- Running (8): BH1s M81ULS, NGC247SS 0.3–1.7, HolmII, NGC247S; group D HolmIX NS6sw, NS7sw, NS7sn; NGC247SS NS6sw 0.3–1.7 (from 13:02).
