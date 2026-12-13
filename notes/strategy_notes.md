@@ -2500,3 +2500,15 @@ Companion to the inventory in notes/v1_P07star_inventory.md (Note 99).
   [Check] The flag set depends on the burn choice in (i). Under (a2) the same test gives: non-stationary 70 (0.47), 73 BH4s (0.24) and 74 (0.24, i); 66 NGC1313H stationary (0.04). Borderline cases under (a1): 69 (0.18), 66H (0.31 and +5.1 pp, just over both limits). Flagged to strategy. [Confirmed 05:07 by the strategy session: the decision 79 card now shows both sets (map version 1797134851-c424); 74 and 66H swap sides between (a1) and (a2); 78 converged under both. Refinement: under (a1) 66H's share change (+5.1 pp) is just past its limit, but its drift 0.31 is clearly past 0.2; only 69 (0.18, just under) is borderline. Strategy asked P07* at 05:07 for the settled-block-window mode shares of 66H, 72 and 73 BH4s (read-only). Recommendation unchanged: (a1), yes to (ii).]
 - Correction to Note 197 (69 non-stationary): by decision 79's test 69 is 0.18 sd < 0.2, capped but stationary under (a1), borderline; P07*'s trend measure 0.42 sd per 8000 steps recorded beside it. Note 197 marked.
 - Plan D.6, E.25 revised, E.35 update; map version 1797134793-6b73.
+
+## Note 199 (2026-12-13 05:07): decision 79 (a2) flag set complete: settled-block-window mode shares all within 5 pp; under (a2) 70, 73 BH4s and 74 flagged non-stationary, 66H stationary (P07* 05:07, from the same run, in the 1ade829 table; relayed by the strategy session)
+- SB window mode shares, first half → second half, same cuts:
+  - 72 NGC1313B BH4s (SB 9000; ε_w cut 0.4): 83.5/16.5 → 84.1/15.9 (0.6 pp)
+  - 73 NGC55 BH4s (SB 6000; log ṁ₀ cut 2.3): 95.4/4.6 → 95.7/4.3 (0.3 pp)
+  - 66 NGC1313H NS7sw (SB 12000; log ṁ₀ cuts 2.2, 3.05): 25.6/48.5/26.0 → 27.1/47.7/25.2 (largest 1.5 pp)
+  - 71: 87.6/12.4 → 88.8/11.2 (1.2 pp)
+  - 78: 3.4 → 3.2%
+  [Check] Differences reproduced.
+- 66H's (a2) result comes from a window of only 3000 steps.
+- Card 79 now reads "66 NGC1313H stationary (drift 0.04; mode shares move at most 1.5 points, though from a window of only 3000 steps)". Map version 1797134864-d260; plan E.35 updated.
+- Strategy's recommendation unchanged: (a1), yes to (ii).
