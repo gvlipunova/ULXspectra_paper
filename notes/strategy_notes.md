@@ -2413,7 +2413,7 @@ Companion to the inventory in notes/v1_P07star_inventory.md (Note 99).
 ## Note 194 (2026-12-13 05:01): DECISION 78 (new, open): v1p07 HolmII BH1s capped at 14.8 τ, χ² 0.200, bimodal, the HolmII row best; group C complete (14 of 14: 12 converged, 2 capped) (P07* report b47f2b4, pushed; table eda8c09 local, P07* now 62 local commits; relayed by the strategy session)
 - Prior walkers plus two pool points (best 0.315). Stopped at the 15000-step cap: τ_max 996, 14.8 τ = (15000 − 300)/996. Acceptance 5.7%, 108 walker resets, no stuck walkers. best_eval 0.200 from best_params; no DIFFER flag.
 - r_in at the lower bound (best 1.34, 95% < 4.8; bounds stay, decision 37).
-- Two modes; walkers cross (within-walker/total sd 0.88–0.94):
+- Two modes; walkers cross (within-walker/total sd 0.88–0.94): [Corrected 05:03 (Note 195): the 89/11 split covers the whole post-burn chain and mostly reflects relaxation from the start; from step 7000 the second mode holds a stable 2.3–3.6%.]
   - main, 89%, holds the best: log m 0.8–1.4, i 40–80°, log ṁ₀ 1.2–2.2;
   - second, 11%, Δχ² ≈ 12: i < 40°, log m 0.3–0.65, log ṁ₀ 2.4–4.4, r_in 2.3–5.2.
 - Full chain kept (4.3 GB): thinned quantiles differ by 0.13 sd (> 0.1), as for M101ULS, M81ULS and NGC6946 BH4s. Nothing deleted.
@@ -2424,3 +2424,17 @@ Companion to the inventory in notes/v1_P07star_inventory.md (Note 99).
 - Decision 78 options: (a) accept flagged capped and bimodal (precedents 32 and 71), with the BH4s ranges beside it; (b) resume (10–31 core-h, may cap again). Strategy recommends (a), pending P07*'s read-only stationarity check (mode shares, medians, and whether BH4s 0.504 converged), asked at 05:01. A resume would mainly certify the mode weights.
 - Running (2): NS6sw for NGC6946 and NGC5408, the last 2 runs of the refit (group D 34 of 36).
 - Plan D.6 and new E.34; map version 1797134493-4a1c (new decision 78 card, group C complete).
+
+## Note 195 (2026-12-13 05:03): HolmII BH1s cap comes from the short 300-step burn; from step 3000 on the stored chain meets 20 τ; decision 78 gains option (c); DECISION 79 (new, open): a burn rule for capped runs (P07* read-only check 05:02, report-only 6344357 pushed; corrected STATUS uncommitted, goes into the next table commit; relayed by the strategy session)
+- Nothing changed in the run.
+- Correction to Note 194: the 89/11 mode split covers the whole post-burn chain and mostly reflects relaxation from the start. Second-mode share (i < 40°, Δχ² ≈ 12) by 1000-step block: 72% (0–1k), then 37, 18, 13, 9, 7, 5% (6–7k), stable at 2.3–3.6% from step 7000. Note 194 marked.
+- No drift, unlike 70 and 73. Main-mode medians flat from step 3000 (log m 1.09–1.11, i 54.3–55.6°, log ṁ₀ 1.51–1.53). Median χ² flat at 3.78–4.00 from step 5000. Second-mode median χ² 15.7–18.4.
+- τ (emcee integrated_time) by burn: 300 (as run) τ_max 996, 14.8 τ; 3000: 483, 24.8 τ; 5000: 354, 28.2 τ; 7000: 279, 28.7 τ.
+  [Check] (15000 − burn)/τ_max reproduced: 14.8, 24.8, 28.2, 28.7.
+- Burn 300 vs 7000: medians barely move; 95% ranges toward the second mode shrink: log ṁ₀ upper 3.42 → 2.73, i lower 7.8° → 32.5°, r_in upper 4.78 → 3.78, log m lower 0.34 → 0.49. best_eval 0.200 does not depend on the burn.
+- HolmII BH4s 0.504 confirmed converged (5400 steps, τ_max 243).
+- Decision 78 options now: (a) accept flagged capped and bimodal; (b) resume (10–31 core-h); (c) re-burn the stored chain at step 7000 (28.7 τ), no run. Strategy now recommends (c), provided the burn comes from a rule fixed in advance (decision 79), not chosen for this run.
+- Decision 79, proposed rule: for any run that hits the cap, set the burn read-only at the step from which the median χ² and (if multimodal) the mode shares stay flat, and re-estimate τ from there. If N/τ ≥ 20 and the main-mode medians do not drift, the run counts as converged with the posterior from the settled burn; the as-run figures are kept beside it. Runs that drift stay capped whatever the burn. Applies the same way to every capped run (69–74, 77, 78). Options: (a) adopt the rule; (b) keep the fixed burn and decide each cap as posed. Strategy recommends (a).
+  [Check, for the author] As relayed, "stay flat" has no numeric threshold (e.g. block size and allowed change of median χ² and mode share); without one the burn step still involves judgement per run.
+- At 05:02 strategy asked P07* for the same read-only check of the other capped chains: 69, 70, 71, 72, 73 (both), 74 and 77, plus decision 66's two NS7sw runs for information. Nothing is re-burned until the author answers.
+- Plan D.6, E.34 update, new E.35; map version 1797134584-242f (decision 78 card updated, new decision 79 card).
