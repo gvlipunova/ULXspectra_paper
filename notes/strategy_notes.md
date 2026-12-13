@@ -2409,3 +2409,18 @@ Companion to the inventory in notes/v1_P07star_inventory.md (Note 99).
 - P07*: budget 2–8 core-h and allow for a second cap; same risk as decision 69, but much nearer the target (19.0 vs 10 τ).
 - Strategy: recommendation unchanged, (a); (b) is cheap (2–8 core-h) if the author wants a converged band best.
 - Plan E.33 updated; map version 1797118240-e51b.
+
+## Note 194 (2026-12-13 05:01): DECISION 78 (new, open): v1p07 HolmII BH1s capped at 14.8 τ, χ² 0.200, bimodal, the HolmII row best; group C complete (14 of 14: 12 converged, 2 capped) (P07* report b47f2b4, pushed; table eda8c09 local, P07* now 62 local commits; relayed by the strategy session)
+- Prior walkers plus two pool points (best 0.315). Stopped at the 15000-step cap: τ_max 996, 14.8 τ = (15000 − 300)/996. Acceptance 5.7%, 108 walker resets, no stuck walkers. best_eval 0.200 from best_params; no DIFFER flag.
+- r_in at the lower bound (best 1.34, 95% < 4.8; bounds stay, decision 37).
+- Two modes; walkers cross (within-walker/total sd 0.88–0.94):
+  - main, 89%, holds the best: log m 0.8–1.4, i 40–80°, log ṁ₀ 1.2–2.2;
+  - second, 11%, Δχ² ≈ 12: i < 40°, log m 0.3–0.65, log ṁ₀ 2.4–4.4, r_in 2.3–5.2.
+- Full chain kept (4.3 GB): thinned quantiles differ by 0.13 sd (> 0.1), as for M101ULS, M81ULS and NGC6946 BH4s. Nothing deleted.
+- Resume estimate (7.2 s/step, one core): 5220 steps (10 core-h) if τ stays at 996; 10400 steps (21 core-h) at the last-1000-step growth of 0.025/step; 15400 steps (31 core-h) at the 3000-step average of 0.033; never at ≥ 0.05. τ_max 689 (step 8000), 804 (10000), 896 (12000), 971 (14000), 996 (15000).
+  [Check] Arithmetic reproduced: 14700/996 = 14.76; n = 5220/(1 − 20g) gives 5220, 10440, 15350 steps; × 7.2 s gives 10.4, 20.9, 30.7 core-h.
+- HolmII row complete: BH1s 0.200 (capped, decision 78), BH4s 0.504, NS6sw 5.553, NS6sn 13.263, NS7sw 47.292 (decision 75), NS7sn 60.346 (μ caveat).
+  [Check] Values agree with Notes 168–173; the NS7sn μ caveat (i 85°) is not restated in the relay.
+- Decision 78 options: (a) accept flagged capped and bimodal (precedents 32 and 71), with the BH4s ranges beside it; (b) resume (10–31 core-h, may cap again). Strategy recommends (a), pending P07*'s read-only stationarity check (mode shares, medians, and whether BH4s 0.504 converged), asked at 05:01. A resume would mainly certify the mode weights.
+- Running (2): NS6sw for NGC6946 and NGC5408, the last 2 runs of the refit (group D 34 of 36).
+- Plan D.6 and new E.34; map version 1797134493-4a1c (new decision 78 card, group C complete).
