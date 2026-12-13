@@ -2627,3 +2627,9 @@ Companion to the inventory in notes/v1_P07star_inventory.md (Note 99).
   - Checks: coverage per class 32–34 cell, an MC held-out check, unchanged χ² at ω 0.7.
   - The new table header stays a candidate: not installed during the v3 round; goes with the ω-free preset by the author's decision.
 - Per the author's order the dipole MC also waits for the stage-1 code; strategy is asking the author whether to start it earlier.
+
+## Note 208 (2026-12-13 23:14): AUTHOR confirmed the Notes push range; P07* push of 66 + 7 approved (relayed by the strategy session)
+- Quoted: "I confirm the whole range, Notes 126–204 (origin..82e64d7, 85 commits, Notes file only) for Main paper Notes". Commits after 82e64d7 are not covered.
+- Checked: origin/main is 5011f12; origin..82e64d7 is 85 commits, all touching only notes/strategy_notes.md.
+- The push from this session (git push origin 82e64d7:main) was refused by this session's permission check; not pushed. Left to the author to run or allow.
+- The author approved adding the 7 earlier P07* commits (2b8819f, 7fdc388, 09ef2b1, 3511e4a, 1e936ed, 0beaa36, 978e6f7), so P07* pushes the 66 + 7; 7553b9d and bbdb82e stay local.
