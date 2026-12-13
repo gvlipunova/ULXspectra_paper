@@ -2669,3 +2669,20 @@ Companion to the inventory in notes/v1_P07star_inventory.md (Note 99).
   [Check] 66 + 7 + 3 = 76 commits; 0.23 + 3.82 + 1.17 = 5.2 MB.
 - Options for the author: (a) add all three, 76 commits; (a′) Note 64's text only, citing a file not on origin; (b) drop 0beaa36, so P07*'s notes jump from 63 to 65. Strategy recommends (a): about 5 MB of diagnostics already described in pushed reports.
 - Supersedes the option list of Note 211.
+
+## Note 214 (2026-12-13 23:21): STAGE-1 C CODE (v3 step 1) done by the calc session (local 0a68786 on stage1-c, worktree ULXspectra-s1c, not pushed; reports 797965d pushed, ULXspectra-mc); no MCMC run; DECISION 84 (new, open); DECISION 82 posed with numbers (relayed by the strategy session)
+- Switch stage1_correction, default 0. Bits: 1 on (⟨a⟩′ from the MC table), 2 model ⟨a⟩, 4 colour only, 8 C_T from 3 nearest rings.
+- Tables: C_T 101 runs × ((τ⊥+1)/21)^0.207; C_L 161 runs, 3 nearest; launch from x_w. ULX.conf not edited.
+- Checks:
+  1. Off: 90/90 v1p07 bests bit-identical to bc0e790 and equal to the stored best_eval.
+  2. Set A (17 fits, 473 rings): rms ln C_T 0.117, ln C_L 0.333 (BH1s 0.42, BH4s 0.30, NS6s 0.39, NS7s 0.20), equal to the 65/68 analysis.
+  3. Out-of-table lookups clamp to the nearest node; every evaluation records the light share outside. 4 BH4s bests with a wind sit at θ_c < 41.85° (NGC1313B, NGC1313H, NGC300, NGC7793); none is out in τ⊥, ψ or x/x_sp.
+  4. Cost ×1.00 (48.7 vs 48.5 ms).
+  5. Preview at fixed parameters (not refits): 42 windless bests unchanged; 48 wind bests Δχ² median +31 (−50 to +1282).
+- Row bests, off → on (bit 1) / on (bits 1+2), fixed-parameter values (the refits decide): HolmII BH1s 0.20 → 1.37 / 0.14; M101ULS BH4s 74.1 → 341 / 397; M51ULS NS6sw 72.6 → 658 / 161; M81ULS BH4s 0.23 → 79.5 / 8.8; NGC247S BH4s 0.17 → 334 / 324; NGC247SS 0.3–10 BH4s 220 → 302 / 311; NGC247SS 0.3–1.7 BH1s 1.11 → 474 / 49.6; NGC5408 BH4s 1.24 → 2.07 / 1.03; NGC55 BH4s 1.14 → 763 / 446; NGC6946 BH4s 4.62 → 4.26 / 4.22; NGC7793 NS7sw 0.66 → 44.6 / 6.05; rows with no wind rings unchanged.
+  [Check] NGC1313H's row best is NS6sw (0.565), a wind fit with a photosphere (x_ph_in 1.14, Note 180), and NGC300's is NS6sw (0.269; wind, no photosphere): neither is in the list nor obviously windless. Asked strategy for their off/on values. HolmIX NS6sn and NGC1313B NS6sn are windless.
+- DECISION 84 (open), ⟨a⟩′: the default table ⟨a⟩′ = Σ C_L L_raw/L_hidden piles up the per-ring C_L errors. Total wind power C/MC over set A is 0.61–2.81 (HolmII BH4s 2.81); ⟨a⟩′ at the 48 wind bests is 0.42–1.45, while the MC's own run-level ratio is 0.63–1.09 (5–95% 0.79–1.03). Options: (a) keep it; (b) a run-level table of the MC energy ratio, with C_L for shape only (small code change); (c) model ⟨a⟩ = 1 (C/MC 0.95–1.22). Strategy recommends (b), with (c) as the fallback.
+- DECISION 82 posed with numbers: no row best lies below θ_c 41.85°, but the BH4s posterior shares below it are NGC7793 1.00, NGC300 1.00, NGC1313H 0.92, NGC6946 0.43, NGC1313B 0.36, HolmIX 0.23, NGC55 0.18. The 31.8° node costs ≈ 1–1.6 CPU-h. Strategy recommends (a), adding it.
+  [Check] Note 210 gave strategy's criterion as (a) only if the cost is small AND row bests sit below 41.9°; the cost condition holds but the row-best condition does not. The recommendation now rests on the posterior shares. Flagged to strategy.
+- The v3 refits and dipole MC wait until 84 and 82 are answered and the code is final; then a push by hash.
+- Plan D.6, E.38 (82), new E.40 (84).
