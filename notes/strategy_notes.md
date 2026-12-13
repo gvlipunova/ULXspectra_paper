@@ -2450,3 +2450,29 @@ Companion to the inventory in notes/v1_P07star_inventory.md (Note 99).
 - Decision 78 (c) now reads "re-burn the stored chain by the decision 79 rule": step 7500 under (a1); from step 7000 the chain already has 28.7 τ.
 - P07* will report per capped chain, as numbers: half-chain τ and drift; the settled-block burn step, its τ and drift; mode shares by half.
 - Plan E.35 update, E.34 (c) wording, D.6 line; map version 1797134658-260b.
+
+## Note 197 (2026-12-13 05:05): burn check of the 11 capped v1p07 chains: only HolmII BH1s (78) clears 20 τ with a later burn; the rest stay at 8–15 τ whatever the burn (slow mixers, not burn artefacts); no decision changes yet (P07* report, full table report-only 185881e pushed; nothing changed in any run; addendum-threshold numbers still running; relayed by the strategy session)
+- τ_max (N/τ) at burn as run / 3000 / 5000 / 7000:
+  - 69: 1468 (9.9) / 1224 (9.8) / 1056 (9.5) / 861 (9.3)
+  - 70: 1746 (8.3) / 1423 (8.4) / 1173 (8.5) / 920 (8.7)
+  - 71: 1330 (10.9) / 932 (12.9) / 756 (13.2) / 571 (14.0)
+  - 72: 1053 (14.0) / 874 (13.7) / 712 (14.0) / 551 (14.5)
+  - 73 BH4s: 1295 (11.3) / 1051 (11.4) / 864 (11.6) / NaN (emcee failed at burn 7000)
+  - 73 BH1s: 1089 (13.5) / 915 (13.1) / 784 (12.8) / 669 (12.0)
+  - 74: 1076 (13.7) / 971 (12.4) / 837 (11.9) / 687 (11.6)
+  - 77: 757 (19.0) / 690 (17.4) / 599 (16.7) / 521 (15.4)
+  - 78: 996 (14.8) / 484 (24.8) / 354 (28.2) / 278 (28.7)
+  - 66 NGC1313B NS7sw: 1110 (13.2) / 928 (12.9) / 796 (12.6) / 664 (12.1)
+  - 66 NGC1313H NS7sw: 1252 (11.7) / 1045 (11.5) / 880 (11.4) / NaN
+  [Check] Spot checks (15000 − burn)/τ reproduce the 3000/5000/7000 columns. Minor: 78 τ at burn 3000 is 484 here vs 483 in Note 195, and at 7000 278 vs 279; the N/τ values agree to the quoted digits.
+- Drift over steps 7–15k (P07*'s own measure, not the addendum's: trend of 1000-step block medians, in posterior sd per 8000 steps):
+  - drifting: 70 (log m −1.59, i −0.78; median χ² still falling until 12k); 69 (log ṁ₀ +0.42, log m −0.36); 73 BH4s (log m −0.38, ω −0.36, i −0.35); 66 NGC1313H NS7sw (i +0.56);
+  - flat (≤ 0.32): 71, 72, 73 BH1s, 74, 77, 78, 66 NGC1313B NS7sw.
+- Where medians settle (P07*'s own criterion: median χ² within max(0.5, 5%) of the 10–15k median, every median within 0.2 sd): 69 at 11000; 70 never; 71 at 7000; 72 from the start; 73 BH4s at 10000; 73 BH1s from the start; 74 at ~5000; 77 at 1000–2000; 78 at 3000 (mode shares from 7000); 66 NGC1313B from the start; 66 NGC1313H at 12000.
+- Ranges that move from the as-run burn to the settled burn: 70 medians log m 3.59 → 3.18, log ṁ₀ 1.81 → 1.48, r_in 7.8 → 5.6, ε_w 0.80 → 0.91; 71 i lower limit 10.5° → 26.5°; 78 i lower limit 7.8° → 18–33°, log ṁ₀ upper 3.42 → 2.7–3.0; 66 NGC1313H i median 42° → 53°; 69 log m median 2.44 → 2.18; 73 BH4s log m median 0.81 → 0.68; all others small.
+- Strategy reading (not decisions):
+  - Decision 79 now changes the convergence status of 78 alone, plus any future caps; the other caps stay as posed.
+  - Under 69 (b), flag 69's ranges as non-stationary, as for 70 and 73.
+  - Decision 66 (NGC1313B/H NS7sw accepted as capped; author, 11 Dec) stands; NGC1313H NS7sw's i is not settled, but it is not the row best. For information only.
+  - Sub-question to come with the addendum numbers: should capped runs below 20 τ report their ranges from the 79 burn, flagged capped, with the as-run ranges beside? Strategy leans yes; numbers first.
+- Plan D.6, E.25 (69) update, E.35 update; map version 1797134737-3045.
