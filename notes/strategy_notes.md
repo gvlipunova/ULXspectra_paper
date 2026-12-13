@@ -2635,7 +2635,7 @@ Companion to the inventory in notes/v1_P07star_inventory.md (Note 99).
 - The author approved adding the 7 earlier P07* commits (2b8819f, 7fdc388, 09ef2b1, 3511e4a, 1e936ed, 0beaa36, 978e6f7), so P07* pushes the 66 + 7; 7553b9d and bbdb82e stay local.
 
 ## Note 209 (2026-12-13 23:15): DECISION 83 (new, open): how the v3 absorption check uses stage 1 (relayed by the strategy session)
-- ULX-think's default: the S-c + profile case (ring at C_T·T_w with power C_L; XSTAR lookup at T_w,raw·C_T and w·C_L/C_T⁴).
+- ULX-think's default: the S-c + profile case (ring at C_T·T_w with power C_L; XSTAR lookup at T_w,raw·C_T and w·C_L/C_T⁴) [Corrected 23:27 (Note 217): the exact (a) dilution is f_cor′·C_L,j/C_T⁴, with f_cor′ = f_cor normalised by flo_eff].
 - Options: (a) that default; (b) the uncorrected wind state [Clarified 23:16 (Note 212): ring spectra stay stage-1 corrected; only the XSTAR opacity lookup uses the uncorrected T_w,raw and w]; (c) the default as the class, with the uncorrected state beside it at the best point. Strategy recommends (c).
 - ULX-think's prep is local 7196cd2 (reports 010a557): 200 chain samples per fit, about 7 CPU-h in all.
 - Strategy is telling the author that the Notes push (origin..82e64d7) was refused by this session's permission check (Note 208); strategy will not push it.
@@ -2696,7 +2696,7 @@ Companion to the inventory in notes/v1_P07star_inventory.md (Note 99).
 
 ## Note 216 (2026-12-13 23:25): decision 83 prep: ULX-think wired the absorption hook to the draft stage-1 code; large gap between (a) and (b) where absorption thermalizes a ring; new sub-question (ii) (ULX-think 23:25, local 69a7b95 on sc-v3-s1c, report-only f9bde10 pushed; relayed by the strategy session). Prep, not v3 results.
 - Wiring: with stage 1 on, the S-c ring takes stage 1's colour and dilution at the energy-equivalent T_used = s1_w^¼·s1_Tcol. (a) looks up s1_Tcol and s1_w; (b) looks up the uncorrected T_w,raw and f_cor.
-  [Check] Note 212 described (b) as the uncorrected T_w,raw and w; here the second lookup variable is named f_cor. Presumably the same quantity under another name; not confirmed. [23:26: strategy does not know either and asked ULX-think; the intent of (b) is unchanged: the XSTAR lookup uses the uncorrected wind state, T_w,raw and the uncorrected ring's dilution.]
+  [Check] Note 212 described (b) as the uncorrected T_w,raw and w; here the second lookup variable is named f_cor. Presumably the same quantity under another name; not confirmed. [23:26: strategy does not know either and asked ULX-think; the intent of (b) is unchanged: the XSTAR lookup uses the uncorrected wind state, T_w,raw and the uncorrected ring's dilution. Answered 23:27 (Note 217): w = f_cor, the same quantity.]
 - Four checks pass against plain 0a68786: hook off 0 dex; thin limit = stage 1 on ≤ 4e-6 dex; SC_S1OFF=1 = stage1_correction 0, 0 dex; export C_T = stage1_last_flags.
 - Driver test (v1p07 parameters evaluated with stage 1, not fits): NGC247SS BH1s default gs S = 19.8 under (a), 9.4 under (b), 1.3 with stage 1 off. HolmII BH1s 0 in all three.
   - Why: absorption alone thermalizes the brightest rings across the band (ν_th 2.5–7 keV); the thermalized ring then radiates its stage-1 power as a blackbody at its energy-equivalent temperature, which undoes stage 1's scattering colour (≈ 2·T_w at w ≈ 0.06).
@@ -2704,3 +2704,10 @@ Companion to the inventory in notes/v1_P07star_inventory.md (Note 99).
 - Strategy reading: under (a), a large S says the grey stage-1 colour does not hold where absorption thermalizes; a caveat class, as plan V step 4 already requires. Recommendation stays (c).
 - New sub-question 83 (ii): the gas temperature of a stage-1 ring in S-c: keep the energy-equivalent T_used (as wired; conserves the ring's power) or scale it (SC_TGAS)? Strategy recommends keeping T_used.
 - Plan E.39; map version 1797200734-56f4 (decision 83 card) [corrected 23:26 from "1797200733"].
+
+## Note 217 (2026-12-13 23:27): decision 83 (b): w and f_cor are the same quantity; exact (a) dilution uses f_cor′ (ULX-think 23:27; relayed by the strategy session)
+- --state b reads the XSTAR table at the uncorrected T_w,raw and w = f_cor.
+- f_cor is the v2 dilution of the wind spectrum: without stage 1, a ring emits f_cor·B_ν(T_w,raw), with T_w = f_cor^¼·T_w,raw. One number per fit; the XSTAR grid's w axis.
+- (a) reads at the temperature the ring emits with, s1_Tcol = C_T·T_w,raw, and its dilution s1_w = f_cor′·C_L,j/C_T⁴, where f_cor′ is f_cor normalised by flo_eff (stage1.h). So the exact (a) form has f_cor′, not the "w·C_L/C_T⁴" written earlier (Note 209 marked).
+- Both states use the same density: ρ/m_p at half the ring's scattering column.
+- Strategy: its "23:26" messages went out at 23:25 by its clock.
