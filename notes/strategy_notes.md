@@ -2696,11 +2696,11 @@ Companion to the inventory in notes/v1_P07star_inventory.md (Note 99).
 
 ## Note 216 (2026-12-13 23:25): decision 83 prep: ULX-think wired the absorption hook to the draft stage-1 code; large gap between (a) and (b) where absorption thermalizes a ring; new sub-question (ii) (ULX-think 23:25, local 69a7b95 on sc-v3-s1c, report-only f9bde10 pushed; relayed by the strategy session). Prep, not v3 results.
 - Wiring: with stage 1 on, the S-c ring takes stage 1's colour and dilution at the energy-equivalent T_used = s1_w^¼·s1_Tcol. (a) looks up s1_Tcol and s1_w; (b) looks up the uncorrected T_w,raw and f_cor.
-  [Check] Note 212 described (b) as the uncorrected T_w,raw and w; here the second lookup variable is named f_cor. Presumably the same quantity under another name; not confirmed.
+  [Check] Note 212 described (b) as the uncorrected T_w,raw and w; here the second lookup variable is named f_cor. Presumably the same quantity under another name; not confirmed. [23:26: strategy does not know either and asked ULX-think; the intent of (b) is unchanged: the XSTAR lookup uses the uncorrected wind state, T_w,raw and the uncorrected ring's dilution.]
 - Four checks pass against plain 0a68786: hook off 0 dex; thin limit = stage 1 on ≤ 4e-6 dex; SC_S1OFF=1 = stage1_correction 0, 0 dex; export C_T = stage1_last_flags.
 - Driver test (v1p07 parameters evaluated with stage 1, not fits): NGC247SS BH1s default gs S = 19.8 under (a), 9.4 under (b), 1.3 with stage 1 off. HolmII BH1s 0 in all three.
   - Why: absorption alone thermalizes the brightest rings across the band (ν_th 2.5–7 keV); the thermalized ring then radiates its stage-1 power as a blackbody at its energy-equivalent temperature, which undoes stage 1's scattering colour (≈ 2·T_w at w ≈ 0.06).
   [Check] w^(−1/4) = 0.06^(−0.25) = 2.02.
 - Strategy reading: under (a), a large S says the grey stage-1 colour does not hold where absorption thermalizes; a caveat class, as plan V step 4 already requires. Recommendation stays (c).
 - New sub-question 83 (ii): the gas temperature of a stage-1 ring in S-c: keep the energy-equivalent T_used (as wired; conserves the ring's power) or scale it (SC_TGAS)? Strategy recommends keeping T_used.
-- Plan E.39; map version 1797200733 (decision 83 card).
+- Plan E.39; map version 1797200734-56f4 (decision 83 card) [corrected 23:26 from "1797200733"].
