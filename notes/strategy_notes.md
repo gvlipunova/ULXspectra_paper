@@ -2539,3 +2539,18 @@ Companion to the inventory in notes/v1_P07star_inventory.md (Note 99).
   [Check] The best point is also just outside B's 95% log η_magn range (−1.277 vs upper −1.29), not only i.
 - Strategy: still (a), with B's ranges flagged as indicative only (39 poorly mixed walkers) and the best point quoted beside them. No run. Decision 80 open.
 - Plan E.36 updated; map version 1797136263-5f75.
+
+## Note 202 (2026-12-13 10:17): v1p07 refit runs complete (group C 14/14, group D 36/36; launcher exited 10:12:06); DECISION 81 (new, open): NGC6946 NS6sw capped and not stationary; third decision 76 case (P07* report 6436c01, pushed; table 5ddb5a0 local, P07* now 64 local commits; relayed by the strategy session)
+- Nothing from v1p07 is running.
+- NGC6946 NS6sw: 15000 steps (cap), 8.4 τ (τ_max 1743, in i), burn 300 as run, acceptance 0.027, 157 walker resets. best_eval 30.401 from best_params; no DIFFER. Best: log ṁ₀ 3.751, log x_launch 3.443, i 87.47° (bound 88), log η_magn −0.917, ε_w 0.052.
+  [Check] (15000 − 300)/1743 = 8.43.
+- Not stationary: block-median i rises 43° → 48° → 65° → 74° → 74° (steps 0, 4500, 7500, 12000, 13500); median −log P 21.8 → 26.5; the last two blocks agree, so it may be settling only at the end. Half-vs-half drift: burn 300 gives 1.5–1.7 sd in log x, i, log η; burn 7500 gives 0.48 sd in i and ≤ 0.07 sd in the others. Table quantiles (burn 300) are dominated by the early low-i chain: i 51.7° [40.3, 80.9].
+- Single mode; no face-on/η −5 mode (unlike NGC5408 mode A). Within-walker/total sd 0.85–0.96. Stuck walkers: 0 at burn 300, 5 at burn 7500 (low acceptance).
+- Full chain kept (archive skipped, thinned quantiles differ by 0.17 sd). Nothing re-burned or re-flagged.
+- Decision 76 case: no_photosphere, x_ph_in NaN, central/total 1.00 at 3 and 8.6 keV. The three cases: NGC6946 NS7sw, NGC5408 NS6sw, NGC6946 NS6sw; none a row best. The refit is complete, so there will be no more.
+- Decision 81 options: (a) accept flagged capped and non-stationary, with ranges by decision 79 (half-chain i drift 0.48 sd, so non-stationary under (a1)); (b) resume. Strategy recommends (a), no resume: Δχ² 25.8 above the row best (BH4s 4.62), the case decision 72's proposed rule covers.
+  [Check] 30.401 − 4.623 = 25.78.
+- v1p07 row bests (15 rows): M81ULS BH4s 0.233 (capped, 70); NGC6946 BH4s 4.62 (capped, 71); NGC247SS 0.3–1.7 BH1s 1.113 (capped, 77; BH4s 1.118, 69); NGC247SS 0.3–10 BH4s 219.7; NGC5408 BH4s 1.236; M101ULS BH4s 74.1; HolmIX NS6sn 9.64; HolmII BH1s 0.200 (capped, 78); NGC55 BH4s 1.135 (capped, 73); NGC247S BH4s 0.169 (capped, 74); M51ULS NS6sw 72.6; NGC1313B NS6sn 2.31; NGC1313H NS6sw 0.565; NGC300 NS6sw 0.269 (bimodal); NGC7793 NS7sw 0.664.
+  [Check] Agree with the earlier Notes (M81ULS Notes 158, 181; NGC6946 Note 177; HolmIX Notes 160, 164; M101ULS Note 169; M51ULS Note 134; Note 188 corrections) where recorded; NGC300 NS6sw 0.269 is not quoted in earlier Notes.
+- Open author decisions: 69–81, plus the optional x_launch bound.
+- Plan D.6, E.32 (76) update, new E.37; map version 1797153430-4faa (v1p07 station "runs done 13 Dec; decisions open"; Paper v2 station "refits done 13 Dec; decisions 69–81 open"; new decision 81 card; 76 and 79 cards updated).
