@@ -2512,3 +2512,16 @@ Companion to the inventory in notes/v1_P07star_inventory.md (Note 99).
 - 66H's (a2) result comes from a window of only 3000 steps.
 - Card 79 now reads "66 NGC1313H stationary (drift 0.04; mode shares move at most 1.5 points, though from a window of only 3000 steps)". Map version 1797134864-d260; plan E.35 updated.
 - Strategy's recommendation unchanged: (a1), yes to (ii).
+
+## Note 200 (2026-12-13 05:30): DECISION 80 (new, open): v1p07 NGC5408 NS6sw passes 20 τ, χ² 34.633, but its walkers sit in two modes they do not cross; its best point is a second decision 76 case (P07* report 8dd82d9, pushed; table d87c208 local, also carrying the HolmII BH1s STATUS note of 05:01; P07* now 63 local commits; relayed by the strategy session)
+- Group D (35 of 36 done). 8200 steps, τ_max 374, 20.04 τ.
+- Non-mixing modes: 158 walkers stay in mode A, 39 in mode B, 3 switch; within-walker/total sd 0.09–0.19. Shares frozen at 80/20 from step 1000, so τ is within-walker and the mode weights are not sampled.
+- Mode B (20%) holds the best point: log x_launch 3.0–3.9, i 44–81° (best 83.7°), log η −3.8 to −1.3, log ṁ₀ 3.7–4.9, ε_w 0.05–0.66; median χ² 14.1 above the best.
+- Mode A (80%), Δχ² ≥ 17.5: log x_launch 1.1–1.4, i < 13°, log η −5 to −4.1, ε_w 0.01–0.04, log ṁ₀ toward 5: the face-on, η −5 pattern of NGC5408 NS7sw. The table quantiles (medians i 6.3°, log η −4.66) describe mode A.
+- Stored posterior unchanged; the STATUS describes both modes and says "decision pending".
+- Decision 76 case: at the best point (i 83.7°) the wind has no photosphere (x_ph_in NaN); one model_split_from_pars evaluation gives the central emitter 100.0% at 3 and 8.6 keV and over 1–10 keV, as for NGC6946 NS7sw. Row unchanged beyond the STATUS. Under 76 (a), two rows would now get the caveat; NGC6946 NS6sw, the last run, gets the same check.
+- NGC5408 row: BH4s 1.236 (row best), BH1s 3.590, NS6sw 34.633, NS6sn 53.708, NS7sw 59.727, NS7sn 100.567 (μ caveat).
+  [Check] Values agree with Notes 140, 148 and 175–177; the NS7sn μ caveat is not restated in the relay.
+- Decision 80 options: (a) keep the stored chain, flag "two non-mixing modes, weights not sampled", report each mode's ranges separately, quoting the best mode's (B); (b) leave the quantiles as stored (mode A), flagged; (c) a new run with a mode-crossing sampler or more walkers. Strategy recommends (a), no run, since the fit is not the row best (Δχ² 33 above BH4s); a mode-level version of decision 75.
+- Running (1): NGC6946 NS6sw, the last run of the refit.
+- Plan D.6, E.32 (76) update, new E.36; map version 1797136201-04ae (new decision 80 card, decision 76 card updated).
