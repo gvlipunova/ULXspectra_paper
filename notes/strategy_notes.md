@@ -2647,3 +2647,12 @@ Companion to the inventory in notes/v1_P07star_inventory.md (Note 99).
 - Options: (a) add the 31.8° node (MC runs; cost asked of the calc session at 23:07) before the v3 refits; (b) refit with the extrapolation flagged per evaluation.
 - Strategy: (a) if the cost is small (≤ ~2 CPU-h) and row bests sit below 41.9°; else (b).
 - Plan E.38; numbers to follow.
+
+## Note 211 (2026-12-13 23:15): P07*'s push of the 66 + 7 approved commits STOPPED again; nothing from p07-star went out (report-only ed4f36a only) (P07* 23:15; relayed by the strategy session)
+- Why: 0beaa36 (one of the 7) only changes Note 64's time (04:20 → 04:16). Note 64 itself (the 84.3° flag for ω-free BH fits) was added by 7a09525, not approved and not on origin.
+- 7a09525 is 46 files: Note 64; reports text already on origin; docs/c44/fill_check (flag843_table.txt, cited by Note 64; flag843_sel.json; 36 out843 logs/json); docs/c44/round_check round_summary json/pdf/png; docs/scripts/c44 fill843_job.sh, fill_share.py, round_summary_fig.py.
+  [Check] 1 + 1 + 1 + 1 + 36 + 3 + 3 = 46 files.
+- Nothing else blocks; the replayed tree equals 694e7c5 on every approved path.
+- P07*: the miss was its own; at 23:04 it checked what the 66 depend on, not what the 7 depend on.
+- Options for the author: (a) add 7a09525, for 74 clean commits; (a′) carry only Note 64's text, which would cite a file not on origin; (b) drop 0beaa36, so the notes jump from 63 to 65. Strategy recommends (a); going to the author now.
+- P07* local e357835 (prep): write_burn.py records each run's analysis burn (as run if converged, 7500 if capped) for the absorption check. Local and unapproved: 7553b9d, bbdb82e, e357835.
