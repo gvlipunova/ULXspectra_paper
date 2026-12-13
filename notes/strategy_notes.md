@@ -2633,3 +2633,10 @@ Companion to the inventory in notes/v1_P07star_inventory.md (Note 99).
 - Checked: origin/main is 5011f12; origin..82e64d7 is 85 commits, all touching only notes/strategy_notes.md.
 - The push from this session (git push origin 82e64d7:main) was refused by this session's permission check; not pushed. Left to the author to run or allow.
 - The author approved adding the 7 earlier P07* commits (2b8819f, 7fdc388, 09ef2b1, 3511e4a, 1e936ed, 0beaa36, 978e6f7), so P07* pushes the 66 + 7; 7553b9d and bbdb82e stay local.
+
+## Note 209 (2026-12-13 23:15): DECISION 83 (new, open): how the v3 absorption check uses stage 1 (relayed by the strategy session)
+- ULX-think's default: the S-c + profile case (ring at C_T·T_w with power C_L; XSTAR lookup at T_w,raw·C_T and w·C_L/C_T⁴).
+- Options: (a) that default; (b) the uncorrected wind state; (c) the default as the class, with the uncorrected state beside it at the best point. Strategy recommends (c).
+- ULX-think's prep is local 7196cd2 (reports 010a557): 200 chain samples per fit, about 7 CPU-h in all.
+- Strategy is telling the author that the Notes push (origin..82e64d7) was refused by this session's permission check (Note 208); strategy will not push it.
+  [Check] No decision 82 appears in these Notes; asked strategy what it is.
