@@ -2636,7 +2636,7 @@ Companion to the inventory in notes/v1_P07star_inventory.md (Note 99).
 
 ## Note 209 (2026-12-13 23:15): DECISION 83 (new, open): how the v3 absorption check uses stage 1 (relayed by the strategy session)
 - ULX-think's default: the S-c + profile case (ring at C_T·T_w with power C_L; XSTAR lookup at T_w,raw·C_T and w·C_L/C_T⁴).
-- Options: (a) that default; (b) the uncorrected wind state; (c) the default as the class, with the uncorrected state beside it at the best point. Strategy recommends (c).
+- Options: (a) that default; (b) the uncorrected wind state [Clarified 23:16 (Note 212): ring spectra stay stage-1 corrected; only the XSTAR opacity lookup uses the uncorrected T_w,raw and w]; (c) the default as the class, with the uncorrected state beside it at the best point. Strategy recommends (c).
 - ULX-think's prep is local 7196cd2 (reports 010a557): 200 chain samples per fit, about 7 CPU-h in all.
 - Strategy is telling the author that the Notes push (origin..82e64d7) was refused by this session's permission check (Note 208); strategy will not push it.
   [Check] No decision 82 appears in these Notes; asked strategy what it is. [Answered 23:15 (Note 210): decision 82 is the stage-1 31.8° θ_c node, unnumbered in the 23:08 relay (Note 206).]
@@ -2656,3 +2656,8 @@ Companion to the inventory in notes/v1_P07star_inventory.md (Note 99).
 - P07*: the miss was its own; at 23:04 it checked what the 66 depend on, not what the 7 depend on.
 - Options for the author: (a) add 7a09525, for 74 clean commits; (a′) carry only Note 64's text, which would cite a file not on origin; (b) drop 0beaa36, so the notes jump from 63 to 65. Strategy recommends (a); going to the author now.
 - P07* local e357835 (prep): write_burn.py records each run's analysis burn (as run if converged, 7500 if capped) for the absorption check. Local and unapproved: 7553b9d, bbdb82e, e357835.
+
+## Note 212 (2026-12-13 23:16): decision 83 option (b) clarified: only the XSTAR lookup is uncorrected; 83 still open (relayed by the strategy session)
+- (b) keeps stage 1's corrected ring spectra: S-c shapes each ring at C_T·T_w with power C_L, with stage 1 on in both the case and its reference. Only the XSTAR opacity lookup uses the uncorrected T_w,raw and w. It is not "stage 1 off everywhere".
+- ULX-think prepared both wind states (local a0008ac; reports d3e3574); it will add (b) as defined here and keep a stage-1-off variant as a diagnostic only, not as an author option.
+- Strategy recommends (c). Note 209 marked.
