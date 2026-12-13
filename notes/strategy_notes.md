@@ -2614,3 +2614,16 @@ Companion to the inventory in notes/v1_P07star_inventory.md (Note 99).
   - ULX-think: the absorption check (decisions 61 and 44) prepared for v3 fits, run on each fit as it ends.
 - Matches versions/readme.txt's v3 plan (stage-1 moving-wind correction; absorption as a per-fit diagnostic, not in the likelihood).
 - Push status: ULXspectra 3ea1a45 pushed (strategy, 23:00); low-T paper f9cc015..2a7cfa0 pushed (calc session, 23:01); P07*'s push stopped pending the author (7 extra commits, Note 205); this Notes push pending the author's direct confirmation (Note 204).
+
+## Note 207 (2026-12-13 23:13): P07* prepared the v3 refits and designed the E.6 dipole MC runs; nothing started; both wait for the stage-1 code (P07* 23:13, report-only a257a2f pushed; local bbdb82e holds docs/v3 and docs/scripts/v3; relayed by the strategy session)
+- v3 refits: 90 fresh fits (14 sources at 0.3–10 keV plus NGC247SS 0.3–1.7, × 6 presets), queued longest first.
+  - The launcher refuses to start without a STAGE1_OK file (commit, switch line, cost factor) and the switch line in the worktree's ULX.conf copy; the author's ULX.conf is untouched.
+  - Pool: the previous P07* best per source/preset/band (90) plus the v1p07 pool points, re-evaluated with stage 1 on. Rules 72, 76 and 79 apply.
+  - Cost with stage 1 off, from v1p07: ≈ 500 core-h (BH4s 248, BH1s 111, NS6sw 78, NS7sw 41, NS6sn 11, NS7sn 6). Longest runs 22–34 h. Wall time ≈ 3.5 / 5 / 6.5 / 10 days at a stage-1 cost factor of 1 / 1.5 / 2 / 3, under the governor.
+  [Check] 248 + 111 + 78 + 41 + 11 + 6 = 495 core-h.
+- Dipole MC for ω-free NS (E.6):
+  - Nodes: with an ω ≥ 0.2 prior the preset reaches 6 nodes besides 45.6° (31.8, 53.1, 60.0, 66.4, 72.5, 78.5°); 84.3° only if the NS ω prior goes below 0.2 (a preset question).
+  - 36 runs on 6 v1p07 NS6 bests (windless, no-photosphere, photosphere, thick), ≈ 9 CPU-h (6–18), with a pilot of the 6 runs at 31.8° first.
+  - Checks: coverage per class 32–34 cell, an MC held-out check, unchanged χ² at ω 0.7.
+  - The new table header stays a candidate: not installed during the v3 round; goes with the ω-free preset by the author's decision.
+- Per the author's order the dipole MC also waits for the stage-1 code; strategy is asking the author whether to start it earlier.
