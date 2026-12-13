@@ -2525,3 +2525,17 @@ Companion to the inventory in notes/v1_P07star_inventory.md (Note 99).
 - Decision 80 options: (a) keep the stored chain, flag "two non-mixing modes, weights not sampled", report each mode's ranges separately, quoting the best mode's (B); (b) leave the quantiles as stored (mode A), flagged; (c) a new run with a mode-crossing sampler or more walkers. Strategy recommends (a), no run, since the fit is not the row best (Δχ² 33 above BH4s); a mode-level version of decision 75.
 - Running (1): NGC6946 NS6sw, the last run of the refit.
 - Plan D.6, E.32 (76) update, new E.36; map version 1797136201-04ae (new decision 80 card, decision 76 card updated).
+
+## Note 201 (2026-12-13 05:31): decision 80 follow-up: per-mode ranges of NGC5408 NS6sw; mode B (holds the best point) mixes poorly, ranges indicative only; strategy still (a); 80 open (P07* 05:30, report-only 52944bf pushed; read-only; relayed by the strategy session)
+- Computed from the walkers that stay in each mode (B 39, A 158); the 3 that switch are left out. Thinned chain and full trace give the same numbers.
+- Median [95%], mode B vs mode A; best point:
+  - log ṁ₀: 4.09 [3.66, 4.88] vs 4.71 [4.11, 4.96]; best 3.738
+  - log x_launch: 3.64 [3.02, 3.91] vs 1.28 [1.13, 1.38]; best 3.454
+  - i: 56.9° [44.1, 81.0] vs 4.8° [0.2, 13.0]; best 83.66°
+  - log η_magn: −1.68 [−3.80, −1.29] vs −4.74 [−4.99, −4.15]; best −1.277
+  - ε_w: 0.35 [0.05, 0.67] vs 0.019 [0.011, 0.043]; best 0.146
+  - Δχ² vs best: 14.1 [3.6, 33.9] vs 22.7 [18.8, 31.3]
+- Within-mode mixing (within-walker/total sd): A 0.97–0.98, B only 0.23–0.52. Each B walker covers only part of B; B's best point (i 83.7°) lies outside B's own 95% i range.
+  [Check] The best point is also just outside B's 95% log η_magn range (−1.277 vs upper −1.29), not only i.
+- Strategy: still (a), with B's ranges flagged as indicative only (39 poorly mixed walkers) and the best point quoted beside them. No run. Decision 80 open.
+- Plan E.36 updated; map version 1797136263-5f75.
