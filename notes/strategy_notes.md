@@ -2472,7 +2472,31 @@ Companion to the inventory in notes/v1_P07star_inventory.md (Note 99).
 - Ranges that move from the as-run burn to the settled burn: 70 medians log m 3.59 → 3.18, log ṁ₀ 1.81 → 1.48, r_in 7.8 → 5.6, ε_w 0.80 → 0.91; 71 i lower limit 10.5° → 26.5°; 78 i lower limit 7.8° → 18–33°, log ṁ₀ upper 3.42 → 2.7–3.0; 66 NGC1313H i median 42° → 53°; 69 log m median 2.44 → 2.18; 73 BH4s log m median 0.81 → 0.68; all others small.
 - Strategy reading (not decisions):
   - Decision 79 now changes the convergence status of 78 alone, plus any future caps; the other caps stay as posed.
-  - Under 69 (b), flag 69's ranges as non-stationary, as for 70 and 73.
+  - Under 69 (b), flag 69's ranges as non-stationary, as for 70 and 73. [Corrected 05:06 (Note 198): by decision 79's own drift test 69 is 0.18 sd < 0.2, so under (a1) it is capped but stationary, borderline; P07*'s trend measure (0.42 sd per 8000 steps) recorded beside it.]
   - Decision 66 (NGC1313B/H NS7sw accepted as capped; author, 11 Dec) stands; NGC1313H NS7sw's i is not settled, but it is not the row best. For information only.
   - Sub-question to come with the addendum numbers: should capped runs below 20 τ report their ranges from the 79 burn, flagged capped, with the as-run ranges beside? Strategy leans yes; numbers first.
 - Plan D.6, E.25 (69) update, E.35 update; map version 1797134737-3045.
+
+## Note 198 (2026-12-13 05:06): decision 79 fixed-threshold numbers for all 11 capped chains: only HolmII BH1s (78) reaches N/τ ≥ 20, under either burn; decision 79 restated with sub-question (ii); 69 reclassified as stationary under (a1) (P07* 05:05, report-only 1ade829 pushed; read-only, nothing changed; relayed by the strategy session)
+- P07*'s stray "00:00 note: none." is void.
+- Per run: half-chain burn 7500 → τ_max, N/τ; largest drift in sd (parameter); mode shares first half → second half. Then settled-block (SB) burn → τ_max, N/τ; drift.
+  - 69: 807, 9.3; 0.18 (log ṁ₀). SB 11000 → 453†, 8.8; 0.10.
+  - 70: 850, 8.8; 0.77 (log m). SB 11000 → 416, 9.6; 0.47 (ω).
+  - 71: 526, 14.3; 0.11 (ω); 86.8/13.2 → 88.6/11.4. SB 9000 → 436, 13.8; 0.08.
+  - 72: 509, 14.7; 0.09 (β_w); 81.3/18.7 → 84.1/15.9. SB 9000 → 381, 15.7; 0.04.
+  - 73 BH4s: 669†, 11.2; 0.23 (log m); 96.0/4.0 → 95.7/4.3. SB 6000 → 775, 11.6; 0.24.
+  - 73 BH1s: 637, 11.8; 0.16 (i). SB 12000 → 287, 10.5; 0.04.
+  - 74: 653, 11.5; 0.14 (i). SB 1000 → 1042, 13.4; 0.24 (i).
+  - 77: 502, 15.0; 0.09 (log m). SB 1000 → 750, 18.7; 0.07.
+  - 78: 271, 27.7; 0.02 (r_in); i < 40° share 3.0 → 3.3%. SB 6000 → 308, 29.2; 0.04; 3.4 → 3.2%.
+  - 66 NGC1313B NS7sw: 626, 12.0; 0.10 (ε_w). SB 0 → 1136, 13.2; 0.16.
+  - 66 NGC1313H NS7sw: 701†, 10.7; 0.31 (i); 28.5/42.1/29.4 → 27.1/47.2/25.7 (middle mode +5.1 pp). SB 12000 → 307†, 9.8; 0.04.
+  - † emcee gave NaN where some walkers were constant in a parameter over the window; τ recomputed without them (0–5 walkers per parameter).
+  [Check] All 22 N/τ values reproduced from (15000 − burn)/τ_max.
+- Mode cuts fixed before computing: 71 log ṁ₀ 3.5; 72 ε_w 0.4 (the histogram valley; the STATUS said 0.5); 73 BH4s log ṁ₀ 2.3; 78 i 40°; 66H log ṁ₀ 2.2 and 3.05.
+- Caveat: late SB burns (69, 70, 73 BH1s, 66H) leave only 3000–4000-step windows.
+- Decision 79 in full, open: (i) the burn: (a1) half-chain, (a2) settled-block, or (b) keep the fixed burn; (ii) should capped runs below 20 τ report their ranges from that burn, flagged capped, with the as-run ranges beside, and should the drift test (< 0.2 sd half vs half; shares within 5 pp) decide the "non-stationary" flag?
+- Strategy recommends (a1) and yes to (ii). Under that: 78 converged; 70, 73 BH4s and 66 NGC1313H flagged non-stationary; 69, 71, 72, 73 BH1s, 74, 77 and 66 NGC1313B capped but stationary.
+  [Check] The flag set depends on the burn choice in (i). Under (a2) the same test gives: non-stationary 70 (0.47), 73 BH4s (0.24) and 74 (0.24, i); 66 NGC1313H stationary (0.04). Borderline cases under (a1): 69 (0.18), 66H (0.31 and +5.1 pp, just over both limits). Flagged to strategy.
+- Correction to Note 197 (69 non-stationary): by decision 79's test 69 is 0.18 sd < 0.2, capped but stationary under (a1), borderline; P07*'s trend measure 0.42 sd per 8000 steps recorded beside it. Note 197 marked.
+- Plan D.6, E.25 revised, E.35 update; map version 1797134793-6b73.
