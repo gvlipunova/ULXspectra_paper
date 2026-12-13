@@ -2435,6 +2435,18 @@ Companion to the inventory in notes/v1_P07star_inventory.md (Note 99).
 - HolmII BH4s 0.504 confirmed converged (5400 steps, τ_max 243).
 - Decision 78 options now: (a) accept flagged capped and bimodal; (b) resume (10–31 core-h); (c) re-burn the stored chain at step 7000 (28.7 τ), no run. Strategy now recommends (c), provided the burn comes from a rule fixed in advance (decision 79), not chosen for this run.
 - Decision 79, proposed rule: for any run that hits the cap, set the burn read-only at the step from which the median χ² and (if multimodal) the mode shares stay flat, and re-estimate τ from there. If N/τ ≥ 20 and the main-mode medians do not drift, the run counts as converged with the posterior from the settled burn; the as-run figures are kept beside it. Runs that drift stay capped whatever the burn. Applies the same way to every capped run (69–74, 77, 78). Options: (a) adopt the rule; (b) keep the fixed burn and decide each cap as posed. Strategy recommends (a).
-  [Check, for the author] As relayed, "stay flat" has no numeric threshold (e.g. block size and allowed change of median χ² and mode share); without one the burn step still involves judgement per run.
+  [Check, for the author] As relayed, "stay flat" has no numeric threshold (e.g. block size and allowed change of median χ² and mode share); without one the burn step still involves judgement per run. [Answered 05:04 (Note 196): strategy confirms the card had no numbers and proposes them.]
 - At 05:02 strategy asked P07* for the same read-only check of the other capped chains: 69, 70, 71, 72, 73 (both), 74 and 77, plus decision 66's two NS7sw runs for information. Nothing is re-burned until the author answers.
 - Plan D.6, E.34 update, new E.35; map version 1797134584-242f (decision 78 card updated, new decision 79 card).
+
+## Note 196 (2026-12-13 05:04): decision 79 numbers proposed by strategy (the author sets them): (a1) half-chain burn or (a2) settled-block burn, plus three convergence tests; strategy recommends (a1); decision 78 (c) reworded (relayed by the strategy session)
+- Answers the [Check] in Note 195: the map card had no numbers either. Strategy fixed these at 05:04, before any results of the capped-chain check came in, and sent them to P07* as an addendum so the check reports against them.
+  [Check] They were fixed after the HolmII BH1s check (Note 195), which motivated them; "not tuned to the results" holds for the other capped chains, not for HolmII BH1s.
+- Burn:
+  - (a1) half-chain burn: burn = half the run (7500 of 15000 steps); no per-run choice.
+  - (a2) settled-block burn: in 1000-step blocks, the start of the earliest block from which every later block has median χ² within ±0.5 of the last-3000-step median and each mode share within ±3 percentage points of its last-3000-step share.
+- Converged only if all three hold from that burn: N/τ ≥ 20; drift < 0.2 sd on every parameter (|median of first half − median of second half of the kept chain| / sd of the kept chain); mode shares within 5 percentage points between the two halves.
+- Decision 79 options: (a1), (a2), or (b) keep the fixed burn and decide each cap as posed. Strategy recommends (a1) (no per-run threshold); (a2) keeps more samples but has two tolerances to set.
+- Decision 78 (c) now reads "re-burn the stored chain by the decision 79 rule": step 7500 under (a1); from step 7000 the chain already has 28.7 τ.
+- P07* will report per capped chain, as numbers: half-chain τ and drift; the settled-block burn step, its τ and drift; mode shares by half.
+- Plan E.35 update, E.34 (c) wording, D.6 line; map version 1797134658-260b.
