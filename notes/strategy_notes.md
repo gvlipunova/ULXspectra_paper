@@ -2661,3 +2661,11 @@ Companion to the inventory in notes/v1_P07star_inventory.md (Note 99).
 - (b) keeps stage 1's corrected ring spectra: S-c shapes each ring at C_T·T_w with power C_L, with stage 1 on in both the case and its reference. Only the XSTAR opacity lookup uses the uncorrected T_w,raw and w. It is not "stage 1 off everywhere".
 - ULX-think prepared both wind states (local a0008ac; reports d3e3574); it will add (b) as defined here and keep a stage-1-off variant as a diagnostic only, not as an author option.
 - Strategy recommends (c). Note 209 marked.
+
+## Note 213 (2026-12-13 23:17): P07*'s push: the full dependency closure of the 7 added commits is 7a09525 plus 3ff857c and 42087ae; still needs the author; nothing pushed except report-only b3d0f4d (P07* 23:17; relayed by the strategy session)
+- Chain: 7a09525 adds 2 lines to fill_share.py, which 3ff857c created; 3ff857c modifies mc_transfer_DIAGNOSTIC_parts.c, which 42087ae created.
+- Checked by a path-history closure over every file the 74 touch (reports.md excepted): adds exactly these two, plus db97da2 (already on origin as 60d72f3). The replay of the 76 is clean (origin's reports.md kept).
+- Sizes (strategy, read-only): 42087ae 28 files, 0.23 MB (C44 part isolation); 3ff857c 2401 files, 3.82 MB (fill-cell inventory, mostly small json/log); 7a09525 46 files, 1.17 MB.
+  [Check] 66 + 7 + 3 = 76 commits; 0.23 + 3.82 + 1.17 = 5.2 MB.
+- Options for the author: (a) add all three, 76 commits; (a′) Note 64's text only, citing a file not on origin; (b) drop 0beaa36, so P07*'s notes jump from 63 to 65. Strategy recommends (a): about 5 MB of diagnostics already described in pushed reports.
+- Supersedes the option list of Note 211.
