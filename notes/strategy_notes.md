@@ -2711,3 +2711,15 @@ Companion to the inventory in notes/v1_P07star_inventory.md (Note 99).
 - (a) reads at the temperature the ring emits with, s1_Tcol = C_T·T_w,raw, and its dilution s1_w = f_cor′·C_L,j/C_T⁴, where f_cor′ is f_cor normalised by flo_eff (stage1.h) [Corrected 23:28 by ULX-think: per stage1.h, f_cor′ = flo_eff·L_disc,under wind·⟨a⟩′ / Σ_j S_j·2σT_w,raw,j⁴·dS_j; with the default ⟨a⟩′ from the MC it reduces to flo_eff (1.0 in both test fits); it is not v2's f_cor, and it depends on ⟨a⟩′, so decision 84 also feeds into (a)'s lookup]. So the exact (a) form has f_cor′, not the "w·C_L/C_T⁴" written earlier (Note 209 marked).
 - Both states use the same density: ρ/m_p at half the ring's scattering column.
 - Strategy: its "23:26" messages went out at 23:25 by its clock.
+
+## Note 218 (2026-12-13 23:29): calc session drafted decision 84 option (b) (bit 16) and prepared the 31.8° node runs (decision 82); nothing run; both still open; decision 82 cost corrected up to ≈ 2.6–3 CPU-h (calc session ~23:27, report-only f3e5f2f pushed; local, not pushed: stage1-c c022143 and 28748c3 on 0a68786, low-T paper repo 69e4f65; relayed by the strategy session)
+- Option (b) as bit 16: ⟨a⟩′ from a run-level table of the MC energy ratio over the 161 runs (median 0.969, range 0.62–1.09). Lookup: 3 nearest runs in (θ_c/7.5°, ⟨ln ψ⟩, ⟨ln(τ⊥+1)⟩), L_raw-weighted. C_L sets the shape only.
+  - Key chosen by leave-one-run-out among 18 variants (rms ln a′ 0.028, vs 0.097 for θ_c alone and 0.086 for a constant); set A not used to choose.
+  - Set A total wind power C/MC 0.81–1.03 (median 0.98), vs bit 1 0.61–2.81 and model ⟨a⟩ 0.95–1.22.
+  - At the 48 wind bests a′_run 0.69–1.03; Δχ² (bits 17 = 1 + 16) median +25 (−53 to +636).
+- Row bests, off → bits 17 (fixed-parameter values, not refits): HolmII BH1s 0.20 → 0.47; M101ULS BH4s 74 → 401; M51ULS NS6sw 73 → 266; M81ULS BH4s 0.23 → 11.4; NGC247S BH4s 0.17 → 325; NGC247SS 0.3–10 BH4s 220 → 314; NGC247SS 0.3–1.7 BH1s 1.11 → 83.6; NGC5408 BH4s 1.24 → 1.14; NGC55 BH4s 1.14 → 504; NGC6946 BH4s 4.62 → 4.21; NGC7793 NS7sw 0.66 → 36.9. HolmIX, NGC1313B and NGC300 unchanged (confirmed); NGC1313H not restated (Note 215: +0.001 under bits 1 and 1+2).
+- Re-check: still bit-identical to bc0e790 with the switch off (90/90).
+- Strategy recommends (b) for decision 84.
+- Decision 82: the 31.8° node is prepared, not started: 28 BH4s runs at ω 0.85 (θ_c 31.79°) plus 4 held-out runs (the v1p07 BH4s bests of NGC1313B, NGC1313H, NGC300, NGC7793). COST CORRECTED: ≈ 2.6–3 CPU-h, about 2 h wall (the earlier 1–1.6 missed one run that took 1.83 h). Above the "≤ ~2 CPU-h" of strategy's 23:08 rule, so now neither condition of that rule holds; strategy still recommends (a), as small against the ≈ 500 core-h refit round.
+  [Check] Why a commit in the low-T paper repo (69e4f65) for this stage-1 work is not stated; asked strategy.
+- Plan and map updated (map 23:29).
