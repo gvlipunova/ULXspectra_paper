@@ -2594,3 +2594,14 @@ Companion to the inventory in notes/v1_P07star_inventory.md (Note 99).
   - (79) every capped run gets the half-chain burn (7500 of 15000) and the fixed tests (N/τ ≥ 20; drift < 0.2 sd half vs half; mode shares within 5 pp); its ranges come from that burn.
 - Push approval as relayed, quoted exactly: "Main paper Notes: the range origin..821099d, plus b2a14fb and later."
   [Check] Read literally, this leaves out 03a3f0a (Note 189) and 6cb9ef5 (Note 190), which sit between 821099d and b2a14fb; the history is linear, so b2a14fb cannot be pushed without them. All 84 commits origin/main..8180849 touch only notes/strategy_notes.md. Not pushed until the author confirms the whole range directly.
+
+## Note 205 (2026-12-13 23:04): P07* applied decisions 69–81 to the v1p07 table (local 7553b9d, not pushed, not in any approval); P07*'s approved push STOPPED: 7 commits the approved ones depend on fall outside the approval (P07* 23:04; report-only 1b65fd1 pushed; relayed by the strategy session)
+- Applied in 7553b9d (15 STATUS rows): the 694e7c5 overlay (76 a on 3 rows; 78 c, HolmII BH1s "conv. (79 a1) 15000 (τ 271, burn 7500)"; 79 a1 + ii on all 12 capped runs; 80 a; 81 a); 69 capped, stationary (borderline), no revisit; 70 UNSETTLED, with the M81ULS BH1s ranges beside: log m 1.66 [0.92, 2.30], log ṁ₀ 1.90 [1.57, 2.28], i 58.4° [15.2, 85.4], r_in 7.7 [1.6, 18.3], ε_w 0.994 [0.984, 0.999]; 71, 72, 74, 77 capped; 73 both accepted, BH4s non-stationary, no resume; 75 as stored, flagged, with the without-the-5 ranges beside. Also added capped_ranges_79a1.md and .json. No "pending" is left in the table.
+- Why the push stopped: replaying the 66 approved commits onto origin/p07-star conflicts in 7542996, e01d135 and f7ae8b3; they need content from 7 local commits not on origin and not in the approval:
+  - 2b8819f: M101ULS BH4s STATUS wording; e01d135 and all 61 later table commits build on it;
+  - 7fdc388: run_digest.py, a new file that 7542996 modifies;
+  - 09ef2b1, 3511e4a, 1e936ed, 0beaa36, 978e6f7: Notes 62–66 in for_paper_session.md, which f7ae8b3 (Note 67) appends to.
+- The other 19 of the 26 unnamed commits are already on origin by content (db97da2 → 60d72f3; b56a75b, dec3e00 → 5f6a83d; c9d8bf2 → 8e2caa7) or not needed (a447300, ab2d275, the docs/c44 data/script commits, whose reports text is on origin).
+- Options for the author: (a) add the 7 to the approval, then the 66 + 7 go onto origin and nothing else of the 26; (b) push adapted versions whose content would no longer be the approved hashes. Strategy recommends (a); going to the author now.
+- Other pushes: low-T paper f9cc015..2a7cfa0 by the calc session at 23:01 (reports c4d34ba); ULXspectra 3ea1a45 by strategy at 23:00.
+- Paper-repo notes push (Notes 126–204, origin..82e64d7) still held for the author's direct confirmation (Note 204).
