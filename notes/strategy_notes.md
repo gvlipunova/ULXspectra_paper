@@ -2605,3 +2605,12 @@ Companion to the inventory in notes/v1_P07star_inventory.md (Note 99).
 - Options for the author: (a) add the 7 to the approval, then the 66 + 7 go onto origin and nothing else of the 26; (b) push adapted versions whose content would no longer be the approved hashes. Strategy recommends (a); going to the author now.
 - Other pushes: low-T paper f9cc015..2a7cfa0 by the calc session at 23:01 (reports c4d34ba); ULXspectra 3ea1a45 by strategy at 23:00.
 - Paper-repo notes push (Notes 126–204, origin..82e64d7) still held for the author's direct confirmation (Note 204).
+
+## Note 206 (2026-12-13 23:08): AUTHOR started the v3 milestone (~23:06): stage-1 C code first (no fits), then v3 refits with stage 1 on, the absorption check on the v3 fits, and the dipole MC runs for NS fits with free ω (relayed by the strategy session)
+- Quoted: "ask the calc session to draft the C code for step 1 now, since that runs no fits. when it's finished proceed with: v3 refits with stage 1 switched on; Absorption check on the v3 fits; [d]ipole Monte Carlo runs that will be needed for the NS fits with ω free".
+- Dispatched by strategy, 23:07–23:08:
+  - Calc session: stage-1 tables in C on top of bc0e790, switch off by default. Tables: C_T 101 runs with the flattened τ factor (65); C_L 161 runs, M0 (68). Checks: bit-identical with the switch off; switch on against the MC for set A; behaviour outside the table; cost; Δχ² preview at the v1p07 bests. Also an estimate for a stage-1 31.8° node, which goes to the author before the v3 refits.
+  - Fit session (P07*): v3 refits prep: 15 rows × 6 presets = 90 fresh fits; same start rule (decision 63); cap 15000; standing rules 72 and 79; end-of-fit μ check (76); cost estimate. Launch waits for "stage-1 code ready". Also the design for the dipole MC runs (stage-2 dipole classes at the 7 other θ_c nodes; earlier estimate 6–15 CPU-h), run after the code is ready.
+  - ULX-think: the absorption check (decisions 61 and 44) prepared for v3 fits, run on each fit as it ends.
+- Matches versions/readme.txt's v3 plan (stage-1 moving-wind correction; absorption as a per-fit diagnostic, not in the likelihood).
+- Push status: ULXspectra 3ea1a45 pushed (strategy, 23:00); low-T paper f9cc015..2a7cfa0 pushed (calc session, 23:01); P07*'s push stopped pending the author (7 extra commits, Note 205); this Notes push pending the author's direct confirmation (Note 204).
