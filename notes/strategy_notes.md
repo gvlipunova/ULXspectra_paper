@@ -2639,4 +2639,11 @@ Companion to the inventory in notes/v1_P07star_inventory.md (Note 99).
 - Options: (a) that default; (b) the uncorrected wind state; (c) the default as the class, with the uncorrected state beside it at the best point. Strategy recommends (c).
 - ULX-think's prep is local 7196cd2 (reports 010a557): 200 chain samples per fit, about 7 CPU-h in all.
 - Strategy is telling the author that the Notes push (origin..82e64d7) was refused by this session's permission check (Note 208); strategy will not push it.
-  [Check] No decision 82 appears in these Notes; asked strategy what it is.
+  [Check] No decision 82 appears in these Notes; asked strategy what it is. [Answered 23:15 (Note 210): decision 82 is the stage-1 31.8° θ_c node, unnumbered in the 23:08 relay (Note 206).]
+
+## Note 210 (2026-12-13 23:15): DECISION 82 (numbered, not yet posed to the author): the stage-1 31.8° θ_c node; waits for the calc session's cost estimate (relayed by the strategy session)
+- This is the "estimate for a stage-1 31.8° node, which goes to the author" of Note 206, unnumbered there.
+- Issue: the stage-1 table has no node below θ_c 41.9°, because 31.8° was skipped under decision 54. Earlier posteriors reach below that node (step-2: NGC55 BH4s 34 of 200 samples, NGC5408 7, NGC6946 6), so the stage-1 correction would extrapolate there.
+- Options: (a) add the 31.8° node (MC runs; cost asked of the calc session at 23:07) before the v3 refits; (b) refit with the extrapolation flagged per evaluation.
+- Strategy: (a) if the cost is small (≤ ~2 CPU-h) and row bests sit below 41.9°; else (b).
+- Plan E.38; numbers to follow.
