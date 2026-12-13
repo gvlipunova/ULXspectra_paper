@@ -2554,3 +2554,26 @@ Companion to the inventory in notes/v1_P07star_inventory.md (Note 99).
   [Check] Agree with the earlier Notes (M81ULS Notes 158, 181; NGC6946 Note 177; HolmIX Notes 160, 164; M101ULS Note 169; M51ULS Note 134; Note 188 corrections) where recorded; NGC300 NS6sw 0.269 is not quoted in earlier Notes.
 - Open author decisions: 69–81, plus the optional x_launch bound.
 - Plan D.6, E.32 (76) update, new E.37; map version 1797153430-4faa (v1p07 station "runs done 13 Dec; decisions open"; Paper v2 station "refits done 13 Dec; decisions 69–81 open"; new decision 81 card; 76 and 79 cards updated).
+
+## Note 203 (2026-12-13 10:20): P07* drafted the table and STATUS changes for the recommended options (76 a, 78 c, 79 a1 + ii, 80 a, 81 a), NOT applied; live table, STATUS and stored results unchanged; all these decisions still open (P07* 10:20, report-only 7eb0b3c pushed; drafts in local commit 694e7c5 under docs/v1p07/drafts/, P07* now 65 local commits; relayed by the strategy session)
+- Draft files: draft_76-81.py (overlay on the live STATUS); results_draft_76-81.md (the table as it would be; 14 rows change); capped_ranges_79a1.md (the 12 capped runs, burn-7500 ranges beside the as-run ones); capped_half_burn_79a1.json (the numbers). To apply: merge the overlay and drop any rejected option.
+- 79 (a1) verdicts (N/τ from burn 7500; largest drift in sd; † robust τ):
+  - 69: 9.3, 0.18, stationary (borderline)
+  - 70: 8.8, 0.77, non-stationary
+  - 71: 14.3, 0.11, shares Δ 1.9 pp, stationary
+  - 72: 14.7, 0.09, Δ 2.8 pp, stationary
+  - 73 BH4s: 11.2†, 0.23, non-stationary
+  - 73 BH1s: 11.8, 0.16, stationary
+  - 74: 11.5, 0.14, stationary
+  - 77: 15.0, 0.09, stationary
+  - 78: 27.7, 0.02, Δ 0.3 pp, CONVERGED
+  - 66 NGC1313B: 12.0, 0.10, stationary
+  - 66 NGC1313H: 10.7†, 0.31, Δ 5.1 pp, non-stationary
+  - 81: 11.4, 0.48, non-stationary (new figure: N/τ 11.4 from burn 7500)
+  - Matches strategy's (a1)+(ii) list (Note 198).
+  [Check] 71's share change from Note 198's half-chain shares (86.8/13.2 → 88.6/11.4) is 1.8 pp, not 1.9; rounding, no effect on the verdict.
+- Largest range changes, burn 7500 vs as run: 81 i 70.6° [41, 82.2] vs 51.7° [40.3, 80.9]; 78 i lower 31.9° vs 7.8°, log ṁ₀ upper 2.75 vs 3.42; 71 i lower 28.6° vs 10.5°; 70 log m 3.15 vs 3.59.
+  [Check] 81's best point (i 87.47°) lies outside its burn-7500 95% i range (41–82.2°) too.
+- Per-option row changes: 78 (c) steps column "conv. (79 a1) 15000 (τ 271, burn 7500)"; 76 (a) caveat on 3 rows; 80 (a) mode B ranges flagged indicative, mode A and the best point beside them, stored quantiles no longer quoted; 81 (a) "CAPPED, NON-STATIONARY (decisions 79 a1, 81 a; no resume)".
+- Caveat: draft ranges come from the stored chains every 10th step, so they may differ slightly from posterior_summary.txt.
+- Plan D.6; map version 1797153632-ef8f (decision 79 card note).
