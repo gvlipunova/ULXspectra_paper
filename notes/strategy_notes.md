@@ -2577,3 +2577,20 @@ Companion to the inventory in notes/v1_P07star_inventory.md (Note 99).
 - Per-option row changes: 78 (c) steps column "conv. (79 a1) 15000 (τ 271, burn 7500)"; 76 (a) caveat on 3 rows; 80 (a) mode B ranges flagged indicative, mode A and the best point beside them, stored quantiles no longer quoted; 81 (a) "CAPPED, NON-STATIONARY (decisions 79 a1, 81 a; no resume)".
 - Caveat: draft ranges come from the stored chains every 10th step, so they may differ slightly from posterior_summary.txt.
 - Plan D.6; map version 1797153632-ef8f (decision 79 card note).
+
+## Note 204 (2026-12-13 23:00): AUTHOR DECIDED 69–81 (answered about 22:58, relayed by the strategy session)
+- Quoted exactly: "81 - a", "80-a", "79 (a1), with yes to (ii);", "78 -c", "77 -a", "76 (a), three rows;", "75 - b", "74 accept;", "73 (b), accept without resuming;", "72 accept, plus the standing rule;", "71 accept;", "69 (b);", "70 accept, flagged as unsettled;".
+- The optional x_launch upper-bound question was not answered and stays optional.
+- Effect on the v1p07 table (P07* applies its 694e7c5 drafts; nothing re-run; no resumes):
+  - 78: HolmII BH1s counts as converged (79 a1).
+  - Capped but stationary: 69, 71, 72, 73 BH1s, 74, 77, 66 NGC1313B.
+  - Capped and non-stationary: 70, 73 BH4s, 66 NGC1313H, 81.
+  - Capped runs report their ranges from burn 7500, with the as-run ranges beside.
+  - 76: the μ < 0.14 caveat on NGC6946 NS7sw, NGC5408 NS6sw and NGC6946 NS6sw.
+  - 80: NGC5408 NS6sw reports mode B's ranges flagged indicative, with mode A and the best point beside.
+  - 75: HolmII NS7sw posterior as stored, flagged.
+- Standing rules from now on:
+  - (72) a capped run that is not its row's best P07* fit is accepted flagged without asking; capped row bests still come to the author.
+  - (79) every capped run gets the half-chain burn (7500 of 15000) and the fixed tests (N/τ ≥ 20; drift < 0.2 sd half vs half; mode shares within 5 pp); its ranges come from that burn.
+- Push approval as relayed, quoted exactly: "Main paper Notes: the range origin..821099d, plus b2a14fb and later."
+  [Check] Read literally, this leaves out 03a3f0a (Note 189) and 6cb9ef5 (Note 190), which sit between 821099d and b2a14fb; the history is linear, so b2a14fb cannot be pushed without them. All 84 commits origin/main..8180849 touch only notes/strategy_notes.md. Not pushed until the author confirms the whole range directly.
