@@ -2799,7 +2799,7 @@ Companion to the inventory in notes/v1_P07star_inventory.md (Note 99).
 
 ## Note 225 (2026-12-14 09:31): decision 86 options (ii) and (iv) prepared, nothing run; v3 setting still 17, default 0 (calc session 09:31, report 14e30d9 pushed; local stage1-c d212be9, low-T 939669c; relayed by the strategy session 09:31)
 - (ii) = bit 32, setting 49 (= 17 + 32): for θ_c below 38.7°, C_T from the 45.6° node; C_L and ⟨a⟩′ stay with the 31.8° node.
-  [Check] The threshold here is 38.7° (midpoint of 31.8 and 45.6), while Note 224 defined (ii) as "below 41.85°"; with all held-out and changed fits at θ_c 31.8–34.0 the two give the same results here, but they are different rules. Asked strategy which one is meant. [Answered 09:32 by strategy: (ii) is as coded, θ_c < 38.7°, i.e. fits in the 31.8° node's cell take C_T from the 45.6° node; the author is asked about that. 38.7 = midpoint of 31.8 and 45.6; the old 41.85 was the lower edge of the 45.6° cell, 45.6 − (53.1 − 45.6)/2 = 41.85 (a half-cell mirrored downward). Note 224's "below 41.85°" was loose; map and plan corrected to "in the 31.8° node's cell (θ_c < 38.7°)". Strategy expects 17 and 49 to give the same C_T at 38.7–41.85 (that band is in the 45.6° cell under 17), not yet a result: the calc session was asked at 09:32 to confirm by evaluation, and whether the C_T lookup interpolates in θ_c or uses it in a nearest-run distance.]
+  [Check] The threshold here is 38.7° (midpoint of 31.8 and 45.6), while Note 224 defined (ii) as "below 41.85°"; with all held-out and changed fits at θ_c 31.8–34.0 the two give the same results here, but they are different rules. Asked strategy which one is meant. [Answered 09:32 by strategy: (ii) is as coded, θ_c < 38.7°, i.e. fits in the 31.8° node's cell take C_T from the 45.6° node; the author is asked about that. 38.7 = midpoint of 31.8 and 45.6; the old 41.85 was the lower edge of the 45.6° cell, 45.6 − (53.1 − 45.6)/2 = 41.85 (a half-cell mirrored downward). Note 224's "below 41.85°" was loose; map and plan corrected to "in the 31.8° node's cell (θ_c < 38.7°)". Strategy expects 17 and 49 to give the same C_T at 38.7–41.85 (that band is in the 45.6° cell under 17), not yet a result: the calc session was asked at 09:32 to confirm by evaluation, and whether the C_T lookup interpolates in θ_c or uses it in a nearest-run distance.] [Confirmed 09:33 by the calc session (Note 226): 17 and 49 identical at θ_c 38.7–41.85.]
   [Check] 45.6 − 3.75 = 41.85; (31.8 + 45.6)/2 = 38.7. Consistent.
   - Held-out: rms ln C_T 0.120; medians MC/C NGC1313B 0.970, NGC1313H 0.996, NGC300 1.137 (outside 0.9–1.1), NGC7793 1.024. C_L 0.672, power 0.94–1.05, as with 17. Set A identical to 17.
   - Off 90/90 bit-identical to bc0e790; cost ×1.00.
@@ -2809,3 +2809,23 @@ Companion to the inventory in notes/v1_P07star_inventory.md (Note 99).
 - Rule coded in tools/stage1_checks/decide86.py; on the current tables it returns "fall back to (ii)".
 - Calc-session caveat: (ii) meets rms ≤ 0.12 but NGC300's median 1.137 is outside 0.9–1.1, so no option yet meets the rule in full.
 - Strategy: the fallback is (ii) whatever its own score, with NGC300's 1.137 reported beside it. Recommendation stays (iv).
+
+## Note 226 (2026-12-14 09:34): dipole MC pilot at 31.8° fails the coverage check, P07* stopped; new DECISION 87; Note 225 threshold question answered (P07* 09:34, report 3d87d99 pushed, local 590c7b1 and 4739e97 in no approval; calc session 09:33; relayed by the strategy session 09:34)
+- Dipole pilot finished 09:31. 4 of the 12 used class 32–34 cells short of g_in ≥ 300 / g_out ≥ 100:
+  - M101ULS NS6sw (3×10⁵), τ 3–6: class 32 318/47; class 33 201/141; class 34 78/96;
+  - NGC55 NS6sw (3×10⁵), τ 6–12: class 34 260/151.
+  - Each short cell comes from a single 3×10⁵ geometry; the other 8 pass. The 30 runs at the other 5 nodes are not started.
+  [Check] Short: 47 < 100; 201 < 300; 78 < 300 and 96 < 100; 260 < 300. Four cells.
+- Reference: the installed 45.6° table has 3 of 23 cells short, all at τ 3–6.
+- DECISION 87 (plan E.43):
+  - (a) M101ULS and NGC55 NS6sw at 1.5×10⁶ at all 6 nodes; ≈ 20 CPU-h by a wall-time estimate (strategy asked P07* to redo it in CPU time); NGC55 would no longer be held out.
+  - (b) continue; short cells left to the fill rule.
+  - (c) (b), then rerun only the pairs whose short cells matter. Rule fixed now: rerun a pair if its short cells carry ≥ 5% of the 0.3–10 keV model light at any v1p07 NS6 best placed at that node. NGC55 stays held out.
+  - Strategy recommends (c). The dipole runs do not hold up the v3 refits.
+- Note 225 answer (calc session, sent 09:33; its "09:37" stamp was wrong): settings 17 and 49 identical at θ_c 38.7–41.85, so "below 41.85" and "below 38.7" are the same option (ii). 40 evaluations, no runs.
+  - Test points: NGC55 and NGC1313H BH4s bests at θ_c 39.0, 40.0, 41.0, 41.5: C_T per ring, model sha1 and χ² identical under 17 and 49.
+  - The C_T cell table uses the nearest θ_c node, no interpolation; bit 32 acts only below 38.7.
+  - C_L, ⟨a⟩′ and the C_T ring fallback use θ_c/7.5 in their distance, so the node reaches above 38.7 there, equally under 17 and 49. Against pre-node only NGC55 at θ 39.0 changes: ⟨a⟩′ 0.870 → 0.872, χ² 338.61 → 337.65.
+  - The 3 bests with a C_T fallback (Note 224) are HolmII, M51ULS and NGC5408 NS7sw, all at 45.6 (fallback shares 0.63, 0.57, 0.64).
+  [Check] 2 fits × 4 angles × 2 settings = 16 evaluations; the stated 40 presumably includes the pre-node comparison and other variants; not itemised.
+- Map 1797237226-8faa.
