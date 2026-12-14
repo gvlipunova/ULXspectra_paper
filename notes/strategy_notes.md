@@ -2723,3 +2723,15 @@ Companion to the inventory in notes/v1_P07star_inventory.md (Note 99).
 - Decision 82: the 31.8° node is prepared, not started: 28 BH4s runs at ω 0.85 (θ_c 31.79°) plus 4 held-out runs (the v1p07 BH4s bests of NGC1313B, NGC1313H, NGC300, NGC7793). COST CORRECTED: ≈ 2.6–3 CPU-h, about 2 h wall (the earlier 1–1.6 missed one run that took 1.83 h). Above the "≤ ~2 CPU-h" of strategy's 23:08 rule, so now neither condition of that rule holds; strategy still recommends (a), as small against the ≈ 500 core-h refit round.
   [Check] Why a commit in the low-T paper repo (69e4f65) for this stage-1 work is not stated; asked strategy. [Answered 23:30, strategy read-only: 69e4f65 holds only the decision 82 prep (run list and launcher, NOT started): 5 files under surface_tally/stage1/ (node318_select.py/.txt, runs_node318.json with 28 BH4s clones + 4 held-out, runs_node318_ids.txt, node318_launch.sh), 687 lines, no data. It is in the low-T paper repo because the stage-1 table's MC runs and data live there (as in 2a7cfa0, decision 68); the C code is in ULXspectra-s1c. Only commit above origin/main there; local, in no push approval. Decision 82: strategy agrees (a) departs from its 23:08 rule on both counts; the map card now says so.]
 - Plan and map updated (map 23:29).
+
+## Note 219 (2026-12-14 09:08): author decided 82, 83 and 84; approved P07*'s push of 76 commits and the dipole MC under the cap (author ~09:05; relayed by the strategy session 09:08)
+- Author, quoted: "• Decision 84:  (b). • Decision 82:  (a). • Decision 83:  (c). • Fit session push: add 7a09525, 3ff857c and 42087ae. • Main paper Notes push: run ! git -C /aux/muses01b/glipunova/rabota/ULX_spectra/ULXspectra_paper push origin 82e64d7:main, or allow git push in the ULXpaper session. • when possible, start the dipole Monte Carlo runs  but under cup"
+- Strategy reading:
+  - 84 (b): ⟨a⟩′ from the run-level MC table (bit 16); C_L sets the shape only.
+  - 82 (a): the 31.8° stage-1 node (Note 218: 28 BH4s runs + 4 held-out, ≈ 2.6–3 CPU-h) runs now under the governor.
+  - 83 (c): the class comes from (a), with (b) beside it at the best point. Sub-question (ii) (gas temperature) not answered; the check keeps T_used as wired; strategy asks the author again.
+  - P07* pushes 76 commits (66 + 7 + 7a09525, 3ff857c, 42087ae; Note 213 option (a′)).
+  - Dipole MC (E.6) starts now under the governor cap, pilot at 31.8° first; the header stays a candidate.
+  - The v3 refits wait for the final stage-1 commit, its checks and a push approval.
+- Notes push: origin/main still 5011f12 at 09:06 (ls-remote). The author's line names both routes and runs neither; this session retries the approved push (origin..82e64d7, Notes only) once through its own permission check; if refused, stop and report.
+- Dispatched 09:07: calc session (node + final code + checks), P07* (push + dipole MC), ULX-think (83 (c), wait).
