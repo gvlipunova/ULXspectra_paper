@@ -2844,3 +2844,16 @@ Companion to the inventory in notes/v1_P07star_inventory.md (Note 99).
   [Check] 5 + 13 = 18 fits. The rule as fixed in Note 226 names "short cells"; NGC247SS's 0.46% sits in an empty cell, counted here as short.
 - Strategy still recommends (c): ≤ 0.8% ≪ 5%, and (a) would cost the NGC55 held-out check.
 - Map 1797237412-fd96 and later.
+
+## Note 228 (2026-12-14 14:53): author decided 85 (a), 86 (iv), 87 (c), "do as you recommend" (author 14:53; relayed by the strategy session)
+- Author, quoted: "Decisions 85-87 - do as you recommend".
+- 85 (a): in the absorption check a thermalized stage-1 ring radiates at its energy-equivalent T_used = s1_w^¼·s1_Tcol, as wired; SC_TGAS stays unset, no free factor. No code change for ULX-think.
+- 86 (iv): the calc session runs the 10 node318b runs at 31.8° (≈ 0.15 CPU-h, governor), chosen from the fits' positions only, ≥ 0.55 scaled distance from the held-out fits; the 4 A31 BH4s fits stay as the check.
+  - Rule fixed before the results: keep the node's C_T if held-out rms ln C_T ≤ 0.12 and every median MC/C within 0.9–1.1; otherwise (ii), setting 49 (θ_c < 38.7°).
+  - Then final checks and local commits; push only by hash with author approval. The v3 refits wait for that.
+- 87 (c): P07* continues the dipole MC with the 30 remaining runs under the governor; short cells to the fill rule.
+  - Rerun a geometry/node pair at 1.5×10⁶ packets if its short cells carry ≥ 5% of the 0.3–10 keV light at any v1p07 NS6 best at that node (full-check numbers).
+  - Reruns totalling ≤ 5 CPU-h start at once; above that, back to the author.
+  [Check] The ≤ 5 CPU-h limit and "full-check numbers" (presumably fill_share.py's ν L_ν rather than Note 227's bolometric estimate) were not in the recommendation as relayed in Notes 226–227; asked strategy whether they are its additions.
+  - NGC55 NS6sw stays held out. The table header stays a candidate until the ω-free preset.
+- No push now: Notes 205 onward stay local, no approval.
