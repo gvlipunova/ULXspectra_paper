@@ -3017,3 +3017,12 @@ if you wait for me in future to start runs, send a notification please."
   - push with `--force-with-lease=main:0bc4422`; if refused, nothing else is tried and it goes back to the author.
   [Check] ULXspectra_paper is synced with Overleaf. If Overleaf has already pulled 402e838/0bc4422, its next sync may push them back or fail on the rewritten main; flagged to strategy.
 - This checkout: 402e838 and 0bc4422 will disappear from origin/main; Notes 205+ sit on 82e64d7, so their later rebase is onto X, only when the author approves a push. No rebase or fetch-and-reset now.
+
+## Note 242 (2026-12-14 21:31): paper repo main force-pushed to e465306 (on 82e64d7), replacing 402e838 + 0bc4422; Overleaf had not pulled (calc session push 21:28:22; author ~21:30; strategy check 21:31; relayed by the strategy session)
+- 21:28: strategy found "Updates from Overleaf" merges in the history (last 30 Nov), sent HOLD to the calc session and asked the author (after Note 241's flag).
+- The calc session had already force-pushed at 21:28:22, before the HOLD arrived: origin/main = e465306, parent 82e64d7, --force-with-lease=main:0bc4422.
+- Author (~21:30), verbatim: "Not pulled: force-push". Overleaf has not pulled since 19:14; its next sync sees only e465306 on 82e64d7.
+- Strategy check (21:31, fresh bare clone): main = e465306; 402e838 and 0bc4422 reachable from no ref; pack 37.31 MiB; e465306 tree = 0bc4422 tree (ec2e550); only path outside corners_v1p07/ is the .gitignore line for the built PDF.
+  [Check] This checkout (fetch 21:31): origin/main e465306, parent 82e64d7, tree ec2e550 = 0bc4422's tree; 82e64d7..origin/main one commit; only .gitignore outside corners_v1p07/.
+- Correction by strategy: its question to the author said "nothing has been pushed yet", already wrong by then (its ls-remote 21:28:10, push 21:28:22). The calc session keeps 402e838 and 0bc4422 in its clone until the next Overleaf sync.
+- This checkout: Notes 205+ (on 82e64d7) now rebase onto e465306, only when the author approves a push. No rebase now.
