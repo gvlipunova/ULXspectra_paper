@@ -2818,7 +2818,7 @@ Companion to the inventory in notes/v1_P07star_inventory.md (Note 99).
   [Check] Short: 47 < 100; 201 < 300; 78 < 300 and 96 < 100; 260 < 300. Four cells.
 - Reference: the installed 45.6° table has 3 of 23 cells short, all at τ 3–6.
 - DECISION 87 (plan E.43):
-  - (a) M101ULS and NGC55 NS6sw at 1.5×10⁶ at all 6 nodes; ≈ 20 CPU-h by a wall-time estimate (strategy asked P07* to redo it in CPU time); NGC55 would no longer be held out.
+  - (a) M101ULS and NGC55 NS6sw at 1.5×10⁶ at all 6 nodes; ≈ 20 CPU-h by a wall-time estimate (strategy asked P07* to redo it in CPU time); [Corrected 09:36 (Note 227): ≈ 5 CPU-h, ≤ 10 if the other nodes are 2× slower]; NGC55 would no longer be held out.
   - (b) continue; short cells left to the fill rule.
   - (c) (b), then rerun only the pairs whose short cells matter. Rule fixed now: rerun a pair if its short cells carry ≥ 5% of the 0.3–10 keV model light at any v1p07 NS6 best placed at that node. NGC55 stays held out.
   - Strategy recommends (c). The dipole runs do not hold up the v3 refits.
@@ -2829,3 +2829,18 @@ Companion to the inventory in notes/v1_P07star_inventory.md (Note 99).
   - The 3 bests with a C_T fallback (Note 224) are HolmII, M51ULS and NGC5408 NS7sw, all at 45.6 (fallback shares 0.63, 0.57, 0.64).
   [Check] 2 fits × 4 angles × 2 settings = 16 evaluations; the stated 40 presumably includes the pre-node comparison and other variants; not itemised.
 - Map 1797237226-8faa.
+
+## Note 227 (2026-12-14 09:36): decision 87 measured inputs, no runs: pilot CPU ≈ 30 min; option (a) ≈ 5 CPU-h, not 20; light through the short cells ≤ 0.8% at all 18 NS6 bests (P07*, stamped 09:38, received 09:36; report 43c77bd pushed; local 590c7b1, 4739e97, a45a5d6 (e6_short_share.py); relayed by the strategy session 09:37)
+- Pilot CPU from the governor log: M81ULS NS6sn 1.5 min; NGC247S NS6sn 1.5; NGC5408 NS6sw (10⁶) 10.0; M101ULS NS6sw (3×10⁵) 4.8; NGC55 NS6sw 4.9; HolmII NS6sw 7.0. ≈ 30 CPU-min in all (ran 09:09–09:11, paused 09:11:33–09:23:33, then to the end).
+  [Check] 1.5 + 1.5 + 10.0 + 4.8 + 4.9 + 7.0 = 29.7 min.
+- The 36 planned runs ≈ 3 CPU-h, not 9.
+  [Check] 6 nodes × ≈ 0.5 CPU-h = 3 CPU-h.
+- (a): ≈ 25 min per 1.5×10⁶ run; 12 runs ≈ 5 CPU-h (≤ 10 if the other nodes are 2× slower), not 20.
+  [Check] 12 × 25 min = 5.0 h; 25 min lies between the per-packet rates of NGC5408 (10 min per 10⁶ → 15 min) and M101ULS (4.8 min per 3×10⁵ → 24 min).
+- Light share through the short cells at 31.8°, at all 18 v1p07 NS6 bests placed at ω 0.85 (best_eval):
+  - M101ULS NS6sw 0.79% (τ 3–6, classes 32–34); M81ULS NS6sw 0.69%; NGC247SS NS6sw (0.3–1.7) 0.57% (0.46 of it in class 32 τ 6–12, a cell the pilot left empty); NGC247S NS6sw 0.29%; NGC55 NS6sw 0.29%; the other 13: 0.
+  - Method: estimated emitted share (bolometric L × blackbody band fraction at the ring's T), not fill_share.py's ν L_ν.
+  - Under (c)'s 5% rule nothing at 31.8° would be rerun.
+  [Check] 5 + 13 = 18 fits. The rule as fixed in Note 226 names "short cells"; NGC247SS's 0.46% sits in an empty cell, counted here as short.
+- Strategy still recommends (c): ≤ 0.8% ≪ 5%, and (a) would cost the NGC55 held-out check.
+- Map 1797237412-fd96 and later.
