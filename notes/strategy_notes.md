@@ -2735,3 +2735,13 @@ Companion to the inventory in notes/v1_P07star_inventory.md (Note 99).
   - The v3 refits wait for the final stage-1 commit, its checks and a push approval.
 - Notes push: origin/main still 5011f12 at 09:06 (ls-remote). The author's line names both routes and runs neither; this session retries the approved push (origin..82e64d7, Notes only) once through its own permission check; if refused, stop and report.
 - Dispatched 09:07: calc session (node + final code + checks), P07* (push + dipole MC), ULX-think (83 (c), wait).
+
+## Note 220 (2026-12-14 09:09): 83 (ii) renumbered as decision 85; 31.8° stage-1 node launched at 09:08 (strategy session 09:09, relaying the calc session 09:09)
+- Decision 85 (was 83 (ii)): gas temperature of a thermalized stage-1 ring in S-c. Strategy recommends (a), keep the energy-equivalent T_used as wired, until the author answers. Plan E.41; map 1797235755-d0b4.
+- Notes push: strategy told the author only their own "!" command remains (Note 219 retry refused).
+- Decision 82 (a) running: 31.8° node launched 09:08, 32 runs (28 BH4s + 4 held-out) under the governor (SHORT_S=120, day cap 4, 4 at a time), longest first; ≈ 2.6–3 CPU-h, ~2 h wall.
+  [Check] Wall time is set by the longest run (1.83 h, Note 218), not by 2.6–3 CPU-h / 4 ≈ 0.7 h; consistent with ~2 h.
+- Field check at θ_c 31.79°: τ⊥ C/python 0.9986–1.0001.
+- The node's wind reaches ψ 2.02, so the stage-1 table also extends beyond its former ψ 1.54.
+- The 4 held-out runs stay out of the tables as the node's check (as set A).
+- v3 switch value: stage1_correction 17 (bits 1 + 16); default 0.
