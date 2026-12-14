@@ -2793,5 +2793,6 @@ Companion to the inventory in notes/v1_P07star_inventory.md (Note 99).
   - (ii) C_T from 45.6° below 41.85°;
   - (iii) add the A31 runs to the node;
   - (iv) 8–12 runs in the fits' corner (ṁ₀ 0.8–1.7, r_in ≈ 1, low M), ≈ 0.2–0.4 CPU-h, A31 kept as the check; adopt if held-out rms ≤ 0.12 and medians within 0.9–1.1, else (ii). Strategy recommends (iv).
-  [Check] Under (iii) the A31 (held-out) runs would enter the table and no independent node check would remain; (iv) keeps them as the check.
+  [Check] Under (iii) the A31 (held-out) runs would enter the table and no independent node check would remain; (iv) keeps them as the check. [Confirmed 09:28 by strategy (read-only, node318_select.txt lines 35–38; runs_node318_ids.txt lines 29–32): A31 = these 4 runs only, each its v1p07 BH4s best (results/mcmc_<source>.BH4s.v1p07_0p3-10keV): NGC1313B ω 0.849 θ_c 31.9; NGC1313H ω 0.829 θ_c 34.0; NGC300 ω 0.850 θ_c 31.8; NGC7793 ω 0.850 θ_c 31.8.]
+  [Check] θ_c = arccos ω: arccos 0.849 = 31.9°, 0.829 = 34.0°, 0.850 = 31.8°. Consistent.
 - The stage-1 push and the v3 launch wait for 86. Map 1797236867-c892.
