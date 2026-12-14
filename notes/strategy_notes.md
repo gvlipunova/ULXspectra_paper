@@ -2906,3 +2906,24 @@ Companion to the inventory in notes/v1_P07star_inventory.md (Note 99).
   [Check] NGC247S BH4s 0.169 → 325 agrees with Note 218 (setting 17). NGC247SS BH1s 485 is not the 0.3–1.7 row best (1.113, → 83.6 under 17 in Note 218); presumably the 0.3–10 keV BH1s fit; band not stated; asked strategy. [Answered 15:07 by strategy: the 0.3–10 keV fit; v1p07 best 484.6; 1120 in P07*'s pool file NGC247SS.BH1s.v3_0p3-10keV.txt (checked read-only); the 0.3–1.7 keV fit has its own pool file.]
 - CPU ≈ 500 core-h, ≈ 3.5 days under the governor; upper bound ≈ 1840 core-h if all 90 reach the 15000-step cap. More caps than in v1p07 possible, as the windy fits start far from their old bests.
   [Check] 500 core-h / 84 h ≈ 6 cores on average, between the day cap 4 and the night cap 8.
+
+## Note 233 (2026-12-14 15:19): E.6 dipole full check done; under 87 (c) no rerun, but cells no run reaches carry up to 27% of some bests' light; new DECISION 88 (P07* 15:19, report 8f3f653 pushed, local 9a31272 not; relayed by the strategy session)
+- Runs: all 36 ended 15:07, exit 0. The 30 after the pilot 0.84 CPU-h; 1.3 CPU-h with the pilot (estimate 3).
+  [Check] 0.84 + ≈ 0.5 (pilot, Note 227) = 1.34.
+- Coverage used/short cells at 31.8, 53.1, 60.0, 66.4, 72.5, 78.5°: 12/4, 15/7, 15/8, 16/9, 16/8, 18/12; mostly g_out short at high θ_c.
+  [Check] arccos of ω 0.85, 0.6, 0.5, 0.4, 0.3, 0.2 = 31.8, 53.1, 60.0, 66.4, 72.5, 78.5°. 31.8° agrees with the pilot (Note 226).
+- Candidate header: only classes 32–34 at the 6 new nodes differ; 45.6° untouched. Not installed.
+- Rule (c), fill_share-style ν L_ν, at the 18 v1p07 NS6 bests × 6 nodes:
+  - starved cells (short where some geometry has rings): ≤ 1.58% (M101ULS NS6sw) → no rerun;
+  - empty cells (no rings of any run at the node; not covered by the rule): HolmII NS6sw 27.0% at 31.8°, 23.3% at 66.4°; HolmIX NS6sw 18.6/8.2/23.3/11.8% at 31.8/60.0/66.4/78.5°; NGC6946 NS6sw up to 6.5%; others ≤ 3.6%; windless 0;
+  - installed 45.6° table ≤ 0.92%;
+  - the bests reach these cells through lookup-14 τ/class smoothing plus the fill rule; the pilot estimate (Note 227) missed this as it counted only the cells the rings sit in.
+- ω 0.7 no-change check fails strictly: NS6sn windless fits change by up to Δχ² 0.87 (M101ULS 397.99 → 397.12), ν L_ν ≤ 1.1%. Cause: θ_c 45.573° vs the 45.6° node; the 31.8° node gets weight 1.5×10⁻⁵ and its central classes are now filled. At ω = cos 45.6° the candidate is bit-identical. Settled when the header is installed; not a decision now.
+  [Check] arccos 0.7 = 45.573°.
+- Held-out NGC55 NS6sw: rms ln(MC/C) beyond θ_c 0.834 (candidate) vs 0.848 (installed); its central light < 1%, so a weak test of the new cells.
+- DECISION 88 (plan E.44), the empty cells:
+  - (a) ≈ 12 more runs of geometries that put rings into those cells (HolmIX and NGC6946 NS6sw at the 6 new nodes, ≈ 1–2 CPU-h, governor), then the full check again. Rule fixed now: pass if starved + empty cells carry < 5% at every NS6 best at every node; anything still ≥ 5% back to the author; NGC55 stays held out.
+  - (b) keep the fill rule; flag each ω-free NS fit with its empty-cell share.
+  - (c) decide when the ω-free preset is built.
+  - Strategy recommends (a). The v3 refits are not affected.
+  [Check] HolmII NS6sw has the largest empty-cell share (27.0%) but is not among the geometries proposed in (a); asked strategy.
