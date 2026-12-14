@@ -2746,10 +2746,22 @@ Companion to the inventory in notes/v1_P07star_inventory.md (Note 99).
 - The 4 held-out runs stay out of the tables as the node's check (as set A).
 - v3 switch value: stage1_correction 17 (bits 1 + 16); default 0.
 
-## Note 221 (2026-12-14 09:10): decision 83 (c) set up in the absorption driver (ULX-think 09:09, report ULXspectra-mc ff99faa pushed, local b46a3a7 on sc-v3-s1c; relayed by the strategy session 09:10). Draft-code check, not a v3 result.
+## Note 221 (2026-12-14 09:09 [Corrected from 09:10 by strategy: its clock said 09:09:39]): decision 83 (c) set up in the absorption driver (ULX-think 09:09, report ULXspectra-mc ff99faa pushed, local b46a3a7 on sc-v3-s1c; relayed by the strategy session 09:09). Draft-code check, not a v3 result.
 - Default --state a: class from state a, at the best point + 200 samples, gs ± Doppler, 44 thresholds.
 - The same run evaluates state b at the best point, in the same result.json ("state_b_best"; summary lines labelled "b-bracket").
 - --state off stays a diagnostic.
 - Check (NGC247SS BH1s v1p07, draft stage-1 code): combined run = separate a and b runs (difference 0); best point in both states 6 s.
 - Decision 85: README states T_used as wired (SC_TGAS unset); result.json records it as "gas_temperature". Interim, pending the author's answer to 85.
 - Before any v3 run, ULX-think re-wires to the final stage-1 commit and repeats its four checks (Note 216). Nothing running.
+
+## Note 222 (2026-12-14 09:10): P07* pushed the 76 approved commits; dipole MC (E.6) pilot started 09:09 (P07*; relayed by the strategy session 09:10)
+- Push: origin/p07-star b3d0f4d..c73fb71, 76 commits; clean cherry-picks (-x) in local order, origin's reports.md kept; nothing beyond 7a09525, 3ff857c, 42087ae needed.
+  [Check] 66 + 7 + 3 = 76 (Note 213 option (a′), approved Note 219).
+- Pre-push check: all 2559 paths equal local 694e7c5, except docs/c44/edge_check/parts/mc_transfer_DIAGNOSTIC_parts.c, which equals 3ff857c's version (the unapproved 55880d2 adds 7 lines later).
+- Stay local: 7553b9d, bbdb82e, e357835, e3fdee1 (and 55880d2). Local → origin hash map in reports.md, e5952a0 (pushed).
+- Dipole MC pilot, 6 runs at 31.8° (ω 0.85), other parameters at the v1p07 best:
+  - 10⁶ packets: M81ULS NS6sn, NGC247S NS6sn, NGC5408 NS6sw.
+  - 3×10⁵ packets: M101ULS NS6sw, NGC55 NS6sw, HolmII NS6sw.
+  - Code: frozen v1p07 worktree bc0e790; output mc_runs/mc_e6; niced, 1 thread each, under cpu_governor.py (SHORT_S 120), alongside the 31.8° stage-1 node (Note 220).
+- Next: coverage check (g_in ≥ 300, g_out ≥ 100 per class 32–34 cell). Pass → 30 runs at the other 5 nodes; fail → P07* stops and reports.
+- No 84.3° runs; the header stays a candidate.
