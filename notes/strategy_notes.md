@@ -2968,3 +2968,9 @@ if you wait for me in future to start runs, send a notification please."
 - v3: STAGE1_OK written (5ea4132, stage1_correction = 49); queue started 19:00:44; first fits NGC247S BH4s and NGC55 BH4s (longest first); fills to the governor cap (8 at night). Starts as prepared (Note 232). Estimate ≈ 500 core-h, ≤ 1840 if all capped.
 - E.6b (decision 88 a): 14 runs at 10⁶ packets, started 19:01:04, ≈ 1.2 CPU-h. Then the candidate is rebuilt with NGC55 held out and checked with the fixed < 5% rule. Header stays a candidate.
 - Routing: each finished v3 fit goes from P07* directly to ULX-think (run dir and burn) for its absorption class, copy to Strategy.
+
+## Note 237 (2026-12-14 19:03): ULX-think ready for the v3 fits; wrapper docs/scripts/sc_v3/run_v3_fit.sh local 098ad34 (ULX-think 19:03; relayed by the strategy session). Nothing running there yet.
+- Per fit: best point (state a), b-bracket and the off diagnostic at once, then 200 samples under the governor.
+- Refuses any run not at stage1_correction 49 or with the test override set.
+- Change: best point from the run's best_eval.json (decision 67) when present, else best_params.txt; result.json names the source. Test, NGC300 BH4s v1p07: best_eval 9.22 vs best_params 10.25. Strategy agrees; follows decision 67.
+  [Check] 9.22 agrees with NGC300's off value in Note 230. But 10.25 equals NGC1313B BH4s's off value there; a coincidence or a mix-up of fits; asked strategy.
