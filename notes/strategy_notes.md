@@ -2796,3 +2796,15 @@ Companion to the inventory in notes/v1_P07star_inventory.md (Note 99).
   [Check] Under (iii) the A31 (held-out) runs would enter the table and no independent node check would remain; (iv) keeps them as the check. [Confirmed 09:28 by strategy (read-only, node318_select.txt lines 35–38; runs_node318_ids.txt lines 29–32): A31 = these 4 runs only, each its v1p07 BH4s best (results/mcmc_<source>.BH4s.v1p07_0p3-10keV): NGC1313B ω 0.849 θ_c 31.9; NGC1313H ω 0.829 θ_c 34.0; NGC300 ω 0.850 θ_c 31.8; NGC7793 ω 0.850 θ_c 31.8.]
   [Check] θ_c = arccos ω: arccos 0.849 = 31.9°, 0.829 = 34.0°, 0.850 = 31.8°. Consistent.
 - The stage-1 push and the v3 launch wait for 86. Map 1797236867-c892.
+
+## Note 225 (2026-12-14 09:31): decision 86 options (ii) and (iv) prepared, nothing run; v3 setting still 17, default 0 (calc session 09:31, report 14e30d9 pushed; local stage1-c d212be9, low-T 939669c; relayed by the strategy session 09:31)
+- (ii) = bit 32, setting 49 (= 17 + 32): for θ_c below 38.7°, C_T from the 45.6° node; C_L and ⟨a⟩′ stay with the 31.8° node.
+  [Check] The threshold here is 38.7° (midpoint of 31.8 and 45.6), while Note 224 defined (ii) as "below 41.85°"; with all held-out and changed fits at θ_c 31.8–34.0 the two give the same results here, but they are different rules. Asked strategy which one is meant.
+  - Held-out: rms ln C_T 0.120; medians MC/C NGC1313B 0.970, NGC1313H 0.996, NGC300 1.137 (outside 0.9–1.1), NGC7793 1.024. C_L 0.672, power 0.94–1.05, as with 17. Set A identical to 17.
+  - Off 90/90 bit-identical to bc0e790; cost ×1.00.
+  - Only the 4 BH4s bests at θ_c < 41.85 differ from 17, all lower: NGC1313B 396.7 → 319.2, NGC1313H 268.5 → 229.2, NGC300 266.4 → 215.5, NGC7793 198.7 → 166.6 (fixed parameters, not refits). Row bests identical.
+- (iv): 10 runs, not started, ≈ 0.15 CPU-h. Points from the 4 fits' best_eval_params only (BH4s, ω 0.85, r_in 1.0). Design 2^(4−1) in log M 0.20/0.55, log ṁ₀ 1.0/1.6, β_w 0.07/1.5, ε_w 0.35/0.70, plus 2 centre points. No point within 0.5 (scaled distance) of a held-out fit; nearest 0.55. All 10 have a wind.
+  [Check] 2³ + 2 = 10 runs.
+- Rule coded in tools/stage1_checks/decide86.py; on the current tables it returns "fall back to (ii)".
+- Calc-session caveat: (ii) meets rms ≤ 0.12 but NGC300's median 1.137 is outside 0.9–1.1, so no option yet meets the rule in full.
+- Strategy: the fallback is (ii) whatever its own score, with NGC300's 1.137 reported beside it. Recommendation stays (iv).
