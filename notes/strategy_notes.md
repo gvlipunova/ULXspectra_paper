@@ -2733,7 +2733,7 @@ Companion to the inventory in notes/v1_P07star_inventory.md (Note 99).
   - P07* pushes 76 commits (66 + 7 + 7a09525, 3ff857c, 42087ae; Note 213 option (a′)).
   - Dipole MC (E.6) starts now under the governor cap, pilot at 31.8° first; the header stays a candidate.
   - The v3 refits wait for the final stage-1 commit, its checks and a push approval.
-- Notes push: origin/main still 5011f12 at 09:06 (ls-remote). The author's line names both routes and runs neither; this session retries the approved push (origin..82e64d7, Notes only) once through its own permission check; if refused, stop and report.
+- Notes push: origin/main still 5011f12 at 09:06 (ls-remote). The author's line names both routes and runs neither; this session retries the approved push (origin..82e64d7, Notes only) once through its own permission check; if refused, stop and report. [Refused 09:08; refused again 09:39. Pushed by the author from a muses01 terminal: origin/main = 82e64d7 (fetch 14:52; strategy ls-remote 14:52 agrees; plan D.6, map 14:53). Notes 205–227 (5725bb3..54f54ea) stay local, no approval.]
 - Dispatched 09:07: calc session (node + final code + checks), P07* (push + dipole MC), ULX-think (83 (c), wait).
 
 ## Note 220 (2026-12-14 09:09): 83 (ii) renumbered as decision 85; 31.8° stage-1 node launched at 09:08 (strategy session 09:09, relaying the calc session 09:09)
