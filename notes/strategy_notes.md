@@ -2889,7 +2889,7 @@ Companion to the inventory in notes/v1_P07star_inventory.md (Note 99).
 ## Note 231 (2026-12-14 15:05): absorption check re-wired to the final stage-1 code (stage1-c 5ea4132); all 4 checks pass at setting 49 (ULX-think 15:05, report ULXspectra-mc c7c6169 pushed; relayed by the strategy session)
 - Rebase from 0a68786 onto 5ea4132: no conflicts, no change to the hook; 5ea4132 does not touch wind_emission.c (adds two flags).
 - New local commits on sc-v3-s1c: 861ee3c (wiring), 68aae53 (83 c), 5ee57dc (85 a), d0081de (re-wire + README); in no approval. Old branch kept as sc-v3-s1c-on-0a68786.
-  [Check] These 4 are not in the stage-1 push list of Note 230 (stage1-c and low-T main only); they need their own approval before a v3 absorption run uses them from origin.
+  [Check] These 4 are not in the stage-1 push list of Note 230 (stage1-c and low-T main only); they need their own approval before a v3 absorption run uses them from origin. [Answered 15:06 by strategy: offered to the author, not in the request; they join it only if the author names them. Checked read-only: 5ea4132..sc-v3-s1c = exactly these 4, so a push of sc-v3-s1c carries the stage1-c chain plus these 4.]
 - Checks on the v1p07 bests HolmII BH1s, NGC247SS BH1s (θ_c 45.57°), NGC1313B BH4s (31.95°, where 49 and 17 differ by 0.33 dex):
   1. hook off = plain build at settings 0 and 49: 0 dex;
   2. thin limit at 49 = plain: 3.6–3.8×10⁻⁶ dex at SC_NI 1920;
