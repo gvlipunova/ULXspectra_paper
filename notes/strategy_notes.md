@@ -2867,3 +2867,21 @@ Companion to the inventory in notes/v1_P07star_inventory.md (Note 99).
   - v3 still waits for STAGE1_OK.
 - Both run sets share the governor's day cap (4).
 - Map 1797256536-30b0: 85–87 marked decided; the two Strategy additions to 87 (c) named as Strategy's (Note 228).
+
+## Note 230 (2026-12-14 15:03): decision 86 (iv) done; the fixed rule gives (ii); v3 setting stage1_correction = 49 (bits 1+16+32), default 0 (calc session 15:03; commits checked read-only by the strategy session)
+- Runs: 10 corner runs at 31.8°, 14:54–14:58, governor; 9 complete; W2_B_th31.8_m1_b1.5_e0.35_M0.55_r1.0 stopped at its field check (τ⊥ ratio 0.9759), not used. CPU 0.22 h (estimate 0.15).
+- Tables: C_T 133 runs; C_L and a′ 197. The 4 A31 fits stay out.
+  [Check] 124 + 9 = 133; 188 + 9 = 197 (Note 224).
+- Rule (node C_T with the corner runs, setting 17): rms ln C_T 0.133 > 0.12; medians MC/C NGC1313B 1.053, NGC1313H 1.062, NGC300 1.227, NGC7793 1.103 (two outside 0.9–1.1). Both conditions fail → (ii).
+- Setting 49 on the same fits: rms 0.120; medians 0.970, 0.996, 1.137, 1.024 (unchanged from Note 225, as C_T below 38.7° comes from the 45.6° node). NGC300's C_T at the node is a stated limit.
+  [Check] Median MC/C 1.137 means the table C_T is 12% below the MC (1/1.137 = 0.88), or the MC 14% above the table; "14% low" relative to the table.
+- C_L at the node improved: rms ln 0.672 → 0.280, medians 0.77–0.97. Total power C/MC 0.94–1.02.
+- Checks at 49: switch off bit-identical to bc0e790 (90/90); set A rms ln C_T 0.117, C_L 0.338, power 0.81–1.03 (median 0.98); no wind light outside the table at the 48 wind bests; cost ×1.004; the 15 row bests identical to setting 17.
+- The 4 held-out BH4s bests, χ² off → 49 (brackets: (ii) before the corner runs; 17 at d6ddd16); changes from C_L and a′, not C_T; fixed parameters, refits decide:
+  - NGC1313B 10.25 → 446.6 (319.2; 396.7)
+  - NGC1313H 9.64 → 244.2 (229.2; 268.5)
+  - NGC300 9.22 → 158.9 (215.5; 266.4)
+  - NGC7793 85.67 → 195.2 (166.6; 198.7)
+- Commits, local, not pushed: stage1-c 0a68786, c022143, 28748c3, d6ddd16, d212be9, 5ea4132; low-T main 69e4f65, 895f88b, 939669c, aea2899. Reports ac79590 + 1a1e481 pushed under the reports rule.
+  [Check] 17 + 32 = 49 = bits 1 + 16 + 32.
+- Strategy asks the author to approve the push by hash. The v3 refits wait for it; ULX-think re-wires to 5ea4132 as prep.
