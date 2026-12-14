@@ -2898,3 +2898,11 @@ Companion to the inventory in notes/v1_P07star_inventory.md (Note 99).
   [Check] Check 4 is the energy-equivalence of decision 85 (a): T_used = w^¼·T_col.
 - Driver smoke test: state a with the b bracket at 49, 6 s (NGC1313B BH4s; not a v3 result).
 - No v3 absorption run before the push approval and the v3 refits. Nothing running.
+
+## Note 232 (2026-12-14 15:06): v3 refits prepared at setting 49 on 5ea4132, not started; launcher refuses without STAGE1_OK, which follows the author's push approval (P07* 15:06, report d4dd9dc pushed, local 1b1a385 (README, e6_fill_share.py) not pushed; relayed by the strategy session)
+- Setup: worktree ULXspectra-v3, detached at 5ea4132, library built. ULX.conf = v1p07 copy + `stage1_correction = 49`; the author's ULX.conf untouched. 90 fits, longest first.
+- Starts: prescan 5000 draws → best 200 walkers, seed saved, no --init-from.
+- Pool (decision 63): previous P07* bests + v1p07 pool points, re-evaluated at 49. Windless fits unchanged; windy bests move a lot at their old points (NGC247S BH4s 0.169 → 325; NGC247SS BH1s 485 → 1120).
+  [Check] NGC247S BH4s 0.169 → 325 agrees with Note 218 (setting 17). NGC247SS BH1s 485 is not the 0.3–1.7 row best (1.113, → 83.6 under 17 in Note 218); presumably the 0.3–10 keV BH1s fit; band not stated; asked strategy.
+- CPU ≈ 500 core-h, ≈ 3.5 days under the governor; upper bound ≈ 1840 core-h if all 90 reach the 15000-step cap. More caps than in v1p07 possible, as the windy fits start far from their old bests.
+  [Check] 500 core-h / 84 h ≈ 6 cores on average, between the day cap 4 and the night cap 8.
