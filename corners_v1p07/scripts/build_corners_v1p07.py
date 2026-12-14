@@ -1,0 +1,154 @@
+"""Separate document: corner plots with chi2 of the v1p07 refits (author 2026-12-14, "remake for the version-1
+refits figures with corners to show chi2 values"). Same structure as corners_v1 (build_corners_v1.py,
+ULXspectra-mc 88dedfc).
+
+Step 1 (run_all_v1p07.sh -> corners_chi2_v1p07.py): per fit, the four corners into REPLOT_DIR/RUN/.
+Step 2 (this script): copies them to OUT_DIR/figures/, writes OUT_DIR/corners_v1p07.tex and compiles it.
+The fits are those of the manifest: by default (manifest_v1p07.py without --all) the 15 row bests, the lowest
+best_eval per source and band (author 2026-12-14 ~20:47: "I meant only the 15 best fits"); with a --all manifest,
+the 15 row bests first, then the other fits by source.
+
+    python3 build_corners_v1p07.py MANIFEST.json REPLOT_DIR OUT_DIR
+"""
+import os, sys, json, shutil, subprocess
+
+MAN, REPLOT, OUT = sys.argv[1], sys.argv[2], sys.argv[3]
+M = json.load(open(MAN))
+PRE = {"BH1s": 0, "BH4s": 1, "NS6sn": 2, "NS6sw": 3, "NS7sn": 4, "NS7sw": 5}
+key = lambda e: (e["source"], e["band"] != "0.3-10 keV", PRE.get(e["preset"], 9), e["tag"])
+rowbest = sorted([e for e in M if e["row_best"]], key=key)
+others = sorted([e for e in M if not e["row_best"]], key=key)
+KINDS = [
+    ("sampled_free_params", "Sampled free parameters, as sampled (logarithms where the prior is flat in the logarithm)."),
+    ("physical_params", "The same samples in physical (linear) units."),
+    ("requested_2a", "Derived geometry: mass, accretion rate, the fraction of it lost to the wind, disc radii, launch "
+                     "and spherization radii, inner and outer wind photosphere, wind opening, magnetospheric "
+                     "parameter and inclination (only quantities that vary are shown)."),
+    ("requested_2b", "Derived emission: the wind temperature correction factor, the isotropic wind-to-disc "
+                     "luminosity ratio and the maximum disc, wind and funnel-wall temperatures (only quantities "
+                     "that vary are shown)."),
+]
+
+
+def tex(s):
+    s = str(s).replace("_", r"\_").replace("%", r"\%").replace("&", r"\&")
+    for a, b in (("→", r"$\to$"), ("−", "$-$"), ("μ", r"$\mu$"), ("τ", r"$\tau$"), ("<", r"$<$"), ("χ²", r"$\chi^2$")):
+        s = s.replace(a, b)
+    return s
+
+
+def lab(e):
+    return f"{e['source']} {e['preset']}" + (" (0.3--1.7 keV)" if "1p7" in e["tag"] else "")
+
+
+os.makedirs(os.path.join(OUT, "figures"), exist_ok=True)
+rows, secs, notdrawn, nd_lab, nfig = [], [], [], [], 0
+for part, L in (("Row bests", rowbest), ("Other fits", others)):
+    if not L:
+        continue
+    secs.append(f"\\clearpage\n\\part*{{{part}}}\n\\addcontentsline{{toc}}{{part}}{{{part}}}\n")
+    rows.append(f"\\midrule\n\\multicolumn{{7}}{{l}}{{\\emph{{{part}}}}}\\\\")
+    for e in L:
+        r = e["run"]; lg = json.load(open(os.path.join(REPLOT, r, "log.json")))
+        made = {m["file"]: m for m in lg["made"]}
+        fl = "; ".join(e["flags"]) or "--"
+        rows.append(f"{tex(lab(e))} & {tex(e['tag'])} & {e['best_eval']:.3f} & {e['dof']} & {e['N_over_tau']:.1f} & "
+                    f"{tex(fl)} & \\pageref{{fig:{r}:1}} \\\\")
+        s = [f"\\clearpage\n\\section*{{{tex(lab(e))}}}\n\\addcontentsline{{toc}}{{section}}{{{tex(lab(e))}"
+             f"{' (row best)' if e['row_best'] else ''}}}\n"
+             f"\\noindent Run \\texttt{{{tex(e['tag'])}}} ({tex(e['group'])}), fitted {tex(e['band'])}"
+             f"{'; row best for ' + tex(e['row']) if e['row_best'] else ''}. Best $\\chi^2$ (best\\_eval) = "
+             f"{e['best_eval']:.3f}, dof = {e['dof']} ({e['n_E']} SED points $-$ {e['k']} free parameters); "
+             f"N/$\\tau$ = {e['N_over_tau']:.1f} ({tex(e['N_tau_note'])}); samples: {tex(lg['burn'])}, {lg['n_samples']}."
+             + (f" Flags: {tex(fl)}." if e["flags"] else "") + "\n"]
+        mlabs = [("", "")] if not e.get("by_mode") else [(".modeB", "mode B (the best mode)"), (".modeA", "mode A")]
+        k = 0
+        for suf, mlab in mlabs:
+            for kind, cap in KINDS:
+                fn = f"corner_{kind}{suf}.pdf"
+                if fn not in made:
+                    why = [x for x in lg["not_drawn"] if x.startswith(kind + suf) or x.startswith(kind + (" " + mlab if mlab else ""))]
+                    notdrawn.append(f"{r} {kind}{suf}: {why[0] if why else 'not made'}")
+                    nd_lab.append(tex(lab(e)) + (f" ({tex(mlab)})" if mlab else ""))
+                    s.append(f"\n\\noindent\\emph{{No {tex(kind.replace('requested_2a', 'geometry').replace('requested_2b', 'emission'))} "
+                             f"corner{' for ' + tex(mlab) if mlab else ''}: fewer than two of its quantities are defined and vary"
+                             f"{' (the wind quantities are undefined in every sample: no wind photosphere)' if kind == 'requested_2b' else ''}.}}\n")
+                    continue
+                k += 1; nfig += 1
+                dst = f"figures/{r}.{kind}{suf}.pdf"
+                shutil.copy2(os.path.join(REPLOT, r, fn), os.path.join(OUT, dst))
+                brk = "\\clearpage" if k > 1 else ""
+                s.append(f"""{brk}
+\\begin{{figure}}[h!]\\centering
+\\includegraphics[width=\\textwidth,height=0.82\\textheight,keepaspectratio]{{{dst}}}
+\\caption{{{tex(lab(e))}{', ' + tex(mlab) if mlab else ''}. {cap} Colour: $\\Delta\\chi^2$ relative to the best
+$\\chi^2$ {e['best_eval']:.3f} (absolute $\\chi^2$ on the left of the bar); red star and lines: the best\\_eval point.}}
+\\label{{fig:{r}:{k}}}
+\\end{{figure}}
+""")
+        secs.append("".join(s))
+
+ND = (f"{len(nd_lab)} emission corner{'s' if len(nd_lab) != 1 else ''}: " + ", ".join(nd_lab)) if nd_lab else "none"
+doc = r"""\documentclass[a4paper,10pt]{article}
+\usepackage[margin=1.5cm]{geometry}
+\usepackage{graphicx,booktabs,longtable}
+\usepackage[hidelinks]{hyperref}
+\usepackage[T1]{fontenc}
+\title{Corner plots with $\chi^2$ of the version-1 refits (v1p07)\\\large companion to the paper}
+\date{fits and best $\chi^2$: v1p07 results table (ULXspectra p07-star, docs/v1p07/results.md, decisions 67--81)}
+\begin{document}
+\maketitle
+\noindent
+""" + (r"""All 90 fits of the v1p07 results table: the 71 v1p07 runs and the 19 C44-round NS runs it reuses. The 15 row bests
+(the lowest best $\chi^2$ per source and band) come first, then the other fits by source.""" if others else
+r"""The 15 row bests of the v1p07 results table: for each source and band, the fit with the lowest best $\chi^2$
+(""" + str(sum(1 for e in M if "c44" in e["tag"])) + r""" of them are C44-round NS runs that the table reuses).""") + r""" For each fit the four
+corners of the corners\_v1 document (\texttt{psrcs/corners\_tools.py} quantities): the sampled free parameters, the
+same in physical units, and two sets of derived quantities, geometry and emission.
+
+\begin{itemize}
+\item Every corner shows $\chi^2$: each sample (a random subset of up to 3000 per corner) is coloured by
+$\Delta\chi^2 = \chi^2 - \chi^2_{\rm best}$, in ten levels up to the 95th percentile of the samples; the colour bar
+gives $\Delta\chi^2$ on its right and the absolute $\chi^2$ on its left. $\chi^2_{\rm best}$ is best\_eval of the
+results table (decision 67: the lowest $\chi^2$ evaluated anywhere in the run), marked by the red star and lines.
+For the derived corners its quantities come from one model evaluation at its parameters under the run's own settings
+(code bc0e790), which reproduces best\_eval in every fit.
+\item Black: contours and histograms of all the samples; dashed lines and titles: the 16th, 50th and 84th
+percentiles.
+\item Titles: best $\chi^2$, dof = fitted SED points $-$ free parameters, N/$\tau$ and the flags of the results table:
+capped (15000 steps), non-stationary, $\mu < 0.14$ caveat (decision 76)""" + (", NGC5408 NS6sw by mode (decision 80)"
+if any(e.get("by_mode") for e in M) else "") + r""".
+\item Samples as in the results table: the production chain after the run's burn-in, thinned by $\tau_{\max}/2$
+(the stored archive, or the full chain thinned the same way). Capped runs and HolmII BH1s: the decision 79 (a1)
+half-chain burn, samples from step 7500 on; N/$\tau$ is then that of the second half.
+""" + (r"""\item NGC5408 NS6sw (decision 80 a): two modes that do not mix; one set of corners per mode (mode B, the best:
+$\log x_{\rm launch} > 2.2$; mode A: below).
+""" if any(e.get("by_mode") for e in M) else "") + r"""\item Quantities undefined in every sample (the wind quantities of a fit without a wind photosphere) are left out,
+as in corners\_v1. Quantities undefined in more than 5\% of the samples (e.g.\ the wind photosphere radii where part
+of the posterior has none) are also left out and named in the title, with the share; the few samples in which a
+shown quantity is still undefined are left out and counted in the title. A corner with fewer than two quantities
+left that vary is not drawn (""" + ND + r""").
+\item $\chi^2$ uses one $\sigma = 0.08$~dex for every SED point, so it measures the rms log deviation and is not by
+itself a goodness of fit.
+\end{itemize}
+
+{\small
+\begin{longtable}{lllrrp{6.2cm}r}
+\toprule
+Fit & run & best $\chi^2$ & dof & N/$\tau$ & flags & page\\
+""" + "\n".join(rows) + r"""
+\bottomrule
+\end{longtable}}
+
+\tableofcontents
+""" + "\n".join(secs) + r"""
+\end{document}
+"""
+open(os.path.join(OUT, "corners_v1p07.tex"), "w").write(doc)
+for _ in range(3):
+    p = subprocess.run(["pdflatex", "-interaction=nonstopmode", "corners_v1p07.tex"], cwd=OUT, capture_output=True, text=True)
+print("pdflatex exit", p.returncode, os.path.join(OUT, "corners_v1p07.pdf"), "figures", nfig)
+print("not drawn:", notdrawn or "none")
+for x in ("aux", "log", "toc", "out"):
+    if p.returncode == 0 and os.path.exists(os.path.join(OUT, f"corners_v1p07.{x}")):
+        os.remove(os.path.join(OUT, f"corners_v1p07.{x}"))
