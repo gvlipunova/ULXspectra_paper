@@ -2766,7 +2766,7 @@ Companion to the inventory in notes/v1_P07star_inventory.md (Note 99).
 - Next: coverage check (g_in ≥ 300, g_out ≥ 100 per class 32–34 cell). Pass → 30 runs at the other 5 nodes; fail → P07* stops and reports.
 - No 84.3° runs; the header stays a candidate.
 
-## Note 223 (2026-12-14 09:15): 31.8° node costs ≈ 0.7–1 CPU-h, not 2.6–3; the earlier figure was wall time (calc session 09:15; relayed by the strategy session 09:15)
+## Note 223 (2026-12-14 09:14 [Corrected from 09:15 by strategy]): 31.8° node costs ≈ 0.7–1 CPU-h, not 2.6–3; the earlier figure was wall time (calc session 09:15; relayed by the strategy session 09:15)
 - Strategy flagged at 09:13 that the "~2 h" clone (W_D_B_m3.0_b3.0_e0.99) finished in ~2 min. Clone (31.8°) vs the 45.6° original:
   - packets 500000 vs 500000; out/captured 499952/48 vs 499996/4; unfinished 0 in both;
   - walk iterations 3629 vs 3422; scatterings per packet 135 vs 117;
@@ -2779,3 +2779,19 @@ Companion to the inventory in notes/v1_P07star_inventory.md (Note 99).
   [Check] 32 × 1–2 min = 0.53–1.07 CPU-h; the stated 0.7–1 is the middle of that; the measured figure is to follow.
 - At ≈ 1 CPU-h the cost condition of strategy's 23:08 rule holds again; only "row bests below 41.85°" fails. Decision 82 is taken either way.
 - 10 of 32 runs exited 0 by 09:13. Export only after all 32 are checked (fates, energy, every ring). Map 09:15.
+
+## Note 224 (2026-12-14 09:28): final v3 stage-1 code built (stage1-c d6ddd16, local, switch 17); 31.8° node done (0.91 CPU-h); new DECISION 86: C_T at the node (calc session 09:27, report 59ab082 pushed; relayed by the strategy session 09:28)
+- Local commits: stage1-c 0a68786, c022143, 28748c3, d6ddd16 on bc0e790 (no origin/stage1-c yet); low-T paper repo 69e4f65 and 895f88b (node tallies + README).
+- Node: 32 runs 09:08–09:22 under the governor (paused once 09:10:33–09:11:33); 31 complete (energy 1.00000, every ring tallied); clone W_V_B_m1.0_b0.06_e0.12 stopped at its field check (τ⊥ ratio 0.9795), not used. 0.91 CPU-h (Note 223 estimate 0.7–1 ✓).
+- At the same parameters the narrower funnel lowers C_T by a median 0.077 in ln.
+- Tables: C_T 124 runs; C_L and run-level a′ 188. θ_c from 24.9°; ψ to 2.02. No v1p07 best has wind light at ψ > 1.54.
+  [Check] 161 (Note 218) + 27 usable clones (28 − 1 stopped; the 4 held-out stay out) = 188.
+- Checks at d6ddd16: off bit-identical to bc0e790 (90/90); set A unchanged (rms ln C_T 0.117, C_L 0.338; power 0.81–1.03); node held-out (4 BH4s bests at θ_c 31.8–34.0): power 0.94–1.05, rms ln C_L 0.67, rms ln C_T 0.168 (medians MC/C 1.07–1.27); no wind light outside the table at any of the 90 bests; C_T fallback in 3; cost ×1.00.
+- Δχ² preview (switch 17, fixed parameters, not refits): the 15 row bests as pre-node (Note 218; NGC1313H NS6sw 0.565 → 0.566). Only 4 of the 90 bests change with the node, all BH4s, none a row best: NGC1313B 249 → 397, NGC1313H 92 → 268, NGC300 201 → 266, NGC7793 145 → 199.
+- DECISION 86 (plan E.42): C_T at the node. With the old clamp to 45.6° the 4 held-out fits give rms ln C_T 0.120 (medians 0.97–1.14), better than with the node (0.168, 1.07–1.27).
+  - (i) keep d6ddd16;
+  - (ii) C_T from 45.6° below 41.85°;
+  - (iii) add the A31 runs to the node;
+  - (iv) 8–12 runs in the fits' corner (ṁ₀ 0.8–1.7, r_in ≈ 1, low M), ≈ 0.2–0.4 CPU-h, A31 kept as the check; adopt if held-out rms ≤ 0.12 and medians within 0.9–1.1, else (ii). Strategy recommends (iv).
+  [Check] Under (iii) the A31 (held-out) runs would enter the table and no independent node check would remain; (iv) keeps them as the check.
+- The stage-1 push and the v3 launch wait for 86. Map 1797236867-c892.
