@@ -2998,3 +2998,12 @@ if you wait for me in future to start runs, send a notification please."
 - Calc session (asked 20:48), in its own clone: new commit on 402e838 removing the other 75 fits' figures and limiting tex, README and manifest to the 15; scripts kept (15 default, all 90 an option); rebuild PDF; check origin/main still 402e838 and the range touches only corners_v1p07/; plain fast-forward push, no force-push.
 - The 25.6 MB of 402e838 stays in the history; removing it would need a force-push of main, the author's call; offered, not done.
 - This checkout: the new head replaces 402e838 as the rebase target for Notes 205+, only when the author approves a push. No rebase now.
+
+## Note 240 (2026-12-14 20:51): corners repushed with the 15 row bests only: ULXspectra_paper origin/main = 0bc4422, fast-forward from 402e838 (calc session 20:51, reports d5b8ddc pushed; strategy ls-remote 20:51; relayed by the strategy session)
+- 272 figures removed; the 58 kept byte-identical to 402e838. corners_v1p07/ 65 files, 5.07 MB. tex, README and manifest cover the 15 fits.
+  [Check] This checkout (fetch 20:51): origin/main 0bc4422; 402e838..0bc4422 one commit, 0 paths outside corners_v1p07/; corners_v1p07/ 65 files, 58 PDFs. 330 − 58 = 272.
+- manifest_v1p07.py writes the row bests by default, all 90 with --all; --all output byte-identical to the 402e838 manifest.
+- Rebuilt PDF 61 pages, 5.0 MB (gitignored). CPU ≈ 3 s.
+- Deviation within the 15 (Note 238): wind-photosphere radii and the 4 wind emission quantities left out where the share of samples with no wind photosphere is > 5%: HolmII BH1s 52%, NGC300 NS6sw 19%, NGC247S BH4s 16%, NGC5408 BH4s 14%, NGC6946 BH4s 12%, NGC55 BH4s 8%. Below 5% the samples are dropped: NGC1313H NS6sw 3.1%, NGC7793 NS7sw 0.3%.
+- The 25.6 MB of 402e838 stays in the history; force-push only on the author's word.
+- Rebase target for Notes 205+ now 0bc4422, only when the author approves a push.
