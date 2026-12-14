@@ -2720,7 +2720,7 @@ Companion to the inventory in notes/v1_P07star_inventory.md (Note 99).
 - Row bests, off → bits 17 (fixed-parameter values, not refits): HolmII BH1s 0.20 → 0.47; M101ULS BH4s 74 → 401; M51ULS NS6sw 73 → 266; M81ULS BH4s 0.23 → 11.4; NGC247S BH4s 0.17 → 325; NGC247SS 0.3–10 BH4s 220 → 314; NGC247SS 0.3–1.7 BH1s 1.11 → 83.6; NGC5408 BH4s 1.24 → 1.14; NGC55 BH4s 1.14 → 504; NGC6946 BH4s 4.62 → 4.21; NGC7793 NS7sw 0.66 → 36.9. HolmIX, NGC1313B and NGC300 unchanged (confirmed); NGC1313H not restated (Note 215: +0.001 under bits 1 and 1+2).
 - Re-check: still bit-identical to bc0e790 with the switch off (90/90).
 - Strategy recommends (b) for decision 84.
-- Decision 82: the 31.8° node is prepared, not started: 28 BH4s runs at ω 0.85 (θ_c 31.79°) plus 4 held-out runs (the v1p07 BH4s bests of NGC1313B, NGC1313H, NGC300, NGC7793). COST CORRECTED: ≈ 2.6–3 CPU-h, about 2 h wall (the earlier 1–1.6 missed one run that took 1.83 h). Above the "≤ ~2 CPU-h" of strategy's 23:08 rule, so now neither condition of that rule holds; strategy still recommends (a), as small against the ≈ 500 core-h refit round.
+- Decision 82: the 31.8° node is prepared, not started: 28 BH4s runs at ω 0.85 (θ_c 31.79°) plus 4 held-out runs (the v1p07 BH4s bests of NGC1313B, NGC1313H, NGC300, NGC7793). COST CORRECTED: ≈ 2.6–3 CPU-h, about 2 h wall (the earlier 1–1.6 missed one run that took 1.83 h). [Corrected 2026-12-14 09:15 (Note 223): the 1.83 h was wall time of a paused run; actual node cost ≈ 0.7–1 CPU-h.] Above the "≤ ~2 CPU-h" of strategy's 23:08 rule, so now neither condition of that rule holds; strategy still recommends (a), as small against the ≈ 500 core-h refit round.
   [Check] Why a commit in the low-T paper repo (69e4f65) for this stage-1 work is not stated; asked strategy. [Answered 23:30, strategy read-only: 69e4f65 holds only the decision 82 prep (run list and launcher, NOT started): 5 files under surface_tally/stage1/ (node318_select.py/.txt, runs_node318.json with 28 BH4s clones + 4 held-out, runs_node318_ids.txt, node318_launch.sh), 687 lines, no data. It is in the low-T paper repo because the stage-1 table's MC runs and data live there (as in 2a7cfa0, decision 68); the C code is in ULXspectra-s1c. Only commit above origin/main there; local, in no push approval. Decision 82: strategy agrees (a) departs from its 23:08 rule on both counts; the map card now says so.]
 - Plan and map updated (map 23:29).
 
@@ -2739,7 +2739,7 @@ Companion to the inventory in notes/v1_P07star_inventory.md (Note 99).
 ## Note 220 (2026-12-14 09:09): 83 (ii) renumbered as decision 85; 31.8° stage-1 node launched at 09:08 (strategy session 09:09, relaying the calc session 09:09)
 - Decision 85 (was 83 (ii)): gas temperature of a thermalized stage-1 ring in S-c. Strategy recommends (a), keep the energy-equivalent T_used as wired, until the author answers. Plan E.41; map 1797235755-d0b4.
 - Notes push: strategy told the author only their own "!" command remains (Note 219 retry refused).
-- Decision 82 (a) running: 31.8° node launched 09:08, 32 runs (28 BH4s + 4 held-out) under the governor (SHORT_S=120, day cap 4, 4 at a time), longest first; ≈ 2.6–3 CPU-h, ~2 h wall.
+- Decision 82 (a) running: 31.8° node launched 09:08, 32 runs (28 BH4s + 4 held-out) under the governor (SHORT_S=120, day cap 4, 4 at a time), longest first; ≈ 2.6–3 CPU-h, ~2 h wall. [Corrected 09:15 (Note 223): ≈ 0.7–1 CPU-h; the clone of the "~2 h" run finished in ~2 min.]
   [Check] Wall time is set by the longest run (1.83 h, Note 218), not by 2.6–3 CPU-h / 4 ≈ 0.7 h; consistent with ~2 h.
 - Field check at θ_c 31.79°: τ⊥ C/python 0.9986–1.0001.
 - The node's wind reaches ψ 2.02, so the stage-1 table also extends beyond its former ψ 1.54.
@@ -2765,3 +2765,17 @@ Companion to the inventory in notes/v1_P07star_inventory.md (Note 99).
   - Code: frozen v1p07 worktree bc0e790; output mc_runs/mc_e6; niced, 1 thread each, under cpu_governor.py (SHORT_S 120), alongside the 31.8° stage-1 node (Note 220).
 - Next: coverage check (g_in ≥ 300, g_out ≥ 100 per class 32–34 cell). Pass → 30 runs at the other 5 nodes; fail → P07* stops and reports.
 - No 84.3° runs; the header stays a candidate.
+
+## Note 223 (2026-12-14 09:15): 31.8° node costs ≈ 0.7–1 CPU-h, not 2.6–3; the earlier figure was wall time (calc session 09:15; relayed by the strategy session 09:15)
+- Strategy flagged at 09:13 that the "~2 h" clone (W_D_B_m3.0_b3.0_e0.99) finished in ~2 min. Clone (31.8°) vs the 45.6° original:
+  - packets 500000 vs 500000; out/captured 499952/48 vs 499996/4; unfinished 0 in both;
+  - walk iterations 3629 vs 3422; scatterings per packet 135 vs 117;
+  - wind rings 60 vs 56 of 122, all with C_T;
+  - τ⊥ 1.0–20.3 vs 1.0–19.4; ψ max 2.02 vs 1.51;
+  - power to the gas 0.233 vs 0.197.
+- Clone checks: energy 0.767 + 0.233 = 1.00000; launched vs L_disc_under_wind 1.0024; no packet cap in the code.
+- Cause: the original's 6572 s was wall time; 1.9 s per iteration then vs 0.035 s now, so it was paused or crowded under the governor on 11 Dec. The 45.6° node's "2.47 CPU-h" was also wall time.
+  [Check] 3629 × 0.035 s = 127 s ≈ 2 min; 3422 × 1.9 s = 6502 s ≈ 6572 s. Consistent.
+  [Check] 32 × 1–2 min = 0.53–1.07 CPU-h; the stated 0.7–1 is the middle of that; the measured figure is to follow.
+- At ≈ 1 CPU-h the cost condition of strategy's 23:08 rule holds again; only "row bests below 41.85°" fails. Decision 82 is taken either way.
+- 10 of 32 runs exited 0 by 09:13. Export only after all 32 are checked (fates, energy, every ring). Map 09:15.
