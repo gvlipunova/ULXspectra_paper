@@ -2984,7 +2984,7 @@ if you wait for me in future to start runs, send a notification please."
   - Burn as in the results table: the decision 79 half-chain for capped runs and HolmII BH1s.
   - NGC5408 NS6sw drawn by mode (decision 80).
 - Not drawn: 34 emission corners with fewer than 2 varying defined quantities (28 windless NS fits, NGC6946 NS7sw, HolmIX BH1s and BH4s, NGC7793 BH1s).
-  [Check] 90 × 4 − 34 = 326; + 4 for NGC5408 NS6sw's second mode = 330 (presumed; not stated).
+  [Check] 90 × 4 − 34 = 326; + 4 for NGC5408 NS6sw's second mode = 330 (presumed; not stated). [Confirmed 19:16 by strategy (git ls-tree 402e838): NGC5408 NS6sw has 8 figures, 4 corners for mode B and 4 for mode A (decision 80); 90 × 4 − 34 + 4 = 330. Sizes: 25.9 MB = all 338 files; 25.6 MB = the 330 PDFs. No rebase now; only when the author approves a push.]
 - Deviation from corners_v1, flagged to the author: wind-photosphere quantities undefined in > 5% of a fit's samples are left out of that fit's derived corners and named in its title with their share (15 fits, 7–99%), instead of dropping those samples.
 - CPU ≈ 0.24 CPU-h.
 - This checkout: Notes 205+ sit on 82e64d7 and need a rebase onto 402e838 before any later push; they remain unapproved. Strategy ran `git fetch` (refs only) here at 19:14; no working-tree or branch change.
