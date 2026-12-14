@@ -2926,4 +2926,4 @@ Companion to the inventory in notes/v1_P07star_inventory.md (Note 99).
   - (b) keep the fill rule; flag each ω-free NS fit with its empty-cell share.
   - (c) decide when the ω-free preset is built.
   - Strategy recommends (a). The v3 refits are not affected.
-  [Check] HolmII NS6sw has the largest empty-cell share (27.0%) but is not among the geometries proposed in (a); asked strategy.
+  [Check] HolmII NS6sw has the largest empty-cell share (27.0%) but is not among the geometries proposed in (a); asked strategy. [Answered 15:20 by strategy: HolmII NS6sw is already one of the 6 run geometries at every node (its 6 cached runs, ω 0.85–0.2, checked); its best reaches the empty cells only through the lookup's τ/class smoothing, so more HolmII packets would not fill them. "HolmIX and NGC6946, ≈ 12 runs" was P07*'s example, not a fixed list: under (a) P07* chooses geometries from the empty-cell list only, which includes the cells HolmII's best reaches; ≈ 12–18 runs, ≈ 1–3 CPU-h; the 5% rule applies at every best, HolmII's included. Plan E.44 and map card 88 updated 15:20.]
