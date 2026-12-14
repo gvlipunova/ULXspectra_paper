@@ -2857,3 +2857,13 @@ Companion to the inventory in notes/v1_P07star_inventory.md (Note 99).
   [Check] The ≤ 5 CPU-h limit and "full-check numbers" (presumably fill_share.py's ν L_ν rather than Note 227's bolometric estimate) were not in the recommendation as relayed in Notes 226–227; asked strategy whether they are its additions. [Answered 14:55 by strategy: (1) the ≤ 5 CPU-h limit is an implementation detail added by Strategy at 14:54 when dispatching; the author's (c) had no cost limit; it only restricts what starts without asking, and strategy is telling the author, who may change or drop it. (2) "full-check numbers" was in the recommendation as posed (plan E.43, 09:33: "the full check's light-share numbers"); reading it as fill_share.py-style ν L_ν in 0.3–10 keV, not Note 227's bolometric × blackbody-fraction estimate, is Strategy's reading.]
   - NGC55 NS6sw stays held out. The table header stays a candidate until the ω-free preset.
 - No push now: Notes 205 onward stay local, no approval.
+
+## Note 229 (2026-12-14 14:56): decisions 85–87 work started; nothing finished (ULX-think 14:54, calc session 14:55, P07* 14:56; relayed by the strategy session)
+- ULX-think: 85 (a) recorded as a text change only: README, driver text and result.json "gas_temperature" cite 85 (a). Local 139030f on sc-v3-s1c; report ULXspectra-mc 135b9f5 pushed. Waits for the final stage-1 commit; nothing running.
+- Calc session: 86 (iv) started; the 10 node318b runs began 14:54 under the governor, 4 in parallel, each with its own field check. Next: tables, decide86.py, standard checks, local commits; then hashes, switch value, CPU time. No push.
+- P07*: dipole full set started 14:54 under the governor: 30 runs at ω 0.6, 0.5, 0.4, 0.3, 0.2 (0.85 done in the pilot); CPU per run from a 20 s sampler.
+  [Check] 5 nodes × 6 runs = 30; with 0.85, 6 nodes in all (Note 226).
+  - Next: coverage at all 6 nodes; fill_share-style ν L_ν shares at the 18 NS6 bests per node, from a scratch build with nothing installed; then the 5% rule and the pair list with CPU before any rerun; then held-out NGC55 and the ω 0.7 no-change check.
+  - v3 still waits for STAGE1_OK.
+- Both run sets share the governor's day cap (4).
+- Map 1797256536-30b0: 85–87 marked decided; the two Strategy additions to 87 (c) named as Strategy's (Note 228).
