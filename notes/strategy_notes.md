@@ -2745,3 +2745,11 @@ Companion to the inventory in notes/v1_P07star_inventory.md (Note 99).
 - The node's wind reaches ψ 2.02, so the stage-1 table also extends beyond its former ψ 1.54.
 - The 4 held-out runs stay out of the tables as the node's check (as set A).
 - v3 switch value: stage1_correction 17 (bits 1 + 16); default 0.
+
+## Note 221 (2026-12-14 09:10): decision 83 (c) set up in the absorption driver (ULX-think 09:09, report ULXspectra-mc ff99faa pushed, local b46a3a7 on sc-v3-s1c; relayed by the strategy session 09:10). Draft-code check, not a v3 result.
+- Default --state a: class from state a, at the best point + 200 samples, gs ± Doppler, 44 thresholds.
+- The same run evaluates state b at the best point, in the same result.json ("state_b_best"; summary lines labelled "b-bracket").
+- --state off stays a diagnostic.
+- Check (NGC247SS BH1s v1p07, draft stage-1 code): combined run = separate a and b runs (difference 0); best point in both states 6 s.
+- Decision 85: README states T_used as wired (SC_TGAS unset); result.json records it as "gas_temperature". Interim, pending the author's answer to 85.
+- Before any v3 run, ULX-think re-wires to the final stage-1 commit and repeats its four checks (Note 216). Nothing running.
