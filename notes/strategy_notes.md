@@ -2885,3 +2885,16 @@ Companion to the inventory in notes/v1_P07star_inventory.md (Note 99).
 - Commits, local, not pushed: stage1-c 0a68786, c022143, 28748c3, d6ddd16, d212be9, 5ea4132; low-T main 69e4f65, 895f88b, 939669c, aea2899. Reports ac79590 + 1a1e481 pushed under the reports rule.
   [Check] 17 + 32 = 49 = bits 1 + 16 + 32.
 - Strategy asks the author to approve the push by hash. The v3 refits wait for it; ULX-think re-wires to 5ea4132 as prep.
+
+## Note 231 (2026-12-14 15:05): absorption check re-wired to the final stage-1 code (stage1-c 5ea4132); all 4 checks pass at setting 49 (ULX-think 15:05, report ULXspectra-mc c7c6169 pushed; relayed by the strategy session)
+- Rebase from 0a68786 onto 5ea4132: no conflicts, no change to the hook; 5ea4132 does not touch wind_emission.c (adds two flags).
+- New local commits on sc-v3-s1c: 861ee3c (wiring), 68aae53 (83 c), 5ee57dc (85 a), d0081de (re-wire + README); in no approval. Old branch kept as sc-v3-s1c-on-0a68786.
+  [Check] These 4 are not in the stage-1 push list of Note 230 (stage1-c and low-T main only); they need their own approval before a v3 absorption run uses them from origin.
+- Checks on the v1p07 bests HolmII BH1s, NGC247SS BH1s (θ_c 45.57°), NGC1313B BH4s (31.95°, where 49 and 17 differ by 0.33 dex):
+  1. hook off = plain build at settings 0 and 49: 0 dex;
+  2. thin limit at 49 = plain: 3.6–3.8×10⁻⁶ dex at SC_NI 1920;
+  3. SC_S1OFF=1 at 49 = plain at 0: 0 dex;
+  4. ring-export C_T range = flags; w_eff·T_col⁴ = T_w⁴ to ≤ 2×10⁻⁵.
+  [Check] Check 4 is the energy-equivalence of decision 85 (a): T_used = w^¼·T_col.
+- Driver smoke test: state a with the b bracket at 49, 6 s (NGC1313B BH4s; not a v3 result).
+- No v3 absorption run before the push approval and the v3 refits. Nothing running.
