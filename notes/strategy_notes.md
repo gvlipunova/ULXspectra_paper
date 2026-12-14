@@ -2903,6 +2903,6 @@ Companion to the inventory in notes/v1_P07star_inventory.md (Note 99).
 - Setup: worktree ULXspectra-v3, detached at 5ea4132, library built. ULX.conf = v1p07 copy + `stage1_correction = 49`; the author's ULX.conf untouched. 90 fits, longest first.
 - Starts: prescan 5000 draws → best 200 walkers, seed saved, no --init-from.
 - Pool (decision 63): previous P07* bests + v1p07 pool points, re-evaluated at 49. Windless fits unchanged; windy bests move a lot at their old points (NGC247S BH4s 0.169 → 325; NGC247SS BH1s 485 → 1120).
-  [Check] NGC247S BH4s 0.169 → 325 agrees with Note 218 (setting 17). NGC247SS BH1s 485 is not the 0.3–1.7 row best (1.113, → 83.6 under 17 in Note 218); presumably the 0.3–10 keV BH1s fit; band not stated; asked strategy.
+  [Check] NGC247S BH4s 0.169 → 325 agrees with Note 218 (setting 17). NGC247SS BH1s 485 is not the 0.3–1.7 row best (1.113, → 83.6 under 17 in Note 218); presumably the 0.3–10 keV BH1s fit; band not stated; asked strategy. [Answered 15:07 by strategy: the 0.3–10 keV fit; v1p07 best 484.6; 1120 in P07*'s pool file NGC247SS.BH1s.v3_0p3-10keV.txt (checked read-only); the 0.3–1.7 keV fit has its own pool file.]
 - CPU ≈ 500 core-h, ≈ 3.5 days under the governor; upper bound ≈ 1840 core-h if all 90 reach the 15000-step cap. More caps than in v1p07 possible, as the windy fits start far from their old bests.
   [Check] 500 core-h / 84 h ≈ 6 cores on average, between the day cap 4 and the night cap 8.
