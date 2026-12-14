@@ -2927,3 +2927,20 @@ Companion to the inventory in notes/v1_P07star_inventory.md (Note 99).
   - (c) decide when the ω-free preset is built.
   - Strategy recommends (a). The v3 refits are not affected.
   [Check] HolmII NS6sw has the largest empty-cell share (27.0%) but is not among the geometries proposed in (a); asked strategy. [Answered 15:20 by strategy: HolmII NS6sw is already one of the 6 run geometries at every node (its 6 cached runs, ω 0.85–0.2, checked); its best reaches the empty cells only through the lookup's τ/class smoothing, so more HolmII packets would not fill them. "HolmIX and NGC6946, ≈ 12 runs" was P07*'s example, not a fixed list: under (a) P07* chooses geometries from the empty-cell list only, which includes the cells HolmII's best reaches; ≈ 12–18 runs, ≈ 1–3 CPU-h; the 5% rule applies at every best, HolmII's included. Plan E.44 and map card 88 updated 15:20.]
+
+## Note 234 (2026-12-14 15:29): decision 88 (a) prepared, not started: 14 MC runs at 10⁶ packets, ≈ 1.2 CPU-h (1–2), covering all 29 empty cells with ≥ 0.5% (P07* 15:29, report 020c9d7 pushed, run list local cf3ec2b; relayed by the strategy session)
+- Cells: each empty cell dropped singly for the 24 best/node pairs with ≥ 0.5%; singles add up to the totals.
+  - Largest, all class 33: 66.4° τ 1–3 21.2% (HolmIX); 31.8° τ 100–300 16.0% (HolmII); 31.8° τ 0.3–1 15.7% (HolmIX); 66.4° τ 300–1000 13.5% (HolmII); 78.5° τ 3–6 7.7%; 60.0° τ 1–3 6.1%.
+  - 27 of the 29 are τ neighbours of the bests' own cells, reached through lookup-14 interpolation.
+  [Check] Each single ≤ its fit's node total in Note 233 (HolmIX 66.4° 23.3%, 31.8° 18.6%; HolmII 31.8° 27.0%, 66.4° 23.3%).
+- Geometries: greedy cover from C ring positions only, ≥ 5 rings per needed cell, every value inside the NS6sw prior, NGC55 excluded:
+  - 31.8°: HolmII ε_w 0.1924; HolmIX log ṁ₀ 2.908; NGC247SS NS6sw best (0.3–1.7)
+  - 53.1°: HolmII log ṁ₀ 4.388; HolmIX 3.008
+  - 60.0°: HolmIX 3.008; HolmII ε_w 0.1924
+  - 66.4°: HolmII ε_w 0.1924; HolmIX best; HolmIX 2.608
+  - 72.5°: HolmII 4.188; HolmIX 3.008
+  - 78.5°: HolmIX 2.908; HolmII ε_w 0.1924
+  - HolmII is at its log ṁ₀ upper edge, so its deep cells come from ε_w 0.192 instead.
+  [Check] 3 + 2 + 2 + 3 + 2 + 2 = 14 runs.
+- Caveats: packet counts not predictable without MC; the cells with only 6 rings (53.1° and 72.5°, class 34) may stay starved; new rings can bring new neighbour cells into use. The fixed 5% rule decides afterwards.
+- Waiting for the author's answer on 88; strategy recommends (a).
