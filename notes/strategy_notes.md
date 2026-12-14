@@ -2974,3 +2974,17 @@ if you wait for me in future to start runs, send a notification please."
 - Refuses any run not at stage1_correction 49 or with the test override set.
 - Change: best point from the run's best_eval.json (decision 67) when present, else best_params.txt; result.json names the source. Test, NGC300 BH4s v1p07: best_eval 9.22 vs best_params 10.25. Strategy agrees; follows decision 67.
   [Check] 9.22 agrees with NGC300's off value in Note 230. But 10.25 equals NGC1313B BH4s's off value there; a coincidence or a mix-up of fits; asked strategy. [Answered 19:04: coincidence, no mix-up. Checked read-only by strategy and by this session (ULXspectra-v1p07/results): NGC300 BH4s best_params "# chi2=1.025e+01" (posterior best), best_eval 9.2212 (trace_chain), differ true; NGC1313B BH4s best_params "# chi2=1.029e+01", best_eval 10.2497 (progress step 230), differ false. Note 230's switch-off values are best_evals (NGC300 9.22, NGC1313B 10.25).]
+
+## Note 238 (2026-12-14 19:14): v1p07 corners with χ² pushed: ULXspectra_paper origin/main = 402e838, one commit on 82e64d7 (calc session, own clone; strategy ls-remote 19:14; report 18ce256 pushed; relayed by the strategy session)
+- Size: 338 files, 25.9 MB, 330 figure PDFs; built PDF (337 pages, 24.5 MB) gitignored.
+  [Check] This checkout (after strategy's refs-only fetch at 19:14): 82e64d7..origin/main = 402e838 only; 337 files under corners_v1p07/ + .gitignore; 330 .pdf. Commit message says 25.6 MB for the 330 figures.
+- Content: all 90 fits, 15 row bests first, each with the four corners_v1 corners (sampled, physical, derived geometry, derived emission).
+  - Samples coloured by Δχ² from best_eval; colour bar gives Δχ² and absolute χ²; best_eval point marked; re-evaluated under bc0e790 it reproduces at 90/90.
+  - Titles: best χ², dof, N/τ, flags.
+  - Burn as in the results table: the decision 79 half-chain for capped runs and HolmII BH1s.
+  - NGC5408 NS6sw drawn by mode (decision 80).
+- Not drawn: 34 emission corners with fewer than 2 varying defined quantities (28 windless NS fits, NGC6946 NS7sw, HolmIX BH1s and BH4s, NGC7793 BH1s).
+  [Check] 90 × 4 − 34 = 326; + 4 for NGC5408 NS6sw's second mode = 330 (presumed; not stated).
+- Deviation from corners_v1, flagged to the author: wind-photosphere quantities undefined in > 5% of a fit's samples are left out of that fit's derived corners and named in its title with their share (15 fits, 7–99%), instead of dropping those samples.
+- CPU ≈ 0.24 CPU-h.
+- This checkout: Notes 205+ sit on 82e64d7 and need a rebase onto 402e838 before any later push; they remain unapproved. Strategy ran `git fetch` (refs only) here at 19:14; no working-tree or branch change.
