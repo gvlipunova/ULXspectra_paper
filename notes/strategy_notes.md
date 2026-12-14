@@ -3007,3 +3007,13 @@ if you wait for me in future to start runs, send a notification please."
 - Deviation within the 15 (Note 238): wind-photosphere radii and the 4 wind emission quantities left out where the share of samples with no wind photosphere is > 5%: HolmII BH1s 52%, NGC300 NS6sw 19%, NGC247S BH4s 16%, NGC5408 BH4s 14%, NGC6946 BH4s 12%, NGC55 BH4s 8%. Below 5% the samples are dropped: NGC1313H NS6sw 3.1%, NGC7793 NS7sw 0.3%.
 - The 25.6 MB of 402e838 stays in the history; force-push only on the author's word.
 - Rebase target for Notes 205+ now 0bc4422, only when the author approves a push.
+
+## Note 241 (2026-12-14 ~21:27): author kept the corners deviation and approved a force-push of the paper repo main to take 402e838's 25.6 MB out of the history (author ~21:27; relayed by the strategy session)
+- Author, verbatim: "1. Keep the new way / 2. Push"
+- (1) Corners deviation ACCEPTED: wind quantities undefined in > 5% of a fit's samples are left out of its derived corners and named with their share; samples not dropped.
+- (2) Force-push APPROVED. Job sent to the calc session (21:27, own clone; origin/main still 0bc4422 by ls-remote):
+  - one commit X with the tree of 0bc4422 on parent 82e64d7, squashing 402e838 and 0bc4422;
+  - checks: same tree, a single commit, only corners_v1p07/, none of the 272 removed figures reachable;
+  - push with `--force-with-lease=main:0bc4422`; if refused, nothing else is tried and it goes back to the author.
+  [Check] ULXspectra_paper is synced with Overleaf. If Overleaf has already pulled 402e838/0bc4422, its next sync may push them back or fail on the rewritten main; flagged to strategy.
+- This checkout: 402e838 and 0bc4422 will disappear from origin/main; Notes 205+ sit on 82e64d7, so their later rebase is onto X, only when the author approves a push. No rebase or fetch-and-reset now.
