@@ -2957,6 +2957,7 @@ if you wait for me in future to start runs, send a notification please."
 - Actions at 19:00:
   - Calc session pushes stage1-c as a new branch (bc0e790..5ea4132) and low-T main (2a7cfa0..aea2899), each after checking the range.
   - ULX-think pushes sc-v3-s1c (d0081de) as a new branch: the 6 stage1-c commits plus its 4.
+  [Confirmed 19:01 by strategy (ls-remote): origin/stage1-c = 5ea4132 (new; bc0e790..5ea4132 exactly the 6 approved); low-T origin/main = aea2899 (2a7cfa0..aea2899 exactly the 4); origin/sc-v3-s1c = d0081de (new; stage1-c chain + the 4 approved). The calc session started the v1p07 χ² corners at 19:01.]
   - P07* has STAGE1_OK (5ea4132, setting 49) and starts the 90 v3 refits under the governor (≈ 500 core-h, ≈ 3.5 days; Note 232).
   - Decision 88 (a): the 14 dipole runs start (Note 234); the fixed 5% rule applies afterwards.
 - Corners (Strategy's reading): "version-1 refits" = the v1p07 refit round (90 fits). The calc session makes a corners_v1p07/ document in ULXspectra_paper, laid out as corners_v1: sampled, physical and derived corners, samples coloured by χ², best χ²/dof, N/τ and flags in each title, row bests first. It works from its own clone or worktree off origin/main 82e64d7, not this checkout, and pushes only the corner commit(s).
