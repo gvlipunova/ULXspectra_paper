@@ -2963,3 +2963,8 @@ if you wait for me in future to start runs, send a notification please."
 - Corners (Strategy's reading): "version-1 refits" = the v1p07 refit round (90 fits). The calc session makes a corners_v1p07/ document in ULXspectra_paper, laid out as corners_v1: sampled, physical and derived corners, samples coloured by χ², best χ²/dof, N/τ and flags in each title, row bests first. It works from its own clone or worktree off origin/main 82e64d7, not this checkout, and pushes only the corner commit(s).
   - This puts origin/main ahead of the local Notes branch; Notes 205+ need a rebase before any later push. They stay unpushed (no approval).
 - New standing rule (Strategy memory): when runs wait for the author, Strategy sends a push notification.
+
+## Note 236 (2026-12-14 19:02): v3 refits and E.6b running under the governor (P07* 19:02, report 90d9835 pushed; relayed by the strategy session)
+- v3: STAGE1_OK written (5ea4132, stage1_correction = 49); queue started 19:00:44; first fits NGC247S BH4s and NGC55 BH4s (longest first); fills to the governor cap (8 at night). Starts as prepared (Note 232). Estimate ≈ 500 core-h, ≤ 1840 if all capped.
+- E.6b (decision 88 a): 14 runs at 10⁶ packets, started 19:01:04, ≈ 1.2 CPU-h. Then the candidate is rebuilt with NGC55 held out and checked with the fixed < 5% rule. Header stays a candidate.
+- Routing: each finished v3 fit goes from P07* directly to ULX-think (run dir and burn) for its absorption class, copy to Strategy.
