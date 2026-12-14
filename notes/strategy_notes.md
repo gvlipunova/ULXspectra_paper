@@ -2944,3 +2944,21 @@ Companion to the inventory in notes/v1_P07star_inventory.md (Note 99).
   [Check] 3 + 2 + 2 + 3 + 2 + 2 = 14 runs.
 - Caveats: packet counts not predictable without MC; the cells with only 6 rings (53.1° and 72.5°, class 34) may stay starved; new rings can bring new neighbour cells into use. The fixed 5% rule decides afterwards.
 - Waiting for the author's answer on 88; strategy recommends (a).
+
+## Note 235 (2026-12-14 ~18:58): author approved the stage-1 pushes and the 4 ULX-think commits, started the v3 refits, decided 88 (a), asked for v1p07 corner plots with χ²; new standing rule: notify when runs wait for the author (author ~18:58; actions 19:00; relayed by the strategy session)
+- Author, verbatim: "please , remake for the version-1 refits figures with corners to show chi2 values; push to repo
+i approve push for
+* `ULXspectra-s1c`, branch `stage1-c` (a new branch on GitHub): 0a68786, c022143, 28748c3, d6ddd16, d212be9, 5ea4132
+* `ULX-low-wind-temperature-paper`, `main`: 69e4f65, 895f88b, 939669c, aea2899
+approve 861ee3c, 68aae53, 5ee57dc, d0081de
+start the refits
+Decision 88 - (a)
+if you wait for me in future to start runs, send a notification please."
+- Actions at 19:00:
+  - Calc session pushes stage1-c as a new branch (bc0e790..5ea4132) and low-T main (2a7cfa0..aea2899), each after checking the range.
+  - ULX-think pushes sc-v3-s1c (d0081de) as a new branch: the 6 stage1-c commits plus its 4.
+  - P07* has STAGE1_OK (5ea4132, setting 49) and starts the 90 v3 refits under the governor (≈ 500 core-h, ≈ 3.5 days; Note 232).
+  - Decision 88 (a): the 14 dipole runs start (Note 234); the fixed 5% rule applies afterwards.
+- Corners (Strategy's reading): "version-1 refits" = the v1p07 refit round (90 fits). The calc session makes a corners_v1p07/ document in ULXspectra_paper, laid out as corners_v1: sampled, physical and derived corners, samples coloured by χ², best χ²/dof, N/τ and flags in each title, row bests first. It works from its own clone or worktree off origin/main 82e64d7, not this checkout, and pushes only the corner commit(s).
+  - This puts origin/main ahead of the local Notes branch; Notes 205+ need a rebase before any later push. They stay unpushed (no approval).
+- New standing rule (Strategy memory): when runs wait for the author, Strategy sends a push notification.
