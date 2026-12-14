@@ -2988,3 +2988,13 @@ if you wait for me in future to start runs, send a notification please."
 - Deviation from corners_v1, flagged to the author: wind-photosphere quantities undefined in > 5% of a fit's samples are left out of that fit's derived corners and named in its title with their share (15 fits, 7–99%), instead of dropping those samples.
 - CPU ≈ 0.24 CPU-h.
 - This checkout: Notes 205+ sit on 82e64d7 and need a rebase onto 402e838 before any later push; they remain unapproved. Strategy ran `git fetch` (refs only) here at 19:14; no working-tree or branch change.
+
+## Note 239 (2026-12-14 20:48): author corrected the corners task: the 15 row bests only; being redone as a fast-forward commit on 402e838 (author, received before 20:48; relayed by the strategy session)
+- Author, verbatim: "I meant only the 15 best fits; please repush"
+- Strategy's reading: the 15 row bests (row_best true in the corners manifest), the same set as corners_v1: HolmII BH1s 0.200; HolmIX NS6sn 9.643; M101ULS BH4s 74.12; M51ULS NS6sw 72.59; M81ULS BH4s 0.233; NGC1313B NS6sn 2.309; NGC1313H NS6sw 0.565; NGC247S BH4s 0.169; NGC247SS 0.3–1.7 keV BH1s 1.113; NGC247SS BH4s 219.7; NGC300 NS6sw 0.269; NGC5408 BH4s 1.236; NGC55 BH4s 1.135; NGC6946 BH4s 4.623; NGC7793 NS7sw 0.664.
+  [Check] Same 15 fits and χ² as this session's row-best table (v1p07 refit).
+- In 402e838 they have 58 figures, 5.0 MB: 13 fits × 4, plus 3 each for HolmIX NS6sn and NGC1313B NS6sn (windless, no emission corner).
+  [Check] 13 × 4 + 2 × 3 = 58; 90 − 15 = 75 fits removed.
+- Calc session (asked 20:48), in its own clone: new commit on 402e838 removing the other 75 fits' figures and limiting tex, README and manifest to the 15; scripts kept (15 default, all 90 an option); rebuild PDF; check origin/main still 402e838 and the range touches only corners_v1p07/; plain fast-forward push, no force-push.
+- The 25.6 MB of 402e838 stays in the history; removing it would need a force-push of main, the author's call; offered, not done.
+- This checkout: the new head replaces 402e838 as the rebase target for Notes 205+, only when the author approves a push. No rebase now.
