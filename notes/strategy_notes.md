@@ -3193,3 +3193,8 @@ if you wait for me in future to start runs, send a notification please."
 - [Check] batch 4 (HolmIX, no wind) is absent from the list, consistent with no sample classing there. Until decided, new v3 fits get best-point classes only; the decision-90 flags of new fits wait for the sample step.
 - [22:39] Decision 92 option (2) prepared but off (ULX-think; reports.md pushed ULXspectra-mc e6090b6; local ULXspectra-scv3 42c3a54): the sample driver would wait while the user's other long-job load plus its own 2 cores exceeds the cap, load measured as the governor does; cpu_governor.py unchanged; sample step held. Dry check 22:39: others' long-job load 8.01 cores at cap 8 → it would wait.
 - Strategy note for the author: the fit queue refills the cap as soon as a fit ends, so under (2), and likewise (1), sample steps may wait until the v3 queue thins (possibly days), like E.6b under 89 (ii). New fits get best-point classes at once; posterior shares later.
+
+## Note 261 (2026-12-15 23:15): v3 fit 13/90: NGC7793 BH4s converged (P07* copy 23:16; relayed by the strategy session)
+- NGC7793 BH4s 0.3–10 keV CONVERGED at 6300 steps; best_eval χ² 113.22, inside the prior; v1p07 BH4s 85.67, whose point gives 195.21 with stage 1 on. ≈ 4.2 CPU-h, never paused; to ULX-think with burn 500; sample step held under decision 92. 13 of 90 done.
+- Not a row-best candidate: row best stays NS7sw c44 0.664 (NS6sw 0.860).
+- [Check] "first v3 fit whose χ² is above its v1p07 value" is not right: NGC1313B BH4s v3 19.26 vs v1p07 10.25 (Note 251) was above too; NGC7793 is the second. Sent to strategy. v1p07 row best NGC7793 NS7sw 0.664 agrees with the corners row-best list; the v3 NS rows are not run yet.
