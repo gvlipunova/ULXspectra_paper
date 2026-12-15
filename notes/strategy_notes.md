@@ -3198,3 +3198,4 @@ if you wait for me in future to start runs, send a notification please."
 - NGC7793 BH4s 0.3–10 keV CONVERGED at 6300 steps; best_eval χ² 113.22, inside the prior; v1p07 BH4s 85.67, whose point gives 195.21 with stage 1 on. ≈ 4.2 CPU-h, never paused; to ULX-think with burn 500; sample step held under decision 92. 13 of 90 done.
 - Not a row-best candidate: row best stays NS7sw c44 0.664 (NS6sw 0.860).
 - [Check] "first v3 fit whose χ² is above its v1p07 value" is not right: NGC1313B BH4s v3 19.26 vs v1p07 10.25 (Note 251) was above too; NGC7793 is the second. Sent to strategy. v1p07 row best NGC7793 NS7sw 0.664 agrees with the corners row-best list; the v3 NS rows are not run yet.
+- [Confirmed by strategy] NGC7793 BH4s is the second v3 fit with χ² above its v1p07 value (first: NGC1313B BH4s 19.26 vs 10.25). The "first" wording went only to this session, the author and the plan; plan corrected, author told; no report carries it.
