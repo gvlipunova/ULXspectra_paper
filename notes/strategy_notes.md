@@ -3073,3 +3073,9 @@ if you wait for me in future to start runs, send a notification please."
 - Titles wrapped to the corner's width; quantities left out as undefined in part of the samples named in the captions with their shares; repeats named under each fit's heading; readable labels instead of code names; corners with 2–3 quantities drawn ≥ 6.5 in wide (all 12 such pages checked).
 - Root and folder builds agree: 45 pages, nothing missing.
 - Strategy asks the author to approve pushing 1379be2 and d0c92cc, and to choose the source order (paper vs numeric).
+
+## Note 249 (2026-12-15 16:49): author approved the corners push and kept the paper's source order (relayed by the strategy session)
+- Author (verbatim, before 16:49): "for cornerr plots, keep the paper order, so the document matches the paper's source table. push 1379be2 and d0c92cc to ULXspectra_paper main".
+- Calc session pushes 1379be2 and d0c92cc as a fast-forward after a range check; strategy will send the new head when it lands.
+- [Check] 16:49: origin/main still 989cde5.
+- These Notes (205–249) stay local; rebase only when the author approves a push of them.
