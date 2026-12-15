@@ -1,6 +1,6 @@
 \documentclass[a4paper,10pt]{article}
 \usepackage[margin=1.5cm]{geometry}
-\usepackage{graphicx,booktabs,longtable}
+\usepackage{graphicx,booktabs,longtable,float}
 \usepackage[colorlinks=true,linkcolor=blue,urlcolor=blue,bookmarks=true,bookmarksopen=true,
   pdftitle={Corner plots with chi2 of the version-1 refits (v1p07)}]{hyperref}
 \graphicspath{{./}{corners_v1p07/}}
@@ -12,9 +12,22 @@ docs/v1p07/results.md, decisions 67--81)}
 \maketitle
 \noindent
 The 15 row bests of the v1p07 results table: for each source and band, the fit with the lowest best $\chi^2$
-(5 of them are C44-round NS runs that the table reuses). For each fit the four
-corners of the corners\_v1 document (\texttt{psrcs/corners\_tools.py} quantities): the sampled free parameters, the
-same in physical units, and two sets of derived quantities, geometry and emission.
+(5 of them are C44-round NS runs that the table reuses). Sources in the
+order of the paper's source table. Each fit starts on a new
+page and has up to three corners, always in this sequence: the sampled free parameters, derived geometry, derived
+emission (quantities of \texttt{psrcs/corner\_specs\_mcmc.py}).
+
+\begin{itemize}
+\item No repetitions: the derived corners leave out every quantity that is a sampled free parameter of the fit in
+another form (mass, accretion rate, inner disc radius, launch radius, magnetospheric parameter, wind opening,
+inclination), and any that is exactly a monotonic function of one sampled parameter (the spherization radius of the
+windless NS fits, equal to the launch radius). What a fit leaves out is named under its heading.
+\item One quantity order in every corner, for all presets (absent quantities skipped): mass, accretion rate; radii
+from inside out (inner disc radius, magnetospheric parameter, spherization, launch, wind photosphere inner and
+outer); wind ($\epsilon_{\rm w}$, fraction of the accretion rate lost to the wind, $\beta_{\rm w}$, opening
+$\omega$); inclination. Emission: maximum temperatures from inside out (disc, funnel wall, wind visible, wind
+global), then the wind temperature correction factor and the wind-to-disc luminosity ratio.
+\end{itemize}
 
 \begin{itemize}
 \item Every corner shows $\chi^2$: each sample (a random subset of up to 3000 per corner) is coloured by
@@ -34,7 +47,7 @@ half-chain burn, samples from step 7500 on; N/$\tau$ is then that of the second 
 as in corners\_v1. Quantities undefined in more than 5\% of the samples (e.g.\ the wind photosphere radii where part
 of the posterior has none) are also left out and named in the title, with the share; the few samples in which a
 shown quantity is still undefined are left out and counted in the title. A corner with fewer than two quantities
-left that vary is not drawn (2 emission corners: HolmIX NS6sn, NGC1313B NS6sn).
+left that vary is not drawn (4 corners: geometry: HolmIX NS6sn, emission: HolmIX NS6sn, geometry: NGC1313B NS6sn, emission: NGC1313B NS6sn).
 \item $\chi^2$ uses one $\sigma = 0.08$~dex for every SED point, so it measures the rms log deviation and is not by
 itself a goodness of fit.
 \end{itemize}
@@ -73,500 +86,385 @@ Fit & run & best $\chi^2$ & dof & N/$\tau$ & flags & page\\
 \phantomsection\label{sec:HolmII.BH1s.v1p07_0p3-10keV}
 \addcontentsline{toc}{section}{HolmII BH1s (\texorpdfstring{0.3--10 keV}{0.3–10 keV}), best \texorpdfstring{$\chi^2$}{χ²} 0.200, dof 25}
 \section*{HolmII BH1s}
-\noindent Run \texttt{v1p07\_0p3-10keV} (v1p07 C), fitted 0.3-10 keV; row best for HolmII 0.3-10 keV. Best $\chi^2$ (best\_eval) = 0.200, dof = 25 (30 SED points $-$ 5 free parameters); N/$\tau$ = 27.7 (half chain (decision 79 a1)); samples: burn 7500 (decision 79 a1), thin 135 ($\tau$/2), 11200. Flags: half-chain burn 7500 (decision 79 a1).
+\noindent Run \texttt{v1p07\_0p3-10keV} (v1p07 C), fitted 0.3-10 keV; row best for HolmII 0.3-10 keV. Best $\chi^2$ (best\_eval) = 0.200, dof = 25 (30 SED points $-$ 5 free parameters); N/$\tau$ = 27.7 (half chain (decision 79 a1)); samples: burn 7500 (decision 79 a1), thin 135 ($\tau$/2), 11200. Flags: half-chain burn 7500 (decision 79 a1). Left out of the derived corners as repeats of sampled parameters: geometry m (= log\_m\_bh), log\_mdot0 (= log\_mdot0), Rin\_disc (= r\_in\_factor), incl (= incl\_deg).
 
-\begin{figure}[h!]\centering
+\begin{figure}[H]\centering
 \includegraphics[width=\textwidth,height=0.82\textheight,keepaspectratio]{figures/HolmII.BH1s.v1p07_0p3-10keV.sampled_free_params.pdf}
 \caption{HolmII BH1s. Sampled free parameters, as sampled (logarithms where the prior is flat in the logarithm). Colour: $\Delta\chi^2$ relative to the best
 $\chi^2$ 0.200 (absolute $\chi^2$ on the left of the bar); red star and lines: the best\_eval point.}
 \label{fig:HolmII.BH1s.v1p07_0p3-10keV:1}
 \end{figure}
 \clearpage
-\begin{figure}[h!]\centering
-\includegraphics[width=\textwidth,height=0.82\textheight,keepaspectratio]{figures/HolmII.BH1s.v1p07_0p3-10keV.physical_params.pdf}
-\caption{HolmII BH1s. The same samples in physical (linear) units. Colour: $\Delta\chi^2$ relative to the best
+\begin{figure}[H]\centering
+\includegraphics[width=\textwidth,height=0.82\textheight,keepaspectratio]{figures/HolmII.BH1s.v1p07_0p3-10keV.requested_2a.pdf}
+\caption{HolmII BH1s. Derived geometry, without the sampled parameters: spherization radius, inner and outer wind photosphere and the fraction of the accretion rate lost to the wind (only quantities that vary are shown). Colour: $\Delta\chi^2$ relative to the best
 $\chi^2$ 0.200 (absolute $\chi^2$ on the left of the bar); red star and lines: the best\_eval point.}
 \label{fig:HolmII.BH1s.v1p07_0p3-10keV:2}
 \end{figure}
 \clearpage
-\begin{figure}[h!]\centering
-\includegraphics[width=\textwidth,height=0.82\textheight,keepaspectratio]{figures/HolmII.BH1s.v1p07_0p3-10keV.requested_2a.pdf}
-\caption{HolmII BH1s. Derived geometry: mass, accretion rate, the fraction of it lost to the wind, disc radii, launch and spherization radii, inner and outer wind photosphere, wind opening, magnetospheric parameter and inclination (only quantities that vary are shown). Colour: $\Delta\chi^2$ relative to the best
+\begin{figure}[H]\centering
+\includegraphics[width=\textwidth,height=0.82\textheight,keepaspectratio]{figures/HolmII.BH1s.v1p07_0p3-10keV.requested_2b.pdf}
+\caption{HolmII BH1s. Derived emission: the maximum disc, funnel-wall and wind temperatures (visible and global), the wind temperature correction factor and the isotropic wind-to-disc luminosity ratio (only quantities that vary are shown). Colour: $\Delta\chi^2$ relative to the best
 $\chi^2$ 0.200 (absolute $\chi^2$ on the left of the bar); red star and lines: the best\_eval point.}
 \label{fig:HolmII.BH1s.v1p07_0p3-10keV:3}
-\end{figure}
-\clearpage
-\begin{figure}[h!]\centering
-\includegraphics[width=\textwidth,height=0.82\textheight,keepaspectratio]{figures/HolmII.BH1s.v1p07_0p3-10keV.requested_2b.pdf}
-\caption{HolmII BH1s. Derived emission: the wind temperature correction factor, the isotropic wind-to-disc luminosity ratio and the maximum disc, wind and funnel-wall temperatures (only quantities that vary are shown). Colour: $\Delta\chi^2$ relative to the best
-$\chi^2$ 0.200 (absolute $\chi^2$ on the left of the bar); red star and lines: the best\_eval point.}
-\label{fig:HolmII.BH1s.v1p07_0p3-10keV:4}
 \end{figure}
 
 \clearpage
 \phantomsection\label{sec:HolmIX.NS6sn.v1p07_0p3-10keV}
 \addcontentsline{toc}{section}{HolmIX NS6sn (\texorpdfstring{0.3--10 keV}{0.3–10 keV}), best \texorpdfstring{$\chi^2$}{χ²} 9.643, dof 26}
 \section*{HolmIX NS6sn}
-\noindent Run \texttt{v1p07\_0p3-10keV} (v1p07 D), fitted 0.3-10 keV; row best for HolmIX 0.3-10 keV. Best $\chi^2$ (best\_eval) = 9.643, dof = 26 (30 SED points $-$ 4 free parameters); N/$\tau$ = 46.7 (whole run); samples: burn 300, thin 7 (archive), 11600.
+\noindent Run \texttt{v1p07\_0p3-10keV} (v1p07 D), fitted 0.3-10 keV; row best for HolmIX 0.3-10 keV. Best $\chi^2$ (best\_eval) = 9.643, dof = 26 (30 SED points $-$ 4 free parameters); N/$\tau$ = 46.7 (whole run); samples: burn 300, thin 7 (archive), 11600. Left out of the derived corners as repeats of sampled parameters: geometry log\_mdot0 (= log\_mdot0), log\_wind\_inner\_launch\_x (= log\_wind\_inner\_launch\_x), log\_magn\_eta (= log\_magn\_eta), incl (= incl\_deg), log\_x\_rsp (monotonic in log\_wind\_inner\_launch\_x).
 
-\begin{figure}[h!]\centering
+\begin{figure}[H]\centering
 \includegraphics[width=\textwidth,height=0.82\textheight,keepaspectratio]{figures/HolmIX.NS6sn.v1p07_0p3-10keV.sampled_free_params.pdf}
 \caption{HolmIX NS6sn. Sampled free parameters, as sampled (logarithms where the prior is flat in the logarithm). Colour: $\Delta\chi^2$ relative to the best
 $\chi^2$ 9.643 (absolute $\chi^2$ on the left of the bar); red star and lines: the best\_eval point.}
 \label{fig:HolmIX.NS6sn.v1p07_0p3-10keV:1}
 \end{figure}
-\clearpage
-\begin{figure}[h!]\centering
-\includegraphics[width=\textwidth,height=0.82\textheight,keepaspectratio]{figures/HolmIX.NS6sn.v1p07_0p3-10keV.physical_params.pdf}
-\caption{HolmIX NS6sn. The same samples in physical (linear) units. Colour: $\Delta\chi^2$ relative to the best
-$\chi^2$ 9.643 (absolute $\chi^2$ on the left of the bar); red star and lines: the best\_eval point.}
-\label{fig:HolmIX.NS6sn.v1p07_0p3-10keV:2}
-\end{figure}
-\clearpage
-\begin{figure}[h!]\centering
-\includegraphics[width=\textwidth,height=0.82\textheight,keepaspectratio]{figures/HolmIX.NS6sn.v1p07_0p3-10keV.requested_2a.pdf}
-\caption{HolmIX NS6sn. Derived geometry: mass, accretion rate, the fraction of it lost to the wind, disc radii, launch and spherization radii, inner and outer wind photosphere, wind opening, magnetospheric parameter and inclination (only quantities that vary are shown). Colour: $\Delta\chi^2$ relative to the best
-$\chi^2$ 9.643 (absolute $\chi^2$ on the left of the bar); red star and lines: the best\_eval point.}
-\label{fig:HolmIX.NS6sn.v1p07_0p3-10keV:3}
-\end{figure}
 
-\noindent\emph{No emission corner: fewer than two of its quantities are defined and vary (the wind quantities are undefined in every sample: no wind photosphere).}
+\noindent\emph{No geometry corner: fewer than two of its quantities are defined and vary (no wind photosphere; the other geometry quantities are sampled parameters or constant).}
+
+\noindent\emph{No emission corner: fewer than two of its quantities are defined and vary (no wind photosphere: the wind quantities are undefined in every sample).}
 
 \clearpage
 \phantomsection\label{sec:M101ULS.BH4s.v1p07_0p3-10keV}
 \addcontentsline{toc}{section}{M101ULS BH4s (\texorpdfstring{0.3--10 keV}{0.3–10 keV}), best \texorpdfstring{$\chi^2$}{χ²} 74.123, dof 13}
 \section*{M101ULS BH4s}
-\noindent Run \texttt{v1p07\_0p3-10keV} (v1p07 B), fitted 0.3-10 keV; row best for M101ULS 0.3-10 keV. Best $\chi^2$ (best\_eval) = 74.123, dof = 13 (20 SED points $-$ 7 free parameters); N/$\tau$ = 21.2 (whole run); samples: burn 400, thin 188 ($\tau$/2), 8200.
+\noindent Run \texttt{v1p07\_0p3-10keV} (v1p07 B), fitted 0.3-10 keV; row best for M101ULS 0.3-10 keV. Best $\chi^2$ (best\_eval) = 74.123, dof = 13 (20 SED points $-$ 7 free parameters); N/$\tau$ = 21.2 (whole run); samples: burn 400, thin 188 ($\tau$/2), 8200. Left out of the derived corners as repeats of sampled parameters: geometry m (= log\_m\_bh), log\_mdot0 (= log\_mdot0), Rin\_disc (= r\_in\_factor), w\_cosinus (= omega\_frac), incl (= incl\_deg).
 
-\begin{figure}[h!]\centering
+\begin{figure}[H]\centering
 \includegraphics[width=\textwidth,height=0.82\textheight,keepaspectratio]{figures/M101ULS.BH4s.v1p07_0p3-10keV.sampled_free_params.pdf}
 \caption{M101ULS BH4s. Sampled free parameters, as sampled (logarithms where the prior is flat in the logarithm). Colour: $\Delta\chi^2$ relative to the best
 $\chi^2$ 74.123 (absolute $\chi^2$ on the left of the bar); red star and lines: the best\_eval point.}
 \label{fig:M101ULS.BH4s.v1p07_0p3-10keV:1}
 \end{figure}
 \clearpage
-\begin{figure}[h!]\centering
-\includegraphics[width=\textwidth,height=0.82\textheight,keepaspectratio]{figures/M101ULS.BH4s.v1p07_0p3-10keV.physical_params.pdf}
-\caption{M101ULS BH4s. The same samples in physical (linear) units. Colour: $\Delta\chi^2$ relative to the best
+\begin{figure}[H]\centering
+\includegraphics[width=\textwidth,height=0.82\textheight,keepaspectratio]{figures/M101ULS.BH4s.v1p07_0p3-10keV.requested_2a.pdf}
+\caption{M101ULS BH4s. Derived geometry, without the sampled parameters: spherization radius, inner and outer wind photosphere and the fraction of the accretion rate lost to the wind (only quantities that vary are shown). Colour: $\Delta\chi^2$ relative to the best
 $\chi^2$ 74.123 (absolute $\chi^2$ on the left of the bar); red star and lines: the best\_eval point.}
 \label{fig:M101ULS.BH4s.v1p07_0p3-10keV:2}
 \end{figure}
 \clearpage
-\begin{figure}[h!]\centering
-\includegraphics[width=\textwidth,height=0.82\textheight,keepaspectratio]{figures/M101ULS.BH4s.v1p07_0p3-10keV.requested_2a.pdf}
-\caption{M101ULS BH4s. Derived geometry: mass, accretion rate, the fraction of it lost to the wind, disc radii, launch and spherization radii, inner and outer wind photosphere, wind opening, magnetospheric parameter and inclination (only quantities that vary are shown). Colour: $\Delta\chi^2$ relative to the best
+\begin{figure}[H]\centering
+\includegraphics[width=\textwidth,height=0.82\textheight,keepaspectratio]{figures/M101ULS.BH4s.v1p07_0p3-10keV.requested_2b.pdf}
+\caption{M101ULS BH4s. Derived emission: the maximum disc, funnel-wall and wind temperatures (visible and global), the wind temperature correction factor and the isotropic wind-to-disc luminosity ratio (only quantities that vary are shown). Colour: $\Delta\chi^2$ relative to the best
 $\chi^2$ 74.123 (absolute $\chi^2$ on the left of the bar); red star and lines: the best\_eval point.}
 \label{fig:M101ULS.BH4s.v1p07_0p3-10keV:3}
-\end{figure}
-\clearpage
-\begin{figure}[h!]\centering
-\includegraphics[width=\textwidth,height=0.82\textheight,keepaspectratio]{figures/M101ULS.BH4s.v1p07_0p3-10keV.requested_2b.pdf}
-\caption{M101ULS BH4s. Derived emission: the wind temperature correction factor, the isotropic wind-to-disc luminosity ratio and the maximum disc, wind and funnel-wall temperatures (only quantities that vary are shown). Colour: $\Delta\chi^2$ relative to the best
-$\chi^2$ 74.123 (absolute $\chi^2$ on the left of the bar); red star and lines: the best\_eval point.}
-\label{fig:M101ULS.BH4s.v1p07_0p3-10keV:4}
 \end{figure}
 
 \clearpage
 \phantomsection\label{sec:M51ULS.NS6sw.c44pool_0p3-10keV}
 \addcontentsline{toc}{section}{M51ULS NS6sw (\texorpdfstring{0.3--10 keV}{0.3–10 keV}), best \texorpdfstring{$\chi^2$}{χ²} 72.592, dof 25}
 \section*{M51ULS NS6sw}
-\noindent Run \texttt{c44pool\_0p3-10keV} (C44 pool rerun), fitted 0.3-10 keV; row best for M51ULS 0.3-10 keV. Best $\chi^2$ (best\_eval) = 72.592, dof = 25 (30 SED points $-$ 5 free parameters); N/$\tau$ = 31.2 (whole run); samples: burn 300, thin 16 (archive), 8800.
+\noindent Run \texttt{c44pool\_0p3-10keV} (C44 pool rerun), fitted 0.3-10 keV; row best for M51ULS 0.3-10 keV. Best $\chi^2$ (best\_eval) = 72.592, dof = 25 (30 SED points $-$ 5 free parameters); N/$\tau$ = 31.2 (whole run); samples: burn 300, thin 16 (archive), 8800. Left out of the derived corners as repeats of sampled parameters: geometry log\_mdot0 (= log\_mdot0), log\_wind\_inner\_launch\_x (= log\_wind\_inner\_launch\_x), log\_magn\_eta (= log\_magn\_eta), incl (= incl\_deg).
 
-\begin{figure}[h!]\centering
+\begin{figure}[H]\centering
 \includegraphics[width=\textwidth,height=0.82\textheight,keepaspectratio]{figures/M51ULS.NS6sw.c44pool_0p3-10keV.sampled_free_params.pdf}
 \caption{M51ULS NS6sw. Sampled free parameters, as sampled (logarithms where the prior is flat in the logarithm). Colour: $\Delta\chi^2$ relative to the best
 $\chi^2$ 72.592 (absolute $\chi^2$ on the left of the bar); red star and lines: the best\_eval point.}
 \label{fig:M51ULS.NS6sw.c44pool_0p3-10keV:1}
 \end{figure}
 \clearpage
-\begin{figure}[h!]\centering
-\includegraphics[width=\textwidth,height=0.82\textheight,keepaspectratio]{figures/M51ULS.NS6sw.c44pool_0p3-10keV.physical_params.pdf}
-\caption{M51ULS NS6sw. The same samples in physical (linear) units. Colour: $\Delta\chi^2$ relative to the best
+\begin{figure}[H]\centering
+\includegraphics[width=\textwidth,height=0.82\textheight,keepaspectratio]{figures/M51ULS.NS6sw.c44pool_0p3-10keV.requested_2a.pdf}
+\caption{M51ULS NS6sw. Derived geometry, without the sampled parameters: spherization radius, inner and outer wind photosphere and the fraction of the accretion rate lost to the wind (only quantities that vary are shown). Colour: $\Delta\chi^2$ relative to the best
 $\chi^2$ 72.592 (absolute $\chi^2$ on the left of the bar); red star and lines: the best\_eval point.}
 \label{fig:M51ULS.NS6sw.c44pool_0p3-10keV:2}
 \end{figure}
 \clearpage
-\begin{figure}[h!]\centering
-\includegraphics[width=\textwidth,height=0.82\textheight,keepaspectratio]{figures/M51ULS.NS6sw.c44pool_0p3-10keV.requested_2a.pdf}
-\caption{M51ULS NS6sw. Derived geometry: mass, accretion rate, the fraction of it lost to the wind, disc radii, launch and spherization radii, inner and outer wind photosphere, wind opening, magnetospheric parameter and inclination (only quantities that vary are shown). Colour: $\Delta\chi^2$ relative to the best
+\begin{figure}[H]\centering
+\includegraphics[width=\textwidth,height=0.82\textheight,keepaspectratio]{figures/M51ULS.NS6sw.c44pool_0p3-10keV.requested_2b.pdf}
+\caption{M51ULS NS6sw. Derived emission: the maximum disc, funnel-wall and wind temperatures (visible and global), the wind temperature correction factor and the isotropic wind-to-disc luminosity ratio (only quantities that vary are shown). Colour: $\Delta\chi^2$ relative to the best
 $\chi^2$ 72.592 (absolute $\chi^2$ on the left of the bar); red star and lines: the best\_eval point.}
 \label{fig:M51ULS.NS6sw.c44pool_0p3-10keV:3}
-\end{figure}
-\clearpage
-\begin{figure}[h!]\centering
-\includegraphics[width=\textwidth,height=0.82\textheight,keepaspectratio]{figures/M51ULS.NS6sw.c44pool_0p3-10keV.requested_2b.pdf}
-\caption{M51ULS NS6sw. Derived emission: the wind temperature correction factor, the isotropic wind-to-disc luminosity ratio and the maximum disc, wind and funnel-wall temperatures (only quantities that vary are shown). Colour: $\Delta\chi^2$ relative to the best
-$\chi^2$ 72.592 (absolute $\chi^2$ on the left of the bar); red star and lines: the best\_eval point.}
-\label{fig:M51ULS.NS6sw.c44pool_0p3-10keV:4}
 \end{figure}
 
 \clearpage
 \phantomsection\label{sec:M81ULS.BH4s.v1p07_0p3-10keV}
 \addcontentsline{toc}{section}{M81ULS BH4s (\texorpdfstring{0.3--10 keV}{0.3–10 keV}), best \texorpdfstring{$\chi^2$}{χ²} 0.233, dof 8}
 \section*{M81ULS BH4s}
-\noindent Run \texttt{v1p07\_0p3-10keV} (v1p07 B), fitted 0.3-10 keV; row best for M81ULS 0.3-10 keV. Best $\chi^2$ (best\_eval) = 0.233, dof = 8 (15 SED points $-$ 7 free parameters); N/$\tau$ = 8.8 (half chain (decision 79 a1)); samples: burn 7500 (decision 79 a1), thin 425 ($\tau$/2), 3600. Flags: capped; half-chain burn 7500 (decision 79 a1); non-stationary.
+\noindent Run \texttt{v1p07\_0p3-10keV} (v1p07 B), fitted 0.3-10 keV; row best for M81ULS 0.3-10 keV. Best $\chi^2$ (best\_eval) = 0.233, dof = 8 (15 SED points $-$ 7 free parameters); N/$\tau$ = 8.8 (half chain (decision 79 a1)); samples: burn 7500 (decision 79 a1), thin 425 ($\tau$/2), 3600. Flags: capped; half-chain burn 7500 (decision 79 a1); non-stationary. Left out of the derived corners as repeats of sampled parameters: geometry m (= log\_m\_bh), log\_mdot0 (= log\_mdot0), Rin\_disc (= r\_in\_factor), w\_cosinus (= omega\_frac), incl (= incl\_deg).
 
-\begin{figure}[h!]\centering
+\begin{figure}[H]\centering
 \includegraphics[width=\textwidth,height=0.82\textheight,keepaspectratio]{figures/M81ULS.BH4s.v1p07_0p3-10keV.sampled_free_params.pdf}
 \caption{M81ULS BH4s. Sampled free parameters, as sampled (logarithms where the prior is flat in the logarithm). Colour: $\Delta\chi^2$ relative to the best
 $\chi^2$ 0.233 (absolute $\chi^2$ on the left of the bar); red star and lines: the best\_eval point.}
 \label{fig:M81ULS.BH4s.v1p07_0p3-10keV:1}
 \end{figure}
 \clearpage
-\begin{figure}[h!]\centering
-\includegraphics[width=\textwidth,height=0.82\textheight,keepaspectratio]{figures/M81ULS.BH4s.v1p07_0p3-10keV.physical_params.pdf}
-\caption{M81ULS BH4s. The same samples in physical (linear) units. Colour: $\Delta\chi^2$ relative to the best
+\begin{figure}[H]\centering
+\includegraphics[width=\textwidth,height=0.82\textheight,keepaspectratio]{figures/M81ULS.BH4s.v1p07_0p3-10keV.requested_2a.pdf}
+\caption{M81ULS BH4s. Derived geometry, without the sampled parameters: spherization radius, inner and outer wind photosphere and the fraction of the accretion rate lost to the wind (only quantities that vary are shown). Colour: $\Delta\chi^2$ relative to the best
 $\chi^2$ 0.233 (absolute $\chi^2$ on the left of the bar); red star and lines: the best\_eval point.}
 \label{fig:M81ULS.BH4s.v1p07_0p3-10keV:2}
 \end{figure}
 \clearpage
-\begin{figure}[h!]\centering
-\includegraphics[width=\textwidth,height=0.82\textheight,keepaspectratio]{figures/M81ULS.BH4s.v1p07_0p3-10keV.requested_2a.pdf}
-\caption{M81ULS BH4s. Derived geometry: mass, accretion rate, the fraction of it lost to the wind, disc radii, launch and spherization radii, inner and outer wind photosphere, wind opening, magnetospheric parameter and inclination (only quantities that vary are shown). Colour: $\Delta\chi^2$ relative to the best
+\begin{figure}[H]\centering
+\includegraphics[width=\textwidth,height=0.82\textheight,keepaspectratio]{figures/M81ULS.BH4s.v1p07_0p3-10keV.requested_2b.pdf}
+\caption{M81ULS BH4s. Derived emission: the maximum disc, funnel-wall and wind temperatures (visible and global), the wind temperature correction factor and the isotropic wind-to-disc luminosity ratio (only quantities that vary are shown). Colour: $\Delta\chi^2$ relative to the best
 $\chi^2$ 0.233 (absolute $\chi^2$ on the left of the bar); red star and lines: the best\_eval point.}
 \label{fig:M81ULS.BH4s.v1p07_0p3-10keV:3}
-\end{figure}
-\clearpage
-\begin{figure}[h!]\centering
-\includegraphics[width=\textwidth,height=0.82\textheight,keepaspectratio]{figures/M81ULS.BH4s.v1p07_0p3-10keV.requested_2b.pdf}
-\caption{M81ULS BH4s. Derived emission: the wind temperature correction factor, the isotropic wind-to-disc luminosity ratio and the maximum disc, wind and funnel-wall temperatures (only quantities that vary are shown). Colour: $\Delta\chi^2$ relative to the best
-$\chi^2$ 0.233 (absolute $\chi^2$ on the left of the bar); red star and lines: the best\_eval point.}
-\label{fig:M81ULS.BH4s.v1p07_0p3-10keV:4}
 \end{figure}
 
 \clearpage
 \phantomsection\label{sec:NGC1313B.NS6sn.c44_0p3-10keV}
 \addcontentsline{toc}{section}{NGC1313B NS6sn (\texorpdfstring{0.3--10 keV}{0.3–10 keV}), best \texorpdfstring{$\chi^2$}{χ²} 2.309, dof 26}
 \section*{NGC1313B NS6sn}
-\noindent Run \texttt{c44\_0p3-10keV} (C44 round), fitted 0.3-10 keV; row best for NGC1313B 0.3-10 keV. Best $\chi^2$ (best\_eval) = 2.309, dof = 26 (30 SED points $-$ 4 free parameters); N/$\tau$ = 53.3 (whole run); samples: burn 300, thin 7 (archive), 14400.
+\noindent Run \texttt{c44\_0p3-10keV} (C44 round), fitted 0.3-10 keV; row best for NGC1313B 0.3-10 keV. Best $\chi^2$ (best\_eval) = 2.309, dof = 26 (30 SED points $-$ 4 free parameters); N/$\tau$ = 53.3 (whole run); samples: burn 300, thin 7 (archive), 14400. Left out of the derived corners as repeats of sampled parameters: geometry log\_mdot0 (= log\_mdot0), log\_wind\_inner\_launch\_x (= log\_wind\_inner\_launch\_x), log\_magn\_eta (= log\_magn\_eta), incl (= incl\_deg), log\_x\_rsp (monotonic in log\_wind\_inner\_launch\_x).
 
-\begin{figure}[h!]\centering
+\begin{figure}[H]\centering
 \includegraphics[width=\textwidth,height=0.82\textheight,keepaspectratio]{figures/NGC1313B.NS6sn.c44_0p3-10keV.sampled_free_params.pdf}
 \caption{NGC1313B NS6sn. Sampled free parameters, as sampled (logarithms where the prior is flat in the logarithm). Colour: $\Delta\chi^2$ relative to the best
 $\chi^2$ 2.309 (absolute $\chi^2$ on the left of the bar); red star and lines: the best\_eval point.}
 \label{fig:NGC1313B.NS6sn.c44_0p3-10keV:1}
 \end{figure}
-\clearpage
-\begin{figure}[h!]\centering
-\includegraphics[width=\textwidth,height=0.82\textheight,keepaspectratio]{figures/NGC1313B.NS6sn.c44_0p3-10keV.physical_params.pdf}
-\caption{NGC1313B NS6sn. The same samples in physical (linear) units. Colour: $\Delta\chi^2$ relative to the best
-$\chi^2$ 2.309 (absolute $\chi^2$ on the left of the bar); red star and lines: the best\_eval point.}
-\label{fig:NGC1313B.NS6sn.c44_0p3-10keV:2}
-\end{figure}
-\clearpage
-\begin{figure}[h!]\centering
-\includegraphics[width=\textwidth,height=0.82\textheight,keepaspectratio]{figures/NGC1313B.NS6sn.c44_0p3-10keV.requested_2a.pdf}
-\caption{NGC1313B NS6sn. Derived geometry: mass, accretion rate, the fraction of it lost to the wind, disc radii, launch and spherization radii, inner and outer wind photosphere, wind opening, magnetospheric parameter and inclination (only quantities that vary are shown). Colour: $\Delta\chi^2$ relative to the best
-$\chi^2$ 2.309 (absolute $\chi^2$ on the left of the bar); red star and lines: the best\_eval point.}
-\label{fig:NGC1313B.NS6sn.c44_0p3-10keV:3}
-\end{figure}
 
-\noindent\emph{No emission corner: fewer than two of its quantities are defined and vary (the wind quantities are undefined in every sample: no wind photosphere).}
+\noindent\emph{No geometry corner: fewer than two of its quantities are defined and vary (no wind photosphere; the other geometry quantities are sampled parameters or constant).}
+
+\noindent\emph{No emission corner: fewer than two of its quantities are defined and vary (no wind photosphere: the wind quantities are undefined in every sample).}
 
 \clearpage
 \phantomsection\label{sec:NGC1313H.NS6sw.c44_0p3-10keV}
 \addcontentsline{toc}{section}{NGC1313H NS6sw (\texorpdfstring{0.3--10 keV}{0.3–10 keV}), best \texorpdfstring{$\chi^2$}{χ²} 0.565, dof 25}
 \section*{NGC1313H NS6sw}
-\noindent Run \texttt{c44\_0p3-10keV} (C44 round), fitted 0.3-10 keV; row best for NGC1313H 0.3-10 keV. Best $\chi^2$ (best\_eval) = 0.565, dof = 25 (30 SED points $-$ 5 free parameters); N/$\tau$ = 39.3 (whole run); samples: burn 500, thin 13 (archive), 9400.
+\noindent Run \texttt{c44\_0p3-10keV} (C44 round), fitted 0.3-10 keV; row best for NGC1313H 0.3-10 keV. Best $\chi^2$ (best\_eval) = 0.565, dof = 25 (30 SED points $-$ 5 free parameters); N/$\tau$ = 39.3 (whole run); samples: burn 500, thin 13 (archive), 9400. Left out of the derived corners as repeats of sampled parameters: geometry log\_mdot0 (= log\_mdot0), log\_wind\_inner\_launch\_x (= log\_wind\_inner\_launch\_x), log\_magn\_eta (= log\_magn\_eta), incl (= incl\_deg).
 
-\begin{figure}[h!]\centering
+\begin{figure}[H]\centering
 \includegraphics[width=\textwidth,height=0.82\textheight,keepaspectratio]{figures/NGC1313H.NS6sw.c44_0p3-10keV.sampled_free_params.pdf}
 \caption{NGC1313H NS6sw. Sampled free parameters, as sampled (logarithms where the prior is flat in the logarithm). Colour: $\Delta\chi^2$ relative to the best
 $\chi^2$ 0.565 (absolute $\chi^2$ on the left of the bar); red star and lines: the best\_eval point.}
 \label{fig:NGC1313H.NS6sw.c44_0p3-10keV:1}
 \end{figure}
 \clearpage
-\begin{figure}[h!]\centering
-\includegraphics[width=\textwidth,height=0.82\textheight,keepaspectratio]{figures/NGC1313H.NS6sw.c44_0p3-10keV.physical_params.pdf}
-\caption{NGC1313H NS6sw. The same samples in physical (linear) units. Colour: $\Delta\chi^2$ relative to the best
+\begin{figure}[H]\centering
+\includegraphics[width=\textwidth,height=0.82\textheight,keepaspectratio]{figures/NGC1313H.NS6sw.c44_0p3-10keV.requested_2a.pdf}
+\caption{NGC1313H NS6sw. Derived geometry, without the sampled parameters: spherization radius, inner and outer wind photosphere and the fraction of the accretion rate lost to the wind (only quantities that vary are shown). Colour: $\Delta\chi^2$ relative to the best
 $\chi^2$ 0.565 (absolute $\chi^2$ on the left of the bar); red star and lines: the best\_eval point.}
 \label{fig:NGC1313H.NS6sw.c44_0p3-10keV:2}
 \end{figure}
 \clearpage
-\begin{figure}[h!]\centering
-\includegraphics[width=\textwidth,height=0.82\textheight,keepaspectratio]{figures/NGC1313H.NS6sw.c44_0p3-10keV.requested_2a.pdf}
-\caption{NGC1313H NS6sw. Derived geometry: mass, accretion rate, the fraction of it lost to the wind, disc radii, launch and spherization radii, inner and outer wind photosphere, wind opening, magnetospheric parameter and inclination (only quantities that vary are shown). Colour: $\Delta\chi^2$ relative to the best
+\begin{figure}[H]\centering
+\includegraphics[width=\textwidth,height=0.82\textheight,keepaspectratio]{figures/NGC1313H.NS6sw.c44_0p3-10keV.requested_2b.pdf}
+\caption{NGC1313H NS6sw. Derived emission: the maximum disc, funnel-wall and wind temperatures (visible and global), the wind temperature correction factor and the isotropic wind-to-disc luminosity ratio (only quantities that vary are shown). Colour: $\Delta\chi^2$ relative to the best
 $\chi^2$ 0.565 (absolute $\chi^2$ on the left of the bar); red star and lines: the best\_eval point.}
 \label{fig:NGC1313H.NS6sw.c44_0p3-10keV:3}
-\end{figure}
-\clearpage
-\begin{figure}[h!]\centering
-\includegraphics[width=\textwidth,height=0.82\textheight,keepaspectratio]{figures/NGC1313H.NS6sw.c44_0p3-10keV.requested_2b.pdf}
-\caption{NGC1313H NS6sw. Derived emission: the wind temperature correction factor, the isotropic wind-to-disc luminosity ratio and the maximum disc, wind and funnel-wall temperatures (only quantities that vary are shown). Colour: $\Delta\chi^2$ relative to the best
-$\chi^2$ 0.565 (absolute $\chi^2$ on the left of the bar); red star and lines: the best\_eval point.}
-\label{fig:NGC1313H.NS6sw.c44_0p3-10keV:4}
 \end{figure}
 
 \clearpage
 \phantomsection\label{sec:NGC247S.BH4s.v1p07_0p3-10keV}
 \addcontentsline{toc}{section}{NGC247S BH4s (\texorpdfstring{0.3--10 keV}{0.3–10 keV}), best \texorpdfstring{$\chi^2$}{χ²} 0.169, dof 20}
 \section*{NGC247S BH4s}
-\noindent Run \texttt{v1p07\_0p3-10keV} (v1p07 B), fitted 0.3-10 keV; row best for NGC247S 0.3-10 keV. Best $\chi^2$ (best\_eval) = 0.169, dof = 20 (27 SED points $-$ 7 free parameters); N/$\tau$ = 11.5 (half chain (decision 79 a1)); samples: burn 7500 (decision 79 a1), thin 538 (archive), 2800. Flags: capped; half-chain burn 7500 (decision 79 a1).
+\noindent Run \texttt{v1p07\_0p3-10keV} (v1p07 B), fitted 0.3-10 keV; row best for NGC247S 0.3-10 keV. Best $\chi^2$ (best\_eval) = 0.169, dof = 20 (27 SED points $-$ 7 free parameters); N/$\tau$ = 11.5 (half chain (decision 79 a1)); samples: burn 7500 (decision 79 a1), thin 538 (archive), 2800. Flags: capped; half-chain burn 7500 (decision 79 a1). Left out of the derived corners as repeats of sampled parameters: geometry m (= log\_m\_bh), log\_mdot0 (= log\_mdot0), Rin\_disc (= r\_in\_factor), w\_cosinus (= omega\_frac), incl (= incl\_deg).
 
-\begin{figure}[h!]\centering
+\begin{figure}[H]\centering
 \includegraphics[width=\textwidth,height=0.82\textheight,keepaspectratio]{figures/NGC247S.BH4s.v1p07_0p3-10keV.sampled_free_params.pdf}
 \caption{NGC247S BH4s. Sampled free parameters, as sampled (logarithms where the prior is flat in the logarithm). Colour: $\Delta\chi^2$ relative to the best
 $\chi^2$ 0.169 (absolute $\chi^2$ on the left of the bar); red star and lines: the best\_eval point.}
 \label{fig:NGC247S.BH4s.v1p07_0p3-10keV:1}
 \end{figure}
 \clearpage
-\begin{figure}[h!]\centering
-\includegraphics[width=\textwidth,height=0.82\textheight,keepaspectratio]{figures/NGC247S.BH4s.v1p07_0p3-10keV.physical_params.pdf}
-\caption{NGC247S BH4s. The same samples in physical (linear) units. Colour: $\Delta\chi^2$ relative to the best
+\begin{figure}[H]\centering
+\includegraphics[width=\textwidth,height=0.82\textheight,keepaspectratio]{figures/NGC247S.BH4s.v1p07_0p3-10keV.requested_2a.pdf}
+\caption{NGC247S BH4s. Derived geometry, without the sampled parameters: spherization radius, inner and outer wind photosphere and the fraction of the accretion rate lost to the wind (only quantities that vary are shown). Colour: $\Delta\chi^2$ relative to the best
 $\chi^2$ 0.169 (absolute $\chi^2$ on the left of the bar); red star and lines: the best\_eval point.}
 \label{fig:NGC247S.BH4s.v1p07_0p3-10keV:2}
 \end{figure}
 \clearpage
-\begin{figure}[h!]\centering
-\includegraphics[width=\textwidth,height=0.82\textheight,keepaspectratio]{figures/NGC247S.BH4s.v1p07_0p3-10keV.requested_2a.pdf}
-\caption{NGC247S BH4s. Derived geometry: mass, accretion rate, the fraction of it lost to the wind, disc radii, launch and spherization radii, inner and outer wind photosphere, wind opening, magnetospheric parameter and inclination (only quantities that vary are shown). Colour: $\Delta\chi^2$ relative to the best
+\begin{figure}[H]\centering
+\includegraphics[width=\textwidth,height=0.82\textheight,keepaspectratio]{figures/NGC247S.BH4s.v1p07_0p3-10keV.requested_2b.pdf}
+\caption{NGC247S BH4s. Derived emission: the maximum disc, funnel-wall and wind temperatures (visible and global), the wind temperature correction factor and the isotropic wind-to-disc luminosity ratio (only quantities that vary are shown). Colour: $\Delta\chi^2$ relative to the best
 $\chi^2$ 0.169 (absolute $\chi^2$ on the left of the bar); red star and lines: the best\_eval point.}
 \label{fig:NGC247S.BH4s.v1p07_0p3-10keV:3}
-\end{figure}
-\clearpage
-\begin{figure}[h!]\centering
-\includegraphics[width=\textwidth,height=0.82\textheight,keepaspectratio]{figures/NGC247S.BH4s.v1p07_0p3-10keV.requested_2b.pdf}
-\caption{NGC247S BH4s. Derived emission: the wind temperature correction factor, the isotropic wind-to-disc luminosity ratio and the maximum disc, wind and funnel-wall temperatures (only quantities that vary are shown). Colour: $\Delta\chi^2$ relative to the best
-$\chi^2$ 0.169 (absolute $\chi^2$ on the left of the bar); red star and lines: the best\_eval point.}
-\label{fig:NGC247S.BH4s.v1p07_0p3-10keV:4}
 \end{figure}
 
 \clearpage
 \phantomsection\label{sec:NGC247SS.BH4s.v1p07_0p3-10keV}
 \addcontentsline{toc}{section}{NGC247SS BH4s (\texorpdfstring{0.3--10 keV}{0.3–10 keV}), best \texorpdfstring{$\chi^2$}{χ²} 219.687, dof 22}
 \section*{NGC247SS BH4s}
-\noindent Run \texttt{v1p07\_0p3-10keV} (v1p07 B), fitted 0.3-10 keV; row best for NGC247SS 0.3-10 keV. Best $\chi^2$ (best\_eval) = 219.687, dof = 22 (29 SED points $-$ 7 free parameters); N/$\tau$ = 37.0 (whole run); samples: burn 400, thin 13 (archive), 9400.
+\noindent Run \texttt{v1p07\_0p3-10keV} (v1p07 B), fitted 0.3-10 keV; row best for NGC247SS 0.3-10 keV. Best $\chi^2$ (best\_eval) = 219.687, dof = 22 (29 SED points $-$ 7 free parameters); N/$\tau$ = 37.0 (whole run); samples: burn 400, thin 13 (archive), 9400. Left out of the derived corners as repeats of sampled parameters: geometry m (= log\_m\_bh), log\_mdot0 (= log\_mdot0), Rin\_disc (= r\_in\_factor), w\_cosinus (= omega\_frac), incl (= incl\_deg).
 
-\begin{figure}[h!]\centering
+\begin{figure}[H]\centering
 \includegraphics[width=\textwidth,height=0.82\textheight,keepaspectratio]{figures/NGC247SS.BH4s.v1p07_0p3-10keV.sampled_free_params.pdf}
 \caption{NGC247SS BH4s. Sampled free parameters, as sampled (logarithms where the prior is flat in the logarithm). Colour: $\Delta\chi^2$ relative to the best
 $\chi^2$ 219.687 (absolute $\chi^2$ on the left of the bar); red star and lines: the best\_eval point.}
 \label{fig:NGC247SS.BH4s.v1p07_0p3-10keV:1}
 \end{figure}
 \clearpage
-\begin{figure}[h!]\centering
-\includegraphics[width=\textwidth,height=0.82\textheight,keepaspectratio]{figures/NGC247SS.BH4s.v1p07_0p3-10keV.physical_params.pdf}
-\caption{NGC247SS BH4s. The same samples in physical (linear) units. Colour: $\Delta\chi^2$ relative to the best
+\begin{figure}[H]\centering
+\includegraphics[width=\textwidth,height=0.82\textheight,keepaspectratio]{figures/NGC247SS.BH4s.v1p07_0p3-10keV.requested_2a.pdf}
+\caption{NGC247SS BH4s. Derived geometry, without the sampled parameters: spherization radius, inner and outer wind photosphere and the fraction of the accretion rate lost to the wind (only quantities that vary are shown). Colour: $\Delta\chi^2$ relative to the best
 $\chi^2$ 219.687 (absolute $\chi^2$ on the left of the bar); red star and lines: the best\_eval point.}
 \label{fig:NGC247SS.BH4s.v1p07_0p3-10keV:2}
 \end{figure}
 \clearpage
-\begin{figure}[h!]\centering
-\includegraphics[width=\textwidth,height=0.82\textheight,keepaspectratio]{figures/NGC247SS.BH4s.v1p07_0p3-10keV.requested_2a.pdf}
-\caption{NGC247SS BH4s. Derived geometry: mass, accretion rate, the fraction of it lost to the wind, disc radii, launch and spherization radii, inner and outer wind photosphere, wind opening, magnetospheric parameter and inclination (only quantities that vary are shown). Colour: $\Delta\chi^2$ relative to the best
+\begin{figure}[H]\centering
+\includegraphics[width=\textwidth,height=0.82\textheight,keepaspectratio]{figures/NGC247SS.BH4s.v1p07_0p3-10keV.requested_2b.pdf}
+\caption{NGC247SS BH4s. Derived emission: the maximum disc, funnel-wall and wind temperatures (visible and global), the wind temperature correction factor and the isotropic wind-to-disc luminosity ratio (only quantities that vary are shown). Colour: $\Delta\chi^2$ relative to the best
 $\chi^2$ 219.687 (absolute $\chi^2$ on the left of the bar); red star and lines: the best\_eval point.}
 \label{fig:NGC247SS.BH4s.v1p07_0p3-10keV:3}
-\end{figure}
-\clearpage
-\begin{figure}[h!]\centering
-\includegraphics[width=\textwidth,height=0.82\textheight,keepaspectratio]{figures/NGC247SS.BH4s.v1p07_0p3-10keV.requested_2b.pdf}
-\caption{NGC247SS BH4s. Derived emission: the wind temperature correction factor, the isotropic wind-to-disc luminosity ratio and the maximum disc, wind and funnel-wall temperatures (only quantities that vary are shown). Colour: $\Delta\chi^2$ relative to the best
-$\chi^2$ 219.687 (absolute $\chi^2$ on the left of the bar); red star and lines: the best\_eval point.}
-\label{fig:NGC247SS.BH4s.v1p07_0p3-10keV:4}
 \end{figure}
 
 \clearpage
 \phantomsection\label{sec:NGC247SS.BH1s.v1p07_0p3-1p7keV}
 \addcontentsline{toc}{section}{NGC247SS BH1s (\texorpdfstring{0.3--1.7 keV}{0.3–1.7 keV}), best \texorpdfstring{$\chi^2$}{χ²} 1.113, dof 10}
 \section*{NGC247SS BH1s (0.3--1.7 keV)}
-\noindent Run \texttt{v1p07\_0p3-1p7keV} (v1p07 C), fitted 0.3-1.7 keV; row best for NGC247SS 0.3-1.7 keV. Best $\chi^2$ (best\_eval) = 1.113, dof = 10 (15 SED points $-$ 5 free parameters); N/$\tau$ = 15.0 (half chain (decision 79 a1)); samples: burn 7500 (decision 79 a1), thin 378 (archive), 4000. Flags: capped; half-chain burn 7500 (decision 79 a1).
+\noindent Run \texttt{v1p07\_0p3-1p7keV} (v1p07 C), fitted 0.3-1.7 keV; row best for NGC247SS 0.3-1.7 keV. Best $\chi^2$ (best\_eval) = 1.113, dof = 10 (15 SED points $-$ 5 free parameters); N/$\tau$ = 15.0 (half chain (decision 79 a1)); samples: burn 7500 (decision 79 a1), thin 378 (archive), 4000. Flags: capped; half-chain burn 7500 (decision 79 a1). Left out of the derived corners as repeats of sampled parameters: geometry m (= log\_m\_bh), log\_mdot0 (= log\_mdot0), Rin\_disc (= r\_in\_factor), incl (= incl\_deg).
 
-\begin{figure}[h!]\centering
+\begin{figure}[H]\centering
 \includegraphics[width=\textwidth,height=0.82\textheight,keepaspectratio]{figures/NGC247SS.BH1s.v1p07_0p3-1p7keV.sampled_free_params.pdf}
 \caption{NGC247SS BH1s (0.3--1.7 keV). Sampled free parameters, as sampled (logarithms where the prior is flat in the logarithm). Colour: $\Delta\chi^2$ relative to the best
 $\chi^2$ 1.113 (absolute $\chi^2$ on the left of the bar); red star and lines: the best\_eval point.}
 \label{fig:NGC247SS.BH1s.v1p07_0p3-1p7keV:1}
 \end{figure}
 \clearpage
-\begin{figure}[h!]\centering
-\includegraphics[width=\textwidth,height=0.82\textheight,keepaspectratio]{figures/NGC247SS.BH1s.v1p07_0p3-1p7keV.physical_params.pdf}
-\caption{NGC247SS BH1s (0.3--1.7 keV). The same samples in physical (linear) units. Colour: $\Delta\chi^2$ relative to the best
+\begin{figure}[H]\centering
+\includegraphics[width=\textwidth,height=0.82\textheight,keepaspectratio]{figures/NGC247SS.BH1s.v1p07_0p3-1p7keV.requested_2a.pdf}
+\caption{NGC247SS BH1s (0.3--1.7 keV). Derived geometry, without the sampled parameters: spherization radius, inner and outer wind photosphere and the fraction of the accretion rate lost to the wind (only quantities that vary are shown). Colour: $\Delta\chi^2$ relative to the best
 $\chi^2$ 1.113 (absolute $\chi^2$ on the left of the bar); red star and lines: the best\_eval point.}
 \label{fig:NGC247SS.BH1s.v1p07_0p3-1p7keV:2}
 \end{figure}
 \clearpage
-\begin{figure}[h!]\centering
-\includegraphics[width=\textwidth,height=0.82\textheight,keepaspectratio]{figures/NGC247SS.BH1s.v1p07_0p3-1p7keV.requested_2a.pdf}
-\caption{NGC247SS BH1s (0.3--1.7 keV). Derived geometry: mass, accretion rate, the fraction of it lost to the wind, disc radii, launch and spherization radii, inner and outer wind photosphere, wind opening, magnetospheric parameter and inclination (only quantities that vary are shown). Colour: $\Delta\chi^2$ relative to the best
+\begin{figure}[H]\centering
+\includegraphics[width=\textwidth,height=0.82\textheight,keepaspectratio]{figures/NGC247SS.BH1s.v1p07_0p3-1p7keV.requested_2b.pdf}
+\caption{NGC247SS BH1s (0.3--1.7 keV). Derived emission: the maximum disc, funnel-wall and wind temperatures (visible and global), the wind temperature correction factor and the isotropic wind-to-disc luminosity ratio (only quantities that vary are shown). Colour: $\Delta\chi^2$ relative to the best
 $\chi^2$ 1.113 (absolute $\chi^2$ on the left of the bar); red star and lines: the best\_eval point.}
 \label{fig:NGC247SS.BH1s.v1p07_0p3-1p7keV:3}
-\end{figure}
-\clearpage
-\begin{figure}[h!]\centering
-\includegraphics[width=\textwidth,height=0.82\textheight,keepaspectratio]{figures/NGC247SS.BH1s.v1p07_0p3-1p7keV.requested_2b.pdf}
-\caption{NGC247SS BH1s (0.3--1.7 keV). Derived emission: the wind temperature correction factor, the isotropic wind-to-disc luminosity ratio and the maximum disc, wind and funnel-wall temperatures (only quantities that vary are shown). Colour: $\Delta\chi^2$ relative to the best
-$\chi^2$ 1.113 (absolute $\chi^2$ on the left of the bar); red star and lines: the best\_eval point.}
-\label{fig:NGC247SS.BH1s.v1p07_0p3-1p7keV:4}
 \end{figure}
 
 \clearpage
 \phantomsection\label{sec:NGC300.NS6sw.c44ext_0p3-10keV}
 \addcontentsline{toc}{section}{NGC300 NS6sw (\texorpdfstring{0.3--10 keV}{0.3–10 keV}), best \texorpdfstring{$\chi^2$}{χ²} 0.269, dof 25}
 \section*{NGC300 NS6sw}
-\noindent Run \texttt{c44ext\_0p3-10keV} (A), fitted 0.3-10 keV; row best for NGC300 0.3-10 keV. Best $\chi^2$ (best\_eval) = 0.269, dof = 25 (30 SED points $-$ 5 free parameters); N/$\tau$ = 20.8 (whole run); samples: burn 300, thin 201 (archive), 8200.
+\noindent Run \texttt{c44ext\_0p3-10keV} (A), fitted 0.3-10 keV; row best for NGC300 0.3-10 keV. Best $\chi^2$ (best\_eval) = 0.269, dof = 25 (30 SED points $-$ 5 free parameters); N/$\tau$ = 20.8 (whole run); samples: burn 300, thin 201 (archive), 8200. Left out of the derived corners as repeats of sampled parameters: geometry log\_mdot0 (= log\_mdot0), log\_wind\_inner\_launch\_x (= log\_wind\_inner\_launch\_x), log\_magn\_eta (= log\_magn\_eta), incl (= incl\_deg).
 
-\begin{figure}[h!]\centering
+\begin{figure}[H]\centering
 \includegraphics[width=\textwidth,height=0.82\textheight,keepaspectratio]{figures/NGC300.NS6sw.c44ext_0p3-10keV.sampled_free_params.pdf}
 \caption{NGC300 NS6sw. Sampled free parameters, as sampled (logarithms where the prior is flat in the logarithm). Colour: $\Delta\chi^2$ relative to the best
 $\chi^2$ 0.269 (absolute $\chi^2$ on the left of the bar); red star and lines: the best\_eval point.}
 \label{fig:NGC300.NS6sw.c44ext_0p3-10keV:1}
 \end{figure}
 \clearpage
-\begin{figure}[h!]\centering
-\includegraphics[width=\textwidth,height=0.82\textheight,keepaspectratio]{figures/NGC300.NS6sw.c44ext_0p3-10keV.physical_params.pdf}
-\caption{NGC300 NS6sw. The same samples in physical (linear) units. Colour: $\Delta\chi^2$ relative to the best
+\begin{figure}[H]\centering
+\includegraphics[width=\textwidth,height=0.82\textheight,keepaspectratio]{figures/NGC300.NS6sw.c44ext_0p3-10keV.requested_2a.pdf}
+\caption{NGC300 NS6sw. Derived geometry, without the sampled parameters: spherization radius, inner and outer wind photosphere and the fraction of the accretion rate lost to the wind (only quantities that vary are shown). Colour: $\Delta\chi^2$ relative to the best
 $\chi^2$ 0.269 (absolute $\chi^2$ on the left of the bar); red star and lines: the best\_eval point.}
 \label{fig:NGC300.NS6sw.c44ext_0p3-10keV:2}
 \end{figure}
 \clearpage
-\begin{figure}[h!]\centering
-\includegraphics[width=\textwidth,height=0.82\textheight,keepaspectratio]{figures/NGC300.NS6sw.c44ext_0p3-10keV.requested_2a.pdf}
-\caption{NGC300 NS6sw. Derived geometry: mass, accretion rate, the fraction of it lost to the wind, disc radii, launch and spherization radii, inner and outer wind photosphere, wind opening, magnetospheric parameter and inclination (only quantities that vary are shown). Colour: $\Delta\chi^2$ relative to the best
+\begin{figure}[H]\centering
+\includegraphics[width=\textwidth,height=0.82\textheight,keepaspectratio]{figures/NGC300.NS6sw.c44ext_0p3-10keV.requested_2b.pdf}
+\caption{NGC300 NS6sw. Derived emission: the maximum disc, funnel-wall and wind temperatures (visible and global), the wind temperature correction factor and the isotropic wind-to-disc luminosity ratio (only quantities that vary are shown). Colour: $\Delta\chi^2$ relative to the best
 $\chi^2$ 0.269 (absolute $\chi^2$ on the left of the bar); red star and lines: the best\_eval point.}
 \label{fig:NGC300.NS6sw.c44ext_0p3-10keV:3}
-\end{figure}
-\clearpage
-\begin{figure}[h!]\centering
-\includegraphics[width=\textwidth,height=0.82\textheight,keepaspectratio]{figures/NGC300.NS6sw.c44ext_0p3-10keV.requested_2b.pdf}
-\caption{NGC300 NS6sw. Derived emission: the wind temperature correction factor, the isotropic wind-to-disc luminosity ratio and the maximum disc, wind and funnel-wall temperatures (only quantities that vary are shown). Colour: $\Delta\chi^2$ relative to the best
-$\chi^2$ 0.269 (absolute $\chi^2$ on the left of the bar); red star and lines: the best\_eval point.}
-\label{fig:NGC300.NS6sw.c44ext_0p3-10keV:4}
 \end{figure}
 
 \clearpage
 \phantomsection\label{sec:NGC5408.BH4s.v1p07_0p3-10keV}
 \addcontentsline{toc}{section}{NGC5408 BH4s (\texorpdfstring{0.3--10 keV}{0.3–10 keV}), best \texorpdfstring{$\chi^2$}{χ²} 1.236, dof 23}
 \section*{NGC5408 BH4s}
-\noindent Run \texttt{v1p07\_0p3-10keV} (v1p07 B), fitted 0.3-10 keV; row best for NGC5408 0.3-10 keV. Best $\chi^2$ (best\_eval) = 1.236, dof = 23 (30 SED points $-$ 7 free parameters); N/$\tau$ = 20.9 (whole run); samples: burn 300, thin 191 (archive), 8200.
+\noindent Run \texttt{v1p07\_0p3-10keV} (v1p07 B), fitted 0.3-10 keV; row best for NGC5408 0.3-10 keV. Best $\chi^2$ (best\_eval) = 1.236, dof = 23 (30 SED points $-$ 7 free parameters); N/$\tau$ = 20.9 (whole run); samples: burn 300, thin 191 (archive), 8200. Left out of the derived corners as repeats of sampled parameters: geometry m (= log\_m\_bh), log\_mdot0 (= log\_mdot0), Rin\_disc (= r\_in\_factor), w\_cosinus (= omega\_frac), incl (= incl\_deg).
 
-\begin{figure}[h!]\centering
+\begin{figure}[H]\centering
 \includegraphics[width=\textwidth,height=0.82\textheight,keepaspectratio]{figures/NGC5408.BH4s.v1p07_0p3-10keV.sampled_free_params.pdf}
 \caption{NGC5408 BH4s. Sampled free parameters, as sampled (logarithms where the prior is flat in the logarithm). Colour: $\Delta\chi^2$ relative to the best
 $\chi^2$ 1.236 (absolute $\chi^2$ on the left of the bar); red star and lines: the best\_eval point.}
 \label{fig:NGC5408.BH4s.v1p07_0p3-10keV:1}
 \end{figure}
 \clearpage
-\begin{figure}[h!]\centering
-\includegraphics[width=\textwidth,height=0.82\textheight,keepaspectratio]{figures/NGC5408.BH4s.v1p07_0p3-10keV.physical_params.pdf}
-\caption{NGC5408 BH4s. The same samples in physical (linear) units. Colour: $\Delta\chi^2$ relative to the best
+\begin{figure}[H]\centering
+\includegraphics[width=\textwidth,height=0.82\textheight,keepaspectratio]{figures/NGC5408.BH4s.v1p07_0p3-10keV.requested_2a.pdf}
+\caption{NGC5408 BH4s. Derived geometry, without the sampled parameters: spherization radius, inner and outer wind photosphere and the fraction of the accretion rate lost to the wind (only quantities that vary are shown). Colour: $\Delta\chi^2$ relative to the best
 $\chi^2$ 1.236 (absolute $\chi^2$ on the left of the bar); red star and lines: the best\_eval point.}
 \label{fig:NGC5408.BH4s.v1p07_0p3-10keV:2}
 \end{figure}
 \clearpage
-\begin{figure}[h!]\centering
-\includegraphics[width=\textwidth,height=0.82\textheight,keepaspectratio]{figures/NGC5408.BH4s.v1p07_0p3-10keV.requested_2a.pdf}
-\caption{NGC5408 BH4s. Derived geometry: mass, accretion rate, the fraction of it lost to the wind, disc radii, launch and spherization radii, inner and outer wind photosphere, wind opening, magnetospheric parameter and inclination (only quantities that vary are shown). Colour: $\Delta\chi^2$ relative to the best
+\begin{figure}[H]\centering
+\includegraphics[width=\textwidth,height=0.82\textheight,keepaspectratio]{figures/NGC5408.BH4s.v1p07_0p3-10keV.requested_2b.pdf}
+\caption{NGC5408 BH4s. Derived emission: the maximum disc, funnel-wall and wind temperatures (visible and global), the wind temperature correction factor and the isotropic wind-to-disc luminosity ratio (only quantities that vary are shown). Colour: $\Delta\chi^2$ relative to the best
 $\chi^2$ 1.236 (absolute $\chi^2$ on the left of the bar); red star and lines: the best\_eval point.}
 \label{fig:NGC5408.BH4s.v1p07_0p3-10keV:3}
-\end{figure}
-\clearpage
-\begin{figure}[h!]\centering
-\includegraphics[width=\textwidth,height=0.82\textheight,keepaspectratio]{figures/NGC5408.BH4s.v1p07_0p3-10keV.requested_2b.pdf}
-\caption{NGC5408 BH4s. Derived emission: the wind temperature correction factor, the isotropic wind-to-disc luminosity ratio and the maximum disc, wind and funnel-wall temperatures (only quantities that vary are shown). Colour: $\Delta\chi^2$ relative to the best
-$\chi^2$ 1.236 (absolute $\chi^2$ on the left of the bar); red star and lines: the best\_eval point.}
-\label{fig:NGC5408.BH4s.v1p07_0p3-10keV:4}
 \end{figure}
 
 \clearpage
 \phantomsection\label{sec:NGC55.BH4s.v1p07_0p3-10keV}
 \addcontentsline{toc}{section}{NGC55 BH4s (\texorpdfstring{0.3--10 keV}{0.3–10 keV}), best \texorpdfstring{$\chi^2$}{χ²} 1.135, dof 21}
 \section*{NGC55 BH4s}
-\noindent Run \texttt{v1p07\_0p3-10keV} (v1p07 B), fitted 0.3-10 keV; row best for NGC55 0.3-10 keV. Best $\chi^2$ (best\_eval) = 1.135, dof = 21 (28 SED points $-$ 7 free parameters); N/$\tau$ = 11.2 (half chain (decision 79 a1)); samples: burn 7500 (decision 79 a1), thin 648 (archive), 2400. Flags: capped; half-chain burn 7500 (decision 79 a1); non-stationary.
+\noindent Run \texttt{v1p07\_0p3-10keV} (v1p07 B), fitted 0.3-10 keV; row best for NGC55 0.3-10 keV. Best $\chi^2$ (best\_eval) = 1.135, dof = 21 (28 SED points $-$ 7 free parameters); N/$\tau$ = 11.2 (half chain (decision 79 a1)); samples: burn 7500 (decision 79 a1), thin 648 (archive), 2400. Flags: capped; half-chain burn 7500 (decision 79 a1); non-stationary. Left out of the derived corners as repeats of sampled parameters: geometry m (= log\_m\_bh), log\_mdot0 (= log\_mdot0), Rin\_disc (= r\_in\_factor), w\_cosinus (= omega\_frac), incl (= incl\_deg).
 
-\begin{figure}[h!]\centering
+\begin{figure}[H]\centering
 \includegraphics[width=\textwidth,height=0.82\textheight,keepaspectratio]{figures/NGC55.BH4s.v1p07_0p3-10keV.sampled_free_params.pdf}
 \caption{NGC55 BH4s. Sampled free parameters, as sampled (logarithms where the prior is flat in the logarithm). Colour: $\Delta\chi^2$ relative to the best
 $\chi^2$ 1.135 (absolute $\chi^2$ on the left of the bar); red star and lines: the best\_eval point.}
 \label{fig:NGC55.BH4s.v1p07_0p3-10keV:1}
 \end{figure}
 \clearpage
-\begin{figure}[h!]\centering
-\includegraphics[width=\textwidth,height=0.82\textheight,keepaspectratio]{figures/NGC55.BH4s.v1p07_0p3-10keV.physical_params.pdf}
-\caption{NGC55 BH4s. The same samples in physical (linear) units. Colour: $\Delta\chi^2$ relative to the best
+\begin{figure}[H]\centering
+\includegraphics[width=\textwidth,height=0.82\textheight,keepaspectratio]{figures/NGC55.BH4s.v1p07_0p3-10keV.requested_2a.pdf}
+\caption{NGC55 BH4s. Derived geometry, without the sampled parameters: spherization radius, inner and outer wind photosphere and the fraction of the accretion rate lost to the wind (only quantities that vary are shown). Colour: $\Delta\chi^2$ relative to the best
 $\chi^2$ 1.135 (absolute $\chi^2$ on the left of the bar); red star and lines: the best\_eval point.}
 \label{fig:NGC55.BH4s.v1p07_0p3-10keV:2}
 \end{figure}
 \clearpage
-\begin{figure}[h!]\centering
-\includegraphics[width=\textwidth,height=0.82\textheight,keepaspectratio]{figures/NGC55.BH4s.v1p07_0p3-10keV.requested_2a.pdf}
-\caption{NGC55 BH4s. Derived geometry: mass, accretion rate, the fraction of it lost to the wind, disc radii, launch and spherization radii, inner and outer wind photosphere, wind opening, magnetospheric parameter and inclination (only quantities that vary are shown). Colour: $\Delta\chi^2$ relative to the best
+\begin{figure}[H]\centering
+\includegraphics[width=\textwidth,height=0.82\textheight,keepaspectratio]{figures/NGC55.BH4s.v1p07_0p3-10keV.requested_2b.pdf}
+\caption{NGC55 BH4s. Derived emission: the maximum disc, funnel-wall and wind temperatures (visible and global), the wind temperature correction factor and the isotropic wind-to-disc luminosity ratio (only quantities that vary are shown). Colour: $\Delta\chi^2$ relative to the best
 $\chi^2$ 1.135 (absolute $\chi^2$ on the left of the bar); red star and lines: the best\_eval point.}
 \label{fig:NGC55.BH4s.v1p07_0p3-10keV:3}
-\end{figure}
-\clearpage
-\begin{figure}[h!]\centering
-\includegraphics[width=\textwidth,height=0.82\textheight,keepaspectratio]{figures/NGC55.BH4s.v1p07_0p3-10keV.requested_2b.pdf}
-\caption{NGC55 BH4s. Derived emission: the wind temperature correction factor, the isotropic wind-to-disc luminosity ratio and the maximum disc, wind and funnel-wall temperatures (only quantities that vary are shown). Colour: $\Delta\chi^2$ relative to the best
-$\chi^2$ 1.135 (absolute $\chi^2$ on the left of the bar); red star and lines: the best\_eval point.}
-\label{fig:NGC55.BH4s.v1p07_0p3-10keV:4}
 \end{figure}
 
 \clearpage
 \phantomsection\label{sec:NGC6946.BH4s.v1p07_0p3-10keV}
 \addcontentsline{toc}{section}{NGC6946 BH4s (\texorpdfstring{0.3--10 keV}{0.3–10 keV}), best \texorpdfstring{$\chi^2$}{χ²} 4.623, dof 23}
 \section*{NGC6946 BH4s}
-\noindent Run \texttt{v1p07\_0p3-10keV} (v1p07 B), fitted 0.3-10 keV; row best for NGC6946 0.3-10 keV. Best $\chi^2$ (best\_eval) = 4.623, dof = 23 (30 SED points $-$ 7 free parameters); N/$\tau$ = 14.3 (half chain (decision 79 a1)); samples: burn 7500 (decision 79 a1), thin 262 ($\tau$/2), 5800. Flags: capped; half-chain burn 7500 (decision 79 a1).
+\noindent Run \texttt{v1p07\_0p3-10keV} (v1p07 B), fitted 0.3-10 keV; row best for NGC6946 0.3-10 keV. Best $\chi^2$ (best\_eval) = 4.623, dof = 23 (30 SED points $-$ 7 free parameters); N/$\tau$ = 14.3 (half chain (decision 79 a1)); samples: burn 7500 (decision 79 a1), thin 262 ($\tau$/2), 5800. Flags: capped; half-chain burn 7500 (decision 79 a1). Left out of the derived corners as repeats of sampled parameters: geometry m (= log\_m\_bh), log\_mdot0 (= log\_mdot0), Rin\_disc (= r\_in\_factor), w\_cosinus (= omega\_frac), incl (= incl\_deg).
 
-\begin{figure}[h!]\centering
+\begin{figure}[H]\centering
 \includegraphics[width=\textwidth,height=0.82\textheight,keepaspectratio]{figures/NGC6946.BH4s.v1p07_0p3-10keV.sampled_free_params.pdf}
 \caption{NGC6946 BH4s. Sampled free parameters, as sampled (logarithms where the prior is flat in the logarithm). Colour: $\Delta\chi^2$ relative to the best
 $\chi^2$ 4.623 (absolute $\chi^2$ on the left of the bar); red star and lines: the best\_eval point.}
 \label{fig:NGC6946.BH4s.v1p07_0p3-10keV:1}
 \end{figure}
 \clearpage
-\begin{figure}[h!]\centering
-\includegraphics[width=\textwidth,height=0.82\textheight,keepaspectratio]{figures/NGC6946.BH4s.v1p07_0p3-10keV.physical_params.pdf}
-\caption{NGC6946 BH4s. The same samples in physical (linear) units. Colour: $\Delta\chi^2$ relative to the best
+\begin{figure}[H]\centering
+\includegraphics[width=\textwidth,height=0.82\textheight,keepaspectratio]{figures/NGC6946.BH4s.v1p07_0p3-10keV.requested_2a.pdf}
+\caption{NGC6946 BH4s. Derived geometry, without the sampled parameters: spherization radius, inner and outer wind photosphere and the fraction of the accretion rate lost to the wind (only quantities that vary are shown). Colour: $\Delta\chi^2$ relative to the best
 $\chi^2$ 4.623 (absolute $\chi^2$ on the left of the bar); red star and lines: the best\_eval point.}
 \label{fig:NGC6946.BH4s.v1p07_0p3-10keV:2}
 \end{figure}
 \clearpage
-\begin{figure}[h!]\centering
-\includegraphics[width=\textwidth,height=0.82\textheight,keepaspectratio]{figures/NGC6946.BH4s.v1p07_0p3-10keV.requested_2a.pdf}
-\caption{NGC6946 BH4s. Derived geometry: mass, accretion rate, the fraction of it lost to the wind, disc radii, launch and spherization radii, inner and outer wind photosphere, wind opening, magnetospheric parameter and inclination (only quantities that vary are shown). Colour: $\Delta\chi^2$ relative to the best
+\begin{figure}[H]\centering
+\includegraphics[width=\textwidth,height=0.82\textheight,keepaspectratio]{figures/NGC6946.BH4s.v1p07_0p3-10keV.requested_2b.pdf}
+\caption{NGC6946 BH4s. Derived emission: the maximum disc, funnel-wall and wind temperatures (visible and global), the wind temperature correction factor and the isotropic wind-to-disc luminosity ratio (only quantities that vary are shown). Colour: $\Delta\chi^2$ relative to the best
 $\chi^2$ 4.623 (absolute $\chi^2$ on the left of the bar); red star and lines: the best\_eval point.}
 \label{fig:NGC6946.BH4s.v1p07_0p3-10keV:3}
-\end{figure}
-\clearpage
-\begin{figure}[h!]\centering
-\includegraphics[width=\textwidth,height=0.82\textheight,keepaspectratio]{figures/NGC6946.BH4s.v1p07_0p3-10keV.requested_2b.pdf}
-\caption{NGC6946 BH4s. Derived emission: the wind temperature correction factor, the isotropic wind-to-disc luminosity ratio and the maximum disc, wind and funnel-wall temperatures (only quantities that vary are shown). Colour: $\Delta\chi^2$ relative to the best
-$\chi^2$ 4.623 (absolute $\chi^2$ on the left of the bar); red star and lines: the best\_eval point.}
-\label{fig:NGC6946.BH4s.v1p07_0p3-10keV:4}
 \end{figure}
 
 \clearpage
 \phantomsection\label{sec:NGC7793.NS7sw.c44_0p3-10keV}
 \addcontentsline{toc}{section}{NGC7793 NS7sw (\texorpdfstring{0.3--10 keV}{0.3–10 keV}), best \texorpdfstring{$\chi^2$}{χ²} 0.664, dof 25}
 \section*{NGC7793 NS7sw}
-\noindent Run \texttt{c44\_0p3-10keV} (C44 round), fitted 0.3-10 keV; row best for NGC7793 0.3-10 keV. Best $\chi^2$ (best\_eval) = 0.664, dof = 25 (30 SED points $-$ 5 free parameters); N/$\tau$ = 26.0 (whole run); samples: burn 300, thin 24 (archive), 8400.
+\noindent Run \texttt{c44\_0p3-10keV} (C44 round), fitted 0.3-10 keV; row best for NGC7793 0.3-10 keV. Best $\chi^2$ (best\_eval) = 0.664, dof = 25 (30 SED points $-$ 5 free parameters); N/$\tau$ = 26.0 (whole run); samples: burn 300, thin 24 (archive), 8400. Left out of the derived corners as repeats of sampled parameters: geometry log\_mdot0 (= log\_mdot0), log\_wind\_inner\_launch\_x (= log\_wind\_inner\_launch\_x), log\_magn\_eta (= log\_magn\_eta), incl (= incl\_deg).
 
-\begin{figure}[h!]\centering
+\begin{figure}[H]\centering
 \includegraphics[width=\textwidth,height=0.82\textheight,keepaspectratio]{figures/NGC7793.NS7sw.c44_0p3-10keV.sampled_free_params.pdf}
 \caption{NGC7793 NS7sw. Sampled free parameters, as sampled (logarithms where the prior is flat in the logarithm). Colour: $\Delta\chi^2$ relative to the best
 $\chi^2$ 0.664 (absolute $\chi^2$ on the left of the bar); red star and lines: the best\_eval point.}
 \label{fig:NGC7793.NS7sw.c44_0p3-10keV:1}
 \end{figure}
 \clearpage
-\begin{figure}[h!]\centering
-\includegraphics[width=\textwidth,height=0.82\textheight,keepaspectratio]{figures/NGC7793.NS7sw.c44_0p3-10keV.physical_params.pdf}
-\caption{NGC7793 NS7sw. The same samples in physical (linear) units. Colour: $\Delta\chi^2$ relative to the best
+\begin{figure}[H]\centering
+\includegraphics[width=\textwidth,height=0.82\textheight,keepaspectratio]{figures/NGC7793.NS7sw.c44_0p3-10keV.requested_2a.pdf}
+\caption{NGC7793 NS7sw. Derived geometry, without the sampled parameters: spherization radius, inner and outer wind photosphere and the fraction of the accretion rate lost to the wind (only quantities that vary are shown). Colour: $\Delta\chi^2$ relative to the best
 $\chi^2$ 0.664 (absolute $\chi^2$ on the left of the bar); red star and lines: the best\_eval point.}
 \label{fig:NGC7793.NS7sw.c44_0p3-10keV:2}
 \end{figure}
 \clearpage
-\begin{figure}[h!]\centering
-\includegraphics[width=\textwidth,height=0.82\textheight,keepaspectratio]{figures/NGC7793.NS7sw.c44_0p3-10keV.requested_2a.pdf}
-\caption{NGC7793 NS7sw. Derived geometry: mass, accretion rate, the fraction of it lost to the wind, disc radii, launch and spherization radii, inner and outer wind photosphere, wind opening, magnetospheric parameter and inclination (only quantities that vary are shown). Colour: $\Delta\chi^2$ relative to the best
+\begin{figure}[H]\centering
+\includegraphics[width=\textwidth,height=0.82\textheight,keepaspectratio]{figures/NGC7793.NS7sw.c44_0p3-10keV.requested_2b.pdf}
+\caption{NGC7793 NS7sw. Derived emission: the maximum disc, funnel-wall and wind temperatures (visible and global), the wind temperature correction factor and the isotropic wind-to-disc luminosity ratio (only quantities that vary are shown). Colour: $\Delta\chi^2$ relative to the best
 $\chi^2$ 0.664 (absolute $\chi^2$ on the left of the bar); red star and lines: the best\_eval point.}
 \label{fig:NGC7793.NS7sw.c44_0p3-10keV:3}
-\end{figure}
-\clearpage
-\begin{figure}[h!]\centering
-\includegraphics[width=\textwidth,height=0.82\textheight,keepaspectratio]{figures/NGC7793.NS7sw.c44_0p3-10keV.requested_2b.pdf}
-\caption{NGC7793 NS7sw. Derived emission: the wind temperature correction factor, the isotropic wind-to-disc luminosity ratio and the maximum disc, wind and funnel-wall temperatures (only quantities that vary are shown). Colour: $\Delta\chi^2$ relative to the best
-$\chi^2$ 0.664 (absolute $\chi^2$ on the left of the bar); red star and lines: the best\_eval point.}
-\label{fig:NGC7793.NS7sw.c44_0p3-10keV:4}
 \end{figure}
 
 \end{document}

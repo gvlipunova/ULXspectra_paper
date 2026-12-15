@@ -20,6 +20,17 @@ Contours and histograms: corner.corner of all these samples (16/50/84 % in the t
 layers are rasterized (vector axes and text).
 NGC5408 NS6sw (decision 80 a, two modes that do not mix): one set of corners per mode, split at log x_launch = 2.2
 (mode B, the best: log x 3.0-3.9; mode A: 1.1-1.4).
+
+Version 2 (author 2026-12-15 ~14:2x: "Sampled parameters in physical units page - is not needed. derived geometry
+contains rin and inclination again. Can you try to get rid of repetitions and systemize the order of corner plots"):
+  - three corners per fit: sampled, derived geometry, derived emission (the physical-units corner is no longer made;
+    env CORNER_KINDS to choose);
+  - a derived quantity that is a sampled free parameter of the fit in another form (SAMPLED_FORM: m = 10^log_m_bh,
+    R_in,disc = r_in_factor, cos theta_w = omega_frac, ...) is left out; so is a derived quantity that is exactly a
+    monotonic function of one sampled parameter in this fit's samples (rank correlation |rho| = 1 to 1e-9, e.g.
+    x_sp = x_launch in the windless NS presets); a near-proportionality (x_sp ~ mdot0 in NS fits, |rho| 0.96-0.99997)
+    is physics, not a repeat, and stays; both removals are recorded in log.json;
+  - one canonical quantity order in every corner for all presets (CANON), absent quantities skipped.
 """
 import os, sys, io, json, contextlib
 import numpy as np
@@ -89,16 +100,45 @@ ok = np.isfinite(chi2) & np.all(np.isfinite(flat), axis=1)
 flat, fbl, chi2 = flat[ok], fbl[ok], chi2[ok]
 
 
+# derived quantities that are a sampled free parameter in another form (corner_specs_mcmc.py definitions)
+SAMPLED_FORM = {"m": "log_m_bh", "log_m_bh": "log_m_bh", "mdot0": "log_mdot0", "log_mdot0": "log_mdot0",
+                "Rin_disc": "r_in_factor", "Rout_disc": "log_r_out_factor", "log_Rout_disc": "log_r_out_factor",
+                "log_wind_inner_launch_x": "log_wind_inner_launch_x", "log_magn_eta": "log_magn_eta",
+                "beta_w": "beta_w", "eps_w": "eps_w", "w_cosinus": "omega_frac", "incl": "incl_deg"}
+# canonical order, the same for every preset: mass, accretion rate; radii from inside out (inner disc radius,
+# magnetospheric, spherization, launch, wind photosphere in/out, outer disc radius); wind (eps_w, fraction lost,
+# beta_w, opening); angles (omega, i); emission: temperatures from inside out (disc, funnel wall, wind visible, wind
+# global), then the temperature correction factor and the wind-to-disc luminosity ratio
+CANON = ["log_m_bh", "m", "log_mdot0", "mdot0", "r_in_factor", "Rin_disc", "log_magn_eta", "log_x_rsp",
+         "log_wind_inner_launch_x", "log_x_wind_in", "log_x_wind_out", "log_r_out_factor", "log_Rout_disc",
+         "Rout_disc", "eps_w", "mdot_w_over_mdot0", "beta_w", "w_cosinus", "omega_frac", "incl_deg", "incl",
+         "kTdisc_corr_max_global_keV", "kT_wall_keV", "kTwind_thick_corr_max_visible_keV",
+         "kTwind_thick_corr_max_global_keV", "f_T_cor", "L_iso_wind2disc"]
+KINDS = os.environ.get("CORNER_KINDS", "sampled_free_params,requested_2a,requested_2b").split(",")
+
+
+def canon_sort(names):
+    return sorted(range(len(names)), key=lambda j: (CANON.index(names[j]) if names[j] in CANON else len(CANON), j))
+
+
+def rank(x):
+    r = np.empty(len(x)); r[np.argsort(x, kind="stable")] = np.arange(len(x)); return r
+
+
 def kind_samples(kind, th, blobs):
     """(names, labels, values (n, m)) of one corner kind for parameter vectors th with blobs."""
     if kind == "sampled_free_params":
-        return list(FREE_PARAMS), [PARAM_LABELS.get(n, n) for n in FREE_PARAMS], np.asarray(th, float)
+        o = canon_sort(list(FREE_PARAMS))
+        return [FREE_PARAMS[j] for j in o], [PARAM_LABELS.get(FREE_PARAMS[j], FREE_PARAMS[j]) for j in o], \
+            np.asarray(th, float)[:, o]
     if kind == "physical_params":
         sp = [PARAM_SPECS[n] for n in FREE_PARAMS]
         v = [[physical_value_from_spec(theta_to_params(t)[n], s) for n, s in zip(FREE_PARAMS, sp)] for t in th]
         return list(FREE_PARAMS), [label_for_physical_corner(s) for s in sp], np.asarray(v, float)
     names = list(cs.DEFAULT_GEOMETRY_REQUESTED_CORNER_SPEC_NAMES if kind == "requested_2a"
                  else cs.DEFAULT_EMISSION_REQUESTED_CORNER_SPEC_NAMES)
+    names = [n for n in names if SAMPLED_FORM.get(n) not in FREE_PARAMS]     # repeats of sampled parameters out
+    names = [names[j] for j in canon_sort(names)]
     rows = []
     for t, b in zip(th, blobs):
         p = theta_to_params(t); r = []
@@ -119,10 +159,15 @@ if E.get("by_mode"):
     modes = [("mode B (best)", flat[:, ix] > 2.2), ("mode A", flat[:, ix] <= 2.2)]
 os.makedirs(OUT, exist_ok=True)
 log = dict(run=RUN, n_samples=int(len(flat)), burn=burn_txt, chi2_best_eval=chi2_best,
-           chi2_best_point_reevaluated=float(blob_best["chi2"]), chi2_min_sample=float(chi2.min()), made=[], not_drawn=[])
+           chi2_best_point_reevaluated=float(blob_best["chi2"]), chi2_min_sample=float(chi2.min()), made=[], not_drawn=[],
+           repeats_removed={})
+for kind in ("requested_2a", "requested_2b"):
+    allnames = list(cs.DEFAULT_GEOMETRY_REQUESTED_CORNER_SPEC_NAMES if kind == "requested_2a"
+                    else cs.DEFAULT_EMISSION_REQUESTED_CORNER_SPEC_NAMES)
+    log["repeats_removed"][kind] = [f"{n} (= {SAMPLED_FORM[n]})" for n in allnames if SAMPLED_FORM.get(n) in FREE_PARAMS]
 rng = np.random.default_rng(12345)
 for mlab, mm in modes:
-    for kind in KIND_TXT:
+    for kind in KINDS:
         names, labels, X = kind_samples(kind, flat[mm], fbl[mm])
         _, _, Xb = kind_samples(kind, th_best[None, :], np.array([blob_best]))
         c2 = chi2[mm]
@@ -140,6 +185,22 @@ for mlab, mm in modes:
         if len(X) < 50:
             log["not_drawn"].append(f"{kind}{' ' + mlab if mlab else ''}: {len(X)} samples with all quantities defined")
             continue
+        if kind != "sampled_free_params":
+            # a derived quantity that is exactly a monotonic function of one sampled parameter is a repeat too
+            rk = [rank(flat[mm][rowok][:, q]) for q in range(flat.shape[1])]
+            mono = []
+            for j, n in enumerate(names):
+                if np.std(X[:, j]) <= 1e-12 * max(1.0, abs(np.mean(X[:, j]))):
+                    continue
+                rx = rank(X[:, j])
+                for q, r in enumerate(rk):
+                    if np.std(r) > 0 and abs(np.corrcoef(rx, r)[0, 1]) >= 1 - 1e-9:
+                        mono.append((j, f"{n} (monotonic in {FREE_PARAMS[q]})")); break
+            if mono:
+                kj = [j for j in range(len(names)) if j not in {m_[0] for m_ in mono}]
+                log["repeats_removed"][kind + (" " + mlab if mlab else "")] = \
+                    log["repeats_removed"].get(kind, []) + [m_[1] for m_ in mono]
+                X, Xb, names, labels = X[:, kj], Xb[:, kj], [names[j] for j in kj], [labels[j] for j in kj]
         Xd, nd, ld, keep, skipped = select_dynamic_columns(X, names, labels=labels, min_std=1e-12)
         tag = f"{kind}" + (f".mode{mlab.split()[1]}" if mlab else "")
         if Xd.shape[1] < 2:

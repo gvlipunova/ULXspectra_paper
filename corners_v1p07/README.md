@@ -6,11 +6,43 @@ plots of the 15 row bests of the v1p07 results table: for each source and band, 
 (10 v1p07 runs and 5 C44-round NS runs that the table reuses). The first version (402e838) held all 90 fits; the
 scripts still make that version with `--all` (see Building).
 
-Each fit has the four corners of `corners_v1`:
+Each fit starts on a new page and has up to three corners, always in this sequence (author 2026-12-15 ~14:2x:
+"Sampled parameters in physical units page - is not needed. derived geometry contains rin and inclination again.
+Can you try to get rid of repetitions and systemize the order of corner plots"):
 - the sampled free parameters;
-- the same parameters in physical units;
 - derived geometry;
 - derived emission.
+
+The physical-units corner of `corners_v1` is no longer made.
+
+**No repetitions.** The derived corners leave out every quantity that is a sampled free parameter of the fit in
+another form (`SAMPLED_FORM` in `corners_chi2_v1p07.py`):
+- m = 10^log_m_bh, log ṁ₀, R_in,disc = r_in_factor, log x_launch, log η_magn, cos θ_w = omega_frac, i = incl_deg
+  (as defined in `psrcs/corner_specs_mcmc.py`).
+- Also any quantity that is exactly a monotonic function of one sampled parameter in the fit's samples (rank
+  correlation |ρ| = 1 to 1e-9). In the 15 this is only the spherization radius of the windless NS6sn fits, which
+  equals x_launch there.
+- A near-proportionality is physics, not a repeat, and the quantity stays: x_sp ∝ ṁ₀ in NS fits, |ρ| 0.96–0.99997.
+- What each fit leaves out is named under its heading and recorded in `log.json` (`repeats_removed`).
+
+What the geometry corner keeps: log x_sp, log x_wind,in, log x_wind,out and ṁ_w/ṁ₀ (the wind radii only where they
+are defined in ≥ 95 % of the samples). The emission corner has no repeats.
+
+**One quantity order in every corner, for all presets** (`CANON`; absent quantities are skipped):
+1. mass, accretion rate;
+2. radii from inside out: r_in, magnetospheric parameter η, spherization x_sp, launch x_launch, wind photosphere
+   in and out, outer disc radius;
+3. wind: ε_w, ṁ_w/ṁ₀, β_w, opening (ω, cos θ_w);
+4. inclination i.
+
+Emission: maximum temperatures from inside out (disc, funnel wall, wind visible, wind global), then f_T,cor and
+L_wind/L_disc (isotropic).
+
+**Source order:** one list in `build_corners_v1p07.py` (`SOURCE_ORDERS`), chosen with env `CORNERS_SOURCE_ORDER`:
+- `paper` (default): the order of the paper's source table, tab:sources in sections/09_fitting.tex (code names);
+- `numeric`: Holmberg II, IX, M51, M81, M101, then NGC by number.
+
+Within a source, 0.3–10 keV comes before 0.3–1.7 keV.
 
 What is added on every corner:
 - each sample (a random subset of up to 3000) coloured by Δχ² = χ² − χ²_best, in ten levels up to the 95th
@@ -25,8 +57,9 @@ Samples as in the results table: the production chain after the run's burn-in, t
 archive, or the full chain thinned the same way). Runs of decision 79 (a1), capped runs and HolmII BH1s (6 of the
 15): the half-chain burn, samples from step 7500 on.
 
-Not drawn: 2 emission corners, where fewer than two emission quantities are defined and vary (the wind quantities
-are undefined in every sample): the windless NS fits HolmIX NS6sn and NGC1313B NS6sn.
+Not drawn: 4 corners, where fewer than two quantities are defined and vary. These are the geometry and emission
+corners of the windless NS fits HolmIX NS6sn and NGC1313B NS6sn: no wind photosphere, and the rest of the geometry
+is sampled parameters or constant.
 
 Quantities undefined in more than 5 % of a fit's samples are left out of those corners and named in the title (a
 deviation from corners_v1, which drops the samples instead). In the 15 row bests this concerns the wind photosphere
@@ -36,8 +69,8 @@ the share of samples without a wind photosphere: HolmII BH1s 52 %, NGC300 NS6sw 
 BH4s 14 %, NGC6946 BH4s 12 %, NGC55 BH4s 8 %. Below 5 %, the samples are left out instead: NGC1313H NS6sw 289 of
 9400 (3.1 %), NGC7793 NS7sw 23 of 8400 (0.3 %), both corners.
 
-The scatter layers are images (opaque, indexed colours) inside vector PDFs: 58 figures, 5.0 MB (13 fits × 4 and
-2 × 3).
+The scatter layers are images (opaque, indexed colours) inside vector PDFs: 41 figures, 2.7 MB (13 fits × 3 and
+2 × 1); document 45 pages, 2.8 MB.
 
 ## Sources
 
@@ -57,12 +90,12 @@ From a ULXspectra tree at bc0e790 (the code of the v1p07 runs), with `scripts/` 
 
 Without `--all` the manifest holds the 15 row bests (row bests are chosen among all 90 fits); with `--all`, all 90
 (the 402e838 version, 330 figures, 337 pages). `build_corners_v1p07.py` copies the plots to `figures/` and writes
-and compiles `corners_v1p07.tex` (15 row bests: 61 pages, 5.0 MB). Set the title-page date with
+and compiles `corners_v1p07.tex` (15 row bests: 45 pages, 2.8 MB). Set the title-page date with
 `CORNERS_DATE="15 December 2026"` (default: the build date, written in as text, not \today).
 
 The document compiles both from this folder and from the repository root (`pdflatex corners_v1p07/corners_v1p07.tex`,
 as Overleaf does): `\graphicspath{{./}{corners_v1p07/}}`. Without it, a root build finds none of the figures. The
 contents list each fit with its band, best χ² and dof, as links to the fit's first page (also PDF bookmarks); the
 fit names in the summary table link to the same pages. The built PDF is not in the repository
-(`.gitignore`). CPU: 375 s for all 90 fits, one thread each, under the CPU governor; the 15-fit version reuses
-those plots unchanged.
+(`.gitignore`). CPU: 375 s for all 90 fits in the first version, one thread each, under the CPU governor; this version
+(three corners, no repeats, canonical order) 32 s for the 15 fits.

@@ -19,18 +19,29 @@ import os, sys, json, shutil, subprocess, datetime
 MAN, REPLOT, OUT = sys.argv[1], sys.argv[2], sys.argv[3]
 M = json.load(open(MAN))
 PRE = {"BH1s": 0, "BH4s": 1, "NS6sn": 2, "NS6sw": 3, "NS7sn": 4, "NS7sw": 5}
-key = lambda e: (e["source"], e["band"] != "0.3-10 keV", PRE.get(e["preset"], 9), e["tag"])
+# source order: one list, chosen with env CORNERS_SOURCE_ORDER. "paper" (default): the order of the paper's source
+# table (tab:sources, sections/09_fitting.tex), the code names; "numeric": catalogue order (Holmberg, then M and NGC
+# by number). Within a source: 0.3-10 keV before 0.3-1.7 keV.
+SOURCE_ORDERS = {
+    "paper": ["HolmII", "HolmIX", "M101ULS", "M51ULS", "M81ULS", "NGC1313B", "NGC1313H", "NGC247S", "NGC247SS",
+              "NGC300", "NGC5408", "NGC55", "NGC6946", "NGC7793"],
+    "numeric": ["HolmII", "HolmIX", "M51ULS", "M81ULS", "M101ULS", "NGC55", "NGC247S", "NGC247SS", "NGC300",
+                "NGC1313B", "NGC1313H", "NGC5408", "NGC6946", "NGC7793"],
+}
+ORDER = os.environ.get("CORNERS_SOURCE_ORDER", "paper")
+SRC = SOURCE_ORDERS[ORDER]
+assert {e["source"] for e in M} <= set(SRC), {e["source"] for e in M} - set(SRC)
+key = lambda e: (SRC.index(e["source"]), e["band"] != "0.3-10 keV", PRE.get(e["preset"], 9), e["tag"])
 rowbest = sorted([e for e in M if e["row_best"]], key=key)
 others = sorted([e for e in M if not e["row_best"]], key=key)
 KINDS = [
     ("sampled_free_params", "Sampled free parameters, as sampled (logarithms where the prior is flat in the logarithm)."),
-    ("physical_params", "The same samples in physical (linear) units."),
-    ("requested_2a", "Derived geometry: mass, accretion rate, the fraction of it lost to the wind, disc radii, launch "
-                     "and spherization radii, inner and outer wind photosphere, wind opening, magnetospheric "
-                     "parameter and inclination (only quantities that vary are shown)."),
-    ("requested_2b", "Derived emission: the wind temperature correction factor, the isotropic wind-to-disc "
-                     "luminosity ratio and the maximum disc, wind and funnel-wall temperatures (only quantities "
-                     "that vary are shown)."),
+    ("requested_2a", "Derived geometry, without the sampled parameters: spherization radius, inner and outer wind "
+                     "photosphere and the fraction of the accretion rate lost to the wind (only quantities that vary "
+                     "are shown)."),
+    ("requested_2b", "Derived emission: the maximum disc, funnel-wall and wind temperatures (visible and global), "
+                     "the wind temperature correction factor and the isotropic wind-to-disc luminosity ratio (only "
+                     "quantities that vary are shown)."),
 ]
 
 
@@ -65,6 +76,8 @@ for part, L in (("Row bests", rowbest), ("Other fits", others)):
         r = e["run"]; lg = json.load(open(os.path.join(REPLOT, r, "log.json")))
         made = {m["file"]: m for m in lg["made"]}
         fl = "; ".join(e["flags"]) or "--"
+        rep = "; ".join(f"{k.replace('requested_2a', 'geometry').replace('requested_2b', 'emission')} "
+                        + ", ".join(v) for k, v in lg.get("repeats_removed", {}).items() if v)
         rows.append(f"\\hyperref[sec:{r}]{{{tex(lab(e))}}} & {tex(e['tag'])} & {e['best_eval']:.3f} & {e['dof']} & {e['N_over_tau']:.1f} & "
                     f"{tex(fl)} & \\pageref{{fig:{r}:1}} \\\\")
         s = [f"\\clearpage\n\\phantomsection\\label{{sec:{r}}}\n\\addcontentsline{{toc}}{{section}}{{{toc(e)}}}\n"
@@ -73,7 +86,8 @@ for part, L in (("Row bests", rowbest), ("Other fits", others)):
              f"{'; row best for ' + tex(e['row']) if e['row_best'] else ''}. Best $\\chi^2$ (best\\_eval) = "
              f"{e['best_eval']:.3f}, dof = {e['dof']} ({e['n_E']} SED points $-$ {e['k']} free parameters); "
              f"N/$\\tau$ = {e['N_over_tau']:.1f} ({tex(e['N_tau_note'])}); samples: {tex(lg['burn'])}, {lg['n_samples']}."
-             + (f" Flags: {tex(fl)}." if e["flags"] else "") + "\n"]
+             + (f" Flags: {tex(fl)}." if e["flags"] else "")
+             + (f" Left out of the derived corners as repeats of sampled parameters: {tex(rep)}." if rep else "") + "\n"]
         mlabs = [("", "")] if not e.get("by_mode") else [(".modeB", "mode B (the best mode)"), (".modeA", "mode A")]
         k = 0
         for suf, mlab in mlabs:
@@ -82,17 +96,19 @@ for part, L in (("Row bests", rowbest), ("Other fits", others)):
                 if fn not in made:
                     why = [x for x in lg["not_drawn"] if x.startswith(kind + suf) or x.startswith(kind + (" " + mlab if mlab else ""))]
                     notdrawn.append(f"{r} {kind}{suf}: {why[0] if why else 'not made'}")
-                    nd_lab.append(tex(lab(e)) + (f" ({tex(mlab)})" if mlab else ""))
+                    nd_lab.append(("geometry" if kind == "requested_2a" else "emission") + ": " + tex(lab(e)) + (f" ({tex(mlab)})" if mlab else ""))
                     s.append(f"\n\\noindent\\emph{{No {tex(kind.replace('requested_2a', 'geometry').replace('requested_2b', 'emission'))} "
                              f"corner{' for ' + tex(mlab) if mlab else ''}: fewer than two of its quantities are defined and vary"
-                             f"{' (the wind quantities are undefined in every sample: no wind photosphere)' if kind == 'requested_2b' else ''}.}}\n")
+                             + (" (no wind photosphere: the wind quantities are undefined in every sample)" if kind == "requested_2b" else
+                                " (no wind photosphere; the other geometry quantities are sampled parameters or constant)")
+                             + ".}\n")
                     continue
                 k += 1; nfig += 1
                 dst = f"figures/{r}.{kind}{suf}.pdf"
                 shutil.copy2(os.path.join(REPLOT, r, fn), os.path.join(OUT, dst))
                 brk = "\\clearpage" if k > 1 else ""
                 s.append(f"""{brk}
-\\begin{{figure}}[h!]\\centering
+\\begin{{figure}}[H]\\centering
 \\includegraphics[width=\\textwidth,height=0.82\\textheight,keepaspectratio]{{{dst}}}
 \\caption{{{tex(lab(e))}{', ' + tex(mlab) if mlab else ''}. {cap} Colour: $\\Delta\\chi^2$ relative to the best
 $\\chi^2$ {e['best_eval']:.3f} (absolute $\\chi^2$ on the left of the bar); red star and lines: the best\\_eval point.}}
@@ -101,10 +117,10 @@ $\\chi^2$ {e['best_eval']:.3f} (absolute $\\chi^2$ on the left of the bar); red 
 """)
         secs.append("".join(s))
 
-ND = (f"{len(nd_lab)} emission corner{'s' if len(nd_lab) != 1 else ''}: " + ", ".join(nd_lab)) if nd_lab else "none"
+ND = (f"{len(nd_lab)} corner{'s' if len(nd_lab) != 1 else ''}: " + ", ".join(nd_lab)) if nd_lab else "none"
 doc = r"""\documentclass[a4paper,10pt]{article}
 \usepackage[margin=1.5cm]{geometry}
-\usepackage{graphicx,booktabs,longtable}
+\usepackage{graphicx,booktabs,longtable,float}
 \usepackage[colorlinks=true,linkcolor=blue,urlcolor=blue,bookmarks=true,bookmarksopen=true,
   pdftitle={Corner plots with chi2 of the version-1 refits (v1p07)}]{hyperref}
 \graphicspath{{./}{corners_v1p07/}}
@@ -118,9 +134,22 @@ docs/v1p07/results.md, decisions 67--81)}
 """ + (r"""All 90 fits of the v1p07 results table: the 71 v1p07 runs and the 19 C44-round NS runs it reuses. The 15 row bests
 (the lowest best $\chi^2$ per source and band) come first, then the other fits by source.""" if others else
 r"""The 15 row bests of the v1p07 results table: for each source and band, the fit with the lowest best $\chi^2$
-(""" + str(sum(1 for e in M if "c44" in e["tag"])) + r""" of them are C44-round NS runs that the table reuses).""") + r""" For each fit the four
-corners of the corners\_v1 document (\texttt{psrcs/corners\_tools.py} quantities): the sampled free parameters, the
-same in physical units, and two sets of derived quantities, geometry and emission.
+(""" + str(sum(1 for e in M if "c44" in e["tag"])) + r""" of them are C44-round NS runs that the table reuses).""") + r""" Sources in the
+order of """ + ("the paper's source table" if ORDER == "paper" else "catalogue number") + r""". Each fit starts on a new
+page and has up to three corners, always in this sequence: the sampled free parameters, derived geometry, derived
+emission (quantities of \texttt{psrcs/corner\_specs\_mcmc.py}).
+
+\begin{itemize}
+\item No repetitions: the derived corners leave out every quantity that is a sampled free parameter of the fit in
+another form (mass, accretion rate, inner disc radius, launch radius, magnetospheric parameter, wind opening,
+inclination), and any that is exactly a monotonic function of one sampled parameter (the spherization radius of the
+windless NS fits, equal to the launch radius). What a fit leaves out is named under its heading.
+\item One quantity order in every corner, for all presets (absent quantities skipped): mass, accretion rate; radii
+from inside out (inner disc radius, magnetospheric parameter, spherization, launch, wind photosphere inner and
+outer); wind ($\epsilon_{\rm w}$, fraction of the accretion rate lost to the wind, $\beta_{\rm w}$, opening
+$\omega$); inclination. Emission: maximum temperatures from inside out (disc, funnel wall, wind visible, wind
+global), then the wind temperature correction factor and the wind-to-disc luminosity ratio.
+\end{itemize}
 
 \begin{itemize}
 \item Every corner shows $\chi^2$: each sample (a random subset of up to 3000 per corner) is coloured by
