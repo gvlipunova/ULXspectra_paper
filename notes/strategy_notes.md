@@ -3181,3 +3181,6 @@ if you wait for me in future to start runs, send a notification please."
 - Row: v1p07 row best BH1s 0.200, whose point gives 0.471 with stage 1 on; v3 BH1s not run yet, so no row-best call.
 - ≈ 9.3 CPU-h; to ULX-think with burn 400; NGC55 BH1s next. 12 of 90 done.
 - [Check] v1p07 row best HolmII BH1s 0.200 agrees with the corners row-best list.
+- [22:35] Absorption batch 6 (ULX-think; reports.md pushed ULXspectra-mc dc6b790; rest local ULXspectra-scv3 2e2d208): HolmII BH4s NEGLIGIBLE under decision 90 (c), no flag. Best point S 0.01/0.01, A_tot 0.000; b-bracket 0.07/0.04; stage 1 off 0.01/0.01. 199/200 samples with a wind photosphere; neg/mat/dom 190/6/3 without Doppler, 190/8/1 with; share above best-point class 4.5%. Decision 91: no light off the grid at the best point (w ≤ 0.74, log n ≥ 16.04), not opacity-uncertain.
+- Running total, 12 fits: dominate M101ULS, NGC247SS, M51ULS, M81ULS (M81ULS opacity-uncertain under the decision-91 prep); negligible posterior-mixed NGC55, NGC6946, NGC247S; negligible NGC5408, NGC1313B, NGC1313H, HolmII; no wind HolmIX.
+- [Check] counts sum to 199 both ways; (6+3)/199 = 4.5%. M81ULS is listed as "dominates" under the present table; under strategy's decision-91 recommendation it would read "matters (opacity-uncertain)"; decision 91 not yet taken.
