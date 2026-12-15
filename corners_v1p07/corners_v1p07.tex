@@ -1,10 +1,13 @@
 \documentclass[a4paper,10pt]{article}
 \usepackage[margin=1.5cm]{geometry}
 \usepackage{graphicx,booktabs,longtable}
-\usepackage[hidelinks]{hyperref}
+\usepackage[colorlinks=true,linkcolor=blue,urlcolor=blue,bookmarks=true,bookmarksopen=true,
+  pdftitle={Corner plots with chi2 of the version-1 refits (v1p07)}]{hyperref}
+\graphicspath{{./}{corners_v1p07/}}
 \usepackage[T1]{fontenc}
 \title{Corner plots with $\chi^2$ of the version-1 refits (v1p07)\\\large companion to the paper}
-\date{fits and best $\chi^2$: v1p07 results table (ULXspectra p07-star, docs/v1p07/results.md, decisions 67--81)}
+\date{15 December 2026\\[1ex]\small fits and best $\chi^2$: v1p07 results table (ULXspectra p07-star,
+docs/v1p07/results.md, decisions 67--81)}
 \begin{document}
 \maketitle
 \noindent
@@ -42,32 +45,34 @@ itself a goodness of fit.
 Fit & run & best $\chi^2$ & dof & N/$\tau$ & flags & page\\
 \midrule
 \multicolumn{7}{l}{\emph{Row bests}}\\
-HolmII BH1s & v1p07\_0p3-10keV & 0.200 & 25 & 27.7 & half-chain burn 7500 (decision 79 a1) & \pageref{fig:HolmII.BH1s.v1p07_0p3-10keV:1} \\
-HolmIX NS6sn & v1p07\_0p3-10keV & 9.643 & 26 & 46.7 & -- & \pageref{fig:HolmIX.NS6sn.v1p07_0p3-10keV:1} \\
-M101ULS BH4s & v1p07\_0p3-10keV & 74.123 & 13 & 21.2 & -- & \pageref{fig:M101ULS.BH4s.v1p07_0p3-10keV:1} \\
-M51ULS NS6sw & c44pool\_0p3-10keV & 72.592 & 25 & 31.2 & -- & \pageref{fig:M51ULS.NS6sw.c44pool_0p3-10keV:1} \\
-M81ULS BH4s & v1p07\_0p3-10keV & 0.233 & 8 & 8.8 & capped; half-chain burn 7500 (decision 79 a1); non-stationary & \pageref{fig:M81ULS.BH4s.v1p07_0p3-10keV:1} \\
-NGC1313B NS6sn & c44\_0p3-10keV & 2.309 & 26 & 53.3 & -- & \pageref{fig:NGC1313B.NS6sn.c44_0p3-10keV:1} \\
-NGC1313H NS6sw & c44\_0p3-10keV & 0.565 & 25 & 39.3 & -- & \pageref{fig:NGC1313H.NS6sw.c44_0p3-10keV:1} \\
-NGC247S BH4s & v1p07\_0p3-10keV & 0.169 & 20 & 11.5 & capped; half-chain burn 7500 (decision 79 a1) & \pageref{fig:NGC247S.BH4s.v1p07_0p3-10keV:1} \\
-NGC247SS BH4s & v1p07\_0p3-10keV & 219.687 & 22 & 37.0 & -- & \pageref{fig:NGC247SS.BH4s.v1p07_0p3-10keV:1} \\
-NGC247SS BH1s (0.3--1.7 keV) & v1p07\_0p3-1p7keV & 1.113 & 10 & 15.0 & capped; half-chain burn 7500 (decision 79 a1) & \pageref{fig:NGC247SS.BH1s.v1p07_0p3-1p7keV:1} \\
-NGC300 NS6sw & c44ext\_0p3-10keV & 0.269 & 25 & 20.8 & -- & \pageref{fig:NGC300.NS6sw.c44ext_0p3-10keV:1} \\
-NGC5408 BH4s & v1p07\_0p3-10keV & 1.236 & 23 & 20.9 & -- & \pageref{fig:NGC5408.BH4s.v1p07_0p3-10keV:1} \\
-NGC55 BH4s & v1p07\_0p3-10keV & 1.135 & 21 & 11.2 & capped; half-chain burn 7500 (decision 79 a1); non-stationary & \pageref{fig:NGC55.BH4s.v1p07_0p3-10keV:1} \\
-NGC6946 BH4s & v1p07\_0p3-10keV & 4.623 & 23 & 14.3 & capped; half-chain burn 7500 (decision 79 a1) & \pageref{fig:NGC6946.BH4s.v1p07_0p3-10keV:1} \\
-NGC7793 NS7sw & c44\_0p3-10keV & 0.664 & 25 & 26.0 & -- & \pageref{fig:NGC7793.NS7sw.c44_0p3-10keV:1} \\
+\hyperref[sec:HolmII.BH1s.v1p07_0p3-10keV]{HolmII BH1s} & v1p07\_0p3-10keV & 0.200 & 25 & 27.7 & half-chain burn 7500 (decision 79 a1) & \pageref{fig:HolmII.BH1s.v1p07_0p3-10keV:1} \\
+\hyperref[sec:HolmIX.NS6sn.v1p07_0p3-10keV]{HolmIX NS6sn} & v1p07\_0p3-10keV & 9.643 & 26 & 46.7 & -- & \pageref{fig:HolmIX.NS6sn.v1p07_0p3-10keV:1} \\
+\hyperref[sec:M101ULS.BH4s.v1p07_0p3-10keV]{M101ULS BH4s} & v1p07\_0p3-10keV & 74.123 & 13 & 21.2 & -- & \pageref{fig:M101ULS.BH4s.v1p07_0p3-10keV:1} \\
+\hyperref[sec:M51ULS.NS6sw.c44pool_0p3-10keV]{M51ULS NS6sw} & c44pool\_0p3-10keV & 72.592 & 25 & 31.2 & -- & \pageref{fig:M51ULS.NS6sw.c44pool_0p3-10keV:1} \\
+\hyperref[sec:M81ULS.BH4s.v1p07_0p3-10keV]{M81ULS BH4s} & v1p07\_0p3-10keV & 0.233 & 8 & 8.8 & capped; half-chain burn 7500 (decision 79 a1); non-stationary & \pageref{fig:M81ULS.BH4s.v1p07_0p3-10keV:1} \\
+\hyperref[sec:NGC1313B.NS6sn.c44_0p3-10keV]{NGC1313B NS6sn} & c44\_0p3-10keV & 2.309 & 26 & 53.3 & -- & \pageref{fig:NGC1313B.NS6sn.c44_0p3-10keV:1} \\
+\hyperref[sec:NGC1313H.NS6sw.c44_0p3-10keV]{NGC1313H NS6sw} & c44\_0p3-10keV & 0.565 & 25 & 39.3 & -- & \pageref{fig:NGC1313H.NS6sw.c44_0p3-10keV:1} \\
+\hyperref[sec:NGC247S.BH4s.v1p07_0p3-10keV]{NGC247S BH4s} & v1p07\_0p3-10keV & 0.169 & 20 & 11.5 & capped; half-chain burn 7500 (decision 79 a1) & \pageref{fig:NGC247S.BH4s.v1p07_0p3-10keV:1} \\
+\hyperref[sec:NGC247SS.BH4s.v1p07_0p3-10keV]{NGC247SS BH4s} & v1p07\_0p3-10keV & 219.687 & 22 & 37.0 & -- & \pageref{fig:NGC247SS.BH4s.v1p07_0p3-10keV:1} \\
+\hyperref[sec:NGC247SS.BH1s.v1p07_0p3-1p7keV]{NGC247SS BH1s (0.3--1.7 keV)} & v1p07\_0p3-1p7keV & 1.113 & 10 & 15.0 & capped; half-chain burn 7500 (decision 79 a1) & \pageref{fig:NGC247SS.BH1s.v1p07_0p3-1p7keV:1} \\
+\hyperref[sec:NGC300.NS6sw.c44ext_0p3-10keV]{NGC300 NS6sw} & c44ext\_0p3-10keV & 0.269 & 25 & 20.8 & -- & \pageref{fig:NGC300.NS6sw.c44ext_0p3-10keV:1} \\
+\hyperref[sec:NGC5408.BH4s.v1p07_0p3-10keV]{NGC5408 BH4s} & v1p07\_0p3-10keV & 1.236 & 23 & 20.9 & -- & \pageref{fig:NGC5408.BH4s.v1p07_0p3-10keV:1} \\
+\hyperref[sec:NGC55.BH4s.v1p07_0p3-10keV]{NGC55 BH4s} & v1p07\_0p3-10keV & 1.135 & 21 & 11.2 & capped; half-chain burn 7500 (decision 79 a1); non-stationary & \pageref{fig:NGC55.BH4s.v1p07_0p3-10keV:1} \\
+\hyperref[sec:NGC6946.BH4s.v1p07_0p3-10keV]{NGC6946 BH4s} & v1p07\_0p3-10keV & 4.623 & 23 & 14.3 & capped; half-chain burn 7500 (decision 79 a1) & \pageref{fig:NGC6946.BH4s.v1p07_0p3-10keV:1} \\
+\hyperref[sec:NGC7793.NS7sw.c44_0p3-10keV]{NGC7793 NS7sw} & c44\_0p3-10keV & 0.664 & 25 & 26.0 & -- & \pageref{fig:NGC7793.NS7sw.c44_0p3-10keV:1} \\
 \bottomrule
 \end{longtable}}
 
 \tableofcontents
 \clearpage
-\part*{Row bests}
+\phantomsection
 \addcontentsline{toc}{part}{Row bests}
+\part*{Row bests}
 
 \clearpage
+\phantomsection\label{sec:HolmII.BH1s.v1p07_0p3-10keV}
+\addcontentsline{toc}{section}{HolmII BH1s (\texorpdfstring{0.3--10 keV}{0.3–10 keV}), best \texorpdfstring{$\chi^2$}{χ²} 0.200, dof 25}
 \section*{HolmII BH1s}
-\addcontentsline{toc}{section}{HolmII BH1s (row best)}
 \noindent Run \texttt{v1p07\_0p3-10keV} (v1p07 C), fitted 0.3-10 keV; row best for HolmII 0.3-10 keV. Best $\chi^2$ (best\_eval) = 0.200, dof = 25 (30 SED points $-$ 5 free parameters); N/$\tau$ = 27.7 (half chain (decision 79 a1)); samples: burn 7500 (decision 79 a1), thin 135 ($\tau$/2), 11200. Flags: half-chain burn 7500 (decision 79 a1).
 
 \begin{figure}[h!]\centering
@@ -99,8 +104,9 @@ $\chi^2$ 0.200 (absolute $\chi^2$ on the left of the bar); red star and lines: t
 \end{figure}
 
 \clearpage
+\phantomsection\label{sec:HolmIX.NS6sn.v1p07_0p3-10keV}
+\addcontentsline{toc}{section}{HolmIX NS6sn (\texorpdfstring{0.3--10 keV}{0.3–10 keV}), best \texorpdfstring{$\chi^2$}{χ²} 9.643, dof 26}
 \section*{HolmIX NS6sn}
-\addcontentsline{toc}{section}{HolmIX NS6sn (row best)}
 \noindent Run \texttt{v1p07\_0p3-10keV} (v1p07 D), fitted 0.3-10 keV; row best for HolmIX 0.3-10 keV. Best $\chi^2$ (best\_eval) = 9.643, dof = 26 (30 SED points $-$ 4 free parameters); N/$\tau$ = 46.7 (whole run); samples: burn 300, thin 7 (archive), 11600.
 
 \begin{figure}[h!]\centering
@@ -127,8 +133,9 @@ $\chi^2$ 9.643 (absolute $\chi^2$ on the left of the bar); red star and lines: t
 \noindent\emph{No emission corner: fewer than two of its quantities are defined and vary (the wind quantities are undefined in every sample: no wind photosphere).}
 
 \clearpage
+\phantomsection\label{sec:M101ULS.BH4s.v1p07_0p3-10keV}
+\addcontentsline{toc}{section}{M101ULS BH4s (\texorpdfstring{0.3--10 keV}{0.3–10 keV}), best \texorpdfstring{$\chi^2$}{χ²} 74.123, dof 13}
 \section*{M101ULS BH4s}
-\addcontentsline{toc}{section}{M101ULS BH4s (row best)}
 \noindent Run \texttt{v1p07\_0p3-10keV} (v1p07 B), fitted 0.3-10 keV; row best for M101ULS 0.3-10 keV. Best $\chi^2$ (best\_eval) = 74.123, dof = 13 (20 SED points $-$ 7 free parameters); N/$\tau$ = 21.2 (whole run); samples: burn 400, thin 188 ($\tau$/2), 8200.
 
 \begin{figure}[h!]\centering
@@ -160,8 +167,9 @@ $\chi^2$ 74.123 (absolute $\chi^2$ on the left of the bar); red star and lines: 
 \end{figure}
 
 \clearpage
+\phantomsection\label{sec:M51ULS.NS6sw.c44pool_0p3-10keV}
+\addcontentsline{toc}{section}{M51ULS NS6sw (\texorpdfstring{0.3--10 keV}{0.3–10 keV}), best \texorpdfstring{$\chi^2$}{χ²} 72.592, dof 25}
 \section*{M51ULS NS6sw}
-\addcontentsline{toc}{section}{M51ULS NS6sw (row best)}
 \noindent Run \texttt{c44pool\_0p3-10keV} (C44 pool rerun), fitted 0.3-10 keV; row best for M51ULS 0.3-10 keV. Best $\chi^2$ (best\_eval) = 72.592, dof = 25 (30 SED points $-$ 5 free parameters); N/$\tau$ = 31.2 (whole run); samples: burn 300, thin 16 (archive), 8800.
 
 \begin{figure}[h!]\centering
@@ -193,8 +201,9 @@ $\chi^2$ 72.592 (absolute $\chi^2$ on the left of the bar); red star and lines: 
 \end{figure}
 
 \clearpage
+\phantomsection\label{sec:M81ULS.BH4s.v1p07_0p3-10keV}
+\addcontentsline{toc}{section}{M81ULS BH4s (\texorpdfstring{0.3--10 keV}{0.3–10 keV}), best \texorpdfstring{$\chi^2$}{χ²} 0.233, dof 8}
 \section*{M81ULS BH4s}
-\addcontentsline{toc}{section}{M81ULS BH4s (row best)}
 \noindent Run \texttt{v1p07\_0p3-10keV} (v1p07 B), fitted 0.3-10 keV; row best for M81ULS 0.3-10 keV. Best $\chi^2$ (best\_eval) = 0.233, dof = 8 (15 SED points $-$ 7 free parameters); N/$\tau$ = 8.8 (half chain (decision 79 a1)); samples: burn 7500 (decision 79 a1), thin 425 ($\tau$/2), 3600. Flags: capped; half-chain burn 7500 (decision 79 a1); non-stationary.
 
 \begin{figure}[h!]\centering
@@ -226,8 +235,9 @@ $\chi^2$ 0.233 (absolute $\chi^2$ on the left of the bar); red star and lines: t
 \end{figure}
 
 \clearpage
+\phantomsection\label{sec:NGC1313B.NS6sn.c44_0p3-10keV}
+\addcontentsline{toc}{section}{NGC1313B NS6sn (\texorpdfstring{0.3--10 keV}{0.3–10 keV}), best \texorpdfstring{$\chi^2$}{χ²} 2.309, dof 26}
 \section*{NGC1313B NS6sn}
-\addcontentsline{toc}{section}{NGC1313B NS6sn (row best)}
 \noindent Run \texttt{c44\_0p3-10keV} (C44 round), fitted 0.3-10 keV; row best for NGC1313B 0.3-10 keV. Best $\chi^2$ (best\_eval) = 2.309, dof = 26 (30 SED points $-$ 4 free parameters); N/$\tau$ = 53.3 (whole run); samples: burn 300, thin 7 (archive), 14400.
 
 \begin{figure}[h!]\centering
@@ -254,8 +264,9 @@ $\chi^2$ 2.309 (absolute $\chi^2$ on the left of the bar); red star and lines: t
 \noindent\emph{No emission corner: fewer than two of its quantities are defined and vary (the wind quantities are undefined in every sample: no wind photosphere).}
 
 \clearpage
+\phantomsection\label{sec:NGC1313H.NS6sw.c44_0p3-10keV}
+\addcontentsline{toc}{section}{NGC1313H NS6sw (\texorpdfstring{0.3--10 keV}{0.3–10 keV}), best \texorpdfstring{$\chi^2$}{χ²} 0.565, dof 25}
 \section*{NGC1313H NS6sw}
-\addcontentsline{toc}{section}{NGC1313H NS6sw (row best)}
 \noindent Run \texttt{c44\_0p3-10keV} (C44 round), fitted 0.3-10 keV; row best for NGC1313H 0.3-10 keV. Best $\chi^2$ (best\_eval) = 0.565, dof = 25 (30 SED points $-$ 5 free parameters); N/$\tau$ = 39.3 (whole run); samples: burn 500, thin 13 (archive), 9400.
 
 \begin{figure}[h!]\centering
@@ -287,8 +298,9 @@ $\chi^2$ 0.565 (absolute $\chi^2$ on the left of the bar); red star and lines: t
 \end{figure}
 
 \clearpage
+\phantomsection\label{sec:NGC247S.BH4s.v1p07_0p3-10keV}
+\addcontentsline{toc}{section}{NGC247S BH4s (\texorpdfstring{0.3--10 keV}{0.3–10 keV}), best \texorpdfstring{$\chi^2$}{χ²} 0.169, dof 20}
 \section*{NGC247S BH4s}
-\addcontentsline{toc}{section}{NGC247S BH4s (row best)}
 \noindent Run \texttt{v1p07\_0p3-10keV} (v1p07 B), fitted 0.3-10 keV; row best for NGC247S 0.3-10 keV. Best $\chi^2$ (best\_eval) = 0.169, dof = 20 (27 SED points $-$ 7 free parameters); N/$\tau$ = 11.5 (half chain (decision 79 a1)); samples: burn 7500 (decision 79 a1), thin 538 (archive), 2800. Flags: capped; half-chain burn 7500 (decision 79 a1).
 
 \begin{figure}[h!]\centering
@@ -320,8 +332,9 @@ $\chi^2$ 0.169 (absolute $\chi^2$ on the left of the bar); red star and lines: t
 \end{figure}
 
 \clearpage
+\phantomsection\label{sec:NGC247SS.BH4s.v1p07_0p3-10keV}
+\addcontentsline{toc}{section}{NGC247SS BH4s (\texorpdfstring{0.3--10 keV}{0.3–10 keV}), best \texorpdfstring{$\chi^2$}{χ²} 219.687, dof 22}
 \section*{NGC247SS BH4s}
-\addcontentsline{toc}{section}{NGC247SS BH4s (row best)}
 \noindent Run \texttt{v1p07\_0p3-10keV} (v1p07 B), fitted 0.3-10 keV; row best for NGC247SS 0.3-10 keV. Best $\chi^2$ (best\_eval) = 219.687, dof = 22 (29 SED points $-$ 7 free parameters); N/$\tau$ = 37.0 (whole run); samples: burn 400, thin 13 (archive), 9400.
 
 \begin{figure}[h!]\centering
@@ -353,8 +366,9 @@ $\chi^2$ 219.687 (absolute $\chi^2$ on the left of the bar); red star and lines:
 \end{figure}
 
 \clearpage
+\phantomsection\label{sec:NGC247SS.BH1s.v1p07_0p3-1p7keV}
+\addcontentsline{toc}{section}{NGC247SS BH1s (\texorpdfstring{0.3--1.7 keV}{0.3–1.7 keV}), best \texorpdfstring{$\chi^2$}{χ²} 1.113, dof 10}
 \section*{NGC247SS BH1s (0.3--1.7 keV)}
-\addcontentsline{toc}{section}{NGC247SS BH1s (0.3--1.7 keV) (row best)}
 \noindent Run \texttt{v1p07\_0p3-1p7keV} (v1p07 C), fitted 0.3-1.7 keV; row best for NGC247SS 0.3-1.7 keV. Best $\chi^2$ (best\_eval) = 1.113, dof = 10 (15 SED points $-$ 5 free parameters); N/$\tau$ = 15.0 (half chain (decision 79 a1)); samples: burn 7500 (decision 79 a1), thin 378 (archive), 4000. Flags: capped; half-chain burn 7500 (decision 79 a1).
 
 \begin{figure}[h!]\centering
@@ -386,8 +400,9 @@ $\chi^2$ 1.113 (absolute $\chi^2$ on the left of the bar); red star and lines: t
 \end{figure}
 
 \clearpage
+\phantomsection\label{sec:NGC300.NS6sw.c44ext_0p3-10keV}
+\addcontentsline{toc}{section}{NGC300 NS6sw (\texorpdfstring{0.3--10 keV}{0.3–10 keV}), best \texorpdfstring{$\chi^2$}{χ²} 0.269, dof 25}
 \section*{NGC300 NS6sw}
-\addcontentsline{toc}{section}{NGC300 NS6sw (row best)}
 \noindent Run \texttt{c44ext\_0p3-10keV} (A), fitted 0.3-10 keV; row best for NGC300 0.3-10 keV. Best $\chi^2$ (best\_eval) = 0.269, dof = 25 (30 SED points $-$ 5 free parameters); N/$\tau$ = 20.8 (whole run); samples: burn 300, thin 201 (archive), 8200.
 
 \begin{figure}[h!]\centering
@@ -419,8 +434,9 @@ $\chi^2$ 0.269 (absolute $\chi^2$ on the left of the bar); red star and lines: t
 \end{figure}
 
 \clearpage
+\phantomsection\label{sec:NGC5408.BH4s.v1p07_0p3-10keV}
+\addcontentsline{toc}{section}{NGC5408 BH4s (\texorpdfstring{0.3--10 keV}{0.3–10 keV}), best \texorpdfstring{$\chi^2$}{χ²} 1.236, dof 23}
 \section*{NGC5408 BH4s}
-\addcontentsline{toc}{section}{NGC5408 BH4s (row best)}
 \noindent Run \texttt{v1p07\_0p3-10keV} (v1p07 B), fitted 0.3-10 keV; row best for NGC5408 0.3-10 keV. Best $\chi^2$ (best\_eval) = 1.236, dof = 23 (30 SED points $-$ 7 free parameters); N/$\tau$ = 20.9 (whole run); samples: burn 300, thin 191 (archive), 8200.
 
 \begin{figure}[h!]\centering
@@ -452,8 +468,9 @@ $\chi^2$ 1.236 (absolute $\chi^2$ on the left of the bar); red star and lines: t
 \end{figure}
 
 \clearpage
+\phantomsection\label{sec:NGC55.BH4s.v1p07_0p3-10keV}
+\addcontentsline{toc}{section}{NGC55 BH4s (\texorpdfstring{0.3--10 keV}{0.3–10 keV}), best \texorpdfstring{$\chi^2$}{χ²} 1.135, dof 21}
 \section*{NGC55 BH4s}
-\addcontentsline{toc}{section}{NGC55 BH4s (row best)}
 \noindent Run \texttt{v1p07\_0p3-10keV} (v1p07 B), fitted 0.3-10 keV; row best for NGC55 0.3-10 keV. Best $\chi^2$ (best\_eval) = 1.135, dof = 21 (28 SED points $-$ 7 free parameters); N/$\tau$ = 11.2 (half chain (decision 79 a1)); samples: burn 7500 (decision 79 a1), thin 648 (archive), 2400. Flags: capped; half-chain burn 7500 (decision 79 a1); non-stationary.
 
 \begin{figure}[h!]\centering
@@ -485,8 +502,9 @@ $\chi^2$ 1.135 (absolute $\chi^2$ on the left of the bar); red star and lines: t
 \end{figure}
 
 \clearpage
+\phantomsection\label{sec:NGC6946.BH4s.v1p07_0p3-10keV}
+\addcontentsline{toc}{section}{NGC6946 BH4s (\texorpdfstring{0.3--10 keV}{0.3–10 keV}), best \texorpdfstring{$\chi^2$}{χ²} 4.623, dof 23}
 \section*{NGC6946 BH4s}
-\addcontentsline{toc}{section}{NGC6946 BH4s (row best)}
 \noindent Run \texttt{v1p07\_0p3-10keV} (v1p07 B), fitted 0.3-10 keV; row best for NGC6946 0.3-10 keV. Best $\chi^2$ (best\_eval) = 4.623, dof = 23 (30 SED points $-$ 7 free parameters); N/$\tau$ = 14.3 (half chain (decision 79 a1)); samples: burn 7500 (decision 79 a1), thin 262 ($\tau$/2), 5800. Flags: capped; half-chain burn 7500 (decision 79 a1).
 
 \begin{figure}[h!]\centering
@@ -518,8 +536,9 @@ $\chi^2$ 4.623 (absolute $\chi^2$ on the left of the bar); red star and lines: t
 \end{figure}
 
 \clearpage
+\phantomsection\label{sec:NGC7793.NS7sw.c44_0p3-10keV}
+\addcontentsline{toc}{section}{NGC7793 NS7sw (\texorpdfstring{0.3--10 keV}{0.3–10 keV}), best \texorpdfstring{$\chi^2$}{χ²} 0.664, dof 25}
 \section*{NGC7793 NS7sw}
-\addcontentsline{toc}{section}{NGC7793 NS7sw (row best)}
 \noindent Run \texttt{c44\_0p3-10keV} (C44 round), fitted 0.3-10 keV; row best for NGC7793 0.3-10 keV. Best $\chi^2$ (best\_eval) = 0.664, dof = 25 (30 SED points $-$ 5 free parameters); N/$\tau$ = 26.0 (whole run); samples: burn 300, thin 24 (archive), 8400.
 
 \begin{figure}[h!]\centering

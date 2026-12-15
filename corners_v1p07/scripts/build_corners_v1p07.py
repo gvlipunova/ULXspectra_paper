@@ -9,8 +9,12 @@ best_eval per source and band (author 2026-12-14 ~20:47: "I meant only the 15 be
 the 15 row bests first, then the other fits by source.
 
     python3 build_corners_v1p07.py MANIFEST.json REPLOT_DIR OUT_DIR
+
+The document builds from its own folder and from the repository root (Overleaf compiles from the project root):
+the \\graphicspath has both folders. The date on the title page is the build date, written in as text (env CORNERS_DATE to set
+it). Contents entries and the fit names of the summary table link to each fit's first page; PDF bookmarks.
 """
-import os, sys, json, shutil, subprocess
+import os, sys, json, shutil, subprocess, datetime
 
 MAN, REPLOT, OUT = sys.argv[1], sys.argv[2], sys.argv[3]
 M = json.load(open(MAN))
@@ -41,21 +45,30 @@ def lab(e):
     return f"{e['source']} {e['preset']}" + (" (0.3--1.7 keV)" if "1p7" in e["tag"] else "")
 
 
+def toc(e):
+    # contents entry and PDF bookmark: fit, band, best chi2, dof
+    band = e["band"].replace("-", "--")
+    return (f"{e['source']} {e['preset']} (\\texorpdfstring{{{band}}}{{{e['band'].replace('-', '–')}}}), best "
+            f"\\texorpdfstring{{$\\chi^2$}}{{χ²}} {e['best_eval']:.3f}, dof {e['dof']}"
+            + (" (row best)" if e["row_best"] and others else ""))
+
+
+DATE = os.environ.get("CORNERS_DATE") or f"{datetime.date.today().day} {datetime.date.today():%B %Y}"
 os.makedirs(os.path.join(OUT, "figures"), exist_ok=True)
 rows, secs, notdrawn, nd_lab, nfig = [], [], [], [], 0
 for part, L in (("Row bests", rowbest), ("Other fits", others)):
     if not L:
         continue
-    secs.append(f"\\clearpage\n\\part*{{{part}}}\n\\addcontentsline{{toc}}{{part}}{{{part}}}\n")
+    secs.append(f"\\clearpage\n\\phantomsection\n\\addcontentsline{{toc}}{{part}}{{{part}}}\n\\part*{{{part}}}\n")
     rows.append(f"\\midrule\n\\multicolumn{{7}}{{l}}{{\\emph{{{part}}}}}\\\\")
     for e in L:
         r = e["run"]; lg = json.load(open(os.path.join(REPLOT, r, "log.json")))
         made = {m["file"]: m for m in lg["made"]}
         fl = "; ".join(e["flags"]) or "--"
-        rows.append(f"{tex(lab(e))} & {tex(e['tag'])} & {e['best_eval']:.3f} & {e['dof']} & {e['N_over_tau']:.1f} & "
+        rows.append(f"\\hyperref[sec:{r}]{{{tex(lab(e))}}} & {tex(e['tag'])} & {e['best_eval']:.3f} & {e['dof']} & {e['N_over_tau']:.1f} & "
                     f"{tex(fl)} & \\pageref{{fig:{r}:1}} \\\\")
-        s = [f"\\clearpage\n\\section*{{{tex(lab(e))}}}\n\\addcontentsline{{toc}}{{section}}{{{tex(lab(e))}"
-             f"{' (row best)' if e['row_best'] else ''}}}\n"
+        s = [f"\\clearpage\n\\phantomsection\\label{{sec:{r}}}\n\\addcontentsline{{toc}}{{section}}{{{toc(e)}}}\n"
+             f"\\section*{{{tex(lab(e))}}}\n"
              f"\\noindent Run \\texttt{{{tex(e['tag'])}}} ({tex(e['group'])}), fitted {tex(e['band'])}"
              f"{'; row best for ' + tex(e['row']) if e['row_best'] else ''}. Best $\\chi^2$ (best\\_eval) = "
              f"{e['best_eval']:.3f}, dof = {e['dof']} ({e['n_E']} SED points $-$ {e['k']} free parameters); "
@@ -92,10 +105,13 @@ ND = (f"{len(nd_lab)} emission corner{'s' if len(nd_lab) != 1 else ''}: " + ", "
 doc = r"""\documentclass[a4paper,10pt]{article}
 \usepackage[margin=1.5cm]{geometry}
 \usepackage{graphicx,booktabs,longtable}
-\usepackage[hidelinks]{hyperref}
+\usepackage[colorlinks=true,linkcolor=blue,urlcolor=blue,bookmarks=true,bookmarksopen=true,
+  pdftitle={Corner plots with chi2 of the version-1 refits (v1p07)}]{hyperref}
+\graphicspath{{./}{corners_v1p07/}}
 \usepackage[T1]{fontenc}
 \title{Corner plots with $\chi^2$ of the version-1 refits (v1p07)\\\large companion to the paper}
-\date{fits and best $\chi^2$: v1p07 results table (ULXspectra p07-star, docs/v1p07/results.md, decisions 67--81)}
+\date{""" + DATE + r"""\\[1ex]\small fits and best $\chi^2$: v1p07 results table (ULXspectra p07-star,
+docs/v1p07/results.md, decisions 67--81)}
 \begin{document}
 \maketitle
 \noindent

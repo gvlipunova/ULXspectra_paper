@@ -57,6 +57,12 @@ From a ULXspectra tree at bc0e790 (the code of the v1p07 runs), with `scripts/` 
 
 Without `--all` the manifest holds the 15 row bests (row bests are chosen among all 90 fits); with `--all`, all 90
 (the 402e838 version, 330 figures, 337 pages). `build_corners_v1p07.py` copies the plots to `figures/` and writes
-and compiles `corners_v1p07.tex` (15 row bests: 61 pages, 5.0 MB). The built PDF is not in the repository
+and compiles `corners_v1p07.tex` (15 row bests: 61 pages, 5.0 MB). Set the title-page date with
+`CORNERS_DATE="15 December 2026"` (default: the build date, written in as text, not \today).
+
+The document compiles both from this folder and from the repository root (`pdflatex corners_v1p07/corners_v1p07.tex`,
+as Overleaf does): `\graphicspath{{./}{corners_v1p07/}}`. Without it, a root build finds none of the figures. The
+contents list each fit with its band, best χ² and dof, as links to the fit's first page (also PDF bookmarks); the
+fit names in the summary table link to the same pages. The built PDF is not in the repository
 (`.gitignore`). CPU: 375 s for all 90 fits, one thread each, under the CPU governor; the 15-fit version reuses
 those plots unchanged.
