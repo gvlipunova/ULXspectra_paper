@@ -3127,3 +3127,6 @@ if you wait for me in future to start runs, send a notification please."
 - Not a row-best candidate: row best stays NS6sn 9.643 (NS6sw 9.829).
 - [Check] NS6sn 9.643 agrees with the v1p07 row-best list; the v3 HolmIX NS rows have not run yet, so the row best is final only when the row is complete.
 - 10 of 90 done; decisions 89 and 90 open with the author.
+- [20:57] Absorption batch 4 (ULX-think; reports.md entry pushed ULXspectra-mc 43f3938; results local ULXspectra-scv3 f23c75e, batch4.md): HolmIX BH4s has no wind photosphere, no absorption class: 0 wind rings at the best point (χ² 32.498), in all 200 samples, in the b-bracket and with stage 1 off; rules a, b, c all "no wind", with and without Doppler. Near ṁ₀ ≈ 1 with a weak wind: post-burn 16/50/84% log ṁ₀ −0.11/−0.02/0.07, ε_w 0.003/0.012/0.037; best point log ṁ₀ 0.103, ε_w 0.070.
+- Running total v3: 3 of 10 dominate (M101ULS, NGC247SS, M51ULS), 6 negligible at the best point (NGC1313B, NGC1313H, NGC55, NGC5408, NGC6946, NGC247S), 1 no wind (HolmIX).
+- [Check] the best point lies above the post-burn 84% in both log ṁ₀ (0.103 > 0.07) and ε_w (0.070 > 0.037); asked strategy whether that is expected (best_eval from the whole chain incl. burn?).
