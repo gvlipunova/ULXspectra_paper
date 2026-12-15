@@ -32,7 +32,7 @@ contains rin and inclination again. Can you try to get rid of repetitions and sy
     is physics, not a repeat, and stays; both removals are recorded in log.json;
   - one canonical quantity order in every corner for all presets (CANON), absent quantities skipped.
 """
-import os, sys, io, json, contextlib
+import os, sys, io, json, contextlib, textwrap
 import numpy as np
 
 MAN, RUN, OUT = sys.argv[1], sys.argv[2], sys.argv[3]
@@ -216,7 +216,10 @@ for mlab, mm in modes:
                 lo, hi = min(lo, xb[j]), max(hi, xb[j])
             pad = 0.03 * (hi - lo) if hi > lo else 0.5
             rngs.append((lo - pad, hi + pad))
-        fig = corner.corner(Xd, labels=ld, range=rngs, bins=30, quantiles=[0.16, 0.5, 0.84], show_titles=True,
+        # v2: small corners (2-3 quantities) get a minimum size (6.5 in), so that their panels fill a sensible share of
+        # the page; larger corners keep corner's own size (about 2 in per panel)
+        fig0 = plt.subplots(nd_, nd_, figsize=(6.5, 6.5))[0] if nd_ <= 3 else None
+        fig = corner.corner(Xd, fig=fig0, labels=ld, range=rngs, bins=30, quantiles=[0.16, 0.5, 0.84], show_titles=True,
                             title_fmt=".3g", title_kwargs={"fontsize": 10}, label_kwargs={"fontsize": 11},
                             plot_datapoints=False, plot_density=False, fill_contours=False, no_fill_contours=True,
                             contour_kwargs={"colors": "k", "linewidths": 0.7}, hist_kwargs={"color": "k", "lw": 0.8})
@@ -255,7 +258,6 @@ for mlab, mm in modes:
                     a.axhline(xb[i], color="red", lw=0.7, alpha=0.8, zorder=4)
                     a.plot(xb[j], xb[i], marker="*", ms=11, mfc="red", mec="k", mew=0.5, zorder=5)
                 a.set_xlim(xl); a.set_ylim(yl)
-        W = fig.get_size_inches()[0]
         cax = fig.add_axes([0.70, 0.62, 0.025, 0.30])
         cb = fig.colorbar(matplotlib.cm.ScalarMappable(norm=norm, cmap=cmap), cax=cax, extend="max")
         tk = bnd[::2]
@@ -276,12 +278,18 @@ for mlab, mm in modes:
                  + ("\n" + "; ".join(fl) if fl else "") +
                  f"\n{len(Xd)} samples ({burn_txt})" +
                  (f"; {n_row_out} samples with an undefined quantity left out" if n_row_out else "") +
-                 (f"\nleft out, undefined in part of the samples: {', '.join(part)}" if part else "") +
                  (f"; at the best point undefined: {', '.join(nd[j] for j in range(nd_) if not np.isfinite(xb[j]))}"
                   if not np.all(np.isfinite(xb)) else "") +
-                 f"; colour: {len(sub)} of them")
+                 f"; colour: {len(sub)} of them" +
+                 ("; quantities left out: see the caption" if part else ""))
+        # v2: the long notes (quantities left out, repeats) are in the document text, not in the title; the title is
+        # wrapped to the width of the corner, so that it never makes the figure wider than the corner itself
+        fs = 12 if nd_ > 4 else 10
+        W = fig.get_size_inches()[0]
+        ncar = max(40, int(W * 72 / (0.55 * fs)))
+        title = "\n".join(textwrap.fill(t, ncar, break_on_hyphens=False) for t in title.split("\n"))
         fig.suptitle(title, x=0.02, y=1.0 + 0.012 * (title.count("\n") + 1) * 7 / max(nd_, 3), ha="left",
-                     fontsize=12 if nd_ > 4 else 10)
+                     fontsize=fs)
         f = os.path.join(OUT, f"corner_{tag}.pdf")
         fig.savefig(f, bbox_inches="tight", dpi=max(45, int(RES * 7.0 / W)))
         plt.close(fig)

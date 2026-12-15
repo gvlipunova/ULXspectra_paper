@@ -28,6 +28,13 @@ another form (`SAMPLED_FORM` in `corners_chi2_v1p07.py`):
 What the geometry corner keeps: log x_sp, log x_wind,in, log x_wind,out and ṁ_w/ṁ₀ (the wind radii only where they
 are defined in ≥ 95 % of the samples). The emission corner has no repeats.
 
+**Layout:**
+- The figure titles hold only the fit, the corner kind, best χ², dof, N/τ, flags and samples, wrapped to the corner's
+  width.
+- The longer notes are in the text with readable names, as on the axes: the repeats under each fit's heading, and the
+  quantities left out because they are undefined in part of the samples in each figure's caption.
+- Corners with 2–3 quantities are drawn at least 6.5 in wide, so that they fill the page width like the larger ones.
+
 **One quantity order in every corner, for all presets** (`CANON`; absent quantities are skipped):
 1. mass, accretion rate;
 2. radii from inside out: r_in, magnetospheric parameter η, spherization x_sp, launch x_launch, wind photosphere

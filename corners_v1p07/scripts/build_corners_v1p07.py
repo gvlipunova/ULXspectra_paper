@@ -52,6 +52,42 @@ def tex(s):
     return s
 
 
+# readable names (as on the axes) for the notes in the text and captions
+READ = {"log_m_bh": r"$\log m$", "m": r"$m$", "log_mdot0": r"$\log\dot m_0$", "r_in_factor": r"$r_{\rm in}$",
+        "Rin_disc": r"$R_{\rm in,disc}$", "log_magn_eta": r"$\log\eta_{\rm magn}$",
+        "log_wind_inner_launch_x": r"$\log x_{\rm launch}$", "log_x_rsp": r"$\log x_{\rm sp}$",
+        "log_x_wind_in": r"$\log x_{\rm wind,in}$", "log_x_wind_out": r"$\log x_{\rm wind,out}$",
+        "omega_frac": r"$\omega$", "w_cosinus": r"$\cos\theta_{\rm w}$", "incl_deg": r"$i$", "incl": r"$i$",
+        "eps_w": r"$\epsilon_{\rm w}$", "beta_w": r"$\beta_{\rm w}$", "kT_wall_keV": r"$kT_{\rm wall}$",
+        "kTwind_thick_corr_max_visible_keV": r"$kT_{\rm wind,max}^{\rm visible}$",
+        "kTwind_thick_corr_max_global_keV": r"$kT_{\rm wind,max}^{\rm global}$",
+        "L_iso_wind2disc": r"$L_{\rm wind}/L_{\rm disc}$", "mdot_w_over_mdot0": r"$\dot m_{\rm w}/\dot m_0$"}
+
+
+def rd(n):
+    return READ.get(n, tex(n))
+
+
+def repeats_txt(lg):
+    # "m (= log_m_bh)" -> $m$ (= sampled $\log m$); "x (monotonic in y)" -> x (equal to a function of sampled y)
+    out = []
+    for k, v in lg.get("repeats_removed", {}).items():
+        if not v:
+            continue
+        items = []
+        for x in v:
+            n, rest = x.split(" ", 1)
+            q = rest.strip("()").split(" ")[-1]
+            items.append(f"{rd(n)}" + (f" (in this fit a function of {rd(q)} alone)" if "monotonic" in rest else ""))
+        out.append(("geometry" if "2a" in k else "emission") + " corner: " + ", ".join(items))
+    return "; ".join(out)
+
+
+def partial_txt(m):
+    # "kT_wall_keV (52% undefined)" -> $kT_{\rm wall}$ (52\,\%)
+    return ", ".join(f"{rd(x.split(' ')[0])} ({x.split('(')[1].split('%')[0]}\\,\\%)" for x in m.get("left_out_partial", []))
+
+
 def lab(e):
     return f"{e['source']} {e['preset']}" + (" (0.3--1.7 keV)" if "1p7" in e["tag"] else "")
 
@@ -76,8 +112,7 @@ for part, L in (("Row bests", rowbest), ("Other fits", others)):
         r = e["run"]; lg = json.load(open(os.path.join(REPLOT, r, "log.json")))
         made = {m["file"]: m for m in lg["made"]}
         fl = "; ".join(e["flags"]) or "--"
-        rep = "; ".join(f"{k.replace('requested_2a', 'geometry').replace('requested_2b', 'emission')} "
-                        + ", ".join(v) for k, v in lg.get("repeats_removed", {}).items() if v)
+        rep = repeats_txt(lg)
         rows.append(f"\\hyperref[sec:{r}]{{{tex(lab(e))}}} & {tex(e['tag'])} & {e['best_eval']:.3f} & {e['dof']} & {e['N_over_tau']:.1f} & "
                     f"{tex(fl)} & \\pageref{{fig:{r}:1}} \\\\")
         s = [f"\\clearpage\n\\phantomsection\\label{{sec:{r}}}\n\\addcontentsline{{toc}}{{section}}{{{toc(e)}}}\n"
@@ -87,7 +122,7 @@ for part, L in (("Row bests", rowbest), ("Other fits", others)):
              f"{e['best_eval']:.3f}, dof = {e['dof']} ({e['n_E']} SED points $-$ {e['k']} free parameters); "
              f"N/$\\tau$ = {e['N_over_tau']:.1f} ({tex(e['N_tau_note'])}); samples: {tex(lg['burn'])}, {lg['n_samples']}."
              + (f" Flags: {tex(fl)}." if e["flags"] else "")
-             + (f" Left out of the derived corners as repeats of sampled parameters: {tex(rep)}." if rep else "") + "\n"]
+             + (f" Not repeated (sampled parameters, see the first corner): {rep}." if rep else "") + "\n"]
         mlabs = [("", "")] if not e.get("by_mode") else [(".modeB", "mode B (the best mode)"), (".modeA", "mode A")]
         k = 0
         for suf, mlab in mlabs:
@@ -107,11 +142,14 @@ for part, L in (("Row bests", rowbest), ("Other fits", others)):
                 dst = f"figures/{r}.{kind}{suf}.pdf"
                 shutil.copy2(os.path.join(REPLOT, r, fn), os.path.join(OUT, dst))
                 brk = "\\clearpage" if k > 1 else ""
+                pp = partial_txt(made[fn])
+                pt = (f" Left out, undefined in part of the samples (no wind photosphere there): {pp}." if pp else "") + \
+                     (f" {made[fn]['n_row_out']} samples with an undefined quantity left out." if made[fn].get("n_row_out") else "")
                 s.append(f"""{brk}
 \\begin{{figure}}[H]\\centering
 \\includegraphics[width=\\textwidth,height=0.82\\textheight,keepaspectratio]{{{dst}}}
 \\caption{{{tex(lab(e))}{', ' + tex(mlab) if mlab else ''}. {cap} Colour: $\\Delta\\chi^2$ relative to the best
-$\\chi^2$ {e['best_eval']:.3f} (absolute $\\chi^2$ on the left of the bar); red star and lines: the best\\_eval point.}}
+$\\chi^2$ {e['best_eval']:.3f} (absolute $\\chi^2$ on the left of the bar); red star and lines: the best\\_eval point.{pt}}}
 \\label{{fig:{r}:{k}}}
 \\end{{figure}}
 """)
