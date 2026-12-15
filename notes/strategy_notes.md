@@ -2983,7 +2983,7 @@ if you wait for me in future to start runs, send a notification please."
   - Titles: best χ², dof, N/τ, flags.
   - Burn as in the results table: the decision 79 half-chain for capped runs and HolmII BH1s.
   - NGC5408 NS6sw drawn by mode (decision 80).
-- Not drawn: 34 emission corners with fewer than 2 varying defined quantities (28 windless NS fits, NGC6946 NS7sw, HolmIX BH1s and BH4s, NGC7793 BH1s).
+- Not drawn: 34 emission corners with fewer than 2 varying defined quantities (28 [Corrected 14:18: 30] windless NS fits, NGC6946 NS7sw, HolmIX BH1s and BH4s, NGC7793 BH1s).
   [Check] 90 × 4 − 34 = 326; + 4 for NGC5408 NS6sw's second mode = 330 (presumed; not stated). [Confirmed 19:16 by strategy (git ls-tree 402e838): NGC5408 NS6sw has 8 figures, 4 corners for mode B and 4 for mode A (decision 80); 90 × 4 − 34 + 4 = 330. Sizes: 25.9 MB = all 338 files; 25.6 MB = the 330 PDFs. No rebase now; only when the author approves a push.]
 - Deviation from corners_v1, flagged to the author: wind-photosphere quantities undefined in > 5% of a fit's samples are left out of that fit's derived corners and named in its title with their share (15 fits, 7–99%), instead of dropping those samples.
 - CPU ≈ 0.24 CPU-h.
@@ -3045,7 +3045,7 @@ if you wait for me in future to start runs, send a notification please."
 
 ## Note 245 (2026-12-15 ~14:17): author approved pushing ca85b15 and 989cde5 to ULXspectra_paper main and asked for a proof of the corner-figure count (author ~14:17; relayed by the strategy session)
 - Author, verbatim: "I approve pushing ca85b15 and 989cde5 to ULXspectra_paper main. But there should be only 15 best fits; let's proof the number of corner figures = No of sources x No of pre-sets = ?"
-- Calc session pushing as a plain fast-forward after a range check (14:17).
+- Calc session pushing as a plain fast-forward after a range check (14:17). [Done 14:18: origin/main = 989cde5, fast-forward e465306..989cde5 = ca85b15, 989cde5 (strategy ls-remote 14:18; this checkout's fetch agrees). Rebase target for Notes 205+ now 989cde5, only when the author approves a push.]
 - Count (strategy, read-only at HEAD 989cde5):
   - v1p07: 14 sources, 15 rows (NGC247SS in two bands: 0.3–1.7 and 0.3–10 keV).
   - 6 presets: BH1s, BH4s, NS6sn, NS6sw, NS7sn, NS7sw.
@@ -3053,4 +3053,4 @@ if you wait for me in future to start runs, send a notification please."
   - The document holds the 15 row bests only, one per row (row_best true).
   - Figures: 15 × 4 − 2 = 58; HolmIX NS6sn and NGC1313B NS6sn are windless, no emission corner.
   [Check] 15 × 6 = 90; 15 × 4 − 2 = 58 (agrees with Notes 239–240).
-  [Check] Note 238's "34 not drawn" lists "the 28 windless NS fits" + 4 others = 32; with 2 windless presets × 15 rows = 30 windless NS fits, 30 + 4 = 34, matching 90 × 4 − 34 + 4 = 330. So "28" there should read 30; asked strategy.
+  [Check] Note 238's "34 not drawn" lists "the 28 windless NS fits" + 4 others = 32; with 2 windless presets × 15 rows = 30 windless NS fits, 30 + 4 = 34, matching 90 × 4 − 34 + 4 = 330. So "28" there should read 30; asked strategy. [Confirmed 14:18 by strategy (402e838 tree, read-only): slip for 30 (NS6sn 15 + NS7sn 15) + HolmIX BH1s, HolmIX BH4s, NGC6946 NS7sw, NGC7793 BH1s = 34; the 34 and 330 stand. The slip was in the calc session's 19:15 report, relayed unchecked.]
