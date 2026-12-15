@@ -3175,3 +3175,9 @@ if you wait for me in future to start runs, send a notification please."
 - v3 refits not affected (strategy, read-only): they load ULXspectra-v3's library (built 15:04, unchanged); the rebuilt library is only in ULX-think's worktree.
 - Decision 91 part (1) refined (strategy): capping w at 1 means effective T = colour T, so the consistent main case puts those rings' gas at the colour T; for these rings only this departs from decision 85 (a) (thermalized, they no longer radiate their full stage-1 power). Band beside it: the T_eff reading, and the present table with the 85 (a) gas T. Under the recommendation: M81ULS "matters (opacity-uncertain)", M101ULS "dominates", NGC247S "negligible".
 - [Check] NGC247S keeps its decision-90 flag, so in full it reads "negligible (posterior-mixed)". The departure from decision 85 (a) for w > 1 rings is a physics choice for the author, inside decision 91 (1).
+
+## Note 259 (2026-12-15 22:30): v3 fit 12/90: HolmII BH4s converged (P07* copy 22:31; relayed by the strategy session)
+- HolmII BH4s 0.3–10 keV CONVERGED at 7100 steps; best_eval χ² 0.236 (progress row at step 4750, inside the prior); v1p07 BH4s 0.504, the same with stage 1 on.
+- Row: v1p07 row best BH1s 0.200, whose point gives 0.471 with stage 1 on; v3 BH1s not run yet, so no row-best call.
+- ≈ 9.3 CPU-h; to ULX-think with burn 400; NGC55 BH1s next. 12 of 90 done.
+- [Check] v1p07 row best HolmII BH1s 0.200 agrees with the corners row-best list.
