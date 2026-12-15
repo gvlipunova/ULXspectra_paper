@@ -3068,3 +3068,8 @@ if you wait for me in future to start runs, send a notification please."
 - One canonical quantity order for all presets, written in the README. Source order unchanged; switchable (CORNERS_SOURCE_ORDER=numeric).
 - Strategy: in the HolmII BH1s emission corner (2 quantities) the long title listing left-out quantities by code name shrinks the plot to about a fifth of the page. Sent back: wrap the title or move the notes into the text, readable labels, minimum panel size. Then to the author.
 - Paper order vs numeric order: still with the author.
+
+## Note 248 (2026-12-15 15:13): corners layout fixed in local d0c92cc on 1379be2, not pushed (calc session 15:13; strategy rendered pages 5–7, readable; relayed by the strategy session)
+- Titles wrapped to the corner's width; quantities left out as undefined in part of the samples named in the captions with their shares; repeats named under each fit's heading; readable labels instead of code names; corners with 2–3 quantities drawn ≥ 6.5 in wide (all 12 such pages checked).
+- Root and folder builds agree: 45 pages, nothing missing.
+- Strategy asks the author to approve pushing 1379be2 and d0c92cc, and to choose the source order (paper vs numeric).
