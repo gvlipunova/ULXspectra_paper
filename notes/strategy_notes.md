@@ -3119,3 +3119,5 @@ if you wait for me in future to start runs, send a notification please."
 - NGC247S BH4s 0.3–10 keV ran the full 15000 steps; decision 79 tests: capped, not converged (N/τ 10.5 < 20; drift 0.094 sd). best_eval χ² 0.150 (v1p07 0.169; the v1p07 point gives 325.1 with stage 1 on). ≈ 25 CPU-h; to ULX-think with burn 7500.
 - Probable row-best cap (v1p07 row best BH4s, next BH1s 0.424): under rule 72 to the author when the row is complete, with NGC55, NGC5408, NGC6946.
 - [Check] v1p07 row best NGC247S BH4s 0.169 agrees with the corners row-best list.
+- [19:50] Absorption batch 3 (ULX-think report b55013b, local 82c1454, batch3.md): NGC247S BH4s negligible at the best point, S 0.06 / 0.04 (gs / gs+Doppler), A_tot 0; b-bracket 0.31 / 0.15; off diagnostic 0.04 / 0.02; cont variant 1.22 / 0.65. 192/200 samples with a wind; neg/mat/dom 135/38/19 without Doppler, 152/24/16 with. Rule (c) (no-Doppler class): "negligible (posterior-mixed)" at 29.7%; with Doppler 20.8%, below 25%: the first fit whose (c) flag depends on Doppler. Running total: 3 of 9 v3 fits dominate.
+- [Check] (38+19)/192 = 0.297, (24+16)/192 = 0.208; both count sets sum to 192.
