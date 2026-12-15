@@ -3114,3 +3114,8 @@ if you wait for me in future to start runs, send a notification please."
 - Row best open: v1p07 row best NS6sw c44pool 72.59, whose point gives 265.83 with stage 1 on; v3 NS6sw not yet run.
 - [Check] M51ULS identity (Note 36/B8) is still ON HOLD; nothing from this fit goes into the paper's M51ULS rows until the author lifts it.
 - [19:38] Absorption batch 2 (ULX-think report f5c3fda, results local fc7f5dd, batch2.md): M51ULS BH4s DOMINATES under rules a, b, c. Best point S 8.27 / 7.92 (gs / gs+Doppler); A_tot 0.205; largest Δlog νLν −0.66 at 0.89 keV; b-bracket 5.27 / 5.24; off diagnostic 1.85 / 1.71 (stage 1 raises S, as in NGC247SS); 200/200 samples dominate, with and without Doppler. Plan V step 4 caveat: no physical conclusion yet. Running total: 3 of 8 v3 fits dominate (M101ULS, NGC247SS, M51ULS).
+
+## Note 254 (2026-12-15 19:47): v3 fit 9/90: NGC247S BH4s CAPPED (P07*; relayed by the strategy session)
+- NGC247S BH4s 0.3–10 keV ran the full 15000 steps; decision 79 tests: capped, not converged (N/τ 10.5 < 20; drift 0.094 sd). best_eval χ² 0.150 (v1p07 0.169; the v1p07 point gives 325.1 with stage 1 on). ≈ 25 CPU-h; to ULX-think with burn 7500.
+- Probable row-best cap (v1p07 row best BH4s, next BH1s 0.424): under rule 72 to the author when the row is complete, with NGC55, NGC5408, NGC6946.
+- [Check] v1p07 row best NGC247S BH4s 0.169 agrees with the corners row-best list.
