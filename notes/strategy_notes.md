@@ -3137,3 +3137,6 @@ if you wait for me in future to start runs, send a notification please."
 - Author (verbatim, before 21:52): "89 - ii".
 - E.6b (dipole MC for ω-free NS, decision 88 a) stays paused under the CPU governor; it runs when the v3 queue thins (probably days). No governor change, no one-off resume. The fixed 5% check follows when the runs finish. E.6b does not hold up v3.
 - Decision 90 (absorption class rule) still open; the author asked for an explanation.
+- [21:54] Author (verbatim, before 21:54): "decision 90 - c". v3 absorption class = the best point's class (no Doppler); "posterior-mixed" flag when ≥ 25% of the samples with a wind photosphere are in a higher class (best point negligible: matters + dominates count; best point matters: dominates only); share counted without Doppler, the Doppler share reported beside it.
+- Fits so far: dominate M101ULS, NGC247SS, M51ULS; negligible (posterior-mixed) NGC55 63%, NGC6946 38%, NGC247S 29.7% (Doppler 20.8%); negligible NGC5408 18%, NGC1313B, NGC1313H; no wind HolmIX BH4s.
+- [Check] decisions 89 and 90 are taken; still with the author from this file: push approval for Notes 205–256, and the older open items listed in earlier notes.
