@@ -3142,3 +3142,10 @@ if you wait for me in future to start runs, send a notification please."
 - [Check] decisions 89 and 90 are taken; still with the author from this file: push approval for Notes 205–256, and the older open items listed in earlier notes.
 - [Received before 21:57; Corrected by strategy: ULX-think stamped it 21:58, but the clock read 21:56 on arrival] ULX-think applied decision 90 (c) to all 10 stored v3 absorption results, no re-run (reports.md pushed ULXspectra-mc 0fe4c89; code local ULXspectra-scv3 dd4ab1c; new fits get the class directly via decision_90() in v3_absorption.py). Share without Doppler (with Doppler): dominate M101ULS, NGC247SS, M51ULS; negligible posterior-mixed NGC55 63.3% of 196 (58.2%), NGC6946 37.5% of 200 (35.0%), NGC247S 29.7% of 192 (20.8%); negligible NGC5408 18.3% of 191 (16.8%), NGC1313B 0% of 15, NGC1313H 0% of 97; no wind HolmIX.
 - Case not covered by (c): best point with no wind photosphere while some samples have one; no fit so far. Strategy is putting an optional rule to the author; nothing changed meanwhile.
+
+## Note 257 (2026-12-15 21:59): v3 fit 11/90: M81ULS BH4s CAPPED (P07* copy 22:02; relayed by the strategy session)
+- M81ULS BH4s 0.3–10 keV capped at 15000 steps; decision 79: N/τ 10.7 (< 20), max drift 0.155 sd → "capped, stationary", not converged.
+- best_eval χ² 0.091 (progress row at step 210, inside the prior); best post-burn sample 0.133. v1p07 BH4s 0.233, whose point gives 11.38 with stage 1 on.
+- Probable row-best cap (v1p07 row best BH4s 0.233, then BH1s 0.326): to the author under rule 72 when the M81ULS row is complete. Probable row-best caps so far: 5 (NGC55, NGC5408, NGC6946, NGC247S, M81ULS).
+- ≈ 22.4 CPU-h; to ULX-think with burn 7500 (half chain); NGC247SS BH1s next. 11 of 90 done.
+- [Check] v1p07 row best M81ULS BH4s 0.233 agrees with the corners row-best list.
