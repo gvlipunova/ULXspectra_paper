@@ -3080,3 +3080,9 @@ if you wait for me in future to start runs, send a notification please."
 - [Check] 16:49: origin/main still 989cde5.
 - These Notes (205–249) stay local; rebase only when the author approves a push of them.
 - [Confirmed 16:50] Pushed by the calc session: origin/main = d0c92cc, a fast-forward from 989cde5 (adds 1379be2, d0c92cc); paper source order is the default; reports f879afc pushed. Notes rebase target is now d0c92cc, only when the author approves a push.
+
+## Note 250 (2026-12-15 17:2x): E.6b paused by the governor since ~19:05 on 14 Dec → decision 89 (plan E.45); v3 refits 7/90 finished (relayed by the strategy session)
+- E.6b (decision 88 a, 14 dipole runs): found paused at 17:18; its 3 jobs had 4.5 CPU-min each; ~1.0 CPU-h left (~25 min on 3 cores).
+- Cause (P07*, 17:2x): the governor resumes fits first, then other long jobs oldest first; its hold list covers fits only; older paused jobs of other projects (corona-wind m94 queues, muses_maxi24) would take freed cores before E.6b.
+- Decision 89 options: (i) governor change: named non-fit jobs first within the cap; (ii) leave as is, E.6b runs when the v3 queue thins (may take days); (iii) one-off: hold 3 v3 fits' cores, resume E.6b for ~25 min, load within the cap, but E.6b jumps ahead of other projects' older jobs. Strategy recommends (iii); (ii) acceptable since E.6b does not block v3.
+- v3: 7 BH4s fits finished, 4 converged and 3 capped (NGC55, NGC5408, NGC6946). The hand-over to ULX-think was missed (P07* had no watch on fit ends); burn files now written, best_eval and capped tests running; hand-over within the hour.
