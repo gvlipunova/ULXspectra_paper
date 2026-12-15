@@ -3042,3 +3042,15 @@ if you wait for me in future to start runs, send a notification please."
 - 989cde5 (corners_v1): a single \graphicspath line (Strategy's addition, after Note 243).
 - Builds from the root and from the folder agree: 61 pages, 5.02 MB, no figures missing; corners_v1 59 pages.
 - Strategy asks the author to approve the push.
+
+## Note 245 (2026-12-15 ~14:17): author approved pushing ca85b15 and 989cde5 to ULXspectra_paper main and asked for a proof of the corner-figure count (author ~14:17; relayed by the strategy session)
+- Author, verbatim: "I approve pushing ca85b15 and 989cde5 to ULXspectra_paper main. But there should be only 15 best fits; let's proof the number of corner figures = No of sources x No of pre-sets = ?"
+- Calc session pushing as a plain fast-forward after a range check (14:17).
+- Count (strategy, read-only at HEAD 989cde5):
+  - v1p07: 14 sources, 15 rows (NGC247SS in two bands: 0.3–1.7 and 0.3–10 keV).
+  - 6 presets: BH1s, BH4s, NS6sn, NS6sw, NS7sn, NS7sw.
+  - Rows × presets = 15 × 6 = 90 fits: every fit, the set of 402e838.
+  - The document holds the 15 row bests only, one per row (row_best true).
+  - Figures: 15 × 4 − 2 = 58; HolmIX NS6sn and NGC1313B NS6sn are windless, no emission corner.
+  [Check] 15 × 6 = 90; 15 × 4 − 2 = 58 (agrees with Notes 239–240).
+  [Check] Note 238's "34 not drawn" lists "the 28 windless NS fits" + 4 others = 32; with 2 windless presets × 15 rows = 30 windless NS fits, 30 + 4 = 34, matching 90 × 4 − 34 + 4 = 330. So "28" there should read 30; asked strategy.
