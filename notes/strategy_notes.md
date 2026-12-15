@@ -3033,3 +3033,12 @@ if you wait for me in future to start runs, send a notification please."
   [Check] This session (read-only, origin/main e465306): corners_v1p07.tex uses \includegraphics{figures/...} with no \graphicspath; corners_v1/corners_v1.tex uses the same relative form, so if this is the cause it affects corners_v1 on Overleaf too. Its \date holds a source note ("fits and best $\chi^2$: v1p07 results table ..."), not a date. hyperref is loaded with hidelinks, so the contents entries are links but invisible as such. [Agreed 14:12 by strategy; date and hidelinks already in the calc session's task. Strategy's addition: the calc session also tests a root build of corners_v1; if its figures go missing too, the same \graphicspath fix goes in a separate commit touching only corners_v1/corners_v1.tex, put to the author at the push.]
 - Asked of the calc session: delete its two backup refs (Note 242); test a build from the root and fix the paths with \graphicspath; fixed date 15 December 2026 in \date; contents entries as visible links carrying best χ² and dof, plus PDF bookmarks; link the fit names in the summary table; commit on e465306. No push until the author approves the hash.
 - "The draft" read by strategy as the corners document (main.tex already has "Draft, \today"). origin/main still e465306.
+
+## Note 244 (2026-12-15 14:14): both corners documents fixed in two local commits on e465306, not pushed; root-build cause confirmed (calc session 14:14; strategy checked the range and rendered the contents page; relayed by the strategy session)
+- Backup refs deleted (Note 242).
+- Root-build guess CONFIRMED: built from the repo root, pdflatex found none of the 58 corners_v1p07 figures; corners_v1 missing 76.
+  [Check] corners_v1/corners_v1.tex on e465306 has 57 \includegraphics and corners_v1/figures holds 57 PDFs, so "missing 76" exceeds the figure count (perhaps warnings counted over several passes); asked strategy.
+- ca85b15 (corners_v1p07): \graphicspath fix; \date 15 December 2026 with the source line kept; colorlinks and bookmarks; contents entries linked, each with band, best χ² and dof; fit names in the summary table linked; README and build script updated.
+- 989cde5 (corners_v1): a single \graphicspath line (Strategy's addition, after Note 243).
+- Builds from the root and from the folder agree: 61 pages, 5.02 MB, no figures missing; corners_v1 59 pages.
+- Strategy asks the author to approve the push.
