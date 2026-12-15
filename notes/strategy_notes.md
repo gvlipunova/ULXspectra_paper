@@ -3113,3 +3113,4 @@ if you wait for me in future to start runs, send a notification please."
 - M51ULS BH4s 0.3–10 keV converged at 7400 steps, burn 900; best_eval χ² 136.27 (v1p07 BH4s 321.95); ≈ 16 CPU-h; handed to ULX-think.
 - Row best open: v1p07 row best NS6sw c44pool 72.59, whose point gives 265.83 with stage 1 on; v3 NS6sw not yet run.
 - [Check] M51ULS identity (Note 36/B8) is still ON HOLD; nothing from this fit goes into the paper's M51ULS rows until the author lifts it.
+- [19:38] Absorption batch 2 (ULX-think report f5c3fda, results local fc7f5dd, batch2.md): M51ULS BH4s DOMINATES under rules a, b, c. Best point S 8.27 / 7.92 (gs / gs+Doppler); A_tot 0.205; largest Δlog νLν −0.66 at 0.89 keV; b-bracket 5.27 / 5.24; off diagnostic 1.85 / 1.71 (stage 1 raises S, as in NGC247SS); 200/200 samples dominate, with and without Doppler. Plan V step 4 caveat: no physical conclusion yet. Running total: 3 of 8 v3 fits dominate (M101ULS, NGC247SS, M51ULS).
