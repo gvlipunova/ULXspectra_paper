@@ -3079,3 +3079,4 @@ if you wait for me in future to start runs, send a notification please."
 - Calc session pushes 1379be2 and d0c92cc as a fast-forward after a range check; strategy will send the new head when it lands.
 - [Check] 16:49: origin/main still 989cde5.
 - These Notes (205–249) stay local; rebase only when the author approves a push of them.
+- [Confirmed 16:50] Pushed by the calc session: origin/main = d0c92cc, a fast-forward from 989cde5 (adds 1379be2, d0c92cc); paper source order is the default; reports f879afc pushed. Notes rebase target is now d0c92cc, only when the author approves a push.
