@@ -3108,3 +3108,8 @@ if you wait for me in future to start runs, send a notification please."
 - Batch 1 outcomes: (a) as reported. (b) (plurality, ties to the lower class): only NGC55 differs, and flips with Doppler: dominates (46%) without, negligible (42%) with; strategy reads that as against (b). (c): NGC55 and NGC6946 "negligible (posterior-mixed)", shares above best-point class 63%/38% without Doppler, 58%/35% with, flag holds either way; other 5 as (a).
 - Shares neg/mat/dom, no Doppler: NGC55 0.37/0.17/0.46; NGC6946 0.62/0.17/0.20; NGC5408 0.82/0.10/0.08; M101ULS 0/0/1; NGC247SS 0/0/1; NGC1313B, NGC1313H 1/0/0 (15 and 97 wind samples). Rule (c) uses the no-Doppler class; Doppler shares reported beside it. Strategy still recommends (c).
 - [Check] shares agree with the counts in the answer above (NGC55 72/34/90 of 196; NGC6946 125/35/40 of 200; NGC5408 156/19/16 of 191).
+
+## Note 253 (2026-12-15 19:35): v3 fit 8/90 finished: M51ULS BH4s (P07*; relayed by the strategy session)
+- M51ULS BH4s 0.3–10 keV converged at 7400 steps, burn 900; best_eval χ² 136.27 (v1p07 BH4s 321.95); ≈ 16 CPU-h; handed to ULX-think.
+- Row best open: v1p07 row best NS6sw c44pool 72.59, whose point gives 265.83 with stage 1 on; v3 NS6sw not yet run.
+- [Check] M51ULS identity (Note 36/B8) is still ON HOLD; nothing from this fit goes into the paper's M51ULS rows until the author lifts it.
