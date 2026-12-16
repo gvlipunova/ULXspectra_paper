@@ -72,7 +72,7 @@ Preset & Accretor & $\Mdot(r)$ & $\Rsph$ rule & Free parameters & Comments \\
 \caption{Normalized reduced $\chi^2$ of the best BH fit (black) and the best NS fit (orange) of each source ($\sigma = 0.08$\,dex, 0.3--10\,keV, and for NGC247SS also below 1.7\,keV, with the transfer correction\vtwo{; P07* presets}); the data have no measured errors, only the uniform $\sigma$ assumed in the fits (Sect.~\ref{sec:fitting:data}), so the values compare fits rather than test them absolutely.
 The row colour gives the type of the source in Table~\ref{tab:sources}: grey for a BH candidate, orange for a pulsating ULX or a NS candidate, white where the accretor is unknown.
 On the right: the best fit of the source (Table~\ref{tab:bestfit_params}), with its best-fit mass (BH) or magnetospheric radius (NS) and inclination\vtwo{.}
-\vtwo{An open square is a NS fit seen at $i > 82^\circ$ with no wind or no wind photosphere, where the transfer table gives the dipole central emitter too much light (App.~\ref{app:mc:table}).}}
+\vtwo{An open square is a NS fit seen at $i > 82^\circ$ with no wind or no wind photosphere, where the transfer table gives the dipole central emitter too much light (App.~\ref{app:mc:table}), or a fit that fails the Monte Carlo check (M81ULS, App.~\ref{app:mc:bestfits}).}}
 \label{fig:chi2_overview}
 \end{figure*}
 % source (v2, decision 93): figures/plot_chi2_overview.py run with PAPER_FITS=v1p07 (figures/v1p07_data.py: P07*'s
@@ -96,9 +96,10 @@ The parameters and spectra of all these fits are shown in App.~\ref{app:fitsover
 \centering
 \includegraphics[width=\columnwidth]{chi2_all_v1p07.pdf}
 \caption{As Fig.~\ref{fig:chi2_overview}, for the best fit of every preset: the \vtwo{two} BH presets (black, above the row centre) and the \vtwo{four} NS presets (orange, below), with the transfer correction, 0.3--10\,keV, and for NGC247SS also below 1.7\,keV.
-\vtwo{Open squares are NS fits seen at $i > 82^\circ$ with no wind or no wind photosphere, as in Fig.~\ref{fig:chi2_overview}.}}
+\vtwo{Open squares are NS fits seen at $i > 82^\circ$ with no wind or no wind photosphere, and the two BH fits of M81ULS, which fail the Monte Carlo check, as in Fig.~\ref{fig:chi2_overview}.}}
 \label{fig:chi2_all}
 \end{figure}
+% v2 decision 98: open squares also for FAILS_MC (figures/v1p07_data.py: M81ULS BH4s, BH1s); redrawn 2026-12-16 13:5x.
 % source (v2, decision 93): figures/plot_chi2_all.py run with PAPER_FITS=v1p07 (figures/v1p07_data.py: P07*'s
 %         ULXspectra-p07s/docs/v1p07/results.md, ULXspectra origin/p07-star 6f4309c (= local 7553b9d); chi2 = best_eval, decision 67; reduced chi2 = chi2/(n - k),
 %         k free parameters of the preset); run 2026-12-16.
@@ -116,7 +117,7 @@ Upper panels: the data (points, fitted over 0.3--10\,keV, shaded; for NGC247SS b
 Lower panels: MC over the window-averaged model, with the Monte Carlo noise (band).
 \vtwo{For five fits (HolmII BH1s, NGC247S BH4s, NGC247SS BH4s, NGC6946 BH4s and NGC7793 NS7sw) the window crosses the funnel edge $\theta_{\rm c}$, so the check tests the average across the edge.
 For NGC247SS BH4s, $0.7^\circ$ beyond the edge, the window-averaged model and the MC lie far above the model at $i_{\rm best}$ over the whole band.
-For M81ULS BH4s, seen beyond the edge, MC/model leaves the range 0.5--2 above about 1\,keV: this fit fails the check (App.~\ref{app:mc:bestfits}).}
+For M81ULS BH4s, seen beyond the edge, MC/model leaves the range 0.5--2 above about 1\,keV: this fit fails the check, as does its second-best fit, BH1s (App.~\ref{app:mc:bestfits}).}
 \new{The same fits split into the emission of the wind photosphere, the disc and the central emitter are shown in \vtwo{Fig.~31 of version~1 (its Appendix~G)}.}}
 \label{fig:best_fits_mc}
 % v2 (decisions 95, 98; strategy 2026-12-16 13:25): figures/best_fits_mc_v2.png = ULXspectra-v2paper
@@ -170,7 +171,7 @@ HolmII & BH1s$^{\rm h}$ & 0.200/30 & 0.007\,$\to$\,0.022 & $1.09^{+0.19}_{-0.18}
 HolmIX & NS6sn & 9.64/30 & 0.045\,$\to$\,0.050 & $1.4$ & $2.43^{+0.08}_{-0.11}$ & $33^{+3}_{-3}$ & -- & $2.92^{+0.04}_{-0.03}$${}^\dagger$ & $\log\eta_{\rm magn}{=}-0.83^{+0.11}_{-0.09}$ & NS6sw (9.83) \\
 M101ULS & BH4s$^\ddagger$ & 74.1/20 & 0.154\,$\to$\,0.192 & $2.34^{+0.14}_{-0.19}$ & $1.83^{+0.10}_{-0.08}$ & $68^{+4}_{-3}$ & $0.99^{+0.00}_{-0.00}$ & $1.0^{+0.0}_{-0.0}$ & $\beta_{\rm w}{=}2.98^{+0.02}_{-0.03}$, $\Omega_{\rm w}/4\pi{=}0.48^{+0.01}_{-0.01}$ & BH1s (111) \\
 M51ULS & NS6sw & 72.6/30 & 0.124\,$\to$\,0.130 & $1.4$ & $2.07^{+0.02}_{-0.03}$ & $4^{+4}_{-3}$ & $0.99^{+0.00}_{-0.00}$ & $0.71^{+0.01}_{-0.01}$${}^\dagger$ & $\log\eta_{\rm magn}{=}-1.38^{+0.15}_{-0.18}$ & NS7sw (148) \\
-M81ULS & BH4s$^{\rm u}$ & 0.233/15 & 0.010 & $3.15^{+0.71}_{-0.73}$ & $1.48^{+0.74}_{-0.34}$ & $80^{+5}_{-4}$ & $0.91^{+0.05}_{-0.29}$ & $5.5^{+6.3}_{-2.9}$ & $\beta_{\rm w}{=}2.01^{+0.75}_{-1.07}$, $\Omega_{\rm w}/4\pi{=}0.29^{+0.11}_{-0.07}$ & BH1s (0.326) \\
+M81ULS & BH4s$^{\rm u}$ & 0.233/15 & 0.010\,$\to$\,0.354 (fails MC) & $3.15^{+0.71}_{-0.73}$ & $1.48^{+0.74}_{-0.34}$ & $80^{+5}_{-4}$ & $0.91^{+0.05}_{-0.29}$ & $5.5^{+6.3}_{-2.9}$ & $\beta_{\rm w}{=}2.01^{+0.75}_{-1.07}$, $\Omega_{\rm w}/4\pi{=}0.29^{+0.11}_{-0.07}$ & BH1s (0.326; fails MC) \\
  & \quad as run &  &  & $3.59^{+0.33}_{-0.87}$ & $1.81^{+0.53}_{-0.61}$ & $79^{+5}_{-3}$ & $0.80^{+0.14}_{-0.32}$ & $7.7^{+5.9}_{-4.4}$ & $\beta_{\rm w}{=}2.28^{+0.55}_{-1.14}$, $\Omega_{\rm w}/4\pi{=}0.32^{+0.09}_{-0.10}$ &  \\
 NGC1313B & NS6sn & 2.31/30 & 0.022\,$\to$\,0.025 & $1.4$ & $1.45^{+0.23}_{-0.17}$ & $35^{+2}_{-2}$ & -- & $3.03^{+0.04}_{-0.05}$${}^\dagger$ & $\log\eta_{\rm magn}{=}-0.23^{+0.16}_{-0.22}$ & NS6sw (2.89) \\
 NGC1313H & NS6sw & 0.565/30 & 0.011\,$\to$\,0.019 & $1.4$ & $4.18^{+0.56}_{-0.61}$ & $17^{+2}_{-2}$ & $0.97^{+0.02}_{-0.03}$ & $2.85^{+0.05}_{-0.06}$${}^\dagger$ & $\log\eta_{\rm magn}{=}-3.29^{+0.57}_{-0.55}$ & NS6sn (2.40) \\
@@ -197,8 +198,10 @@ NGC7793 & NS7sw & 0.664/30 & 0.012\,$\to$\,0.013 & $1.4$ & $2.70^{+0.80}_{-0.34}
 % rms with MC (decision 95; strategy 2026-12-16 13:25): ULXspectra-v2paper docs/v2paper/figures/v2_mc/rms_mc_v2.txt (calc local 5cb9537),
 %         0.08 sqrt(chi2_MC/n), 1e6 packets for all 15 fits. Checked (Claude): HolmII 0.08 sqrt(2.22/30) = 0.0218, M101ULS
 %         0.08 sqrt(115/20) = 0.192, NGC247S 0.08 sqrt(8.91/27) = 0.046, NGC247SS BH4s 0.08 sqrt(186/29) = 0.203.
-%         M81ULS BH4s: 0.010 -> 0.354 (chi2 0.233 -> 294), fails MC (decision 98); its row is HELD until the MC check
-%         of M81ULS BH1s (if BH1s passes it becomes the row best; BH4s then goes to the 2nd-best column as "fails MC").
+%         M81ULS (decision 98, author 2026-12-16 "Reject + check BH1s"; result calc 13:47 via strategy): BH4s 0.010 -> 0.354
+%         (chi2 0.233 -> 294); BH1s 0.012 -> 0.061 (chi2 0.326 -> 8.73, MC noise in chi2 4.9; 1e6 packets, 555 s CPU). Both fail
+%         (rms -> MC > 0.055 dex, the v1 limit); the row best stays BH4s (lowest chi2), marked "fails MC". Checked (Claude):
+%         0.08 sqrt(0.326/15) = 0.0118, 0.08 sqrt(8.73/15) = 0.0610.
 % wind-energy mark (double dagger): ULXspectra-v2paper docs/v2paper/results.md (calculation session, local 9cc8230, worktree ULXspectra-v2paper, code bc0e790;
 %         reports a4fb0af; relayed by strategy 2026-12-16 09:22),
 %         A1: of the 15 row bests 11 allow the test, 9 pass both limits, 2 fail both (M101ULS BH4s, NGC55 BH4s); (results.md's

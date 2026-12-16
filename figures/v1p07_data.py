@@ -23,7 +23,8 @@ ROWS = [("HolmII", "HolmII", FULL, "BH"), ("HolmIX", "HolmIX", FULL, "BH"), ("M1
         ("NGC247SS", "NGC247SS", FULL, None), ("NGC247SS, <1.7 keV", "NGC247SS", SOFT, None),
         ("NGC300", "NGC300", FULL, "NS"), ("NGC5408", "NGC5408", FULL, "BH"), ("NGC55", "NGC55", FULL, "BH"),
         ("NGC6946", "NGC6946", FULL, "BH"), ("NGC7793", "NGC7793", FULL, "NS")]
-FAILS_MC = set()          # no Monte Carlo check of the v1p07 fits yet (decision 93: pending)
+FAILS_MC = {("M81ULS", FULL, "BH4s"), ("M81ULS", FULL, "BH1s")}   # decision 98 (author 2026-12-16): both fail the 1e6 MC check
+# (BH4s chi2 0.233 -> 294; BH1s 0.326 -> 8.73, rms 0.061 > 0.055 dex; calc via strategy 13:25 and 13:47)
 B_DEFAULT = mk.P07
 
 

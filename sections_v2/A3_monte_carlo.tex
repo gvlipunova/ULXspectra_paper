@@ -788,8 +788,13 @@ Without the correction the model is too faint inside the funnel, by a factor of 
 In the band of the data the two spectra differ most at the ends of the band and for the poorest fits.
 With the Monte Carlo spectrum, all fits stay within 0.055\,dex of the data, except the three poorest ones (M101ULS, M51ULS and NGC247SS over 0.3--10\,keV), whose misfit is larger than the transfer correction\vtwo{, as in version~1, and M81ULS with BH4s, which fails the check}.
 % v2: rms with MC (Table 6) 0.013-0.050 except M101ULS 0.192, M51ULS 0.130, NGC247SS BH4s 0.202 and M81ULS BH4s 0.354.
-\vtwo{M81ULS with BH4s is seen beyond the funnel edge ($i = 84.9^\circ$, $\theta_{\rm c} = 77.3^\circ$), where the Monte Carlo gives much more light than the model above about 1\,keV (6.7 times at 1.7\,keV; $\chi^2$ rises from 0.233 to 294).
-As NGC247SS with NS5ar in version~1, this fit is rejected.}
+\vtwo{Both BH fits of M81ULS are seen beyond the funnel edge.
+With BH4s ($i = 84.9^\circ$, $\theta_{\rm c} = 77.3^\circ$) the Monte Carlo gives much more light than the model above about 1\,keV (6.7 times at 1.7\,keV), and $\chi^2$ rises from 0.233 to 294; with BH1s ($i = 80.6^\circ$, $\theta_{\rm c} = 45.6^\circ$) it rises from 0.326 to 8.73, an rms of 0.061\,dex, above 0.055\,dex.
+As NGC247SS with NS5ar in version~1, these fits are rejected: no fit of M81ULS with the presets of Table~\ref{tab:fitpresets} is confirmed by the Monte Carlo.}
+% v2 BH1s check (calc 13:47 via strategy): 1e6 packets, 555 s CPU, 20367 packets in the window; MC/model 1.10-1.12 at 0.30-0.64 keV,
+%   1.00 at 1.04 keV, 0.72 at 1.71 keV (noise 0.28); chi2 noise 4.9; L_iso MC/C 1.04 with the correction, 0.60 without.
+%   Strategy's second pass criterion (MC/C within noise + 0.1) is not printed (strategy 13:47): the paper uses v1's 0.055 dex only.
+%   Relayed rms range "0.045-0.073 within the noise" not printed; from chi2 8.73 +- 4.9 it would be 0.040-0.076 (Claude).
 % v2: decision 98 (author 2026-12-16, "Reject + check BH1s"); 6.7 at 1.7 keV: decision-95 MC check (strategy 12:21 report).
 %   M81ULS row of Table 6 HELD until the MC check of M81ULS BH1s (chi2 0.326, i 80.6; pass: rms -> MC <= 0.055 dex and
 %   MC/C within its noise + 0.1).
