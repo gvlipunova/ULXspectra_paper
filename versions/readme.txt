@@ -29,7 +29,8 @@ v2  (main_v2.tex, not yet frozen)
                  Monte Carlo checks for a moving wind (appendix).
                  Status: fit tables and figures carry the v2 refit round
                  (P07* presets; 15 best fits, one per source and band);
-                 the Monte Carlo checks of these 15 fits are in progress.
+                 the Monte Carlo checks of these 15 fits are done; both
+                 M81ULS fits fail them.
                  Changes since v1 are shown in blue.
                  
 v3  (planned)   added variable funnels for NS presets
