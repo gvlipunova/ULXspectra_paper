@@ -10,10 +10,12 @@ v1  main_v1.pdf  As v0, with the fit results made final.
                  and NGC5408 BH2, are fits made before the C36 transfer table;
                  under the current table their refits give chi2 302 and 2.23;
                  v2 replaces these fits with the v2 refit round.
-                 Source: versions/main_v1.tex, saved 2026-12-16 from main.tex at
-                 a5d7818 (needs sections/ to build); differs from main_v1.pdf only
-                 in the SS 433 envelope example of App. A4, corrected on 3 Dec
-                 (shown in blue).
+                 Source: versions/main_v1.tex is main.tex with its sections
+                 written in (latexpand), saved 2026-12-16; it builds from the
+                 repository root and needs figures/ and refs.bib. It differs
+                 from main_v1.pdf only in the SS 433 envelope example of
+                 App. A4, corrected on 3 Dec (shown in blue).
+                 Git tag paper-v1 marks the full state (figures included).
 
 v2  (main_v2.tex, not yet frozen)
                  Limited number of model presets.
