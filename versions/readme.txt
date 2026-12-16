@@ -8,8 +8,12 @@ v1  main_v1.pdf  As v0, with the fit results made final.
                  Built from commit 8eecf56 (code tag manuscript-v1); frozen 2026-12-02.
                  Caveat: two rows of the best-fit table, NGC247SS 0.3-10 keV BH4a
                  and NGC5408 BH2, are fits made before the C36 transfer table;
-                 under the current table their refits give chi2 302 and 2.23
-                 (see the v2 footnote).
+                 under the current table their refits give chi2 302 and 2.23;
+                 v2 replaces these fits with the v2 refit round.
+                 Source: versions/main_v1.tex, saved 2026-12-16 from main.tex at
+                 a5d7818 (needs sections/ to build); differs from main_v1.pdf only
+                 in the SS 433 envelope example of App. A4, corrected on 3 Dec
+                 (shown in blue).
 
 v2  (main_v2.tex, not yet frozen)
                  Limited number of model presets.
@@ -17,11 +21,12 @@ v2  (main_v2.tex, not yet frozen)
                  f_in tied to eps_w at the actual inner radius
                  (mdot0* = 6 mdot0 r_g/r_in); presets BH1s, BH4s, NS6s, NS7s.
                  NS models separated into with-wind and without-wind versions.
-                 Stage-2 transfer table with C1 interpolation (C44).
+                 Stage-2 transfer table with C1 interpolation.
                  omega >= 0.20 for the presets with free omega.
                  Monte Carlo checks for a moving wind (appendix).
-                 Status: fit tables and figures still carry the v1 fits until
-                 the v2 refit round (see the footnote of tab:bestfit_params).
+                 Status: fit tables and figures carry the v2 refit round
+                 (P07* presets; 15 best fits, one per source and band);
+                 the Monte Carlo checks of these 15 fits are in progress.
                  Changes since v1 are shown in blue.
 
 v3  (planned, not started)
