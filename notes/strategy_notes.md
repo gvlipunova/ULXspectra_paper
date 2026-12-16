@@ -3232,3 +3232,9 @@ if you wait for me in future to start runs, send a notification please."
 - Data read-only from P07*'s v1p07 results (strategy asking P07* for the canonical table path and commit); no work in P07*'s worktree beyond reading.
 - Rules: no MCMC, MC or refits without author approval; items needing new MC (e.g. "rms with MC", ‡ check if more than a short script) listed with cost and stopped. Scripts < 2 min run directly; longer under cpu_governor.py with SHORT_S=120 (v3 fits fill the cap). Local commits only; freezing main_v2.pdf and the readme "frozen" line are later author steps. `date` before every stamp.
 - First step: inventory of every item with data source and computation needed (time; MC or not), reported to strategy; then start the items needing no new computation.
+
+## Note 265 (2026-12-16, received before 09:14): decisions 94 and 91, push of 7553b9d (author; relayed by the strategy session)
+- Decision 94 (verbatim): "94 - a -> (i) / 94 - b -> (i) / 94 - c-> (i) - just for now (ii) - let this happen after everything else is done for v2". (a) parameters.tex:12–41 shortened, kept as the reason for P07*, v1 numbers labelled as v1 fits; (b) tab:fitpresets: old-preset block dropped, one-line pointer to v1; (c) moving-wind numbers stay labelled as v1 fits for now, recomputed on the v1p07 bests after everything else in v2 (strategy scopes it then; any MC costed for the author first).
+- Push (verbatim): "push 7553b9d" (P07*'s v1p07 table); P07* pushes; strategy sends the remote hash to cite instead of "local 7553b9d".
+- Decision 91 (verbatim): "91 - 1ii, 2ii, 3 yes": w > 1 capped at w = 1 at the colour T with the band beside; n extrapolated to 14.3, low w/T extrapolated 0.2 dex; "opacity-uncertain" flag (expected only M81ULS "matters (opacity-uncertain)"); ULX-think applies it.
+- Decision 92 still open: the author asked how long the sample runs exceed the cap.
