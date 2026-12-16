@@ -1,0 +1,182 @@
+% v2 copy of sections/08_spectrum.tex (decision 93, 2026-12-16): fit-quoted counts to be replaced by the v1p07 values that the
+%   calculation session computes (S items; relayed by strategy). Placeholders: \vtwo{[\dots]} with a PENDING comment.
+% Sources: README "Visibility and spectrum"
+% Code: ULXspectra, branch fix-results-integrity, commit 5f00569;
+%       wind spectrum (eq. Inu_wind): ULXspectra-mc, branch mc-transfer-corrections, commit f546151
+
+\section{Visibility and the observed spectrum}
+\label{sec:spectrum}
+To calculate observed spectra, two broad approaches have been considered: `ray cast' and `wind transfer'.
+The second approach appears to be more physically justified.
+It can be implemented as a Monte-Carlo radiation transfer calculation.  For fits, however, it is much faster to apply corrections, obtained by comparing grey MC transfer to ray-cast  results. This method, which interpolates the data of pre-calculated tables,  is called \textit{'transfer-corrected approach'}, and is presented in more detail in Sect.~\ref{sec:spectrum:transfer}.
+
+We consider the cylindrical coordinate system with the star at the origin and the disc in the equatorial plane. 
+The emitting surface consists of rings: the wind photosphere
+%\new{, including its outer wall,} 
+the directly seen disc and, for a NS, the magnetosphere (Fig.~\ref{fig:visibility}).
+Wind photosphere is defined as a surface where the optical thickness on scattering, calculated from infinity to disc along a normal to it, \eqref{eq:tau}, is unity.
+
+For the observer at the inclination $i$, each ring $j$ has a projected area $A_{{\rm proj},j}(i)$.
+The emitting surface is axisymmetric, has height $z(r)$, and we divide each ring into \code{nphi\_area} azimuthal elements.
+An element at azimuth $\phi$ contributes its area $r\,{\rm d}r\,{\rm d}\phi$ times the projection of its normal onto the line of sight,
+\begin{equation}
+\mu_{\rm proj} = \cos i - \frac{{\rm d}z}{{\rm d}r}\,\sin i\,\cos\phi ,
+\label{eq:muproj}
+\end{equation}
+% code: projected_area_weights_surface_raycast() (mu_proj) (csrcs/visibility.c)
+if it faces the observer ($\mu_{\rm proj} > 0$) and if the ray from it towards the observer is not blocked by the rest of the surface, including the disc plane beyond $\rout$.
+% code: projected_area_weights_surface_raycast(), is_occulted_by_surface() (csrcs/visibility.c); README "Visibility and spectrum"
+{The photosphere is shallow, so at moderate inclinations every element faces the observer and nothing is occulted.
+Only close to edge-on does the photosphere hide the inner disc and the near side of the inner wind (Fig.~\ref{fig:visibility}c).}
+% source: Note 10 (d186025): at i = 50.3 deg nothing occulted (z/r <= 0.33, cot i = 0.83); occultation from i ~ 70 deg,
+%         inner disc (r < 94 R_in) hidden at i >= 72 deg; occulted parts at 75 deg on wind rings 94-800 R_in.
+
+\begin{figure*}
+\centering
+\includegraphics[width=0.9\textwidth]{visibility.pdf}
+\caption{{Visibility of the emitting surface of the BH3a fit of \srcNGCfiftyfour (as in Figs.~\ref{fig:wind_geometry} and~\ref{fig:temperatures}).
+(a) Meridional cut on the observer's side ($\phi = 0$), in units of $\Rsph$: the funnel wall, the streamlines (thin), the wind photosphere $\taup = 1$ (green) and the disc seen directly (brown).
+The inset shows a wind ring $j$ with its element $A_j$ and normal $\mathbf{n}$ and its attenuated ray to the observer, and the ray from an inner disc ring, seen directly at the inclination of the fit and occulted by the photosphere at $i = 75^\circ$ (dashed).
+(b), (c) The surface as the observer sees it at the inclination of the fit, $i = 50.3^\circ$, and at $i = 75^\circ$: ring $j$ is filled where it is visible, the area $A_{{\rm proj},j}(i)$, dashed where it is occulted and dotted where it faces away from the observer.
+At the inclination of the fit nothing is occulted.}}
+\label{fig:visibility}
+\end{figure*}
+% figure: ULXspectra-mc docs/figures/visibility.pdf, script docs/scripts/plot_visibility.py, commit 0075085 (label "outer wall" removed, Note 12; first d186025, Note 10);
+%         fit NGC5408 BH3a mc28_0p3-10keV; surface, occultation test, A_proj, A_att from the C model; ring j: r = 389 R_in.
+% AUTHOR: the observer sees one side; the factor 4 pi in eq. (Lnu) makes the spectrum
+%         isotropic-equivalent. Check the wording.
+
+The disc rings radiate as blackbodies at their temperatures~\eqref{eq:Tdisc}, and so does the central emitter of a NS.\footnote{Blackbody spectrum  is a simplification and should be modified in future modifications of the code.}
+The wind rings do not.
+Above about 0.3~keV the wind is far too thin to absorb photons and emit them again (see Sect.~\ref{sec:disc:thermalization}).
+It scatters the disc photons without changing their frequency, so they keep the colour temperature $T_{\rm w,raw}$ of the disc that made them (Eq.~\ref{eq:Twraw}) and are spread over the larger photosphere.
+Each wind ring is therefore a diluted blackbody, with the dilution factor $f_{\rm cor}$ of Eq.~\eqref{eq:fcor},
+\begin{equation}
+I_\nu = f_{\rm cor}\,B_\nu(T_{\rm w,raw}) ,
+%= \frac{L_{\rm disc,hidden}}{L_{\rm wind,raw}} ,
+\label{eq:Inu_wind}
+\end{equation}
+% code: ULXspectra-mc f546151, csrcs/wind_emission.c (wind_spectrum == 1: f_cor * B_nu(T_j/f_T_cor), f_T_cor = f_cor^(1/4));
+%       README "Wind temperature and energy budget" ("Wind spectrum"), "Visibility and spectrum"; PLAN C21
+which carries the same energy as a blackbody at $\Tw = f_{\rm cor}^{1/4}\,T_{\rm w,raw}$.
+Dilution has here its usual meaning: radiation that is already made is spread more thinly and keeps its shape, as in the diluted blackbody of colour-corrected discs.
+It is a separate step from the wind toll (Sect.~\ref{sec:disc:teff}), which sets how much the disc radiates at all and applies with either wind spectrum.
+% source: PLAN C21, user decision 2026-11-10 (two steps: wind toll = production; dilution = in the wind); README "Terms"
+The isotropic-equivalent spectrum is
+\begin{equation}
+L_\nu(i) = 4\pi\sum_j I_{\nu,j}\,A_{{\rm proj},j}(i) ,
+\label{eq:Lnu}
+\end{equation}
+% code: isotropic_luminosity_disc_wind() (csrcs/wind_emission.c); README "Visibility and spectrum"
+with $I_{\nu,j} = B_\nu(T_j)$ for the disc and the central emitter.
+Figure~\ref{fig:holmix_mcnomc} shows the wind and disc components of a fitted spectrum.
+The bolometric luminosities of the wind, the disc and the total follow from the same sum with $\sigma T_j^4/\pi$ in place of $I_{\nu,j}$, where $T_j = \Tw$ for the wind rings.
+% code: README "Visibility and spectrum" (Lbol_total, Lbol_wind, Lbol_disc)
+For a flat disc without wind, $A_{{\rm proj},j} = \cos i$ times the area of one side of the ring, and the isotropic-equivalent luminosity is $L_{\rm iso} = 2\cos i\,L_{\rm bol}$.
+% source: old manuscript (SEA_spectrum.zip, main.tex, "Observed flux"); follows from Eqs. (muproj), (Lnu) with dz/dR = 0
+% AUTHOR: blackbody without colour correction or Comptonization (see Discussion);
+%         say so here explicitly?
+
+The diluted wind is harder than a blackbody at $\Tw$: its colour temperature is $T_{\rm w,raw} = f_{\rm cor}^{-1/4}\,\Tw$ (Fig.~\ref{fig:wind_ring_spectrum}), and its Rayleigh--Jeans tail is fainter by the factor $f_{\rm cor}^{3/4}$.
+In that tail $B_\nu \propto T$, so $f_{\rm cor}B_\nu(T_{\rm w,raw})/B_\nu(\Tw) = f_{\rm cor}T_{\rm w,raw}/\Tw = f_{\rm cor}^{3/4}$: the same energy is carried by fewer photons of higher frequency.
+
+\begin{figure}
+\centering
+\includegraphics[width=\columnwidth]{wind_ring_spectrum.pdf}
+\caption{Spectrum of one wind ring, Eq.~\eqref{eq:Inu_wind}: the diluted blackbody $I_\nu = f_{\rm cor}B_\nu(T_{\rm w,raw})$ (solid, hatched), and the blackbody at its colour temperature $T_{\rm w,raw}$ (dashed); $\int I_\nu\,{\rm d}\nu = f_{\rm cor}\sigma T_{\rm w,raw}^4/\pi = \sigma\Tw^4/\pi$.
+Both peak at $\nu_{\max} = 2.82\,kT_{\rm w,raw}/h$.
+It is drawn for $kT_{\rm w,raw} = 0.1$~keV and $f_{\rm cor} = 0.51$, the value of the fit of Fig.~\ref{fig:temperatures}.}
+\label{fig:wind_ring_spectrum}
+\end{figure}
+% figure: this repository, figures/plot_wind_ring_spectrum.py (layout: the author's sketch 2026-11-24), from Eqs. (fcor), (Inu_wind);
+%         f_cor = 0.51: ULXspectra-mc for_paper_session.md Note 5 (f_cor^(1/4) = 0.846)
+\vtwo{At the [\dots] BH fits of Sect.~\ref{sec:results} with a radiating wind, $f_{\rm cor} = [\dots]$ (median [\dots]), so the colour temperature of the wind is [\dots] times $\Tw$ (median [\dots]).}
+% PENDING (decision 93, S item): f_cor range/median over the v1p07 BH fits with a radiating wind (calculation session).
+% v1: "At the 37 old BH best fits with a radiating wind, f_cor = 0.03--0.92 (median 0.14), so the colour temperature of the
+%   wind is 1.04--2.4 times T_w (median 1.6)."
+% source: ULXspectra-mc PLAN.md C21 (fits from before the temperature step at R_sph, eq. Tdisc); README "Wind spectrum"; commit f546151
+
+Since scattering cannot raise the intensity above $B_\nu(T_{\rm w,raw})$, a model with $f_{\rm cor} > 1$ is flagged (Sect.~\ref{sec:wtemp:budget}); \vtwo{of the 90 fits of Sect.~\ref{sec:results}, [\dots] have $f_{\rm cor} > 1$.}
+% PENDING (decision 93, S item): count of v1p07 fits with f_cor > 1 (calculation session).
+% v1: "of the 87 old full best fits recomputed with the present rules, only one, NGC300 BH3a, has f_cor > 1 (1.03)."
+A simplification of the model, which is hard to overcome, is that one value of $f_{\rm cor}$ holds for the whole wind, and each wind ring has one `source radius'
+$\xeff$ \footnote{the radius of the underlying disc ring that feeds the photosphere ring with photons, see lower panel of Fig.~\ref{fig:temperatures}}.
+% source: README "Wind spectrum" (limitations)
+
+An alternative would be  a wind that thermalises the photons: a blackbody, which is cooler and has more photons than the disc made.
+%it was the rule of earlier code versions and is kept as an option (\code{wind\_spectrum} = 0).
+% code: wind_spectrum switch (default 1), CHANGELOG 2026-11-04
+% source: CHANGELOG 2026-11-04 ("f_cor > 1 only at NGC300 BH3a (1.03)"); README "Wind spectrum"
+%The dilution has limits.
+In the UV, near 0.01~keV, the wind does thermalise, and there a blackbody at $\Tw$ would be the better description (see Sect.~\ref{sec:disc:thermalization}).
+
+\subsection{Transfer through the wind}
+\label{sec:spectrum:transfer}
+% Sources: ULXspectra-mc docs/transfer_correction_results.md (commit 2272e8a; state of the model 2f22b12,
+%          branch mc-transfer-corrections); README "Visibility and spectrum"; PLAN.md C18
+
+The ray cast alone treats the wind above the surface $\taup = 1$ as transparent, and the light that the surface occults is lost.
+A Monte Carlo of electron scattering through the wind shows that this makes $L_{\rm iso}$ too low inside the funnel, by a factor of 1.5--2.4, and too high and too hard beyond its edge, where the hot inner disc stays visible (Appendix~\ref{app:mc}).
+% source: ULXspectra docs/green_surface_monte_carlo.md, "Conclusions" items 1-2; commit 4da7c04
+We therefore correct the ray cast with a table of Monte Carlo runs (switch \code{mc\_transfer} = 1).
+
+Each emitting ring $j$ of the wind, the disc or, for a NS, the central emitter contributes at $\mu = \cos i$
+\begin{equation}
+L_j(\mu) = 4\sigma T_j^4\,A_{{\rm att},j}(\mu) + S_j\,h_j(\mu) .
+\label{eq:Lj_transfer}
+\end{equation}
+% code: csrcs/mc_transfer.c; README "Visibility and spectrum" (effective area A_att + S_j h_j/(4 sigma T^4));
+%       transfer_correction_results.md sect. 1
+Here $A_{{\rm att},j}$ is the projected area of the ring times ${\rm e}^{-\tau}$ along the ray to the observer through the wind of the model, averaged over 16 azimuths.
+For a NS the central body, the surface of the magnetosphere, is opaque: a ray that meets it adds nothing to $A_{{\rm att},j}$.
+% code: README "Visibility and spectrum" (16 azimuths, 40 log steps per ray; kappa rho from the tau_perp columns;
+%       NS central body opaque, one crossing per ring radius)
+The light that the ring does not send out directly,
+\begin{equation}
+\begin{split}
+S_j = {} & 2\sigma T_j^4\,2\pi r\,\Delta r\sqrt{1 + \left(\frac{{\rm d}z}{{\rm d}r}\right)^2} \\
+& - \int_0^1 4\sigma T_j^4\,A_{{\rm att},j}(\mu)\,{\rm d}\mu ,
+\end{split}
+\label{eq:Sj}
+\end{equation}
+% code: README "Visibility and spectrum" (S_j; 10 mu midpoints; traced on every 4th ring, interpolated in ln R)
+leaves with the angular profile $h_j(\mu)$, normalised to $\int_0^1 h_j\,{\rm d}\mu = 1$:
+\begin{equation}
+h_j(\mu) =
+\begin{cases}
+(1 - f_j)\,g_{\rm in}(u)/(1 - \cos\theta_{\rm c}), & \mu > \cos\theta_{\rm c}, \\
+f_j\,g_{\rm out}(v)/\cos\theta_{\rm c}, & \mu < \cos\theta_{\rm c},
+\end{cases}
+\label{eq:hj}
+\end{equation}
+% code: README "Visibility and spectrum" (h_j, u, v, f_j); csrcs/mc_transfer.c
+with introduced variables $u = (1 - \mu)/(1 - \cos\theta_{\rm c})$ and $v = \mu/\cos\theta_{\rm c}$.
+{Figure~\ref{fig:visibility_transfer} shows $h_j$ for the wind ring of Fig.~\ref{fig:visibility}: most of its scattered light leaves inside the funnel, and about a quarter beyond its edge.}
+% numbers: Note 10 (d186025): f_j = 0.26, tau_j = 4.0, h_j(cos i) = 0.96, A_att/A_proj = 0.094 at i = 50.3 deg
+
+\begin{figure}
+\centering
+\includegraphics[width=\columnwidth]{visibility_transfer.pdf}
+\caption{{Angular profile $h_j(\mu)$ of the scattered light, Eq.~\eqref{eq:hj}, of the wind ring $j$ of Fig.~\ref{fig:visibility}, from the table of the transfer correction.
+The shaded area is the share $f_j$ that leaves beyond the funnel edge, $\mu < \cos\theta_{\rm c}$; the dot marks the inclination of the fit.}}
+\label{fig:visibility_transfer}
+\end{figure}
+% figure: ULXspectra-mc docs/figures/visibility_transfer.pdf, script docs/scripts/plot_visibility.py, commit 07db0f3 (Note 18, item 4);
+%         200-run table (C32): h_j beyond theta_c log-linear between the bins; f_j = 0.26, h_j(cos i) = 0.96 unchanged. v0: d186025, 190 runs.
+The share $f_j$ of this light that leaves beyond $\theta_{\rm c}$ and the profiles $g_{\rm in}$ and $g_{\rm out}$ come from a table of 200 Monte Carlo runs (Appendix~\ref{app:mc:table}).
+% source: final model, PLAN C32 (ULXspectra-mc a650c54; Notes 17-18). AUTHOR: the class description below is that of the
+%         first (117-run) table; the revised table adds a fourth class and four sub-classes (App. app:mc:table).
+They depend on the class of the ring (wind or disc, and its position $x/\xsp$; for a NS with the dipole surface, the position on the central emitter), on the optical depth $\tau_j$ of the ring towards the angle $\theta_{\rm c} + \min[10^\circ, (90^\circ - \theta_{\rm c})/2]$, and on $\theta_{\rm c}$.
+% code: README "Visibility and spectrum" (classes, tau_j direction, interpolation: ln f linear between theta_c nodes,
+%       profiles linear in cos theta_c, in u, v and ln tau); csrcs/mc_transfer_table.h
+Energy is conserved by construction, and the scattering is grey and coherent, so each ring keeps its spectral shape.
+% source: transfer_correction_results.md sect. 1
+\ifheldout
+Against Monte Carlo runs of best fits not used in the table, the corrected model gives $L_{\rm iso}$ within 6\% inside the funnel for the BH fits, and within $-22$ to $+23$\% beyond its edge (Appendix~\ref{app:mc:heldout}).
+% source: transfer_correction_results.md sect. 4: MC/C 0.94-1.03 inside, 0.78-1.23 beyond (BH, held out); commit 2272e8a
+\fi % heldout
+% AUTHOR: are all the fits of the paper run with mc_transfer = 1 (README: default 1, "common to all presets")?
+
+% OUTLINE: example spectra and their dependence on the main parameters (mdot_0, f_in,
+%          i, r_out, beta_w), each component shown separately; figure from a new
+%          script in docs/scripts/ of the code repository.
