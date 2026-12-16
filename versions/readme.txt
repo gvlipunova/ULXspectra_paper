@@ -21,7 +21,8 @@ v2  (main_v2.tex, not yet frozen)
                  f_in tied to eps_w at the actual inner radius
                  (mdot0* = 6 mdot0 r_g/r_in); presets BH1s, BH4s, NS6s, NS7s.
                  NS models separated into with-wind and without-wind versions.
-                 Stage-2 transfer table with C1 interpolation.
+                 Stage-2 transfer table with interpolations by a function that is
+                 continuous and has a continuous first derivative.
                  omega >= 0.20 for the presets with free omega.
                  Monte Carlo checks for a moving wind (appendix).
                  Status: fit tables and figures carry the v2 refit round
