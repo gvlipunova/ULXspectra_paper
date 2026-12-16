@@ -31,8 +31,10 @@ v2  (main_v2.tex, not yet frozen)
                  (P07* presets; 15 best fits, one per source and band);
                  the Monte Carlo checks of these 15 fits are in progress.
                  Changes since v1 are shown in blue.
+                 
+v3  (planned)   added variable funnels for NS presets
 
-v3  (planned, not started)
+v4  (planned, not started)
                  v2 plus the moving-wind (stage-1) correction of the wind
                  photosphere in the model; absorption in the wind reported as a
                  diagnostic class per fit (not in the fit likelihood).
