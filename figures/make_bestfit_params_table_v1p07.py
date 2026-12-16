@@ -2,7 +2,7 @@
 """Rows of tab:bestfit_params (sections_v2/10_results.tex) from the v1p07 round (decision 93, 2026-12-16).
 
 Read-only inputs (absolute paths; nothing is written outside this repository):
-  P07* final table        ULXspectra-p07s/docs/v1p07/results.md (local 7553b9d, branch p07-star; decisions 69-81 applied)
+  P07* final table        ULXspectra-p07s/docs/v1p07/results.md (ULXspectra origin/p07-star 6f4309c (= local 7553b9d), branch p07-star; decisions 69-81 applied)
   best points (dec. 67)  ULXspectra-p07s/docs/v1p07/best_eval/<run>.json
   capped runs (dec. 79)  ULXspectra-p07s/docs/v1p07/capped_half_burn_79a1.json (verdicts; 95% ranges)
   posteriors             <results>/mcmc_<run>/posterior_summary.txt (as-run burn, 68%), chain.npy or posterior.npz

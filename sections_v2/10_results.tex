@@ -16,8 +16,8 @@
 \subsection{Which family fits each source}
 \label{sec:results:overview}
 
-\vtwo{The fits of this section are made with the four P07* presets (lower part of Table~\ref{tab:fitpresets}; Sect.~\ref{sec:model:params}), six fits for each source and band, 90 in all; the fits of version~1, with the presets with free $f_{\rm in}$, are not repeated here.}
-% v2 (decision 93, author 2026-12-16): the v1p07 round (P07*'s ULXspectra-p07s/docs/v1p07/results.md, local 7553b9d:
+\vtwo{The fits of this section are made with the four P07* presets (Table~\ref{tab:fitpresets}; Sect.~\ref{sec:model:params}), six fits for each source and band, 90 in all; the fits of version~1, with the presets with free $f_{\rm in}$, are not repeated here.}
+% v2 (decision 93, author 2026-12-16): the v1p07 round (P07*'s ULXspectra-p07s/docs/v1p07/results.md, ULXspectra origin/p07-star 6f4309c (= local 7553b9d):
 %   90 runs, 15 rows x 6 presets BH1s, BH4s, NS6sn, NS6sw, NS7sn, NS7sw; decisions 69-81)
 
 Figure~\ref{fig:chi2_overview} compares, source by source, the best BH and the best NS fit with the nature of the source given in the literature (Table~\ref{tab:sources}).
@@ -45,40 +45,22 @@ Figure~\ref{fig:chi2_overview} compares, source by source, the best BH and the b
 \toprule
 Preset & Accretor & $\Mdot(r)$ & $\Rsph$ rule & Free parameters & Comments \\
 \midrule
-BH0 & BH & P07 & P07fit & $M$, $\mdot_0$, $\epsilon_{\rm w}$, $i$, $r_{\rm in,f}$, $\rout$ &   P07 wind scenario \\
-BH2 & BH & SS73 & SS73 & $M$, $\mdot_0$, $\epsilon_{\rm w}$, $i$, $r_{\rm in,f}$, $\rout$ & SS73 wind scenario $+$ free emission 
-% depends on $\epsilon_{\rm w}$ 
-\\
-BH1/BH1a & BH & main & mdot0/Ledd & $M$, $\mdot_0$, $f_{\rm in}$, $i$, $r_{\rm in,f}$, $\rout$ & Arbitrary wind mass loss\\
-% BH1a & BH & main & Ledd & as BH1 & \dots alterntive spherization radius \\
-BH3/BH3a & BH & main & mdot0/Ledd & BH1 $+$ $\epsilon_{\rm w}$, $\beta_{\rm w}$ & $+$ free wind velocity and emission\\
-% BH3a & BH & main & Ledd & as BH3 & \\
-BH4/BH4a & BH & main & mdot0/Ledd & BH1 $+$ $\beta_{\rm w}$, $\omf$ & $+$ free wind velocity and geometry\vtwo{; $\omf \ge 0.20$ from version~2} \\
-% BH4a & BH & main & Ledd & as BH4 & \\
-\midrule
-NS3 & NS /sph & --- & --- &
-% main and mdot0
-$\mdot_0$, $i$, $\rmag$, $\rout$ & No wind ($f_{\rm in} = 1$, $\epsilon_{\rm w}=0$)\\
-%NS3a & NS /sph & main & Ledd & as NS3 & as NS3 \\
-NS2 & NS /sph & SS73 & SS73 & $\mdot_0$, $i$, $\rmag$, $\rout$ & SS73 wind scenario \\
-NS1/NS1a & NS /sph & main & P07fit/Ledd & $\mdot_0$, $f_{\rm in}$, $i$, $\rmag$, $\rout$ & Arbitrary wind mass loss \\
-% NS1a & NS & main & Ledd & as NS1 & spherical emitter \\
-NS4ar & NS /sph & main & Ledd & $\mdot_0$, $f_{\rm in}$, $\rmag$, $\rout$ & $ + ~~i = 0$ \\
-NS5r/NS5ar & NS /dip & main & P07fit/Ledd & NS1 & Arbitrary wind mass loss \\
-% NS5ar & NS /dip & main & Ledd & as NS5r & Arbitrary wind mass loss \\
-NS6r & NS /dip & main & Ledd & NS1 $+$ $\eta_{\rm magn}$ & + free NS efficiency \\
-NS7r & NS /sph & main & Ledd & NS1 $+$ $\eta_{\rm magn}$ & + free NS efficiency \\
-\midrule
-\multicolumn{6}{@{}l}{\vtwo{P07* presets (Sect.~\ref{sec:model:params})}} \\
+% v2 (decision 94 b, author 2026-12-16): the version-1 presets (BH0, BH2, BH1/BH1a, BH3/BH3a, BH4/BH4a, NS3, NS2, NS1/NS1a,
+%   NS4ar, NS5r/NS5ar, NS6r, NS7r) dropped from this table; they are in Table 5 of versions/main_v1.pdf and sections/10_results.tex.
 \vtwo{BH1s} & \vtwo{BH} & \vtwo{P07*} & \vtwo{P07*} & \vtwo{$M$, $\mdot_0$, $\epsilon_{\rm w}$, $i$, $r_{\rm in,f}$} & \vtwo{$f_{\rm in}$ from $\epsilon_{\rm w}$, $\mdot_0^*$; $\rout = 10^9\rg$} \\
 \vtwo{BH4s} & \vtwo{BH} & \vtwo{P07*} & \vtwo{P07*} & \vtwo{BH1s $+$ $\beta_{\rm w}$, $\omf$} & \vtwo{$+$ free wind velocity and geometry; $\omf \ge 0.20$} \\
 \vtwo{NS6s} & \vtwo{NS /dip} & \vtwo{P07*} & \vtwo{P07*} & \vtwo{$\mdot_0$, $\epsilon_{\rm w}$, $i$, $\rmag$, $\eta_{\rm magn}$} & \vtwo{$\mdot_0^*$ with $\rmag$; $\rout = 10^9\rg$} \\
 \vtwo{NS7s} & \vtwo{NS /sph} & \vtwo{P07*} & \vtwo{P07*} & \vtwo{as NS6s} & \\
+\midrule
+\multicolumn{6}{@{}l}{\vtwo{NS6s and NS7s are fitted in two parts: without a wind (NS6sn, NS7sn; $\epsilon_{\rm w}$ has no effect) and with one (NS6sw, NS7sw).}} \\
+\multicolumn{6}{@{}l}{\vtwo{The presets of version~1, with free $f_{\rm in}$, are listed in Table~5 of version~1.}} \\
+% v2: n/w split: one model, sampled in two parts by a prior cut on the derived mdot0* at the wind onset (eps_w fixed in the
+%   no-wind part, where it has no effect); not a new physics choice (notes/v1_P07star_inventory.md item 5.3; decision 40).
 % v2: presets from ULXspectra p07-star docs/p07star/presets_for_ULX_conf.txt (e9fa1a9; C42 switches 2b92389, adba534, 893f120);
 %     strategy_2026-12-06_P07star.md section B (author 2026-12-06); fits: section C, started 2026-12-07 (notes/strategy_notes.md Note 17)
 \bottomrule
 \end{tabular}
-% source: ULX.conf.example [BH0]-[NS7r] (free_params, wind_scenario, use_simple_rsp, dip, incl_deg, user_mdot_in_fraction),
+% v1 source of the dropped rows: ULX.conf.example [BH0]-[NS7r] (free_params, wind_scenario, use_simple_rsp, dip, incl_deg, user_mdot_in_fraction),
 %         ULXspectra-mc 7ba8568; README "Model Presets". NS: r_m = wind_inner_launch_x * r_in_factor, r_in_factor = 4.5 fixed;
 %         NS4, NS4a, NS5, NS5a, NS6, NS7 (r_in_factor also free) left out: superseded (PLAN C23), see text.
 %         R_sph rule resolved by psrcs/flow_rules.py (fix-results-integrity ea6090e). Spherical/dipole emitter: dip = 0/1 (Sect. central).
@@ -94,7 +76,7 @@ On the right: the best fit of the source (Table~\ref{tab:bestfit_params}), with 
 \label{fig:chi2_overview}
 \end{figure*}
 % source (v2, decision 93): figures/plot_chi2_overview.py run with PAPER_FITS=v1p07 (figures/v1p07_data.py: P07*'s
-%         ULXspectra-p07s/docs/v1p07/results.md, local 7553b9d; chi2 = best_eval, decision 67; reduced chi2 = chi2/(n - k),
+%         ULXspectra-p07s/docs/v1p07/results.md, ULXspectra origin/p07-star 6f4309c (= local 7553b9d); chi2 = best_eval, decision 67; reduced chi2 = chi2/(n - k),
 %         k free parameters of the preset); run 2026-12-16.
 %         Open squares: results.md status 'mu < 0.14 caveat' (decision 76 a: 11 of 90 fits, incl. the three NS wind fits
 %         without a photosphere at the best point: NGC6946 NS7sw, NGC5408 NS6sw, NGC6946 NS6sw). The note 'farthest from default' is dropped for
@@ -118,7 +100,7 @@ The parameters and spectra of all these fits are shown in App.~\ref{app:fitsover
 \label{fig:chi2_all}
 \end{figure}
 % source (v2, decision 93): figures/plot_chi2_all.py run with PAPER_FITS=v1p07 (figures/v1p07_data.py: P07*'s
-%         ULXspectra-p07s/docs/v1p07/results.md, local 7553b9d; chi2 = best_eval, decision 67; reduced chi2 = chi2/(n - k),
+%         ULXspectra-p07s/docs/v1p07/results.md, ULXspectra origin/p07-star 6f4309c (= local 7553b9d); chi2 = best_eval, decision 67; reduced chi2 = chi2/(n - k),
 %         k free parameters of the preset); run 2026-12-16.
 % v1 figure: figures/plot_chi2_all.py (author's request 2026-11-19), data ULXspectra-mc
 %         summaries/final_round_all_fits.tsv, column selected: 13 presets x 14 sources + 13 for NGC247SS 0.3-1.7 keV (9fc8e3c).
@@ -201,7 +183,7 @@ NGC7793 & NS7sw & 0.664/30 & 0.012 & $1.4$ & $2.70^{+0.80}_{-0.34}$ & $28^{+13}_
 \hline
 \end{tabular}}}
 % source: figures/make_bestfit_params_table_v1p07.py (rows generated, not typed; run 2026-12-16), reading P07*'s
-%         ULXspectra-p07s/docs/v1p07/results.md (local 7553b9d, branch p07-star; decisions 69-81 applied), best_eval/<run>.json
+%         ULXspectra-p07s/docs/v1p07/results.md (ULXspectra origin/p07-star 6f4309c (= local 7553b9d), branch p07-star; decisions 69-81 applied), best_eval/<run>.json
 %         (chi2 = best_eval, decision 67), capped_half_burn_79a1.json (verdicts), posterior_summary.txt of each run
 %         (ULXspectra-v1p07/results/ for v1p07 runs, ULXspectra-c43b/results/ for the C44-round runs) and, for the runs at
 %         the 15000-step cap, chain.npy or posterior.npz (steps >= 7500, every 10th step, all walkers; the 95% ranges of

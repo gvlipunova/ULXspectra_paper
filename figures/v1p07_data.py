@@ -4,7 +4,7 @@ Same interface as final_round_data.py (ROWS, FULL, SOFT, FAILS_MC, load, table6_
 so a figure script switches round with the environment variable PAPER_FITS=v1p07.
 
 Read-only inputs (absolute paths):
-  ULXspectra-p07s/docs/v1p07/results.md (local 7553b9d, branch p07-star; decisions 69-81 applied): the 90 runs
+  ULXspectra-p07s/docs/v1p07/results.md (ULXspectra origin/p07-star 6f4309c (= local 7553b9d), branch p07-star; decisions 69-81 applied): the 90 runs
   ULXspectra-p07s/docs/v1p07/best_eval/<run>.json: chi2 and point of the best fit (decision 67)
   ULXspectra-p07s/docs/v1p07/capped_half_burn_79a1.json: runs at the step cap (decision 79 a1)
   run directories: ULXspectra-v1p07/results (v1p07 runs) and ULXspectra-c43b/results (C44-round runs)
