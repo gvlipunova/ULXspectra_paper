@@ -217,11 +217,16 @@ The difference from the X-rays of ULXs lies in the frequency, not in the optical
 
 
 \textbf{A physically consistent spectrum of the wind therefore changes regime with frequency.}
-Where $\tau_*(\nu)$ is below the column of the wind, the wind thermalises and emits a modified blackbody at the gas temperature: the UV of ULX winds, as the optical of the envelope of SS~433.
+Where $\tau_*(\nu)$ is below the column of the wind, the wind thermalises and emits a modified blackbody at the gas temperature\vtwo{, as in the optical of the envelope of SS~433, and in the UV of a ULX wind only where its column is thick enough.
+Of the three fits we computed (\srcNGCfiftyfour{} with BH1s and BH4s, NGC247S with BH4s), only NGC247S reaches this, for half of its wind light at 0.01~keV ($\tau_* = 3.6$, against $\tau_{\perp,{\rm tot}}$ up to 6.5); the \srcNGCfiftyfour{} fits do not ($\tau_* \ge 3.9$, against at most 2.9).}
+% v2: NGC5408 BH4s tau_* 3.9 against tau_perp,tot <= 1.35; BH1s 5.5 against <= 2.9 (calc 11:36, thermalization_v2.py, local 2d15e5a)
+% v1: ... at the gas temperature: the UV of ULX winds, as the optical of the envelope of SS~433.
+% v2 (author 2026-12-16, "Keep principle, qualify"): NGC247S BH4s from ULXspectra-v2paper thermalization_v2.py at its best point (calc local 2d15e5a)
 Where $\tau_*(\nu)$ exceeds the column, the emission of the wind is scattered disc light that keeps the colour temperature of the disc: the X-rays above about 0.3~keV.
 \textbf{Our model applies the latter approximation for the whole spectrum of the wind }(Eq.~\ref{eq:Inu_wind}),\textbf{ since the fits are made to the X-rays.}
 % source: README "Wind spectrum"; PLAN C21 (author's decision 2026-11-04: option (b), diluted wind, wind_spectrum = 1)
-In the UV this is not correct: there a blackbody at $\Tw$ would be the better description.
+\vtwo{Where the column is that thick, in the UV a blackbody at $\Tw$ would be the better description.}
+% v1: In the UV this is not correct: there a blackbody at $\Tw$ would be the better description.
 A spectrum that switches regime with frequency needs the gas temperature of the wind, which the model does not have.
 
 Our model also leaves out the adiabatic cooling of radiation trapped in the outflow ($\tau v/c > 1$), which shifts photon energies without thermalising them.
