@@ -15,7 +15,11 @@ Data: ULXspectra-mc summaries (branch mc-transfer-corrections, 9fc8e3c); presets
 """
 import os, sys, configparser
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-import final_round_data as frd
+V1P07 = os.environ.get("PAPER_FITS") == "v1p07"   # paper v2, decision 93: fits of the v1p07 round (v1p07_data.py)
+if V1P07:
+    import v1p07_data as frd
+else:
+    import final_round_data as frd
 import matplotlib
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
@@ -40,7 +44,8 @@ LABEL = {"log_m_bh": r"\log M", "log_mdot0": r"\log\dot m_0", "eps_w": r"\epsilo
 # where free, as asked by the author 2026-11-19). For a free parameter this is the centre of the walkers' starting ball,
 # not part of the prior.
 CONF = configparser.ConfigParser(inline_comment_prefixes="#")
-CONF.read(B + "/ULX.conf.example")
+if not V1P07:
+    CONF.read(B + "/ULX.conf.example")
 
 
 def farthest(preset, p):
@@ -66,6 +71,8 @@ def note(r):
     else:
         m = 10 ** p['log_m_bh']
         q = rf"$M = {m:.2g}\,M_\odot$" if m < 10 else rf"$M = {m:.0f}\,M_\odot$"
+    if V1P07:   # v1p07: no default-distance note (P07* presets are not sections of ULX.conf.example)
+        return rf"{r['preset']}: {q}, $i = {p['incl_deg']:.0f}^\circ$"
     k, v, v0 = farthest(r["preset"], p)
     fmt = (lambda x: f"{x:.0f}") if k == "incl_deg" else (lambda x: f"{x:.2g}")
     if k == "incl_deg":
@@ -75,7 +82,7 @@ def note(r):
 
 n = len(frd.ROWS)
 fig, ax = plt.subplots(figsize=(6.5, 0.36 * n + 1.0))
-X0, X1, XN = 2e-3, 1e2, 2e6
+X0, X1, XN = (2e-3, 1e2, 2e5) if V1P07 else (2e-3, 1e2, 2e6)
 for k, (lab, src, band, typ) in enumerate(frd.ROWS):
     y = n - 1 - k
     if typ:                               # no background: accretor unknown
@@ -83,7 +90,7 @@ for k, (lab, src, band, typ) in enumerate(frd.ROWS):
     b = BEST[(src, band)]
     for st, c in (("BH", "k"), ("NS", ORANGE)):
         r = FITS[(src, band, b["best_" + st])]
-        if (src, band, r["preset"]) in frd.FAILS_MC:
+        if (src, band, r["preset"]) in frd.FAILS_MC or (V1P07 and r.get("mu_caveat")):
             ax.plot(float(r["red_chi2"]), y, "s", ms=8, mfc="none", mec=c, mew=1.2)
         else:
             ax.plot(float(r["red_chi2"]), y, "s", ms=8, mfc=c, mec="k", mew=0.6)
@@ -95,7 +102,7 @@ ax.spines[["top", "right"]].set_visible(False)
 ax.set_xlabel(r"normalized reduced $\chi^2$ of the best fit ($\sigma = 0.08$ dex)")
 ax.plot([], [], "s", mfc="k", mec="k", label="best BH fit")
 ax.plot([], [], "s", mfc=ORANGE, mec="k", label="best NS fit")
-ax.plot([], [], "s", mfc="none", mec="k", label="fails the MC check")
+ax.plot([], [], "s", mfc="none", mec="k", label=r"$\mu < 0.14$ caveat" if V1P07 else "fails the MC check")
 ax.add_patch(Rectangle((0, 0), 0, 0, color=GREY, alpha=0.3, label="BH candidate"))
 ax.add_patch(Rectangle((0, 0), 0, 0, color=ORANGE, alpha=0.3, label="NS or NS candidate"))
 ax.add_patch(Rectangle((0, 0), 0, 0, facecolor="white", edgecolor="0.6", lw=0.6, label="accretor unknown"))

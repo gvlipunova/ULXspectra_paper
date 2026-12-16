@@ -14,7 +14,11 @@ Data: ULXspectra-mc summaries (branch mc-transfer-corrections, 9fc8e3c).
 """
 import os, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-import final_round_data as frd
+V1P07 = os.environ.get("PAPER_FITS") == "v1p07"   # paper v2, decision 93: fits of the v1p07 round (v1p07_data.py)
+if V1P07:
+    import v1p07_data as frd
+else:
+    import final_round_data as frd
 import matplotlib
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
@@ -41,7 +45,7 @@ for k, (lab, src, band, typ) in enumerate(frd.ROWS):
         is_ns = r["preset"].startswith("NS")
         c = ORANGE if is_ns else "k"
         yy = y + (-0.15 if is_ns else 0.15)   # BH above, NS below the row centre
-        if (src, band, r["preset"]) in frd.FAILS_MC:
+        if (src, band, r["preset"]) in frd.FAILS_MC or (V1P07 and r.get("mu_caveat")):
             ax.plot(float(r["red_chi2"]), yy, "s", ms=5, mfc="none", mec=c, mew=1.0)
         else:
             ax.plot(float(r["red_chi2"]), yy, "s", ms=5, mfc=c, mec="k", mew=0.4, alpha=0.55)
@@ -49,9 +53,9 @@ ax.set_xscale("log"); ax.set_xlim(X0, XN); ax.set_ylim(-0.6, n - 0.4)
 ax.set_yticks(range(n)); ax.set_yticklabels([r[0] for r in frd.ROWS][::-1])
 ax.spines[["top", "right"]].set_visible(False)
 ax.set_xlabel("normalized reduced $\\chi^2$ of the best fit\n($\\sigma = 0.08$ dex)")
-ax.plot([], [], "s", mfc="k", mec="k", alpha=0.55, label="BH presets (5)")
-ax.plot([], [], "s", mfc=ORANGE, mec="k", alpha=0.55, label="NS presets (8)")
-ax.plot([], [], "s", mfc="none", mec="k", label="fails the MC check")
+ax.plot([], [], "s", mfc="k", mec="k", alpha=0.55, label="BH presets (2)" if V1P07 else "BH presets (5)")
+ax.plot([], [], "s", mfc=ORANGE, mec="k", alpha=0.55, label="NS presets (4)" if V1P07 else "NS presets (8)")
+ax.plot([], [], "s", mfc="none", mec="k", label=r"$\mu < 0.14$ caveat" if V1P07 else "fails the MC check")
 ax.add_patch(Rectangle((0, 0), 0, 0, color=GREY, alpha=0.3, label="BH candidate"))
 ax.add_patch(Rectangle((0, 0), 0, 0, color=ORANGE, alpha=0.3, label="NS or NS candidate"))
 ax.add_patch(Rectangle((0, 0), 0, 0, facecolor="white", edgecolor="0.6", lw=0.6, label="accretor unknown"))

@@ -11,7 +11,11 @@ name (once per source; Table tab:masses lists the estimates). Limits: the rectan
 """
 import os, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-import final_round_data as frd
+V1P07 = os.environ.get("PAPER_FITS") == "v1p07"   # paper v2, decision 93: fits of the v1p07 round (v1p07_data.py)
+if V1P07:
+    import v1p07_data as frd
+else:
+    import final_round_data as frd
 import matplotlib
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
