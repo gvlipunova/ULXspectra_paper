@@ -39,6 +39,10 @@ v4  (planned, not started)
                  v2 plus the moving-wind (stage-1) correction of the wind
                  photosphere in the model; absorption in the wind reported as a
                  diagnostic class per fit (not in the fit likelihood).
-                 Absorption as part of the model: a later version.
+
+v5  (planned, not started)
+                 v3 plus the moving-wind (stage-1) correction of the wind
+                 photosphere in the model; absorption in the wind reported as a
+                 diagnostic class per fit (not in the fit likelihood).
 
 The PDFs in this folder are frozen and are not rebuilt.
