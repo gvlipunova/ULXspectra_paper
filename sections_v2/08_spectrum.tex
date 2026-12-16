@@ -122,7 +122,7 @@ In the UV, near 0.01~keV, the wind does thermalise, and there a blackbody at $\T
 %          branch mc-transfer-corrections); README "Visibility and spectrum"; PLAN.md C18
 
 The ray cast alone treats the wind above the surface $\taup = 1$ as transparent, and the light that the surface occults is lost.
-A Monte Carlo of electron scattering through the wind shows that this makes $L_{\rm iso}$ too low inside the funnel, by a factor of 1.5--2.4, and too high and too hard beyond its edge, where the hot inner disc stays visible (Appendix~\ref{app:mc}).
+A Monte Carlo of electron scattering through the wind shows that this makes $L_{\rm iso}$ too low inside the funnel, by a factor of \vtwo{up to 1.5}, and too high and too hard beyond its edge, where the hot inner disc stays visible (Appendix~\ref{app:mc}).
 % source: ULXspectra docs/green_surface_monte_carlo.md, "Conclusions" items 1-2; commit 4da7c04
 We therefore correct the ray cast with a table of Monte Carlo runs (switch \code{mc\_transfer} = 1).
 
