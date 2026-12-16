@@ -211,7 +211,9 @@ A rule that takes the central classes from a single node will come with the next
 
 \begin{table*}
 \centering
-\caption{Monte Carlo runs in the table of the transfer correction.}
+\caption{Monte Carlo runs in the table of the transfer correction.
+\vtwo{The runs are at the parameters of fits of version~1; the table is unchanged in version~2, and the best fits of Table~\ref{tab:bestfit_params} are checked against the Monte Carlo directly (App.~\ref{app:mc:bestfits}).}}
+% v2 (decision 97 g, author 2026-12-16): keep Table 10; transfer library unchanged (md5 identical, calculation session 11:25)
 \label{tab:mc_calib}
 \small
 \begin{tabular}{@{}p{0.62\textwidth}cl@{}}
@@ -330,7 +332,7 @@ Compton energy exchange and absorption in the wind and heating by the scattered 
 
 \begin{table*}
 \centering
-\caption{Held-out check of the transfer correction for BH fits: MC/model of the bolometric $L_{\rm iso}$ per $\mu$ bin, without $\to$ with the correction.}
+\caption{Held-out check of the transfer correction for BH fits: MC/model of the bolometric $L_{\rm iso}$ per $\mu$ bin, without $\to$ with the correction. \vtwo{The runs are at the parameters of fits of version~1.}}
 \label{tab:mc_heldout_bh}
 \small
 \begin{tabular}{@{}lccc@{}}
@@ -361,7 +363,7 @@ NGC7793 BH4a & $32.2^\circ$ & 2 $\to$ 0.97 & 0.57--7.7 $\to$ 0.91--1.23 \\
 
 \begin{table*}
 \centering
-\caption{Held-out check of the transfer correction for NS fits ($\theta_{\rm c} = 45.6^\circ$): MC/model of $L_{\rm iso}$ per $\mu$ bin, without $\to$ with the correction. \code{dip} = 1: dipole surface; 0: sphere.}
+\caption{Held-out check of the transfer correction for NS fits ($\theta_{\rm c} = 45.6^\circ$): MC/model of $L_{\rm iso}$ per $\mu$ bin, without $\to$ with the correction. \code{dip} = 1: dipole surface; 0: sphere. \vtwo{The runs are at the parameters of fits of version~1.}}
 \label{tab:mc_heldout_ns}
 \small
 \begin{tabular}{@{}lccc@{}}
@@ -667,7 +669,7 @@ The streamlines start on the bowl, with $\cos\theta_0$ linear in $R_0$ from $\co
 The funnel keeps its opening ($\theta_{\rm c} = 45.6^\circ$ for $\omf = 0.7$), and the wind fills $\theta_{\rm c}$--$\theta_{\rm d} = 45.6^\circ$--$63.4^\circ$ instead of $45.6^\circ$--$90^\circ$ (Fig.~\ref{fig:slim_disc}).
 
 \textbf{The wind becomes denser but hardly more opaque vertically.}
-For the NGC5408 BH3a fit, the peak density on a vertical rises by a factor 2.1--2.2, and at the same point in mid-wind by 3.4--5.1, but $\taup$ from the top to the disc rises only by a factor 1.03--1.15 (Fig.~\ref{fig:slim_disc_columns}).
+For \vtwo{the wind of Fig.~\ref{fig:slim_disc}}, the peak density on a vertical rises by a factor 2.1--2.2, and at the same point in mid-wind by 3.4--5.1, but $\taup$ from the top to the disc rises only by a factor 1.03--1.15 (Fig.~\ref{fig:slim_disc_columns}).
 The vertical column at a given $r$ is $\Sigma \approx \dot M_{\rm w}/(2\pi r v \sin\theta_0)$, which does not depend on the solid angle of the wind: a narrower wind is denser but also thinner in $z$.
 The photosphere keeps its radial extent ($r = 84$--$8.3\times10^3\,\rin$) but is lifted onto the bowl, to $z \le 4.1\times10^3\,\rin$ (flat disc: $716\,\rin$).
 The advection ratio $\taup v_{\rm w}/c$ changes by the same 12--15\%, and the energy budget is unchanged, so the wind temperature changes by about 10\% or less.
@@ -687,11 +689,12 @@ To implement this geometry, the table of the correction would need a new axis, $
 \begin{figure*}
 \centering
 \includegraphics[width=0.86\textwidth]{slim_disc_streamlines.pdf}
-\caption{Wind of the NGC5408 BH3a fit (run \code{mc28\_0p3-10keV}; $M = 19.9\,M_\odot$, $\log\dot m_0 = 2.153$, $\dot m_{\rm in}/\dot m_0 = 0.609$, $\beta_{\rm w} = 2.68$, $\omf = 0.7$, $\Rsph = 1924\,\rin$, $\Rtrap = 1570\,\rin$) above a flat disc (a, b) and a slim disc, Eq.~\eqref{eq:slim_disc} with $H_1 = 0.5$, $H_2 = 0.05$ (c, d), in linear (units of $\Rsph$) and logarithmic (units of $\rin$) axes.
+\caption{Wind of \vtwo{an illustrative parameter set} ($M = 19.9\,M_\odot$, $\log\dot m_0 = 2.153$, $\dot m_{\rm in}/\dot m_0 = 0.609$, $\beta_{\rm w} = 2.68$, $\omf = 0.7$, $\Rsph = 1924\,\rin$, $\Rtrap = 1570\,\rin$) above a flat disc (a, b) and a slim disc, Eq.~\eqref{eq:slim_disc} with $H_1 = 0.5$, $H_2 = 0.05$ (c, d), in linear (units of $\Rsph$) and logarithmic (units of $\rin$) axes.
 Thin lines: streamlines; blue: the funnel wall; colour: the wind density; green: the surface $\taup = 1$; brown: the disc.
 The slim disc is planned, not implemented.
 Made with \code{docs/scripts/plot\_slim\_disc\_streamlines.py} (code commit b2dc222).}
 \label{fig:slim_disc}
+% v2 (decision 97 e i, author 2026-12-16): kept as an illustrative parameter set; fit name (NGC5408 BH3a, version 1) and run tag mc28_0p3-10keV dropped from the caption and the text
 % figure: ULXspectra-mc docs/figures/slim_disc_streamlines.pdf, commit b2dc222 (described in docs/slim_disc_geometry.md, 1896e10)
 \end{figure*}
 
@@ -725,7 +728,7 @@ With the Monte Carlo spectrum, all fits stay within 0.055\,dex of the data, exce
 %         1.50-3.49 (NGC55, NGC7793, NGC1313B, NGC1313H; HolmIX BH2 0.999); band ratio 0.70-1.35 (M51ULS NS6r 0.70,
 %         M101ULS BH3a 1.35); rms with MC 0.016-0.054 except M101ULS 0.199, M51ULS 0.180, NGC247SS BH4a 0.233 (Note 16).
 
-Two of the fits of the first round that were seen almost edge-on (NGC247S BH4a and M101ULS BH4a\vtwo{; the latter, with $\omf = 0.10$, lies outside the range $\omf \ge 0.20$ allowed from version~2 on}) failed this check; neither is a best fit in the final round, and the final-round fit of NGC247S with BH4a passes it.
+Two of the fits of the first round that were seen almost edge-on (NGC247S BH4a and M101ULS BH4a\vtwo{; the latter, with $\omf = 0.10$, lies outside the range $\omf \ge 0.20$ allowed from version~2 on}) failed this check; neither is a best fit in the final round \vtwo{of version~1}, and the final-round fit \vtwo{of version~1} of NGC247S with BH4a passes it.
 % v2: first-round M101ULS BH4a (mc_0p3-10keV) omega_frac 0.1008 (ULXspectra-refit26 results/mcmc_M101ULS.BH4a.mc_0p3-10keV/
 %   posterior_summary.txt); author 2026-12-10 "Set 0.20 limit on omega" (Note 99)
 Over 0.3--10\,keV the lowest $\chi^2$ of NGC247SS is reached by the NS presets near edge-on, through light of the central emitter reflected towards the plane of the disc; the Monte Carlo gives several times less of this hard light, so these fits are rejected (Sect.~\ref{sec:fitting:data}).
