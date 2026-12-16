@@ -22,7 +22,15 @@
 
 Figure~\ref{fig:chi2_overview} compares, source by source, the best BH and the best NS fit with the nature of the source given in the literature (Table~\ref{tab:sources}).
 % OUTLINE (author): what the figure shows: which family fits better, and whether this agrees with the identification.
-% derived (Claude) from the figure, final round (2026-11-28; unchanged from v0): the better family agrees with Table
+% derived (Claude) from the figure, v1p07 round (2026-12-16; figures/v1p07_data.py, best_eval chi2 of the best BH and
+%         best NS fit): the better family agrees with Table tab:sources for HolmII (BH 0.200 vs NS 5.55), M101ULS (74.1 vs
+%         398, NS mu<0.14 caveat), M51ULS (NS 72.6 vs BH 322), NGC1313H (NS 0.565 vs 9.64), NGC300 (NS 0.269 vs 9.22),
+%         NGC5408 (BH 1.24 vs 34.6), NGC55 (BH 1.14 vs 10.5), NGC6946 (BH 4.62 vs 30.4), NGC7793 (NS 0.664 vs 85.7);
+%         it disagrees for HolmIX (NS 9.64 vs BH 34.5, BH candidate), M81ULS (BH 0.233 vs NS 159, NS candidate), NGC1313B
+%         (NS 2.31 vs BH 10.3, BH candidate); NGC247S (unknown): BH 0.169 vs NS 125; NGC247SS (unknown): over 0.3-10 keV
+%         BH4s 220 vs NS6sn 270 (NS mu<0.14 caveat), below 1.7 keV BH 1.11 vs NS 20.5.
+%         Changed from v1: HolmIX (v1: BH better) now NS better; NGC300 (v1: both, BH slightly better) now NS clearly better.
+% v1 derived comment (final round, 2026-11-28; unchanged from v0): the better family agrees with Table
 %         tab:sources for HolmII, HolmIX, M101ULS, M51ULS, NGC1313H, NGC5408, NGC55, NGC6946, NGC7793; it disagrees for
 %         M81ULS (BH fits better, NS candidate), NGC1313B (NS fits better, BH candidate); NGC300 (PULX): both fit, BH slightly
 %         better; NGC247S (unknown): BH better; NGC247SS (unknown): over 0.3-10 keV BH4a and NS5ar are equally poor (NS5ar
@@ -143,7 +151,9 @@ The masses of the best BH fits are compared with the published estimates in App.
 The medians can differ from the best-fit values when the posterior is broad or skewed.
 % best-fit inclinations: tab:mc_bestfits was commented out (author 2026-11-24); tab:bestfit_params gives medians only.
 The mass of a NS is fixed, so $\dot m_0$ and $\rmag/\rg$ are its main fitted quantities; $\rmag$ is the inner radius of its disc and the outer radius of its central emitter (Sect.~\ref{sec:central}).
-The outer radius is not constrained by the 0.3--10\,keV band: its posterior is close to the prior in all fits; only in the two poorest fits, M101ULS and NGC247SS over 0.3--10\,keV, does it lean towards large radii.
+\vtwo{The outer radius of the disc is fixed at $10^9\,\rg$ in the P07* presets (Table~\ref{tab:fitpresets}).}
+% v1 sentence (r_out free): "The outer radius is not constrained by the 0.3--10 keV band: its posterior is close to the prior in
+%   all fits; only in the two poorest fits, M101ULS and NGC247SS over 0.3--10 keV, does it lean towards large radii." 
 % derived (Claude) from Table 6 (b8e8f07): log r_out medians 6.4-7.4 with about +-2 dex, except M101ULS 9.04 +0.67/-2.78
 %         and NGC247SS BH4a 8.81 +0.80/-2.34. (v0: NGC247SS BH3a 9.69 +0.12/-0.39.)
 
