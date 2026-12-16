@@ -3238,3 +3238,12 @@ if you wait for me in future to start runs, send a notification please."
 - Push (verbatim): "push 7553b9d" (P07*'s v1p07 table); P07* pushes; strategy sends the remote hash to cite instead of "local 7553b9d".
 - Decision 91 (verbatim): "91 - 1ii, 2ii, 3 yes": w > 1 capped at w = 1 at the colour T with the band beside; n extrapolated to 14.3, low w/T extrapolated 0.2 dex; "opacity-uncertain" flag (expected only M81ULS "matters (opacity-uncertain)"); ULX-think applies it.
 - Decision 92 still open: the author asked how long the sample runs exceed the cap.
+
+## Note 266 (2026-12-16, ULX-think 09:17, relayed by strategy 09:17): decision 91 applied to the 15 v3 absorption classes
+- Main reading: w > 1 capped at 1, gas at the colour T (SC_TGAS_W1); band: W-Teff and the present table with T_gas = T_used; all readings extrapolate to log n 14.3, log w -1.7, log T 5.5, clamped beyond.
+- Only M81ULS BH4s changes: "matters (opacity-uncertain)", main 0.88/0.80, band 0.40/0.15 (matters) to 2.71/2.00 (dominates). M101ULS: main 4.59/3.79, band 2.83, 2.67, dominates.
+- Totals as relayed: 6 dominate (2 samples pending), 1 matters (opacity-uncertain), 3 negligible posterior-mixed, 4 negligible, 1 negligible samples pending, 1 no wind.
+- Off-lookup light ≤ 0.022 (M101ULS): no XSTAR slice; upper edges stay clamped (M51ULS 0.0076 of ring light at log n 18–18.57, information only).
+- Caveat: posterior-mixed flags and M81ULS's sample flag still from samples under the old lookup; strategy asked ULX-think for no-run prep (sample step with the 91 reading, time estimate to resample the 12 earlier fits), to go to the author with decision 92.
+- Commits: reports.md b2e2580 pushed; local 7c9b7f8.
+- [Check] (09:18): the totals add to 6+1+3+4+1+1 = 16, not 15; sent to strategy.
