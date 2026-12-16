@@ -707,11 +707,14 @@ Made with \code{docs/scripts/plot\_slim\_disc\_streamlines.py} (code commit b2dc
 
 \subsection{Monte Carlo check of the best fits}
 \label{app:mc:bestfits}
+% v2 PENDING (decision 93): the Monte Carlo check of the 15 v1p07 row bests waits for the author's approval of its cost;
+%   until then the text refers to the v1 best fits (Table 6 of versions/main_v1.pdf).
 % Source: ULXspectra-mc summaries/mc_check_table6.tsv (f41efec; script docs/scripts/mc_table/check_best_fits.py), Table 6
 %         docs/data/table6_best_fits.md (b8e8f07), for_paper_session Notes 15-19. Final round, C model of the 200-run table.
 %         v0 text (round mc_0p3-10keV, 29 fits, 117- and 145-run tables): archive/archive.tex, block 2026-11-28.
 
-We checked each best fit of Table~\ref{tab:bestfit_params} by a Monte Carlo run with its parameters ($10^5$ or $10^6$ packets); none of these runs is in the table of the correction.
+\vtwo{This check was made for the best fits of version~1 (its Table~6); for the best fits of Table~\ref{tab:bestfit_params} it is still to be made.}
+We checked each best fit of \vtwo{Table~6 of version~1} by a Monte Carlo run with its parameters ($10^5$ or $10^6$ packets); none of these runs is in the table of the correction.
 We compare the packets that leave within $\cos i \pm 0.05$ with the model averaged over the same range of $\mu$, at the energies of the fitted data, and compute the rms deviation of the data from the model multiplied by the ratio of the Monte Carlo to the model, that is, how well the same parameters fit if the spectrum is that of the Monte Carlo (Table~\ref{tab:bestfit_params}, column rms).
 % source: mc_check_table6.tsv columns n_mc, Liso_off, Liso_on, ratio_min/max, chi2_fit, chi2_mc; Table 6 notes
 
@@ -729,10 +732,10 @@ Over 0.3--10\,keV the lowest $\chi^2$ of NGC247SS is reached by the NS presets n
 % source: Note 18 item 7 (NGC247S BH4a mc28: i = 72, theta_c = 69, MC/C 1.03-1.11, rms 0.012 -> 0.028 dex);
 %         Note 15 (NGC247SS NS5ar/NS5r, i = 86 deg: MC/C = 0.06-0.1 at 2-8 keV).
 
-For the three fits at the funnel edge (Table~\ref{tab:bestfit_params}) the window $\cos i \pm 0.05$ crosses the edge, so the check compares averages across the edge rather than the spectrum at the fitted inclination.
+For the three fits at the funnel edge (\vtwo{Table~6 of version~1}) the window $\cos i \pm 0.05$ crosses the edge, so the check compares averages across the edge rather than the spectrum at the fitted inclination.
 % source: Note 19; Note 18 item 1 (NGC5408: MC/model 1.00).
 
-Figure~\ref{fig:best_fits_mc} (Sect.~\ref{sec:results:overview}) shows the spectra of the best fits of Table~\ref{tab:bestfit_params} against the Monte Carlo for the same parameters.
+Figure~\ref{fig:best_fits_mc} (Sect.~\ref{sec:results:overview}) shows the spectra of the best fits of \vtwo{Table~6 of version~1} against the Monte Carlo for the same parameters.
 % figure: f41efec (Note 18 item 1).
 
 \subsection{Fits with and without the correction: HolmIX}
