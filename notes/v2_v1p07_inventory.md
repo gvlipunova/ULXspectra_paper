@@ -71,3 +71,8 @@ Verdicts: **R** replace from v1p07 data, no new computation beyond reading/plott
 2. Who runs S scripts that live in ULXspectra-mc (wind_energy_check.py, plot_best_fits_components.py, plot_fits_by_source.py): I may only read P07*'s tree; copying a script into the paper repo is possible if strategy agrees.
 3. MC items (A2 right half, B3, C12): cost estimate from the calc/P07* session; then the author decides.
 4. Author: C6 (keep v1-motivation text), A6 (old presets block), C8 (moving-wind numbers on v1 fits).
+
+## Status 2026-12-16 09:26 (decision 93)
+- Done (local): tables A1 (tab:bestfit_params, 9ae8203; ‡ e334015), tab:fitpresets (94 b, b98056d); figures chi2_overview, chi2_all, masses (23dee94), fits_spectra and best_fits_components (e334015); text C1, C2, C3, C13 (595fca2), 07/08 numbers (e334015), wind-energy paragraph (e334015), parameters.tex (94 a, b98056d); MC items relabelled as v1 (52025ab).
+- C16 checked: text holds; a possible v2 sentence (BH4s reaches the hard part at the funnel edge from the disc) sent to strategy for the author. C17 checked: no change.
+- Waiting: parameter panels (Figs. 25-30 of v1) at the v1p07 fits (calculation session); NGC1313H wind share (Q4); MC items (decision 95); 94 c recompute (last); author: shading of NGC247S/SS in fig:fits_spectra, "(explain)" in the wind-energy paragraph.
