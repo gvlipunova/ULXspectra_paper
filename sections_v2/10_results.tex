@@ -90,13 +90,14 @@ NS7r & NS /sph & main & Ledd & NS1 $+$ $\eta_{\rm magn}$ & + free NS efficiency 
 \caption{Normalized reduced $\chi^2$ of the best BH fit (black) and the best NS fit (orange) of each source ($\sigma = 0.08$\,dex, 0.3--10\,keV, and for NGC247SS also below 1.7\,keV, with the transfer correction\vtwo{; P07* presets}); the data have no measured errors, only the uniform $\sigma$ assumed in the fits (Sect.~\ref{sec:fitting:data}), so the values compare fits rather than test them absolutely.
 The row colour gives the type of the source in Table~\ref{tab:sources}: grey for a BH candidate, orange for a pulsating ULX or a NS candidate, white where the accretor is unknown.
 On the right: the best fit of the source (Table~\ref{tab:bestfit_params}), with its best-fit mass (BH) or magnetospheric radius (NS) and inclination\vtwo{.}
-\vtwo{An open square is a windless NS fit seen at $i > 82^\circ$, where the transfer table gives the dipole central emitter too much light (App.~\ref{app:mc:table}).}}
+\vtwo{An open square is a NS fit seen at $i > 82^\circ$ with no wind or no wind photosphere, where the transfer table gives the dipole central emitter too much light (App.~\ref{app:mc:table}).}}
 \label{fig:chi2_overview}
 \end{figure*}
 % source (v2, decision 93): figures/plot_chi2_overview.py run with PAPER_FITS=v1p07 (figures/v1p07_data.py: P07*'s
 %         ULXspectra-p07s/docs/v1p07/results.md, local 7553b9d; chi2 = best_eval, decision 67; reduced chi2 = chi2/(n - k),
 %         k free parameters of the preset); run 2026-12-16.
-%         Open squares: results.md status 'mu < 0.14 caveat' (decision 76). The note 'farthest from default' is dropped for
+%         Open squares: results.md status 'mu < 0.14 caveat' (decision 76 a: 11 of 90 fits, incl. the three NS wind fits
+%         without a photosphere at the best point: NGC6946 NS7sw, NGC5408 NS6sw, NGC6946 NS6sw). The note 'farthest from default' is dropped for
 %         v1p07 (the P07* presets are not sections of ULX.conf.example).
 % v1 figure: figures/plot_chi2_overview.py (layout: the author's sketch 2026-11-19), data ULXspectra-mc
 %         summaries/final_round_*.tsv (9fc8e3c, figures/final_round_data.py); reduced chi2 = chi2/(n - n_params);
@@ -113,7 +114,7 @@ The parameters and spectra of all these fits are shown in App.~\ref{app:fitsover
 \centering
 \includegraphics[width=\columnwidth]{chi2_all_v1p07.pdf}
 \caption{As Fig.~\ref{fig:chi2_overview}, for the best fit of every preset: the \vtwo{two} BH presets (black, above the row centre) and the \vtwo{four} NS presets (orange, below), with the transfer correction, 0.3--10\,keV, and for NGC247SS also below 1.7\,keV.
-\vtwo{Open squares are windless NS fits seen at $i > 82^\circ$, as in Fig.~\ref{fig:chi2_overview}.}}
+\vtwo{Open squares are NS fits seen at $i > 82^\circ$ with no wind or no wind photosphere, as in Fig.~\ref{fig:chi2_overview}.}}
 \label{fig:chi2_all}
 \end{figure}
 % source (v2, decision 93): figures/plot_chi2_all.py run with PAPER_FITS=v1p07 (figures/v1p07_data.py: P07*'s
