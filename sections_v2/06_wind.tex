@@ -1,0 +1,191 @@
+% Sources: README "Wind: streamlines, density and photosphere"; docs/wind_velocity_laws.md
+% Code: ULXspectra, branch fix-results-integrity, commit 5f00569
+
+\section{Wind: streamlines, density and photosphere}
+\label{sec:wind}
+
+\begin{figure*}
+\centering
+\includegraphics[width=0.9\textwidth]{streamlines_linear_v2.pdf}
+\caption{Streamlines of the wind, Eq.~\eqref{eq:theta0}, on linear axes of equal scale in units of $\Rsph$, for $\hd = 0$ and $\omf = 0.7$: the innermost streamline, the funnel wall, at $\theta_{\rm c} = 45.6^\circ$; the outermost runs along the disc ($\theta_{\rm d} = 90^\circ$).
+(a) BH, $\Rsph = \vtwo{835}\,\rin$; the thick line is the streamline launched at $R_0 = 0.5\,\Rsph$, at $\theta_0 = 69.5^\circ$ to the axis, with its poloidal velocity $v_{\rm pol}$; (b) NS, $\Rsph = \vtwo{87}\,\rmag$, with an inset at a few $\rmag$ showing the last closed dipole field line $R = \rmag\sin^2\theta$ and the NS surface $\RNS = \vtwo{0.131}\,\rmag$.
+The radii are those of the fits of Fig.~\ref{fig:wind_geometry}.
+Made with \code{docs/scripts/plot\_streamlines\_linear.py} (\vtwo{code commit bc0e790, script commits 3623aaf, 1ef532e, b77b0c8}).}
+\label{fig:streamlines_linear}
+% v2 (decision 97 a, author 2026-12-16): fits NGC5408.BH1s.v1p07_0p3-10keV and NGC7793.NS6sw.c44_0p3-10keV at their best_eval points;
+%   figures and numbers from ULXspectra-v2paper docs/v2paper/figures/v2_final/ (calc local b77b0c8; code bc0e790, scripts 3623aaf, 1ef532e, b77b0c8)
+\end{figure*}
+% figure: ULXspectra-mc docs/figures/streamlines_linear.pdf, commit fa64b89 (R_0, theta_0, v_pol in panel (a): for_paper_session.md note 3)
+
+\begin{figure*}
+\centering
+\includegraphics[width=0.85\textwidth]{wind_geometry_v2.pdf}
+\caption{Geometry of the wind in the $(r, z)$ plane, both axes logarithmic, $r$ cylindrical in units of $\rin$ (NS: $\rmag$); the bottom edge is the disc plane.
+Straight streamlines are launched at $\rin \le R_0 \le \Rsph$ with $\cos\theta_0$ linear from $\theta_{\rm c}$ to $\theta_{\rm d}$ (Eq.~\ref{eq:theta0}); the innermost one, at $\theta_{\rm c}$, is the funnel wall.
+Also shown: the wind photosphere $\taup = 1$ and its end, the disc rings seen directly (bars on the disc plane), and $\rin$ ($\rmag$), $\Rsph$, $\Rtrap$ and $\rout$ on the $r$ axis.
+NS: the last closed dipole field line $R = \rmag\sin^2\theta$, the rings of the central emitter and the NS surface $R = \RNS$.
+\vtwo{BH: \srcNGCfiftyfour{} fitted with BH1s over 0.3--10\,keV, at its best-fit point ($\chi^2 = 3.59$; not the best fit of this source in Table~\ref{tab:bestfit_params}, which is BH4s with 1.24): $M = 15.4\,M_\odot$, $\rin = 3.52\times10^6$~cm, $\log\mdot_0 = 2.227$, $\epsilon_{\rm w} = 0.136$, $\beta_{\rm w} = 1$ (fixed), $\omf = 0.70$ ($\theta_{\rm c} = 45.6^\circ$), $i = 54.0^\circ$, $\Rsph = 835\,\rin$, $\Rtrap = 1311\,\rin$, $\rout = 6.5\times10^8\,\rin$ ($10^9\,\rg$); the photosphere spans $r = 55$--$2941\,\rin$ and reaches $z = 287\,\rin$.}
+\vtwo{NS: NGC7793 fitted with NS6sw over 0.3--10\,keV, at its best-fit point ($\chi^2 = 0.86$; the best fit of this source is NS7sw with 0.66, which has no dipole surface): $M = 1.4\,M_\odot$, $\rmag = 7.60\times10^6$~cm, $\log\eta_{\rm magn} = -1.649$, $\log\mdot_0 = 2.675$, $\epsilon_{\rm w} = 0.481$, $\beta_{\rm w} = 1$, $\omf = 0.70$, $i = 41.4^\circ$, dipole central emitter, $\Rsph = 87.1\,\rmag$, $\Rtrap = 154\,\rmag$, $\rout = 2.7\times10^7\,\rmag$, $\RNS = 0.131\,\rmag$ (10~km); the photosphere spans $r = 1.4$--$1.7\times10^3\,\rmag$ and reaches $z = 251\,\rmag$.}
+Made with \code{docs/scripts/plot\_wind\_geometry.py} (\vtwo{code commit bc0e790, script commits 3623aaf, 1ef532e, b77b0c8}).}
+\label{fig:wind_geometry}
+\end{figure*}
+% figure: ULXspectra-mc docs/figures/wind_geometry.pdf, commit 65f8bbf
+% TODO: legend "R_0" (not r_0) is in docs/scripts/plot_wind_geometry.py from 24562b1; the PDF gets it when redrawn with the
+%       mc28 NGC7793 NS5r fit (for_paper_session.md Note 7); then update the PDF and the commit here and in the caption.
+
+\subsection{Streamlines: geometry and density}
+\label{sec:wind:streamlines}
+
+The wind moves along straight streamlines (see Figs.~\ref{fig:streamlines_linear} and \ref{fig:wind_geometry} and \ref{fig:slim_disc}) launched from the disc surface at $(R_0, \hd R_0)$.
+The outermost streamline, launched at $\Rsph$, runs along the disc surface, $\cos\theta_{\rm d} = \hd/\sqrt{1 + \hd^2}$.
+The innermost one, launched at $\rin$, bounds the funnel, $\cos\theta_{\rm c} = \omf + \cos\theta_{\rm d}$.
+% code: wind_angular_bounds() (csrcs/wind_struct.c)
+So $\omf$ is the fraction of the solid angle above the disc that the wind fills.
+For $\hd = 0$ and $\omf = 0.7$, $\theta_{\rm c} = 46^\circ$ and $\theta_{\rm d} = 90^\circ$.
+% source: docs/wind_column_angles.md (46 deg for omega_frac = 0.7)
+
+
+
+An estimate of $\theta_{\rm c}$ follows from the ballistic picture of P07 (their section~4.1).
+A gas element launched from a Keplerian orbit at $R_0$ with no radial velocity and with the vertical velocity $\xi\vK(R_0)$, $\xi \gtrsim 1$, has the specific energy $(\xi^2 - 1)\vK^2/2$.
+%Egrav+Ekin = (\xi^2 - 1)\vK^2/2
+If it moves ballistically and conserves its angular momentum, $r v_\phi = R_0\vK(R_0)$, it reaches infinity with the speed $\zeta\vK(R_0)$, where $\zeta = \sqrt{\xi^2 - 1}$, and its trajectory approaches a straight line with $z/r = \zeta$ (Appendix~\ref{app:ballistic}).
+To emerge above the surface of a geometrically thick supercritical disc with $H/r \sim 0.6$, the outflow must have $\zeta \gtrsim H/r$.
+On the other hand, energy constraints make $\xi \gtrsim 1.5$--$2$ unlikely, which corresponds to $\zeta \lesssim 1.1$--$1.7$.
+If the innermost streamline follows the ballistic asymptote, $\cot\theta_{\rm c} = \zeta$, and for $\hd = 0$ the wind fills the fraction
+\begin{equation}
+\omf = \cos\theta_{\rm c} = \frac{\zeta}{\sqrt{1 + \zeta^2}} = \frac{\zeta}{\xi}
+\label{eq:omega_ballistic}
+\end{equation}
+% source: old manuscript (SEA_spectrum.zip, main.tex, "Ballistic trajectories of the wind cells")
+of the solid angle, that is $\omf \simeq 0.5$--$0.85$ for $\zeta \simeq 0.6$--$1.7$.
+% checked (Claude): 0.6/sqrt(1.36) = 0.51, 1.7/sqrt(3.89) = 0.86
+% AUTHOR: "energy constraints make xi > 1.5-2 unlikely": add the argument or a reference.
+We use this estimate only to motivate the range of $\omf$ in the fits, up to 0.85 (Table~\ref{tab:params}).
+%A faster wind would mean a narrower funnel.
+In the model, $\omf$ and the wind speed $\beta_{\rm w}$ (see Sect.~\ref{sec:wind:velocity}) are independent parameters, and the relation $\cot\theta_{\rm c} = \beta_{\rm w}$ is not imposed.
+% author's decision 2026-10-29; code: omega_frac and beta_w independent (ULX.conf priors (0.1, 0.85), (0.05, 3))
+
+The angle $\theta_0$ of each streamline to the axis depends on the launch radius through a law linear in $\cos\theta_0$:
+\begin{equation}
+\cos\theta_0 = \cos\theta_{\rm c} - (\cos\theta_{\rm c} - \cos\theta_{\rm d})\,\frac{x_0 - 1}{\xsp - 1},
+\label{eq:theta0}
+\end{equation}
+% code: theta_of_launch_radius(), wind_angular_bounds() (csrcs/wind_struct.c); README "Wind: streamlines"
+with $x_0 = R_0/\rin$ between 1 and $\xsp$.
+
+The law~\eqref{eq:theta0} distributes the solid angle of the wind among the streamlines in proportion to the mass they carry:
+\begin{equation}
+\frac{\cos\theta_{\rm c} - \cos\theta_0}{\cos\theta_{\rm c} - \cos\theta_{\rm d}} = \frac{\Mdot_{\rm w}(R_0)}{\Mdot_{\rm w}(\Rsph)} .
+\label{eq:theta0_massloss}
+\end{equation}
+% source: old manuscript (SEA_spectrum.zip, main.tex, "Mapping theta(r_0) from cumulative mass loss")
+For the profiles of Sect.~\ref{sec:model:mdot}, $\Mdot_{\rm w}$ is linear in $R_0$, and Eq.~\eqref{eq:theta0_massloss} turns into Eq.~\eqref{eq:theta0}, which is the form used in the code.
+% derived (Claude): Mdot_w(R_0) = Mdot(R_0) - Mdot(r_in) is linear in R_0 for eqs. (mdot_setin), (mdot_P07),
+%       (mdot_SS73); exception: P07 profile clipped at 0 near r_in when r_in,f < 6.
+% code: theta_of_launch_radius() uses u = (x_0 - 1)/(x_sph - 1) (csrcs/wind_struct.c)
+Each streamline thus carries the same mass-loss rate per unit solid angle.
+
+Figure~\ref{fig:streamlines_linear} shows the streamlines on linear axes, and Fig.~\ref{fig:wind_geometry} on logarithmic axes, with the wind photosphere, at two fits (parameters \vtwo{in the caption of Fig.~\ref{fig:wind_geometry}}).
+
+The streamline from $x_0$ reaches the height
+\begin{equation}
+z(x; x_0) = \hd x_0 + (x - x_0)\cot\theta_0
+\label{eq:streamline}
+\end{equation}
+% code: streamline_z_of_x() (csrcs/wind_struct.c)
+at the cylindrical radius $x$ (heights in units of $\rin$).
+With the law~\eqref{eq:theta0}, $\cot\theta_0 \ge \cot\theta_{\rm d} = \hd$ and $\cot\theta_0$ falls with $x_0$, so that at fixed $x$
+\begin{equation}
+\frac{\partial z}{\partial x_0} = \hd - \cot\theta_0 + (x - x_0)\,\frac{{\rm d}\cot\theta_0}{{\rm d}x_0} \le 0 .
+\label{eq:dzdx0}
+\end{equation}
+% code: find_launch_radius_for_point() header comment (csrcs/wind_struct.c); PLAN C12
+Streamlines therefore never cross, and every point $(r, z)$ in the wind lies on exactly one streamline.
+Its launch radius is found by bisection.
+Points above the innermost streamline (the funnel) or below the outermost one have no wind.
+% code: find_launch_radius_for_point() (csrcs/wind_struct.c); README "Wind: streamlines"
+
+% \subsection{Density}
+% \label{sec:wind:density}
+
+Mass conservation along the streamtube between $R_0$ and $R_0 + {\rm d}R_0$ gives the density
+\begin{equation}
+\rho(r, z) = \frac{\dot\Sigma_{\rm w}(R_0)\,R_0}{v\,r\,|J|},
+\qquad
+J = -\sin\theta_0\,\frac{\partial z}{\partial x_0} \ge 0 ,
+\label{eq:rho}
+\end{equation}
+% code: rho_wind_streamtube_scalar() (csrcs/wind_struct.c); README "Wind: streamlines"; docs/wind_velocity_laws.md
+where $\dot\Sigma_{\rm w}$ is given by Eq.~\eqref{eq:Sigmadotw} and $v$ is the speed along the streamline.
+Explicitly, $J = \cos\theta_0 - \hd\sin\theta_0 + l\,{\rm d}\theta_0/{\rm d}x_0$, where $l = (x - x_0)/\sin\theta_0$ is the distance from the launch point in units of $\rin$.
+% code: rho_wind_streamtube_scalar() (jac) (csrcs/wind_struct.c)
+The meaning of $J$ is clearest for parallel streamlines from a flat disc ($\hd = 0$, $\theta_0$ the same for all $R_0$).
+Then $J = \cos\theta_0$ is the ratio of the width of the streamtube, ${\rm d}R_0\cos\theta_0$, to the width ${\rm d}R_0$ of the ring from which it is launched, and Eq.~\eqref{eq:rho} becomes $\rho = \dot\Sigma_{\rm w}R_0/(v r\cos\theta_0)$.
+% source: old manuscript (SEA_spectrum.zip, main.tex, "old Density in the wind", Delta = dr_0 cos theta_c);
+%         consistent with jac in rho_wind_streamtube_scalar() for h_disc = 0, dtheta/dx0 = 0
+
+\subsection{Speed along the streamlines}
+\label{sec:wind:velocity}
+
+The ballistic relation implies that  gas is kicked once and then coasts.
+In a supercritical disc, radiation pressure keeps pushing the gas above the disc, where the flux is super-Eddington.
+The final speed is then set by that later acceleration, while the direction is set near the base, by the thick disc and the pressure of the inner outflow.
+
+In our default setting, we assume that the gas has ballistic velocities. The direction of the flow, however, is set by the straight streamlines of Eq.~\eqref{eq:streamline}, not by the ballistic trajectory.
+
+For the ballistic motion, the speed  is $\beta_{\rm w}\vK(R_0)$ at infinity, where $\vK(R_0) = \sqrt{GM/R_0}$, and conserves its angular momentum.
+Energy conservation then gives the poloidal speed
+\begin{equation}
+v_{\rm pol}^2 = GM\left(\frac{\beta_{\rm w}^2}{R_0} + \frac{2}{R} - \frac{R_0}{r^2}\right), \qquad R^2 = r^2 + z^2 ,
+\label{eq:vballistic}
+\end{equation}
+where $r$ is the cylindrical and $R$ the spherical radius.
+% code: v_wind_streamline(), law "ballistic" (csrcs/wind_struct.c); README "Wind: streamlines"; docs/wind_velocity_laws.md; PLAN C11
+This is the ballistic picture of Sect.~\ref{sec:wind:streamlines}, with $\beta_{\rm w} = \zeta$.
+% source: docs/wind_velocity_laws.md "What Poutanen et al. (2007) assume"
+The gas leaves the disc at $\sqrt{\beta_{\rm w}^2 + 1}\,\vK(R_0) = \xi\vK(R_0)$ and slows down as it climbs out of the potential well.\footnote{The poloidal speed falls below its value at infinity, $\beta_{\rm w}\vK(R_0)$, wherever $2/R < R_0/r^2$.
+This happens only on nearly vertical streamlines.
+The speed is floored at $\beta_{\rm w}\vK(R_0)$.
+This floor would act only on streamlines within $7.4^\circ$ of the axis, which keep nearly their full rotation while climbing out of the potential.
+In the model $\theta_0 \ge \theta_{\rm c} \ge 31.8^\circ$ ($\omf \le 0.85$), so the floor is never active.}
+% footnote: author's text 2026-11-23; 7.4 deg: calculation session 2026-11-21, checked (Claude): min of 2/R - R_0/r^2 along
+%           a straight streamline from (R_0, 0) reaches 0 at theta_0 = 7.4 deg, independent of beta_w
+% checked (Claude): Eq. (vballistic) at R = r = R_0 gives v_pol^2 = (beta_w^2 + 1) G M/R_0
+
+% code: v_wind_streamline() uses only the speed of the ballistic solution (csrcs/wind_struct.c)
+The ballistic speed depends little on the angle of the streamline: it differs by less than 1\% between $\theta_0 = 45.6^\circ$ and $80^\circ$ (the speed along the funnel wall is shown in Fig.~\ref{fig:streamline_speed} in Appendix~\ref{app:profiles}).
+% source: calculation session 2026-11-21 (correction: the floor acts only for theta_0 < 7.4 deg, not for every theta_0 < 45 deg);
+%         docs/scripts/plot_streamline_speed.py (commit afb2f1f: theta_0 = 45.6, 60, 80 deg within 0.4% at beta_w = 1)
+% source: docs/wind_velocity_laws.md, notes on (c); AUTHOR: confirm the range of angles for the final fits.
+
+We notice that all streamlines share one $\beta_{\rm w}$, yet their angles spread from $\theta_{\rm c}$ to $90^\circ$.
+Ballistically, one $\zeta$ would mean one direction for all of them.
+Tying only the innermost streamline to $\beta_{\rm w}$ of a fully ballistic outflow would be inconsistent; however, the actual super-Eddington wind is not expected to be ballistic (see the beginning of this subsection).
+
+The observations can potentially disentangle $\omf$ and $\beta_{\rm w}$.
+The geometry of the flow depends on $\omf$, and so do the funnel opening, the beaming and the occultation against inclination.
+The velocity factor $\beta_{\rm w}$ acts through the density, $\rho \propto 1/v$.
+That sets the optical thickness, the size of the photosphere, and the wind temperature.
+
+\subsection{Wind's photosphere and advection of photons}
+\label{sec:wind:photosphere}
+
+At each cylindrical radius $r$ we integrate the optical depth from above, perpendicular to the disc plane,
+\begin{equation}
+\tau(r, z) = \int_z^\infty \kT\,\rho(r, z')\,{\rm d}z',
+\label{eq:tau}
+\end{equation}
+% code: tau_perp_streamtube_at_x(), z_ph_streamtube() (csrcs/wind_struct.c); README "Wind: streamlines"
+and the photosphere is at the height $z_{\rm ph}(r)$ where $\tau = 1$.
+Rings with $r \ge \rin$ and $z_{\rm ph}$ above the disc surface are the wind photosphere; the other rings show the disc directly.
+{Far from the centre the column density in the wind decreases, and the height where $\tau = 1$ sinks towards the disc.
+Beyond its highest point the photosphere therefore falls back to the disc over a few rings}{, and it ends where the whole vertical column of the wind has $\tau \approx 1$.
+Its inner and outer ends correspond to the inner and outer photospheres of P07 (their equations 32 and 33), which bound the zone of the disc hidden by the wind.}
+% source: Poutanen et al. 2007 (astro-ph/0609274), Sect. 4.2: r_ph,in "where tau_perp = 1" (eq. 32), r_sp, and the outer photosphere
+%         r_ph "where the wind becomes transparent tau_perp ~ tau_par = 1" (eq. 33); P07 never use the word "wall".
+%         Term "outer wall" dropped (author 2026-11-24); the falling outer part: Note 11 (d5b3f39).
+%It is not vertical, and its rings are ordinary wind rings, each with its own area and temperature (Eq.~\ref{eq:Twraw}).}
+% source: ULXspectra-mc docs/for_paper_session.md Note 11 (d5b3f39): falling part 3-9 rings (BH), out to ~2x the radius of the top;
+%   z_surface = max(z_ph, z_disc), csrcs/wind_surface.c ~880-896; dS_curve_one_side ~1199; explicit vertical wall
+%   (include_outer_vertical_wall) off in all fits, wind_model_api.c lines 190, 310; L_wall = 0 in all fits.

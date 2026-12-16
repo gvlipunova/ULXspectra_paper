@@ -154,28 +154,32 @@ To estimate $\tau_*$ in the model's wind, we take free-free absorption only, in 
 \end{equation}
 % source: thermalization_in_wind.md, sect. 3; code: thermalization.py (a = 3.7e8 T^-0.5 ne^2 nu^-3 (1 - exp(-h nu/kT))), cgs
 (cgs units).
-We evaluate $\tau_*$ at the density of the photosphere and compare it with the whole vertical column of the wind, $\tau_{\perp,{\rm tot}}$, in BH3a fits of \srcHoIX and \srcNGCfiftyfour with $\omf = 0.7$ (Table~\ref{tab:therm}).
-In \srcNGCthirteen at $\omf = 0.7$ no wind rings radiate.
+We evaluate $\tau_*$ at the density of the photosphere and compare it with the whole vertical column of the wind, $\tau_{\perp,{\rm tot}}$, in \vtwo{the BH1s fit of \srcNGCfiftyfour of Fig.~\ref{fig:wind_geometry}, at its best-fit point} (Table~\ref{tab:therm}).
+% v1: in BH3a fits of \srcHoIX and \srcNGCfiftyfour with $\omf = 0.7$ (Table~\ref{tab:therm}).
+% v1: In \srcNGCthirteen at $\omf = 0.7$ no wind rings radiate.
+% v2 (decision 97 a, author 2026-12-16): ULXspectra-v2paper docs/v2paper/thermalization_v2.py (calc local 2d15e5a, relayed 11:36 and 11:42),
+%   v1 free-free estimate at each fit's own best point (run settings restored; v1 had replaced omega, log mdot0, r_out_min_rsun)
 % source: thermalization_in_wind.md, sect. 3 ("BH3a calibration fits at omega = 0.7": the BH3a full fits with omega_frac
 %         = 0.7, docs/scripts/mc_table/runs.txt); commit 69b9de7
 
 \begin{table}
 \centering
-\caption{Thermalisation depth $\tau_*$ (Eq.~\ref{eq:tau_therm}, free-free absorption), luminosity-weighted median over the wind rings, and the share of the wind light of \srcNGCfiftyfour that is thermalised. The whole vertical column is $\tau_{\perp,{\rm tot}} = 1.1$--$2.8$ in \srcHoIX and 1.4--33 in \srcNGCfiftyfour.}
+\caption{Thermalisation depth $\tau_*$ (Eq.~\ref{eq:tau_therm}, free-free absorption), luminosity-weighted median over the wind rings, and the share of the wind light that is thermalised\vtwo{, for the BH1s fit of \srcNGCfiftyfour of Fig.~\ref{fig:wind_geometry}}. The whole vertical column is $\tau_{\perp,{\rm tot}} = \vtwo{1.05}$--$\vtwo{2.9}$ \vtwo{(25 wind rings)}.}
 \label{tab:therm}
 \small
 \setlength{\tabcolsep}{3pt}
-\begin{tabular}{@{}cccc@{}}
+\begin{tabular}{@{}ccc@{}}
 \toprule
-& \multicolumn{2}{c}{$\tau_*$} & thermalised \\
-$E$ [keV] & Ho IX X-1 & NGC 5408 X-1 & NGC 5408 X-1 \\
+$E$ [keV] & $\tau_*$ & thermalised \\
 \midrule
-0.01 & 3.1 & 2.0 & 0.95 \\
-0.1 & 47 & 23 & 0.23 \\
-0.3 & 230 & 89 & 0.01 \\
-1 & 1400 & 460 & 0 \\
-3 & 7200 & 2300 & 0 \\
+0.01 & \vtwo{5.5} & \vtwo{0} \\
+0.1 & \vtwo{68} & \vtwo{0} \\
+0.3 & \vtwo{282} & \vtwo{0} \\
+1 & \vtwo{1600} & 0 \\
+3 & \vtwo{8400} & 0 \\
 \bottomrule
+% v1 (BH3a, omega 0.7): tau_* HolmIX 3.1/47/230/1400/7200, NGC5408 2.0/23/89/460/2300; thermalised NGC5408 0.95/0.23/0.01/0/0
+% v2: NGC5408 BH1s 5.5/68/282/1.6e3/8.4e3, thermalised 0.00 at every E (thermalization_v2.py, calc local 2d15e5a)
 \end{tabular}
 % source: thermalization_in_wind.md, sect. 3 table; ULXspectra-mc commit 69b9de7
 \end{table}
@@ -183,14 +187,18 @@ $E$ [keV] & Ho IX X-1 & NGC 5408 X-1 & NGC 5408 X-1 \\
 \textbf{Above about 0.1--0.3~keV, $\tau_*$ far exceeds the column, so the wind cannot make X-ray photons.}
 Its X-rays are disc photons, made where the disc is dense enough to thermalise them, and scattered by the wind.
 Scattering conserves the photon energy, so they keep the colour temperature of the disc under the wind; spread over the larger photosphere, they form a diluted blackbody, not a blackbody at the effective temperature of the wind.
-\textbf{In the UV, near 0.01~keV}, $\tau_* \approx 2$--$3$ is below the column of \srcNGCfiftyfour, \textbf{the wind thermalises}, and a modified blackbody at the gas temperature applies.
+\vtwo{\textbf{In the UV, near 0.01~keV}, $\tau_* = 5.5$ also exceeds the column of this fit, so its wind does not thermalise there either.
+The wind of the best fit of NGC247S (BH4s), with a deeper column ($\tau_{\perp,{\rm tot}}$ up to 6.5, $\tau_* = 3.6$), thermalises about half of its light at 0.01~keV, and none above.
+In version~1, the denser wind of a BH3a fit of \srcNGCfiftyfour thermalised 95\% of its light at 0.01~keV, where a modified blackbody at the gas temperature applies.}
+% v1: \textbf{In the UV, near 0.01~keV}, $\tau_* \approx 2$--$3$ is below the column of \srcNGCfiftyfour, \textbf{the wind thermalises}, and a modified blackbody at the gas temperature applies.
+% v2 source: NGC247S BH4s tau_* 3.6/42/169/946/4.9e3, thermalised 0.50 at 0.01 keV, 0.00 above, tau_perp,tot 1.17-6.5 (calc 11:36, local 2d15e5a)
 The model does not compute this: it gives the wind a diluted blackbody at all frequencies (Eq.~\ref{eq:Inu_wind}).
 % code: wind_spectrum = 1 for the whole spectrum (README "Wind spectrum"); no absorption or thermal emission in the wind
 % source: thermalization_in_wind.md, sect. 3
 
 Worth emphasizing that the  estimates above are approximate. 
 % code: no photon energy change in the wind (diluted blackbody of the disc colour temperature; MC scatters coherently)
-Deeper in the column the density is higher, and $\tau_*$ is about 1.5 times lower (30 instead of 47 at 0.1~keV for \srcHoIX).
+Deeper in the column the density is higher, and $\tau_*$ is about 1.5 times lower (30 instead of 47 at 0.1~keV for \srcHoIX\vtwo{, in its BH3a fit of version~1}).
 Bound-free absorption by metals raises the opacity at 0.1--1~keV and lowers $\tau_*$ by a factor of 3--10, which does not change the conclusion above about 0.3~keV.
 Compton energy exchange is weak: $y = (4kT_{\rm e}/m_{\rm e}c^2)\,N \approx 0.07$ for $T_{\rm e} = 10^6$~K and $N = 100$ scatterings.
 Finally, the gas temperature of the wind is not known in the model.
