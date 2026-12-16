@@ -3201,3 +3201,7 @@ if you wait for me in future to start runs, send a notification please."
 - [Confirmed by strategy] NGC7793 BH4s is the second v3 fit with χ² above its v1p07 value (first: NGC1313B BH4s 19.26 vs 10.25). The "first" wording went only to this session, the author and the plan; plan corrected, author told; no report carries it.
 - [23:17] Absorption batch 7 (ULX-think; reports.md pushed ULXspectra-mc 9b07085; rest local ULXspectra-scv3 14a864c): NGC7793 BH4s NEGLIGIBLE at the best point, samples pending (held under decision 92). S 0.00/0.00, A_tot 0; 9 wind rings carrying 25% of the band light; b-bracket and stage 1 off 0.00. Decision 91: no ring light off the grid (w ≤ 0.76, log n ≥ 17.22), not opacity-uncertain.
 - Running total, 13 fits: 4 dominate (M81ULS opacity-uncertain); 3 negligible posterior-mixed; 4 negligible; 1 negligible at the best point with samples pending (NGC7793); 1 no wind. [Check] 4+3+4+1+1 = 13.
+
+## Note 262 (2026-12-16 04:10): v3 fit 14/90: NGC247SS BH1s (0.3–10 keV) converged (P07* copy 04:13; relayed by the strategy session 04:14)
+- Converged at 2200 steps, finished 04:10; best_eval χ² 140.61, inside the prior. v1p07 BH1s 484.57, whose point gives 1120.1 with stage 1 on. ≈ 6.2 CPU-h (22:00–04:10, never paused). To ULX-think with burn 500; sample step held under decision 92. NGC5408 BH1s handed over next.
+- NGC247SS 0.3–10 row in v3 so far: BH4s 130.03 (best), BH1s 140.61; v1p07 row best BH4s 219.69. Neither capped. No decision needed.
