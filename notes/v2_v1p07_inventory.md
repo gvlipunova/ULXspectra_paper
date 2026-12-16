@@ -1,8 +1,8 @@
 # Inventory for decision 93: paper v2 completed with the v1p07 fits
 
-Made 2026-12-16 09:2x (decision 93, relayed by the strategy session 09:03; Note 264).
+Made 2026-12-16 09:05 (decision 93, relayed by the strategy session 09:03; Note 264).
 Read-only scan of main_v2.tex, sections_v2/ and the sections/ files main_v2 inputs. No paper file changed.
-Data source for every R item: P07*'s canonical v1p07 table (path and commit requested by strategy from P07*; pending), with each run's best_eval (decision 67) and posterior_summary from the half-chain burn for capped rows (decision 79 a1), as-run beside.
+Data source for every R item (P07*, relayed by strategy 09:04): final table ULXspectra-p07s/docs/v1p07/results.md (local 7553b9d, branch p07-star, not on origin; push asked of the author); best points docs/v1p07/best_eval/*.json (90); capped ranges docs/v1p07/capped_ranges_79a1.md and capped_half_burn_79a1.json (12 runs); posterior_summary.txt/best_params.txt/posterior.npz in ULXspectra-v1p07/results/mcmc_SRC.PRESET.v1p07_0p3-{10,1p7}keV/ and, for the 25 C44-round runs, ULXspectra-c43b/results/mcmc_SRC.PRESET.TAG/. All read by absolute path only, with each run's best_eval (decision 67) and posterior_summary from the half-chain burn for capped rows (decision 79 a1), as-run beside.
 
 Verdicts: **R** replace from v1p07 data, no new computation beyond reading/plotting (< 2 min each); **S** short script at the 15 row bests, model evaluations only, no MCMC/MC (seconds to minutes); **MC** needs new Monte Carlo, stop and list cost; **K** keep (model test, illustration or method, not a fit result), possibly with a label; **X** remove.
 
@@ -67,7 +67,7 @@ Verdicts: **R** replace from v1p07 data, no new computation beyond reading/plott
 
 ## E. Waiting on others
 
-1. Canonical v1p07 table path and commit (P07*, via strategy): blocks A1, A4, B1, B2, B4, B5, C2, C13.
+1. [Resolved 09:04] data paths above; the table commit 7553b9d is local in P07*'s tree; cite as "local 7553b9d" until pushed.
 2. Who runs S scripts that live in ULXspectra-mc (wind_energy_check.py, plot_best_fits_components.py, plot_fits_by_source.py): I may only read P07*'s tree; copying a script into the paper repo is possible if strategy agrees.
 3. MC items (A2 right half, B3, C12): cost estimate from the calc/P07* session; then the author decides.
 4. Author: C6 (keep v1-motivation text), A6 (old presets block), C8 (moving-wind numbers on v1 fits).
