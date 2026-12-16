@@ -11,11 +11,14 @@
 \label{app:fitsoverview}
 % v2 (author 2026-12-07): the text stays, the figures (Figs. 24-31 of versions/main_v1.pdf) are dropped; see sections/A6_fits_overview.tex
 
-\vtwo{Figures~24--30 of version~1} show all fits of the final round with the transfer correction (transfer table of 200 Monte Carlo runs, App.~\ref{app:mc:table}): 13 presets for each of the 14 sources over 0.3--10\,keV, and for NGC247SS also over 0.3--1.7\,keV (Sect.~\ref{sec:fitting:data}).
-In \vtwo{Figs.~25--30 of version~1} each source has a panel, and each preset a point: the posterior median of a parameter with its 68\% interval against the normalized reduced $\chi^2 = \chi^2/(n - k)$ of the saved best fit ($\sigma = 0.08$\,dex); BH presets are black, NS presets orange, and a parameter fixed by the preset is drawn as a horizontal dash at its value.
-\vtwo{Figure~\ref{fig:fits_spectra} shows the model spectra of the 90 fits of Sect.~\ref{sec:results}, the six fits with the P07* presets for each source and band; the parameter panels of these fits are not drawn here.}
-% v2 (decision 93): Fig. 24 of v1 replaced by the v1p07 spectra; the parameter panels (Figs. 25-30 of v1) of the v1p07 fits
-%   were not made (calculation session delivered page 6 only); the sentences above keep pointing to version 1.
+Figures~\ref{fig:fits_spectra}--\ref{fig:fits_epsw} show all fits \vtwo{of Sect.~\ref{sec:results}} with the transfer correction\vtwo{: the six P07* presets for each of the 14 sources over 0.3--10\,keV, and for NGC247SS also over 0.3--1.7\,keV (Sect.~\ref{sec:fitting:data}), 90 fits in all.}
+In Figs.~\ref{fig:fits_M}--\ref{fig:fits_epsw} each source has a panel, and each preset a point: the posterior median of a parameter with its 68\% interval against the normalized reduced $\chi^2 = \chi^2/(n - k)$ of the best fit ($\sigma = 0.08$\,dex)\vtwo{; for the runs stopped at the step cap the interval is from the second half of the chain, as in Table~\ref{tab:bestfit_params}}; BH presets are black, NS presets orange, and a parameter fixed by the preset is drawn as a horizontal dash at its value.
+Figure~\ref{fig:fits_spectra} shows the model spectra of all presets.
+% v2 (decision 93): Figs. 24-30 of v1 replaced by the v1p07 figures (spectra: e334015; parameters: calculation session
+%   2026-12-16 09:28, local 3379301, reports b2f0ade, docs/v2paper/figures/fits_by_source_params_v1p07.pdf, script
+%   docs/v2paper/plot_params_v1p07.py; pages M, i, eps_w, mdot_in/mdot_0, R_in, mdot_0; x = best_eval/(n - k); posteriors with
+%   the table's burn rule: 79 a1 half chain for the capped runs and HolmII BH1s). v1 text: "Figures 24-30 show all fits of the
+%   final round ... (transfer table of 200 Monte Carlo runs): 13 presets for each of the 14 sources ...", "... of the saved best fit".
 % source: ULXspectra-v2paper docs/v2paper/results.md (calculation session, local 9cc8230, worktree ULXspectra-v2paper, code bc0e790;
 %   reports a4fb0af; relayed by strategy 2026-12-16 09:22),
 %   A3; figure docs/v2paper/figures/fits_by_source_spectra_v1p07.pdf (plot_spectra_v1p07.py, page 6 of plot_fits_by_source.py),
@@ -28,6 +31,43 @@ The best BH and the best NS fit by normalized reduced $\chi^2$ are drawn thicker
 \label{fig:fits_spectra}
 \end{figure*}
 % shading as in Fig. 24 of v1: orange also for NGC247S and NGC247SS (accretor unknown); the v1 caption said "NS and NS candidates".
+\begin{figure*}
+\centering
+\includegraphics[page=1,width=\textwidth]{fits_by_source_params_v1p07.pdf}
+\caption{\vtwo{All fits of Sect.~\ref{sec:results} (P07* presets, with the transfer correction), one panel per source, two for NGC247SS (0.3--10 and 0.3--1.7\,keV): the accretor mass $M$ ($M_\odot$) against the normalized reduced $\chi^2$ of the best fit ($\sigma = 0.08$\,dex).}}
+\label{fig:fits_M}
+\end{figure*}
+\begin{figure*}
+\centering
+\includegraphics[page=2,width=\textwidth]{fits_by_source_params_v1p07.pdf}
+\caption{\vtwo{All fits of Sect.~\ref{sec:results} (P07* presets, with the transfer correction), one panel per source, two for NGC247SS (0.3--10 and 0.3--1.7\,keV): the inclination $i$ (degrees) against the normalized reduced $\chi^2$ of the best fit ($\sigma = 0.08$\,dex).}}
+\label{fig:fits_i}
+\end{figure*}
+\begin{figure*}
+\centering
+\includegraphics[page=5,width=\textwidth]{fits_by_source_params_v1p07.pdf}
+\caption{\vtwo{All fits of Sect.~\ref{sec:results} (P07* presets, with the transfer correction), one panel per source, two for NGC247SS (0.3--10 and 0.3--1.7\,keV): the inner disc radius $\rin/\rg$ (NS: $\rmag/\rg$) against the normalized reduced $\chi^2$ of the best fit ($\sigma = 0.08$\,dex).}}
+\label{fig:fits_rin}
+\end{figure*}
+\begin{figure*}
+\centering
+\includegraphics[page=6,width=\textwidth]{fits_by_source_params_v1p07.pdf}
+\caption{\vtwo{All fits of Sect.~\ref{sec:results} (P07* presets, with the transfer correction), one panel per source, two for NGC247SS (0.3--10 and 0.3--1.7\,keV): the dimensionless accretion rate $\dot m_0$ against the normalized reduced $\chi^2$ of the best fit ($\sigma = 0.08$\,dex). It is free in all presets.}}
+\label{fig:fits_mdot0}
+\end{figure*}
+\begin{figure*}
+\centering
+\includegraphics[page=4,width=\textwidth]{fits_by_source_params_v1p07.pdf}
+\caption{\vtwo{All fits of Sect.~\ref{sec:results} (P07* presets, with the transfer correction), one panel per source, two for NGC247SS (0.3--10 and 0.3--1.7\,keV): the inner accretion rate $\dot m_{\rm in}/\dot m_0$ against the normalized reduced $\chi^2$ of the best fit ($\sigma = 0.08$\,dex). In the P07* presets it is not a parameter but follows from $\epsilon_{\rm w}$: it is derived as $1 - \dot M_{\rm w}/\dot M_0$; the NS fits without a wind are drawn as a dash at 1.}}
+\label{fig:fits_fin}
+\end{figure*}
+\begin{figure*}
+\centering
+\includegraphics[page=3,width=\textwidth]{fits_by_source_params_v1p07.pdf}
+\caption{\vtwo{All fits of Sect.~\ref{sec:results} (P07* presets, with the transfer correction), one panel per source, two for NGC247SS (0.3--10 and 0.3--1.7\,keV): the wind toll $\epsilon_{\rm w}$ against the normalized reduced $\chi^2$ of the best fit ($\sigma = 0.08$\,dex). The NS fits without a wind (NS6sn, NS7sn) are not drawn.}}
+\label{fig:fits_epsw}
+\end{figure*}
+% figures: page order of the PDF M, i, eps_w, f_in, R_in, mdot_0; placed in the order of v1 (M, i, R_in, mdot_0, f_in, eps_w).
 
 
 
