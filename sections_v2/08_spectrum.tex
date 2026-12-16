@@ -90,14 +90,17 @@ It is drawn for $kT_{\rm w,raw} = 0.1$~keV and $f_{\rm cor} = 0.51$, the value o
 \end{figure}
 % figure: this repository, figures/plot_wind_ring_spectrum.py (layout: the author's sketch 2026-11-24), from Eqs. (fcor), (Inu_wind);
 %         f_cor = 0.51: ULXspectra-mc for_paper_session.md Note 5 (f_cor^(1/4) = 0.846)
-\vtwo{At the [\dots] BH fits of Sect.~\ref{sec:results} with a radiating wind, $f_{\rm cor} = [\dots]$ (median [\dots]), so the colour temperature of the wind is [\dots] times $\Tw$ (median [\dots]).}
-% PENDING (decision 93, S item): f_cor range/median over the v1p07 BH fits with a radiating wind (calculation session).
+\vtwo{At the 22 BH fits of Sect.~\ref{sec:results} over 0.3--10\,keV with a radiating wind, $f_{\rm cor} = 0.29$--$0.87$ (median 0.59), so the colour temperature of the wind is 1.04--1.37 times $\Tw$ (median 1.14); at the 24 NS fits with a radiating wind, $f_{\rm cor} = 0.38$--$0.96$.}
+% source: ULXspectra-v2paper docs/v2paper/results.md (calculation session, local 9cc8230, worktree ULXspectra-v2paper, code bc0e790;
+%   reports a4fb0af; relayed by strategy 2026-12-16 09:22),
+%   A3 'f_cor': C blob f_cor at the best_eval points; BH 0.3-10 keV n = 22, 0.288-0.865, median 0.585, f^(-1/4) 1.04-1.37 (1.14);
+%   BH both bands 24, median 0.603; NS 24, 0.384-0.955 (median 0.749); all 48, median 0.677. Per fit: out/per_fit_v1p07.tsv.
 % v1: "At the 37 old BH best fits with a radiating wind, f_cor = 0.03--0.92 (median 0.14), so the colour temperature of the
 %   wind is 1.04--2.4 times T_w (median 1.6)."
 % source: ULXspectra-mc PLAN.md C21 (fits from before the temperature step at R_sph, eq. Tdisc); README "Wind spectrum"; commit f546151
 
-Since scattering cannot raise the intensity above $B_\nu(T_{\rm w,raw})$, a model with $f_{\rm cor} > 1$ is flagged (Sect.~\ref{sec:wtemp:budget}); \vtwo{of the 90 fits of Sect.~\ref{sec:results}, [\dots] have $f_{\rm cor} > 1$.}
-% PENDING (decision 93, S item): count of v1p07 fits with f_cor > 1 (calculation session).
+Since scattering cannot raise the intensity above $B_\nu(T_{\rm w,raw})$, a model with $f_{\rm cor} > 1$ is flagged (Sect.~\ref{sec:wtemp:budget}); \vtwo{none of the 90 fits of Sect.~\ref{sec:results} has $f_{\rm cor} > 1$.}
+% source: same results.md, A3: flag wind_f_cor_above_one = 0 in all 90 fits.
 % v1: "of the 87 old full best fits recomputed with the present rules, only one, NGC300 BH3a, has f_cor > 1 (1.03)."
 A simplification of the model, which is hard to overcome, is that one value of $f_{\rm cor}$ holds for the whole wind, and each wind ring has one `source radius'
 $\xeff$ \footnote{the radius of the underlying disc ring that feeds the photosphere ring with photons, see lower panel of Fig.~\ref{fig:temperatures}}.

@@ -122,8 +122,12 @@ L_{\rm wind,raw} = 2\int \sigma T_{\rm w,raw}^4\,2\pi r\,\sqrt{1 + \left(\frac{{
 % code: wind_model_api.c (include_outer_vertical_wall = 0: the wall is part of the surface curve); Note 11 (d5b3f39)
 $\Tw$ is the temperature of a blackbody with the energy of the wind ring; the bolometric luminosities and the transfer correction (see Sect.~\ref{sec:spectrum:transfer}) use it, while the spectrum of the wind ring is a diluted blackbody at $T_{\rm w,raw}$ (Sect.~\ref{sec:spectrum}).
 % source: README "Wind temperature and energy budget" ("Energies (L_bol, the transfer correction) use T_w in both cases")
-Since the disc temperature steps at $\Rsph$, the wind temperature steps where $\xeff = \xsp$, that is at $\Rsph(1 + \taup v_{\rm w}/c)$, which is \vtwo{[\dots]~$\Rsph$ at the best fits of Table~\ref{tab:bestfit_params}.}
-% PENDING (decision 93, S item): range of R_sph(1 + tau_p v_w/c)/R_sph at the v1p07 row bests (calculation session).
+Since the disc temperature steps at $\Rsph$, the wind temperature steps where $\xeff = \xsp$, that is at $\Rsph(1 + \taup v_{\rm w}/c)$, which is \vtwo{1.02--1.76~$\Rsph$ at the fits of Sect.~\ref{sec:results} (1.22--1.76~$\Rsph$ at the best fits of Table~\ref{tab:bestfit_params}).}
+% source: ULXspectra-v2paper docs/v2paper/results.md (calculation session, local 9cc8230, worktree ULXspectra-v2paper, code bc0e790;
+%   reports a4fb0af; relayed by strategy 2026-12-16 09:22),
+%   A3 'step': x_eff from T_w,raw on the falling branch of T_vis (monotonic branch rule); 46 of the 48 fits with a radiating wind
+%   (median 1.23; BH 1.07-1.70, NS 1.02-1.76); row bests 10 fits, 1.22-1.76 (median 1.51); no step on the photosphere in
+%   NGC5408 BH4s and NGC6946 BH4s (x_eff < x_sp on all wind rings). Checked against the visible rise of T_w,raw in 21 fits.
 % v1: "which is 1.2--2.2 R_sph at the old best fits."
 % source: README "Wind temperature and energy budget" ("Where eps_w is taken"); ULXspectra-mc f546151
 $f_{\rm cor}$ is not capped.

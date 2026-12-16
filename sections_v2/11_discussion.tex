@@ -79,20 +79,35 @@ Nothing is counted beyond the photosphere, so both are lower limits for a wind t
 %         fail (1), 13 fail (2); eps_w = 0.5 fixed: 3 and 30 of 44; commit e294301
 We take the first limit as the firm one and the second as the likely need of the wind.
 % decided: the author 2026-11-19 (PLAN C22, ULXspectra-mc 52caec5): the paper quotes both
-% v2 PENDING (decision 93, S item): the wind-energy test over the 90 v1p07 fits (calculation session, wind_energy_check.py,
-%   stage 1 off); until then labelled as version 1. In P07* eps_w sets f_in, so the paragraph needs rewording then.
-Of the 182 fits \vtwo{of version~1} with the transfer correction (14 sources, 13 presets, 0.3--10\,keV), 91 allow the test; of these, 70 satisfy the flux limit and 48 the flux-plus-lift limit.
+\vtwo{Of the 84 fits of Sect.~\ref{sec:results} over 0.3--10\,keV, 41 allow the test, and 39 of these satisfy both the flux limit and the flux-plus-lift limit (in version~1, 70 and 48 of 91 testable fits out of 182).
 The other fits are not failures; the test cannot be applied to them.
-In 84 fits the wind is optically thin everywhere and has no photosphere, so the computed need is zero and any $\epsilon_{\rm w}$ would pass.
-In 3 fits the photosphere catches less than 60\% of the launched mass flux, so the need is underestimated; therefore the threshold is rather a choice of the code, not physics.
-In 4 fits the wind formally starts beyond the outer edge of the disc, $\rout < \Rsph$, while the energy available to it is taken only from the disc inside $\rout$, so the comparison is inconsistent.
+In 38 fits the wind has no photosphere (28 of them are the NS fits without a wind), so the computed need is zero and any $\epsilon_{\rm w}$ would pass.
+In 5 fits the photosphere catches less than 60\% of the launched mass flux, so the need is underestimated; this threshold is a choice of the code, not physics.
+The two fits that fail are best fits of Table~\ref{tab:bestfit_params}, M101ULS and NGC55 (BH4s, marked $\ddagger$ there): at the best-fit point their winds need $\epsilon_{\rm w} = 1.68$ and 1.01 by the flux limit and 1.72 and 1.14 with the lift, more than all of $L_{\rm sph}$, so no toll of the model would be enough.
+Of the 15 best fits, 11 allow the test and 9 pass both limits.
+Over 0.3--1.7\,keV, 3 of the 4 testable NGC247SS fits pass; the best fit there, BH1s, is one of them.
+The fits are not constrained by either limit; $\epsilon_{\rm w}$ is as fitted, free in all four P07* presets, and the need is evaluated at the best-fit point only, not along the posterior.}
+% source: ULXspectra-v2paper docs/v2paper/results.md (calculation session, local 9cc8230, worktree ULXspectra-v2paper, code bc0e790;
+%   reports a4fb0af; relayed by strategy 2026-12-16 09:22),
+%   A1 (docs/scripts/wind_energy_check.py unchanged, Note 20 definitions): 0.3-10 keV 84 fits, 41 testable, 39 / 39 pass;
+%   excluded no photosphere 38 (28 windless NS6sn/NS7sn, 3 BH1s, 1 BH4s, 4 NS6sw, 2 NS7sw), Mdot_ph < 0.6 Mdot_w 5 (NGC1313B BH1s,
+%   NGC6946 BH1s, HolmII BH4s, NGC6946 BH4s, M51ULS NS7sw), r_out < R_sph 0. 0.3-1.7 keV: 6 fits, 4 testable, 3 pass (NGC247SS BH4s
+%   fails). All 90: 45 / 42. Row bests: 11 testable, 9 pass, 2 fail (counted from out/per_fit_v1p07.tsv; results.md's summary
+%   '10 / 8' is a slip, strategy 09:23). Needs: M101ULS BH4s 1.676 / 1.721 (eps_w 0.987, posterior 0.985, 0.981-0.989); NGC55 BH4s
+%   1.013 / 1.142 (eps_w 0.944, posterior 0.845, 0.239-0.903). Eclipse-edge check not yet run (asked of the calculation session).
+% v1 paragraph (182 fits of version 1):
+% v1: Of the 182 fits \vtwo{of version~1} with the transfer correction (14 sources, 13 presets, 0.3--10\,keV), 91 allow the test; of these, 70 satisfy the flux limit and 48 the flux-plus-lift limit.
+% v1: The other fits are not failures; the test cannot be applied to them.
+% v1: In 84 fits the wind is optically thin everywhere and has no photosphere, so the computed need is zero and any $\epsilon_{\rm w}$ would pass.
+% v1: In 3 fits the photosphere catches less than 60\% of the launched mass flux, so the need is underestimated; therefore the threshold is rather a choice of the code, not physics.
+% v1: In 4 fits the wind formally starts beyond the outer edge of the disc, $\rout < \Rsph$, while the energy available to it is taken only from the disc inside $\rout$, so the comparison is inconsistent.
 % source: calculation session 2026-11-19 ("Why some fits are excluded"; suggested wording used)
 % source: final round, Note 20 item 1 (code 1f4fe3c, docs/scripts/wind_energy_check.py, summaries/wind_energy_check_final_round.tsv;
 %         definition of "clean", flag "-", PLAN C22, 815e85a): excluded no_photosphere (84), Mdot_ph<0.6Mdot_w (3), r_out<R_sph (4);
 %         the 91 include 1 eclipse-edge fit, NGC247SS NS2 (without it 90 / 69 / 48). NGC247SS 0.3-1.7 keV (13 fits, not counted):
 %         6 testable, 6 / 5 pass. By preset: eps_w free (BH0, BH2, BH3a) 14 of 34 fail flux, 16 fail flux+lift;
 %         eps_w = 0.5 fixed 7 of 57 and 27 of 57. First round (v0): 99 / 76 / 45; excluded 76 / 4 / 3.
-The fits are not constrained by either limit, so a fit that fails them needs a larger toll than it was given: $\epsilon_{\rm w}$ is as fitted, free in BH0, BH2 and BH3a and fixed at 0.5 in BH1a, BH4a and the NS presets.(\textbf{explain})
+% v1: The fits are not constrained by either limit, so a fit that fails them needs a larger toll than it was given: $\epsilon_{\rm w}$ is as fitted, free in BH0, BH2 and BH3a and fixed at 0.5 in BH1a, BH4a and the NS presets.(\textbf{explain})
 % source: calculation session 2026-11-19; planned (PLAN C25): eps_w >= need as a fit constraint, and winds without a
 %         photosphere counted out to R_sph, which would make them testable
 % OUTLINE: table of eps_w vs the two limits at the best fits (docs/scripts/wind_energy_check.py).
