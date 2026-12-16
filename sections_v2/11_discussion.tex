@@ -79,7 +79,9 @@ Nothing is counted beyond the photosphere, so both are lower limits for a wind t
 %         fail (1), 13 fail (2); eps_w = 0.5 fixed: 3 and 30 of 44; commit e294301
 We take the first limit as the firm one and the second as the likely need of the wind.
 % decided: the author 2026-11-19 (PLAN C22, ULXspectra-mc 52caec5): the paper quotes both
-Of the 182 fits with the transfer correction (14 sources, 13 presets, 0.3--10\,keV), 91 allow the test; of these, 70 satisfy the flux limit and 48 the flux-plus-lift limit.
+% v2 PENDING (decision 93, S item): the wind-energy test over the 90 v1p07 fits (calculation session, wind_energy_check.py,
+%   stage 1 off); until then labelled as version 1. In P07* eps_w sets f_in, so the paragraph needs rewording then.
+Of the 182 fits \vtwo{of version~1} with the transfer correction (14 sources, 13 presets, 0.3--10\,keV), 91 allow the test; of these, 70 satisfy the flux limit and 48 the flux-plus-lift limit.
 The other fits are not failures; the test cannot be applied to them.
 In 84 fits the wind is optically thin everywhere and has no photosphere, so the computed need is zero and any $\epsilon_{\rm w}$ would pass.
 In 3 fits the photosphere catches less than 60\% of the launched mass flux, so the need is underestimated; therefore the threshold is rather a choice of the code, not physics.
