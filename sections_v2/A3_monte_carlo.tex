@@ -634,30 +634,38 @@ We compared the simple occultation model with the model with the transfer correc
 %with  results of \citet{Ahlberg2026} and 
 and 
 with the Monte Carlo through the same wind (see Figs.~\ref{fig:mc_transfer_ahlberg}  and~\ref{fig:corrected_B}).
-We used the parameter sets of NGC~7793 for the presets BH2, BH3a and BH4a (Table~\ref{tab:ngc7793_sets}), and for BH3a also $\omf = 0.85$, 0.5, 0.3 and 0.1, so that $\theta_{\rm c} = 31.8^\circ$--$84.3^\circ$.
+\vtwo{We used the fit of NGC~7793 with BH4s at its best point (Table~\ref{tab:ngc7793_sets}), with its own $\omf = 0.85$ and with $\omf = 0.70$, 0.50, 0.30 and 0.10, so that $\theta_{\rm c} = 31.8^\circ$--$84.3^\circ$, and $10^6$ packets per run.}
+% v2 (decision 97 d i; author "Use omega = 0.70"; strategy 13:47-13:48): ULXspectra-v2paper docs/v2paper/ahlberg2026/v2/summary_v2.txt
+%   item 4 (calc local 39b566d, code bc0e790). The NGC7793 BH1s case (omega 0.70) is HELD: its best point has no wind (eps_w 1e-4,
+%   mdot0 0.78, chi2 120); author asked whether to drop it or keep it as a no-wind reference.
+% v1: "We used the parameter sets of NGC 7793 for the presets BH2, BH3a and BH4a (Table 12), and for BH3a also omega = 0.85, 0.5,
+%   0.3 and 0.1, so that theta_c = 31.8--84.3 deg." 
 
 \begin{table}
 \centering
-\caption{The NGC~7793 parameter sets of the comparison of the corrected model with the Monte Carlo (Sect.~\ref{sec:disc:funnel}, Figs.~\ref{fig:mc_transfer_ahlberg} and~\ref{fig:corrected_B}).
-They are regression references of the code, fits of the SED below 1~keV with an earlier model version, not the best fits of Sect.~\ref{sec:results}.
-All three: $\hd = 0$, ballistic speed, with the transfer correction.}
+\caption{The NGC~7793 \vtwo{parameter set} of the comparison of the corrected model with the Monte Carlo (Sect.~\ref{sec:disc:funnel}, Figs.~\ref{fig:mc_transfer_ahlberg} and~\ref{fig:corrected_B}).
+\vtwo{It is the best point of the fit with BH4s over 0.3--10\,keV (Sect.~\ref{sec:results}; $\chi^2 = 85.7$, not the best fit of the source, which is NS7sw), with $\hd = 0$, ballistic speed and the transfer correction; in the comparison only $\omf$ is changed.}}
 \label{tab:ngc7793_sets}
 \small
-\begin{tabular}{@{}lccc@{}}
+\begin{tabular}{@{}lc@{}}
 \toprule
- & BH2 & BH3a & BH4a \\
+ & \vtwo{BH4s} \\
 \midrule
-$M$ ($M_\odot$) & 1.74 & 3.80 & 3.80 \\
-$\log\mdot_0$ & 3.099 & 2.140 & 2.175 \\
-$\epsilon_{\rm w}$ & 0.132 & 0.485 & 0.500 \\
-$\beta_{\rm w}$ & 1.0 & 0.180 & 0.207 \\
-$\mdot_{\rm in}/\mdot_0$ & SS73 & 0.626 & 0.580 \\
-$\omf$ ($\theta_{\rm c}$) & 0.70 ($45.6^\circ$) & 0.70 ($45.6^\circ$) & 0.513 ($59.2^\circ$) \\
-$i$ & $16.3^\circ$ & $14.9^\circ$ & $34.5^\circ$ \\
-$\Rsph/\rin$ & 2614 & 1615 & 1645 \\
-$L_{\rm bol}$ (erg\,s$^{-1}$) & $7.7\times10^{39}$ & $1.0\times10^{40}$ & $5.5\times10^{39}$ \\
+$M$ ($M_\odot$) & \vtwo{4.17} \\
+$\log\mdot_0$ & \vtwo{0.815} \\
+$\epsilon_{\rm w}$ & \vtwo{0.380} \\
+$\beta_{\rm w}$ & \vtwo{0.230} \\
+\vtwo{$\rin/\rg$} & \vtwo{1.01} \\
+$\omf$ ($\theta_{\rm c}$) & \vtwo{0.850 ($31.8^\circ$)} \\
+$i$ & \vtwo{$15.6^\circ$} \\
 \bottomrule
 \end{tabular}
+% v2 source: ULXspectra-p07s/docs/v1p07/best_eval/NGC7793.BH4s.v1p07_0p3-10keV.json (best_eval 85.67): log_m_bh 0.6206 (M 4.17),
+%   log_mdot0 0.8147, eps_w 0.3801, beta_w 0.2296, r_in_factor 1.006, omega_frac 0.8498 (theta_c 31.81), incl 15.60.
+%   R_sph/r_in and L_bol (v1 rows) not available here: rows dropped (could be added from the calc run's energy report).
+% v1 table (BH2 / BH3a / BH4a regression references): M 1.74/3.80/3.80; log mdot0 3.099/2.140/2.175; eps_w 0.132/0.485/0.500;
+%   beta_w 1.0/0.180/0.207; mdot_in/mdot0 SS73/0.626/0.580; omega 0.70/0.70/0.513; i 16.3/14.9/34.5; R_sph/r_in 2614/1615/1645;
+%   L_bol 7.7e39/1.0e40/5.5e39.
 % source: ULXspectra-mc docs/data/ngc7793_reference_params.md (commit 05213b8), from tests/reference/mcmc_NGC7793.*.wide_1keV.npz
 %         (2272e8a; fits mcmc_NGC7793.<preset>.wide_1keV, model commit 763a102); for_paper_session.md note 2.
 %         BH2: SS73 wind scenario, mdot_in follows from the wind; beta_w = 1 fixed in its preset.
@@ -683,17 +691,23 @@ $L_{\rm bol}$ (erg\,s$^{-1}$) & $7.7\times10^{39}$ & $1.0\times10^{40}$ & $5.5\t
 % % source: summary.txt item 6 (ours: B at i = 5 deg as "near the axis"; theirs: B at i = 1 deg); commit 2272e8a
 % Their results stop at $\alpha = 25^\circ$ for $B(i)$ and at $\alpha = 45^\circ$ for $\bar B$, so the shape of $B(i)$ can be compared only with their narrower funnels, and $\bar B$ at $\theta_{\rm c} > 45^\circ$ only with $B_{\rm max}$.
 
-As we see in Fig.~\ref{fig:corrected_B},  the transfer-corrected model follows Monte-Carlo results $B(i)$ at all seven openings, inside the funnel and beyond its edge, whereas without the correction the funnel is too faint and the light beyond the edge too bright.
-The energy that reaches observers, $\int_0^1 B\,{\rm d}\mu$, is 0.982--0.993 with the correction and 0.35--0.99 without it.
+As we see in Fig.~\ref{fig:corrected_B},  the transfer-corrected model follows Monte-Carlo results $B(i)$ at all \vtwo{five} openings, inside the funnel and beyond its edge, whereas without the correction the funnel is too faint and the light beyond the edge too bright.
+\vtwo{The mean boost at $i < \theta_{\rm c}$ of the corrected model is within 1--2\% of the Monte Carlo, except at $\omf = 0.85$, where it is 5\% lower; without the correction it is 2--43\% lower.}
+The energy that reaches observers, $\int_0^1 B\,{\rm d}\mu$, is \vtwo{0.98--0.99} with the correction and \vtwo{0.87--0.99} without it.
+% v2: summary_v2.txt item 4 (BH4s rows): C1/MC 2.78/2.94 = 0.946, 2.40/2.43 = 0.988, 1.82/1.84 = 0.989, 1.39/1.41 = 0.986,
+%   1.10/1.11 = 0.991; C0/MC 0.568 - 0.982 (strategy 13:48 correction: 2-43%); int B1 0.984-0.991, int B0 0.868-0.993 (checked, Claude).
+% v1: "at all seven openings ... 0.982--0.993 with the correction and 0.35--0.99 without it." 
 
 \begin{figure*}
 \centering
-\includegraphics[width=\textwidth]{corrected_B_of_i.png}
-\caption{$B(i) = L_{\rm iso}(i)/L_{\rm total}$ for the NGC~7793 parameter sets of the text: the model with (solid) and without (dashed) the transfer correction and the Monte Carlo through the wind (dots, $10^5$ packets, scattering); the dotted line marks $\theta_{\rm c}$.
-Made with \code{figures/ahlberg2026/plot\_corrected\_B.py} of the manuscript repository from the runs of \code{run\_all.sh} (code commit 2272e8a; model curves with the final table of the correction, code commit 07db0f3).}
+\includegraphics[width=\textwidth]{corrected_B_of_i_v2.png}
+\caption{$B(i) = L_{\rm iso}(i)/L_{\rm total}$ for the NGC~7793 parameter \vtwo{set} of the text \vtwo{at five values of $\omf$}: the model with (solid) and without (dashed) the transfer correction and the Monte Carlo through the wind (dots, \vtwo{$10^6$} packets, scattering); the dotted line marks $\theta_{\rm c}$.
+Made with \code{figures/ahlberg2026/plot\_corrected\_B.py} of the manuscript repository from the runs of \code{run\_all.sh} (code commit \vtwo{bc0e790}).}
 \label{fig:corrected_B}
 \end{figure*}
-% figure: figures/corrected_B_of_i.png (author's request 2026-11-20), data figures/ahlberg2026/data/wind_mc.npz, replaced 2026-11-28 by
+% v2 figure: figures/corrected_B_of_i_v2.png = ULXspectra-v2paper docs/v2paper/ahlberg2026/v2/corrected_B_of_i.png (calc local 39b566d,
+%         code bc0e790; v2 copy of plot_corrected_B.py). HOLD: it still has the NGC7793 BH1s (omega 0.70) panel; redraw if the author drops it.
+% v1 figure: figures/corrected_B_of_i.png (author's request 2026-11-20), data figures/ahlberg2026/data/wind_mc.npz, replaced 2026-11-28 by
 %         ULXspectra-mc docs/data/ahlberg2026/wind_mc_c32.npz (62050f6; Note 18 item 5); redrawn here, identical to the calc session's.
 
 \subsection{Outlook: a slim disc}
