@@ -125,6 +125,10 @@ In \srcHoIX the wind photosphere rises to $z/r = 0.39$ at $x \approx 490$, which
 In \srcNGCfiftyfour the photosphere reaches $z/r = 0.88$ at $x \approx 320$, so the hiding begins at $i \approx 49^\circ$, and $L_{\rm iso}/L_{\rm total}$ of the ray cast falls from 0.19 at $57^\circ$ to 0.015 at $70^\circ$.
 The Monte Carlo, in contrast, changes smoothly with $i$: the light that leaks out of the funnel through the wind gives $L_{\rm iso}/L_{\rm total} \approx 0.06$--$0.09$ in both cases.
 In \srcNGCthirteen the photosphere is lower, $z/r \le 0.24$, the hiding begins only at $i \approx 77^\circ$, and the ratio stays below unity up to $75^\circ$.
+\vtwo{The same causes the ratio 2.63 of HolmII at $87^\circ$ in Table~\ref{tab:mc_ratio}: its photosphere peaks at $z/x = 0.071$ near $x \approx 180$ and hides the inner disc at $i \ge 85.9^\circ$.
+In \srcNGCfiftyfour the photosphere is lower, and the hiding begins only at $88.2^\circ$.}
+% v2 source: calc session via strategy 2026-12-16 13:31-13:32 (surface_Python.dat; NGC5408 max z/x 0.031). M101ULS (z/x 0.238,
+%   hiding from 76.6 deg; MC/ray cast 0.42 and 0.70 at 81-87 deg): cause open, not printed (calc retracted its explanation, 13:32).
 % derived (Claude, 2026-11-01) at the request of the author ("explain"): max z_ph/x of
 %   results/mcmc_{HolmIX,NGC1313B,NGC5408}.BH3a.full/surface_Python.dat (0.394 at x = 489; 0.237 at x = 647;
 %   0.882 at x = 320), i = 90 deg - arctan(max z/x); code and MC L_iso/L_tot per bin from mc_results.txt of the
@@ -601,7 +605,8 @@ Made with \code{docs/scripts/funnel\_wind\_cone.py} (code commit \vtwo{bc0e790})
 \label{fig:funnel_wind}
 \end{figure*}
 % v2 figure: figures/funnel_cone_vs_wind_v2.png = ULXspectra-v2paper docs/v2paper/figures/v2_mc/funnel_cone_vs_wind.png (calc local 1fdb097),
-%         wind of NGC5408 BH4s; no fit name on the labels. VERIFY: code commit of the runs (bc0e790 assumed, as for set b).
+%         wind of NGC5408 BH4s; no fit name on the labels. Runs: C library of bc0e790 through docs/scripts/mc_green_surface.py (unchanged),
+%         funnel_wind_cone.py at 1fdb097 (calc via strategy 13:31).
 % figure: ULXspectra-mc docs/figures/funnel_cone_vs_wind.png, commit ef403b4 (replaces funnel_beaming_vs_wind.png of 4da7c04,
 %         author's request 2026-11-20: compare opaque and wind cones at the same geometry); wind of HolmIX BH3a
 %         (results/mcmc_HolmIX.BH3a.full; parameters docs/data/funnel_wind_cone_HolmIX_wind.md, f2beeda)
@@ -771,7 +776,15 @@ The largest relative noise of the Monte Carlo in the band of the data is 0.004--
 % v2 source: rms_mc_v2.txt: packets in the window 3473 (M81ULS, i 84.9) - 419459 (NGC1313H, i 16.3); CPU 5507 s = 1.53 h;
 %   ratio noise <= 0.004-0.027 (12 fits), 0.063 NGC247SS BH1s, 0.34 M101ULS, 0.428 M81ULS; chi2 noise 0.006-0.247, 14.5, 17.0.
 
-\vtwo{For the fits of version~1,} with the correction, the bolometric $L_{\rm iso}$ of the model agrees with the Monte Carlo to within 10\% for all fits, inside the funnel and beyond its edge, whereas without it the model funnel is too faint, by up to a factor of 3.5.
+\vtwo{With the correction, the bolometric $L_{\rm iso}$ of the model at $i_{\rm best}$ agrees with the Monte Carlo to within 8\% for 14 of the 15 fits, inside the funnel and beyond its edge; for M101ULS the Monte Carlo gives 0.79 of the model (version~1: within 10\% for all fits).
+Without the correction the model is too faint inside the funnel, by a factor of 1.5--4.5, and too bright beyond its edge, where the Monte Carlo gives 0.20--0.83 of it.}
+% v2 source: ULXspectra-v2paper docs/v2paper/out/mc_check_v2.tsv (calc local 5cb9537), columns Liso_on, Liso_off (MC/C at i_best,
+%   as v1's mc_check_table6.tsv). Liso_on 0.791 (M101ULS) - 1.078 (NGC5408); |1 - x| <= 0.07 for 13 fits (exceptions M101ULS 0.791,
+%   NGC5408 1.078; NGC247S 0.933 is within 7%; calc's relay named NGC247S, checked by Claude), <= 0.08 for 14 (all but M101ULS).
+%   Liso_off inside theta_c: NGC55 1.48, NS fits HolmIX 2.48, M51ULS 1.78, NGC1313B 2.54, NGC1313H 4.54, NGC7793 2.11;
+%   beyond: 0.196 (M81ULS) - 0.832 (HolmII), NGC300 0.773.
+% v1: "with the correction ... within 10% for all fits, inside the funnel and beyond its edge, whereas without it the model funnel
+%   is too faint, by up to a factor of 3.5." 
 In the band of the data the two spectra differ most at the ends of the band and for the poorest fits.
 With the Monte Carlo spectrum, all fits stay within 0.055\,dex of the data, except the three poorest ones (M101ULS, M51ULS and NGC247SS over 0.3--10\,keV), whose misfit is larger than the transfer correction\vtwo{, as in version~1, and M81ULS with BH4s, which fails the check}.
 % v2: rms with MC (Table 6) 0.013-0.050 except M101ULS 0.192, M51ULS 0.130, NGC247SS BH4s 0.202 and M81ULS BH4s 0.354.
