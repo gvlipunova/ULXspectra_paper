@@ -1,0 +1,1095 @@
+[
+ {
+  "src": "HolmII",
+  "band": "10",
+  "run": "HolmII.BH1s.v1p07_0p3-10keV",
+  "preset": "BH1s",
+  "chi2": 0.19993597454186515,
+  "n": 30,
+  "chi2_source": "v1p07_0p3-10keV best_params",
+  "rms": 0.0065309270323794435,
+  "second": [
+   "BH4s",
+   0.504,
+   "HolmII.BH4s.v1p07_0p3-10keV"
+  ],
+  "verdict": "converged",
+  "status": "CONVERGED under decision 79 (a1): half-chain burn 7500: 27.7 τ (τ_max 271, log ṁ₀), drift 0.02 sd (r_in), mode shares 3.0 → 3.3% (Δ 0.3 pp); ranges from burn 7500, as-run ranges beside (docs/v1p07/capped_ranges_79a1.md); as run: CAPPED, 15000 steps, 14.8 τ (rule 20), acceptance 5.7%, 108 walker resets; at bound: r_in → 1 (best 1.34, 95% < 4.8); main mode log m 0.8–1.4, i 40–80°, log ṁ₀ 1.2–2.2; second mode i < 40°, log m 0.3–0.65, log ṁ₀ 2.4–4.4, r_in 2.3–5.2 (Δχ² ≈ 12), walkers cross; its share falls from 72% (steps 0–1000) to a stable 2–4% from step 7000 (11% over the whole post-burn chain is mostly this relaxation); main-mode medians flat from step 3000; with burn 3000/5000/7000 the stored chain has τ_max 483/354/279, i.e. 24.8/28.2/28.7 τ; no stuck walkers; full chain kept (archive skipped: quantiles differ by 0.13 sd); decision 78 (c)",
+  "ranges": {
+   "log_m_bh": [
+    1.0948172746259426,
+    0.9143792181696477,
+    1.288300261220956
+   ],
+   "log_mdot0": [
+    1.524796645001281,
+    1.308381982542264,
+    1.8137432305010577
+   ],
+   "incl_deg": [
+    54.55218754215973,
+    47.76763544010409,
+    65.7257841405053
+   ],
+   "r_in_factor": [
+    1.3143570810277205,
+    1.0849424979973898,
+    1.7691522088858387
+   ],
+   "eps_w": [
+    0.10746355370683752,
+    0.05948859626900811,
+    0.15528678115974673
+   ]
+  },
+  "asrun": {
+   "log_m_bh": [
+    1.06963737,
+    0.8272261369999999,
+    1.2729807899999999
+   ],
+   "log_mdot0": [
+    1.56030875,
+    1.322895094,
+    2.00852593
+   ],
+   "incl_deg": [
+    53.2723487,
+    46.44921776,
+    64.9771682
+   ],
+   "r_in_factor": [
+    1.36696682,
+    1.095028991,
+    2.133793659
+   ],
+   "eps_w": [
+    0.106471769,
+    0.05804207339999999,
+    0.1563469979
+   ]
+  },
+  "best_params": {
+   "log_m_bh": 0.9887478268629917,
+   "log_mdot0": 1.644998586713603,
+   "incl_deg": 49.16152988604506,
+   "r_in_factor": 1.3362087772110869,
+   "eps_w": 0.13545398494359986
+  },
+  "mu_caveat_second": false,
+  "mu_caveat_best": false,
+  "funnel_edge_deg": null
+ },
+ {
+  "src": "HolmIX",
+  "band": "10",
+  "run": "HolmIX.NS6sn.v1p07_0p3-10keV",
+  "preset": "NS6sn",
+  "chi2": 9.642986506803515,
+  "n": 30,
+  "chi2_source": "v1p07_0p3-10keV progress step 10",
+  "rms": 0.045356040995491995,
+  "second": [
+   "NS6sw",
+   9.829,
+   "HolmIX.NS6sw.v1p07_0p3-10keV"
+  ],
+  "verdict": null,
+  "status": "no bounds; single mode; best_eval = pool point (walker left it in the burn)",
+  "ranges": {
+   "log_mdot0": [
+    2.43110909,
+    2.320684102,
+    2.5064719394
+   ],
+   "log_wind_inner_launch_x": [
+    2.26922927,
+    2.2348438602,
+    2.3085836587
+   ],
+   "incl_deg": [
+    32.9909552,
+    30.322736400000004,
+    35.89039153
+   ],
+   "log_magn_eta": [
+    -0.828846635,
+    -0.9236412019,
+    -0.714328999
+   ]
+  },
+  "asrun": null,
+  "best_params": {
+   "log_mdot0": 2.5302076,
+   "log_wind_inner_launch_x": 2.25720796,
+   "incl_deg": 33.4713712,
+   "log_magn_eta": -0.932734943
+  },
+  "mu_caveat_second": false,
+  "mu_caveat_best": false,
+  "funnel_edge_deg": null
+ },
+ {
+  "src": "M101ULS",
+  "band": "10",
+  "run": "M101ULS.BH4s.v1p07_0p3-10keV",
+  "preset": "BH4s",
+  "chi2": 74.12264515648852,
+  "n": 20,
+  "chi2_source": "v1p07_0p3-10keV chain.npy (full)",
+  "rms": 0.1540105400616345,
+  "second": [
+   "BH1s",
+   110.892,
+   "M101ULS.BH1s.v1p07_0p3-10keV"
+  ],
+  "verdict": null,
+  "status": "at bounds: r_in 1, β_w 3 (bound kept, decision 37), ε_w → 0.999 (0.985); lumpy m-ṁ₀-i ridge (Δχ² ≤ 2.6), not separate modes",
+  "ranges": {
+   "log_m_bh": [
+    2.34155647,
+    2.147689461,
+    2.482496047
+   ],
+   "log_mdot0": [
+    1.83077565,
+    1.7503094621000002,
+    1.9312641240000001
+   ],
+   "incl_deg": [
+    67.8933755,
+    64.9414819,
+    71.72531418
+   ],
+   "r_in_factor": [
+    1.00774272,
+    1.00205817067,
+    1.0199846613999999
+   ],
+   "beta_w": [
+    2.97937129,
+    2.9472233418,
+    2.9946944552
+   ],
+   "omega_frac": [
+    0.481160903,
+    0.46813226849999995,
+    0.4914630579
+   ],
+   "eps_w": [
+    0.985068776,
+    0.98129959149,
+    0.98869589142
+   ]
+  },
+  "asrun": null,
+  "best_params": {
+   "log_m_bh": 2.282335813343741,
+   "log_mdot0": 1.8629770808928445,
+   "incl_deg": 66.884174228827,
+   "r_in_factor": 1.0003809443278608,
+   "beta_w": 2.9988489535249467,
+   "omega_frac": 0.46571921875970274,
+   "eps_w": 0.9871052476769863
+  },
+  "mu_caveat_second": false,
+  "mu_caveat_best": false,
+  "funnel_edge_deg": 4.640952815201686
+ },
+ {
+  "src": "M51ULS",
+  "band": "10",
+  "run": "M51ULS.NS6sw.c44pool_0p3-10keV",
+  "preset": "NS6sw",
+  "chi2": 72.59198060732841,
+  "n": 30,
+  "chi2_source": "c44pool_0p3-10keV trace_chain",
+  "rms": 0.12444391988454101,
+  "second": [
+   "NS7sw",
+   148.21,
+   "M51ULS.NS7sw.c44_0p3-10keV"
+  ],
+  "verdict": null,
+  "status": "",
+  "ranges": {
+   "log_mdot0": [
+    2.07265519,
+    2.0394538795,
+    2.0939504315999997
+   ],
+   "log_wind_inner_launch_x": [
+    0.059497053,
+    0.052109337480000004,
+    0.0731730732
+   ],
+   "incl_deg": [
+    4.10754711,
+    1.1832365799999995,
+    8.27950214
+   ],
+   "log_magn_eta": [
+    -1.38257774,
+    -1.562249808,
+    -1.2337868870000002
+   ],
+   "eps_w": [
+    0.99264277,
+    0.99136371315,
+    0.99395832216
+   ]
+  },
+  "asrun": null,
+  "best_params": {
+   "log_mdot0": 2.084960633554884,
+   "log_wind_inner_launch_x": 0.05610328153297253,
+   "incl_deg": 0.04133742414357768,
+   "log_magn_eta": -1.3387715455931195,
+   "eps_w": 0.9919417493946507
+  },
+  "mu_caveat_second": false,
+  "mu_caveat_best": false,
+  "funnel_edge_deg": null
+ },
+ {
+  "src": "M81ULS",
+  "band": "10",
+  "run": "M81ULS.BH4s.v1p07_0p3-10keV",
+  "preset": "BH4s",
+  "chi2": 0.23303799262937594,
+  "n": 15,
+  "chi2_source": "v1p07_0p3-10keV best_params",
+  "rms": 0.00997143638207992,
+  "second": [
+   "BH1s",
+   0.326,
+   "M81ULS.BH1s.v1p07_0p3-10keV"
+  ],
+  "verdict": "capped, non-stationary",
+  "status": "CAPPED, NON-STATIONARY (decision 79 a1): half-chain burn 7500: 8.8 τ (τ_max 850, log m), drift 0.77 sd (log m); ranges from burn 7500, as-run ranges beside (docs/v1p07/capped_ranges_79a1.md); as run: CAPPED, 15000 steps, 8 τ; chi2 fell 57 -> 0.23 during the run (high-i ridge); log m and i toward the upper bounds 4 and 88°; accepted, flagged as UNSETTLED (decision 70); M81ULS BH1s ranges beside (converged): log m 1.66 [0.921, 2.3], log ṁ₀ 1.9 [1.57, 2.28], i 58.4 [15.2, 85.4], r_in 7.74 [1.56, 18.3], ε_w 0.994 [0.984, 0.999]",
+  "ranges": {
+   "log_m_bh": [
+    3.1539591785304104,
+    2.420541818375018,
+    3.8663948268351023
+   ],
+   "log_mdot0": [
+    1.4752713182630395,
+    1.133818951154907,
+    2.2138236150081805
+   ],
+   "incl_deg": [
+    79.78583614214081,
+    75.34464717117977,
+    84.57956783983396
+   ],
+   "r_in_factor": [
+    5.50725284573886,
+    2.611710109531055,
+    11.81679227132134
+   ],
+   "beta_w": [
+    2.013059064237555,
+    0.9395366166236926,
+    2.764068225331536
+   ],
+   "omega_frac": [
+    0.2869691661492322,
+    0.2164682250743874,
+    0.4013841479805333
+   ],
+   "eps_w": [
+    0.913370999542208,
+    0.62237886897577,
+    0.9616596764124514
+   ]
+  },
+  "asrun": {
+   "log_m_bh": [
+    3.59353876,
+    2.720975303,
+    3.927683255
+   ],
+   "log_mdot0": [
+    1.80934466,
+    1.2008012460000002,
+    2.343838639
+   ],
+   "incl_deg": [
+    79.4890879,
+    76.10904741,
+    84.52002484
+   ],
+   "r_in_factor": [
+    7.74852946,
+    3.3402559600000004,
+    13.627397779999999
+   ],
+   "beta_w": [
+    2.27983531,
+    1.1378232200000002,
+    2.8324481130000003
+   ],
+   "omega_frac": [
+    0.322080738,
+    0.22040761799999997,
+    0.40712990029999996
+   ],
+   "eps_w": [
+    0.802720496,
+    0.48065659899999996,
+    0.9436308739999999
+   ]
+  },
+  "best_params": {
+   "log_m_bh": 3.259355384235543,
+   "log_mdot0": 1.0697113179274185,
+   "incl_deg": 84.85067285121859,
+   "r_in_factor": 1.6646172810732638,
+   "beta_w": 1.799179074694898,
+   "omega_frac": 0.22066695297490319,
+   "eps_w": 0.9204241760517916
+  },
+  "mu_caveat_second": false,
+  "mu_caveat_best": false,
+  "funnel_edge_deg": 7.598882211758777
+ },
+ {
+  "src": "NGC1313B",
+  "band": "10",
+  "run": "NGC1313B.NS6sn.c44_0p3-10keV",
+  "preset": "NS6sn",
+  "chi2": 2.3086103782772116,
+  "n": 30,
+  "chi2_source": "c44_0p3-10keV trace_chain",
+  "rms": 0.0221924209442279,
+  "second": [
+   "NS6sw",
+   2.891,
+   "NGC1313B.NS6sw.c44_0p3-10keV"
+  ],
+  "verdict": null,
+  "status": "at bound: log η toward 0 (95% −0.66 to −0.01); a step-1 optimiser point (v1_p07only) gives 2.249 and a step-2 point 2.292; not in this run's evaluations; C44-round run (c43b), no stuck walkers",
+  "ranges": {
+   "log_mdot0": [
+    1.44936913,
+    1.282998471,
+    1.680484077
+   ],
+   "log_wind_inner_launch_x": [
+    2.37515857,
+    2.328008859,
+    2.4182441546
+   ],
+   "incl_deg": [
+    35.4997859,
+    33.30263422,
+    37.99472201
+   ],
+   "log_magn_eta": [
+    -0.227614711,
+    -0.45170653,
+    -0.06778051399999999
+   ]
+  },
+  "asrun": null,
+  "best_params": {
+   "log_mdot0": 1.2232112543442435,
+   "log_wind_inner_launch_x": 2.4017975001457454,
+   "incl_deg": 34.897658710251704,
+   "log_magn_eta": -0.01568710045418259
+  },
+  "mu_caveat_second": false,
+  "mu_caveat_best": false,
+  "funnel_edge_deg": null
+ },
+ {
+  "src": "NGC1313H",
+  "band": "10",
+  "run": "NGC1313H.NS6sw.c44_0p3-10keV",
+  "preset": "NS6sw",
+  "chi2": 0.5650114611862557,
+  "n": 30,
+  "chi2_source": "c44_0p3-10keV best_params",
+  "rms": 0.010978878739944313,
+  "second": [
+   "NS6sn",
+   2.397,
+   "NGC1313H.NS6sn.c44_0p3-10keV"
+  ],
+  "verdict": null,
+  "status": "at bounds: log ṁ₀ toward 5 (95% 1.92–4.96), ε_w toward 0.999 (95% 0.31–0.998); C44-round run (c43b), no stuck walkers",
+  "ranges": {
+   "log_mdot0": [
+    4.17999289,
+    3.5749713470000004,
+    4.743210175000001
+   ],
+   "log_wind_inner_launch_x": [
+    2.20022992,
+    2.1375154356,
+    2.2495186378
+   ],
+   "incl_deg": [
+    16.6656337,
+    14.92347089,
+    18.68075616
+   ],
+   "log_magn_eta": [
+    -3.29007129,
+    -3.8359813330000003,
+    -2.721410129
+   ],
+   "eps_w": [
+    0.974833353,
+    0.945885903,
+    0.9918744034
+   ]
+  },
+  "asrun": null,
+  "best_params": {
+   "log_mdot0": 4.513506778554407,
+   "log_wind_inner_launch_x": 2.2330690168507963,
+   "incl_deg": 16.28815716446464,
+   "log_magn_eta": -3.60834176583055,
+   "eps_w": 0.9986100662186211
+  },
+  "mu_caveat_second": false,
+  "mu_caveat_best": false,
+  "funnel_edge_deg": null
+ },
+ {
+  "src": "NGC247S",
+  "band": "10",
+  "run": "NGC247S.BH4s.v1p07_0p3-10keV",
+  "preset": "BH4s",
+  "chi2": 0.16879134080224212,
+  "n": 27,
+  "chi2_source": "v1p07_0p3-10keV progress step 13030",
+  "rms": 0.006325329975682866,
+  "second": [
+   "BH1s",
+   0.424,
+   "NGC247S.BH1s.v1p07_0p3-10keV"
+  ],
+  "verdict": "capped, stationary",
+  "status": "CAPPED, stationary (decision 79 a1): half-chain burn 7500: 11.5 τ (τ_max 653, ω), drift 0.14 sd (i); ranges from burn 7500, as-run ranges beside (docs/v1p07/capped_ranges_79a1.md); as run: CAPPED, 15000 steps, 14 τ, acceptance 0.9%; stationary single broad mode (β_w spans the prior, ε_w 0.15-0.91, i 59-87°); accepted, capped (decision 74)",
+  "ranges": {
+   "log_m_bh": [
+    2.016781167255203,
+    1.7587729695508312,
+    2.2589519661368147
+   ],
+   "log_mdot0": [
+    1.266918824674537,
+    1.0847624927405657,
+    1.47511221613435
+   ],
+   "incl_deg": [
+    76.08321154161627,
+    67.40575730177603,
+    83.30425732106653
+   ],
+   "r_in_factor": [
+    4.5648374152847735,
+    2.997114075367134,
+    6.411774601098812
+   ],
+   "beta_w": [
+    1.5232458308450223,
+    0.5805054626807821,
+    2.6171609142082377
+   ],
+   "omega_frac": [
+    0.435350129080152,
+    0.3106495014437246,
+    0.5544478606528478
+   ],
+   "eps_w": [
+    0.5271804101839789,
+    0.27596591532702036,
+    0.8120602653896701
+   ]
+  },
+  "asrun": {
+   "log_m_bh": [
+    1.99793031,
+    1.7435120350000002,
+    2.243304249
+   ],
+   "log_mdot0": [
+    1.28822684,
+    1.104064125,
+    1.5070312590000001
+   ],
+   "incl_deg": [
+    74.6819353,
+    67.40575727000001,
+    82.54652184000001
+   ],
+   "r_in_factor": [
+    4.66785926,
+    3.1234997700000005,
+    6.77803922
+   ],
+   "beta_w": [
+    1.48764766,
+    0.514284644,
+    2.59634972
+   ],
+   "omega_frac": [
+    0.430095207,
+    0.321447983,
+    0.536979145
+   ],
+   "eps_w": [
+    0.517877691,
+    0.27418496400000003,
+    0.783725989
+   ]
+  },
+  "best_params": {
+   "log_m_bh": 1.5641349,
+   "log_mdot0": 1.43074166,
+   "incl_deg": 62.4412832,
+   "r_in_factor": 5.20262957,
+   "beta_w": 0.580505463,
+   "omega_frac": 0.510219826,
+   "eps_w": 0.773909804
+  },
+  "mu_caveat_second": false,
+  "mu_caveat_best": false,
+  "funnel_edge_deg": 3.1197565501405933
+ },
+ {
+  "src": "NGC247SS",
+  "band": "10",
+  "run": "NGC247SS.BH4s.v1p07_0p3-10keV",
+  "preset": "BH4s",
+  "chi2": 219.68682070940596,
+  "n": 29,
+  "chi2_source": "v1p07_0p3-10keV progress step 810",
+  "rms": 0.2201876670212996,
+  "second": [
+   "NS6sn",
+   269.832,
+   "NGC247SS.NS6sn.c44_0p3-10keV"
+  ],
+  "verdict": null,
+  "status": "at bound: r_in 1; single narrow mode (i 77.1 ± 0.1°, ω 0.234)",
+  "ranges": {
+   "log_m_bh": [
+    2.35241219,
+    2.3196073316,
+    2.3844176598
+   ],
+   "log_mdot0": [
+    1.72318633,
+    1.7171262165,
+    1.7304021242
+   ],
+   "incl_deg": [
+    77.1392762,
+    77.0601683021,
+    77.2184179113
+   ],
+   "r_in_factor": [
+    1.00988633,
+    1.0028287470900001,
+    1.0229803687
+   ],
+   "beta_w": [
+    0.293491632,
+    0.261110878,
+    0.3514982722
+   ],
+   "omega_frac": [
+    0.234531246,
+    0.23349411313,
+    0.23575303249
+   ],
+   "eps_w": [
+    0.344243437,
+    0.33944761666,
+    0.35311885436
+   ]
+  },
+  "asrun": null,
+  "best_params": {
+   "log_m_bh": 2.36225344,
+   "log_mdot0": 1.71987351,
+   "incl_deg": 77.1380884,
+   "r_in_factor": 1.00193023,
+   "beta_w": 0.27118642,
+   "omega_frac": 0.233904973,
+   "eps_w": 0.343216075
+  },
+  "mu_caveat_second": true,
+  "mu_caveat_best": false,
+  "funnel_edge_deg": 0.6651718781323837
+ },
+ {
+  "src": "NGC247SS",
+  "band": "1p7",
+  "run": "NGC247SS.BH1s.v1p07_0p3-1p7keV",
+  "preset": "BH1s",
+  "chi2": 1.1132334940283024,
+  "n": 15,
+  "chi2_source": "v1p07_0p3-1p7keV best_params",
+  "rms": 0.02179402725791501,
+  "second": [
+   "BH4s",
+   1.118,
+   "NGC247SS.BH4s.v1p07_0p3-1p7keV"
+  ],
+  "verdict": "capped, stationary",
+  "status": "CAPPED, stationary (decision 79 a1): half-chain burn 7500: 15.0 τ (τ_max 502, i), drift 0.09 sd (log m); ranges from burn 7500, as-run ranges beside (docs/v1p07/capped_ranges_79a1.md); as run: CAPPED, 15000 steps, 19.0 τ (rule 20), acceptance 2.8%, 422 walker resets; at bound: ε_w → 0.999 (best 0.996, 95% > 0.967); single broad mode, log m 1.1–2.4, i 4–85° and r_in 1.1–15 flat (max log P within 1); no stuck walkers; accepted, capped (decision 77 a)",
+  "ranges": {
+   "log_m_bh": [
+    1.715787422796763,
+    1.2569041955723272,
+    2.198475233496156
+   ],
+   "log_mdot0": [
+    1.706488304201758,
+    1.4508530474991224,
+    1.9452224589893536
+   ],
+   "incl_deg": [
+    53.513369250658954,
+    27.605459584969562,
+    69.97372211418262
+   ],
+   "r_in_factor": [
+    3.9827029342334317,
+    1.8511937335506183,
+    8.669747533223013
+   ],
+   "eps_w": [
+    0.9924469379011872,
+    0.9841603933941592,
+    0.996936523748126
+   ]
+  },
+  "asrun": {
+   "log_m_bh": [
+    1.73499477,
+    1.2775728149999999,
+    2.209684544
+   ],
+   "log_mdot0": [
+    1.69699317,
+    1.4450771310000001,
+    1.9362856830000001
+   ],
+   "incl_deg": [
+    53.9999579,
+    31.031191399999997,
+    70.5340355
+   ],
+   "r_in_factor": [
+    4.00239312,
+    1.8452953399999998,
+    8.669686899999999
+   ],
+   "eps_w": [
+    0.992264394,
+    0.98380000941,
+    0.99669247187
+   ]
+  },
+  "best_params": {
+   "log_m_bh": 1.7125294636617074,
+   "log_mdot0": 1.660115108687066,
+   "incl_deg": 54.52829955427773,
+   "r_in_factor": 1.0491550410587376,
+   "eps_w": 0.9959787082457434
+  },
+  "mu_caveat_second": false,
+  "mu_caveat_best": false,
+  "funnel_edge_deg": null
+ },
+ {
+  "src": "NGC300",
+  "band": "10",
+  "run": "NGC300.NS6sw.c44ext_0p3-10keV",
+  "preset": "NS6sw",
+  "chi2": 0.2685433181837452,
+  "n": 30,
+  "chi2_source": "c44ext_0p3-10keV best_params",
+  "rms": 0.007568965663321001,
+  "second": [
+   "NS7sw",
+   0.493,
+   "NGC300.NS7sw.c44ext_0p3-10keV"
+  ],
+  "verdict": null,
+  "status": "bimodal: second mode log ṁ₀ 3.5-4.3, 8% of samples, Δχ² ≈ 9.6",
+  "ranges": {
+   "log_mdot0": [
+    1.8037831,
+    1.668820491,
+    1.971373812
+   ],
+   "log_wind_inner_launch_x": [
+    1.11847764,
+    0.9460186460000001,
+    1.31697588
+   ],
+   "incl_deg": [
+    53.0200652,
+    48.68774646,
+    59.392015349999994
+   ],
+   "log_magn_eta": [
+    -0.905557346,
+    -1.053368361,
+    -0.8245194136
+   ],
+   "eps_w": [
+    0.384367808,
+    0.10099103599999998,
+    0.8240558060000001
+   ]
+  },
+  "asrun": null,
+  "best_params": {
+   "log_mdot0": 1.8393181132167284,
+   "log_wind_inner_launch_x": 0.9928168504176664,
+   "incl_deg": 61.38658151849418,
+   "log_magn_eta": -0.98329089544875,
+   "eps_w": 0.06781054577711419
+  },
+  "mu_caveat_second": false,
+  "mu_caveat_best": false,
+  "funnel_edge_deg": null
+ },
+ {
+  "src": "NGC5408",
+  "band": "10",
+  "run": "NGC5408.BH4s.v1p07_0p3-10keV",
+  "preset": "BH4s",
+  "chi2": 1.236327999668445,
+  "n": 30,
+  "chi2_source": "v1p07_0p3-10keV best_params",
+  "rms": 0.016240380945735284,
+  "second": [
+   "BH1s",
+   3.59,
+   "NGC5408.BH1s.v1p07_0p3-10keV"
+  ],
+  "verdict": null,
+  "status": "at bound: r_in toward 1; β_w spans the prior (flat); m-ṁ₀ anticorrelated; single mode",
+  "ranges": {
+   "log_m_bh": [
+    1.31275742,
+    1.085102633,
+    1.481347255
+   ],
+   "log_mdot0": [
+    2.1329678,
+    1.813765884,
+    2.539955839
+   ],
+   "incl_deg": [
+    59.5133627,
+    51.29866673,
+    67.25888742000001
+   ],
+   "r_in_factor": [
+    1.31352438,
+    1.0807989770000002,
+    1.756339517
+   ],
+   "beta_w": [
+    1.84968647,
+    0.76597621,
+    2.6747635069999998
+   ],
+   "omega_frac": [
+    0.636747488,
+    0.5572316591,
+    0.7118304928
+   ],
+   "eps_w": [
+    0.153700619,
+    0.07998021300000001,
+    0.22976233170000002
+   ]
+  },
+  "asrun": null,
+  "best_params": {
+   "log_m_bh": 1.3758125595660995,
+   "log_mdot0": 1.8208323640307909,
+   "incl_deg": 62.65481115126063,
+   "r_in_factor": 1.1640433638179724,
+   "beta_w": 2.8627103912301415,
+   "omega_frac": 0.5678330414062841,
+   "eps_w": 0.2360681452167951
+  },
+  "mu_caveat_second": false,
+  "mu_caveat_best": false,
+  "funnel_edge_deg": 7.254066109417238
+ },
+ {
+  "src": "NGC55",
+  "band": "10",
+  "run": "NGC55.BH4s.v1p07_0p3-10keV",
+  "preset": "BH4s",
+  "chi2": 1.1351900755411264,
+  "n": 28,
+  "chi2_source": "v1p07_0p3-10keV best_params",
+  "rms": 0.016108135126902283,
+  "second": [
+   "BH1s",
+   1.18,
+   "NGC55.BH1s.c44ext_0p3-10keV"
+  ],
+  "verdict": "capped, non-stationary",
+  "status": "CAPPED, NON-STATIONARY (decision 79 a1): half-chain burn 7500: 11.2 τ (τ_max 669, log m), drift 0.23 sd (log m), mode shares 96.0 → 95.7% (Δ 0.3 pp); ranges from burn 7500, as-run ranges beside (docs/v1p07/capped_ranges_79a1.md); as run: CAPPED, 15000 steps, 11 τ, acceptance 1%; broad degenerate mode (i, β_w, ω, ε_w span the prior; r_in 4-19); minor log ṁ₀ > 2.3 tail (7%, χ² ≥ 10.5) draining; median log m still drifting down; accepted, capped, non-stationary; no resume (decision 73 b)",
+  "ranges": {
+   "log_m_bh": [
+    0.719854859950969,
+    0.4433835493079394,
+    1.3027472513325813
+   ],
+   "log_mdot0": [
+    1.8349798440817524,
+    1.6126781112154733,
+    1.9773432973442
+   ],
+   "incl_deg": [
+    48.705605244593585,
+    14.175309904718048,
+    75.27944980228432
+   ],
+   "r_in_factor": [
+    10.104300663976991,
+    6.433992031856395,
+    13.912428381846757
+   ],
+   "beta_w": [
+    1.3025393826257616,
+    0.3784192577715962,
+    2.3208522152467035
+   ],
+   "omega_frac": [
+    0.5948506808611812,
+    0.32454491236787963,
+    0.74759974652766
+   ],
+   "eps_w": [
+    0.8463176986021568,
+    0.2386038616058681,
+    0.9021907695413085
+   ]
+  },
+  "asrun": {
+   "log_m_bh": [
+    0.813949819,
+    0.44976183399999997,
+    1.309600272
+   ],
+   "log_mdot0": [
+    1.84298127,
+    1.61928129,
+    2.00760907
+   ],
+   "incl_deg": [
+    52.0561286,
+    16.3036185,
+    76.52370260000001
+   ],
+   "r_in_factor": [
+    10.4291494,
+    6.6862511,
+    14.42723577
+   ],
+   "beta_w": [
+    1.29452964,
+    0.38163335099999995,
+    2.30297191
+   ],
+   "omega_frac": [
+    0.619032575,
+    0.34094407499999996,
+    0.7502921419999999
+   ],
+   "eps_w": [
+    0.824469405,
+    0.19869220099999996,
+    0.8980377147
+   ]
+  },
+  "best_params": {
+   "log_m_bh": 0.4045118752810573,
+   "log_mdot0": 1.8709904645601267,
+   "incl_deg": 2.9855950118767964,
+   "r_in_factor": 8.267411019819168,
+   "beta_w": 2.0999399986067493,
+   "omega_frac": 0.7447639163272539,
+   "eps_w": 0.9443958591131822
+  },
+  "mu_caveat_second": false,
+  "mu_caveat_best": false,
+  "funnel_edge_deg": -38.87557985137299
+ },
+ {
+  "src": "NGC6946",
+  "band": "10",
+  "run": "NGC6946.BH4s.v1p07_0p3-10keV",
+  "preset": "BH4s",
+  "chi2": 4.623252377732792,
+  "n": 30,
+  "chi2_source": "v1p07_0p3-10keV best_params",
+  "rms": 0.03140531548294008,
+  "second": [
+   "BH1s",
+   7.109,
+   "NGC6946.BH1s.v1p07_0p3-10keV"
+  ],
+  "verdict": "capped, stationary",
+  "status": "CAPPED, stationary (decision 79 a1): half-chain burn 7500: 14.3 τ (τ_max 526, ω), drift 0.11 sd (ω), mode shares 86.8 → 88.6% (Δ 1.9 pp); ranges from burn 7500, as-run ranges beside (docs/v1p07/capped_ranges_79a1.md); as run: CAPPED, 15000 steps, 11 τ; bimodal: second mode log ṁ₀ > 3.5, ω 0.27 (18%, best χ² 8.31); r_in toward 1; accepted, capped (decision 71)",
+  "ranges": {
+   "log_m_bh": [
+    1.263391226245991,
+    0.9898132060261291,
+    1.4921989402339573
+   ],
+   "log_mdot0": [
+    2.2209333968999276,
+    1.7957623940800862,
+    3.1398604117348596
+   ],
+   "incl_deg": [
+    54.888997235740746,
+    42.86388163402503,
+    69.5745551324213
+   ],
+   "r_in_factor": [
+    1.3920797645650067,
+    1.1020509904282125,
+    1.963966472083693
+   ],
+   "beta_w": [
+    2.1553224934150115,
+    1.0442057098965547,
+    2.786447306742581
+   ],
+   "omega_frac": [
+    0.7523151115072746,
+    0.5196756273929624,
+    0.8201374179183298
+   ],
+   "eps_w": [
+    0.1483058327521568,
+    0.078590736232585,
+    0.22544412536666475
+   ]
+  },
+  "asrun": {
+   "log_m_bh": [
+    1.23138886,
+    0.9002416710000001,
+    1.4869891750000002
+   ],
+   "log_mdot0": [
+    2.37130255,
+    1.8463535759999998,
+    3.66968596
+   ],
+   "incl_deg": [
+    54.0036341,
+    40.4451411,
+    70.387179
+   ],
+   "r_in_factor": [
+    1.45343994,
+    1.113256583,
+    2.30363643
+   ],
+   "beta_w": [
+    2.2677704,
+    1.18710104,
+    2.82072814
+   ],
+   "omega_frac": [
+    0.717768302,
+    0.31181747899999995,
+    0.8134352734
+   ],
+   "eps_w": [
+    0.15983919,
+    0.08577649759999999,
+    0.2561367957
+   ]
+  },
+  "best_params": {
+   "log_m_bh": 1.3919914351377305,
+   "log_mdot0": 1.691496462855256,
+   "incl_deg": 66.59758576117913,
+   "r_in_factor": 1.2736050028611312,
+   "beta_w": 2.877859641930255,
+   "omega_frac": 0.4022405471323254,
+   "eps_w": 0.23734522561179827
+  },
+  "mu_caveat_second": false,
+  "mu_caveat_best": false,
+  "funnel_edge_deg": 0.3159065819957618
+ },
+ {
+  "src": "NGC7793",
+  "band": "10",
+  "run": "NGC7793.NS7sw.c44_0p3-10keV",
+  "preset": "NS7sw",
+  "chi2": 0.6636504847206922,
+  "n": 30,
+  "chi2_source": "c44_0p3-10keV best_params",
+  "rms": 0.011898687745871293,
+  "second": [
+   "NS6sw",
+   0.86,
+   "NGC7793.NS6sw.c44_0p3-10keV"
+  ],
+  "verdict": null,
+  "status": "no bounds; i 95% 1.5–45.1° (best 41.8°); a step-1 optimiser point (v1_p07only) gives 0.551 and a step-2 point 0.660; not in this run's evaluations; C44-round run (c43b), no stuck walkers",
+  "ranges": {
+   "log_mdot0": [
+    2.69720155,
+    2.356338246,
+    3.500061172
+   ],
+   "log_wind_inner_launch_x": [
+    0.814997497,
+    0.7354768225,
+    0.8927387753
+   ],
+   "incl_deg": [
+    27.7243477,
+    10.4538701,
+    40.8091376
+   ],
+   "log_magn_eta": [
+    -1.66018267,
+    -2.455301025,
+    -1.350287547
+   ],
+   "eps_w": [
+    0.626467122,
+    0.49633936,
+    0.7031138648999999
+   ]
+  },
+  "asrun": null,
+  "best_params": {
+   "log_mdot0": 2.7297008949241826,
+   "log_wind_inner_launch_x": 0.8421745039039948,
+   "incl_deg": 41.768971700722176,
+   "log_magn_eta": -1.654749412900037,
+   "eps_w": 0.4904073998472685
+  },
+  "mu_caveat_second": false,
+  "mu_caveat_best": false,
+  "funnel_edge_deg": null
+ }
+]
