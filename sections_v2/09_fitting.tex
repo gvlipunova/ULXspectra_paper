@@ -101,6 +101,13 @@ For comparison, we also give the fit over the full band, 0.3--10\,keV.
 % OUTLINE: Data: SEDs of the selected ULXs (data/selected); LMIN = 1e36 erg/s cut;
 %          full energy range vs <= 1 keV (see sec:fitting:data above).
 The likelihood, the priors and the MCMC sampling are described in Appendix~\ref{app:numerics:mcmc}.
+\vtwo{The prior of the inclination is flat in $i$ over 0--$88^\circ$.}
+\vtwo{Weighting the posterior samples by $\sin i$ gives the ranges for a prior flat in $\cos i$, that is, for isotropic orientations; the best-fit $\chi^2$ values do not change.}
+\vtwo{Where this moves the median of $i$ or $\log M$ by more than half of its posterior standard deviation, both ranges are given (Table~\ref{tab:bestfit_params}).}
+\vtwo{For most of these fits the posterior of $i$ piles up near face-on, so their inclination range is set by the prior rather than by the data.}
+% source: author 2026-12-17 ~21:3x "Both, flagged (Recommended)" (strategy 21:47; Note 276); P07* cos-i check, ULXspectra-cosi
+%   docs/cosi/cosi_reweight.md (branch cosi-reweight bfd7ef6, local, VERIFY push): 51 of 126 fits prior-sensitive, 42 of them with
+%   i median < 20 deg; only NGC55 BH4s moves log m > 0.5 sd. Threshold 0.5 sd fixed before the numbers (strategy 21:19).
 
 % OUTLINE: Likelihood in log nuLnu with sigma_log = 0.08; 20 points per decade of
 %          energy (equal weight per decade) and why (SEDs smooth; Fisher test).

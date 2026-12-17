@@ -49,6 +49,23 @@ def mass_interval(src, band=frd.FULL):
     return m - lo, m + hi
 
 
+# Prior flat in cos i (author 2026-12-17 "Both, flagged (Recommended)"; strategy 21:47): 68% interval of M after weighting
+# the same posterior samples by sin i, drawn (dotted) only where the median of log M moves by more than 0.5 posterior sd.
+# Read-only input: P07*'s cos-i check (branch cosi-reweight bfd7ef6, local).
+COSI = "/aux/muses01b/glipunova/rabota/ULX_spectra/mcmcfit/ULXspectra-cosi/docs/cosi/cosi_reweight.json"
+COSI_M = {}
+if V1P07 and os.path.exists(COSI):
+    import json
+    for r in json.load(open(COSI)):
+        lm = r.get("log_m_bh")
+        if r.get("set") == "v1p07 table" and lm and abs(lm["shift_sd"]) > 0.5:
+            COSI_M[r["run"]] = (10 ** lm["rew"][2], 10 ** lm["rew"][3])
+
+
+def mass_interval_cosi(src, band=frd.FULL):
+    return COSI_M.get(FITS[(src, band, BEST[(src, band)]["best_BH"])]["run"])
+
+
 # NGC247SS a second time, for the fit below 1.7 keV
 PUB = PUB + [("NGC247SS, <1.7 keV", 600, None, "lower", "Jin+11")]
 BAND = {"NGC247SS, <1.7 keV": ("NGC247SS", frd.SOFT)}
@@ -67,10 +84,16 @@ for src, lo, hi, kind, tag in PUB:
     ls = "--" if kind in ("lower", "upper") else "-"
     ax.add_patch(Rectangle((x0, y0), x1 - x0, y1 - y0, fill=True, fc=col[src], alpha=0.15, lw=0))
     ax.add_patch(Rectangle((x0, y0), x1 - x0, y1 - y0, fill=False, ec=col[src], lw=1.2, ls=ls))
+    c = mass_interval_cosi(*BAND.get(src, (src,)))
+    if c:   # prior flat in cos i: dotted outline, same published extent
+        ys += list(c)
+        ax.add_patch(Rectangle((x0, c[0]), x1 - x0, c[1] - c[0], fill=False, ec=col[src], lw=1.0, ls=":"))
     if src not in labelled:   # one label per source, at its first estimate
         labelled.add(src)
         if src in BAND:   # second NGC247SS rectangle: label below it, so that it does not cover the first one
             ax.text(XMAX / 1.1, y0 / 1.04, src, fontsize=7, color=col[src], va="top", ha="right")
+        elif c:   # cos-i interval drawn: label below both, clear of the rectangles above
+            ax.text(x0 * 1.05, min(y0, c[0]) / 1.04, src, fontsize=7, color=col[src], va="top")
         else:
             ax.text(x0 * 1.05, y1 * 1.04, src, fontsize=7, color=col[src], va="bottom")
 ax.plot([XMIN, XMAX], [XMIN, XMAX], color="0.4", lw=0.8)
